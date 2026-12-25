@@ -12,7 +12,7 @@ export const HeroCarousel = () => (
   <div className="mb-fluid-4xl pt-safe-header">
     <div className="container-sm flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex flex-col items-start gap-5">
-        <Badge variant="outline" className="enter-pop text-sm uppercase max-sm:text-[11px]">
+        <Badge variant="outline" className="border-slate! enter-pop text-sm uppercase max-sm:text-[11px]">
           AI-Powered Short-Form Content Production
         </Badge>
         <SplitLines>
