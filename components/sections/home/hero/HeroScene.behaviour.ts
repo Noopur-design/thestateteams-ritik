@@ -80,7 +80,7 @@ export default class HeroSceneBehaviour extends Behaviour {
 
   /** Plays all videos. They show the same thing in different versions, so they have to be at the same moment. */
   private playVideos() {
-    const videos = this.$$<HTMLVideoElement>("mux-video");
+    const videos = this.$$<HTMLVideoElement>("video, mux-video");
     const time = Math.max(0, ...videos.filter((video) => video.paused === false).map((video) => video.currentTime || 0));
     for (const video of videos) {
       if (time > 0 && Math.abs(video.currentTime - time) > 0.05) this.seek(video, time);

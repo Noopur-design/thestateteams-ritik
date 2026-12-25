@@ -1,44 +1,31 @@
-import type { CSSProperties } from "react";
-import { BillingProvider, BillingSwitch } from "@/components/sections/pricing/Billing";
 import { ComparePlans } from "@/components/sections/pricing/ComparePlans";
-import { PlanCard } from "@/components/sections/pricing/PlanCard";
-import { plans, questions } from "@/components/sections/pricing/plans";
+import { PlanGrid } from "@/components/sections/pricing/PlanGrid";
 import { Questions } from "@/components/sections/Questions";
 import { Button } from "@/components/ui/Button";
 import { CursorWord } from "@/components/ui/CursorWord";
+import { contactTeam, getStarted } from "@/content/links";
+import { plans, pricePerMonth, pricingQuestions } from "@/content/pricing";
 import { pageMetadata } from "@/lib/metadata";
 
+const [smallest, largest] = [plans[0], plans[plans.length - 1]];
+
 export const metadata = pageMetadata(
-  "Slate Pricing: Start Free, Scale with Your Team | Slate",
-  "Start free on Pro at $99 per seat per month. Sales-led plans add seats, multiple Brand Hubs, pooled AI usage, and dedicated support, priced on your operation.",
+  "Pricing: Monthly Video Clipping Plans",
+  `Monthly plans from ${smallest.clips} clips at ${pricePerMonth(smallest)} to ${largest.clips} clips at ${pricePerMonth(largest)}, and custom plans for agencies. Editing, captions and quality checks included.`,
 );
 
 export default function PricingPage() {
   return (
     <main>
       <Hero />
-      <BillingProvider>
-        <section className="container-sm mt-fluid-2xl">
-          <div className="enter-fade-up mb-fluid-sm flex justify-center">
-            <BillingSwitch />
-          </div>
-          <div className="grid grid-cols-1 gap-gutter md:grid-cols-2">
-            {plans.map((plan, i) => (
-              <div
-                key={plan.name}
-                className="enter-fade-up h-full motion-safe:delay-[var(--enter-delay)]"
-                style={{ "--enter-delay": `${(i + 2) / 10}s` } as CSSProperties}
-              >
-                <PlanCard {...plan} />
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className="mt-fluid-3xl">
-          <ComparePlans />
-        </div>
-      </BillingProvider>
-      <Questions title="Pricing questions" items={questions} />
+      <section className="container-sm mt-fluid-2xl">
+        <h2 className="sr-only">Plans</h2>
+        <PlanGrid entrance />
+      </section>
+      <div className="mt-fluid-3xl">
+        <ComparePlans />
+      </div>
+      <Questions title="Pricing questions" items={pricingQuestions} />
     </main>
   );
 }
@@ -50,15 +37,15 @@ const Hero = () => (
     </div>
     <CursorWord playOnVisible className="heading-2xl enter-fade mt-fluid-sm block max-w-[20ch] text-pretty text-forest-500">
       <p>
-        <strong>Start free.</strong> Upgrade when your team needs more seats, more brand control, or more room to create.
+        <strong>Plan by volume.</strong> The more clips you need each month, the less each one costs.
       </p>
     </CursorWord>
     <div className="mt-fluid-sm flex flex-wrap items-center gap-2.5">
-      <Button href="https://app.slateteams.com/onboarding" className="enter-pop motion-safe:delay-200">
-        <span>Start for free</span>
+      <Button href={getStarted.href} className="enter-pop motion-safe:delay-200">
+        <span>{getStarted.label}</span>
       </Button>
-      <Button href="/get-in-touch" variant="white" className="enter-pop motion-safe:delay-300">
-        <span>Contact sales</span>
+      <Button href={contactTeam.href} variant="white" className="enter-pop motion-safe:delay-300">
+        <span>{contactTeam.label}</span>
       </Button>
     </div>
   </header>

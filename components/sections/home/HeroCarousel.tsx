@@ -1,30 +1,43 @@
 import type { ReactNode } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SplitLines } from "@/components/ui/SplitLines";
+import { getStarted } from "@/content/links";
 import { HeroSlider } from "./hero/HeroSlider";
-import { AdsScene, BrandScene, CaptionsScene, PromptScene } from "./hero/scenes";
+import { CaptionsScene, GamingScene, PromptScene, StyleScene } from "./hero/scenes";
 import { stories } from "./hero/stories";
 
-/** The top of the home page: title, buttons and the carousel with four stories */
+/** The top of the home page: title, buttons and the carousel with four stories. The clips in it are listed in content/media.ts. */
 export const HeroCarousel = () => (
   <div className="mb-fluid-4xl pt-safe-header">
-    <div className="container-sm flex flex-col items-start gap-5">
-      <SplitLines>
-        <h1 className="heading-2xl max-md:max-w-[18ch] md:max-w-[14ch]">Create more. Edit less. Stay on brand.</h1>
-      </SplitLines>
-      <div className="flex flex-wrap items-center gap-2.5">
-        <Button href="https://app.slateteams.com/onboarding" className="enter-pop motion-safe:delay-200">
-          Start for free
-        </Button>
-        <Button href="/get-in-touch" variant="white" className="enter-pop motion-safe:delay-300">
-          Request a demo
-        </Button>
+    <div className="container-sm flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col items-start gap-5">
+        <Badge variant="outline" className="enter-pop text-sm uppercase max-sm:text-[11px]">
+          AI-Powered Short-Form Content Production
+        </Badge>
+        <SplitLines>
+          <h1 className="heading-2xl max-w-[18ch] text-balance">Turn Long Videos Into Hundreds of Short-Form Clips.</h1>
+        </SplitLines>
+      </div>
+      <div className="flex flex-col items-start gap-5">
+        <p className="enter-fade-up heading-xs max-w-[42ch] text-balance text-forest-300">
+          Transform podcasts, interviews, livestreams and <span className="whitespace-nowrap">long-form</span> videos into engaging{" "}
+          <span className="whitespace-nowrap">short-form</span> content at scale.
+        </p>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button href={getStarted.href} className="enter-pop motion-safe:delay-200">
+            {getStarted.label}
+          </Button>
+          <Button href="/pricing" variant="white" className="enter-pop motion-safe:delay-300">
+            Explore Pricing
+          </Button>
+        </div>
       </div>
     </div>
     <div className="md:container-sm mt-fluid-md max-lg:mt-fluid-3xl">
       <HeroSlider>
         <Slide slot="current">
-          <BrandScene />
+          <StyleScene />
         </Slide>
         <Slide slot="next">
           <PromptScene />
@@ -33,7 +46,7 @@ export const HeroCarousel = () => (
           <CaptionsScene />
         </Slide>
         <Slide slot="prev">
-          <AdsScene />
+          <GamingScene />
         </Slide>
       </HeroSlider>
     </div>

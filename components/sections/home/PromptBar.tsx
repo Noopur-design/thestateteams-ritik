@@ -3,7 +3,7 @@
 import { Rive } from "@/components/ui/Rive";
 import { useBehaviour } from "@/hooks/useBehaviour";
 
-/** A text field in which the question "What are we making today?" is typed out */
+/** A text field in which the question "What are we clipping today?" is typed out */
 export function PromptBar() {
   const ref = useBehaviour(() => import("./PromptBar.behaviour"));
   return (

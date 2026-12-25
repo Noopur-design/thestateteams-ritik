@@ -1,17 +1,8 @@
-"use client";
+import { site } from "@/content/site";
 
-import { useEffect, useRef } from "react";
-import { Rive } from "@/components/ui/Rive";
-import { getRive } from "@/lib/rive";
-
-/** The animated Slate logo. It stands still while it is hidden. */
-export function Logo({ isHidden }: { isHidden: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => getRive(ref.current)?.setPlaybackSuspended(isHidden), [isHidden]);
-
-  return (
-    <div ref={ref} className="c-rive-logo block aspect-166/42 max-lg:h-7.5 lg:h-10">
-      <Rive scene="logo" artboard="logo" stateMachine="logo" loadWhen="idle" renderer="canvas-lite" className="size-full" />
-    </div>
-  );
-}
+/** The logo in the header. The file and its size are set in content/site.ts. */
+export const Logo = () => (
+  // An SVG with a small twinkle in it, which next/image would freeze
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={site.logo.src} alt="" width={site.logo.width} height={site.logo.height} className="block w-auto max-lg:h-7.5 lg:h-10" />
+);

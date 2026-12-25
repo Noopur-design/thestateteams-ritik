@@ -13,12 +13,22 @@ type Feature = {
   isDark?: boolean;
 };
 
-/** Two columns of cards, each with a picture or video, a title and a text */
-export const FeatureGrid = ({ title, features, ratio = "4 / 3" }: { title: string; features: Feature[]; /** Shape of the pictures */ ratio?: string }) => (
-  <section className="container-sm my-fluid-xl">
+type FeatureGridProps = {
+  title: string;
+  features: Feature[];
+  /** Shape of the pictures */
+  ratio?: string;
+  /** Next to each other on large screens */
+  columns?: 2 | 3;
+  id?: string;
+};
+
+/** Cards in two or three columns, each with a picture or video, a title and a text */
+export const FeatureGrid = ({ title, features, ratio = "4 / 3", columns = 2, id }: FeatureGridProps) => (
+  <section id={id} className="container-sm my-fluid-xl">
     <div className="surface white py-fluid-2xl max-md:pb-unit-md">
       <h2 className="heading-md mx-auto mb-fluid-xl max-w-[28ch] text-center text-balance text-forest-500">{title}</h2>
-      <ul className="grid list-none grid-cols-1 gap-gutter p-0 sm:grid-cols-2">
+      <ul className={clsx("grid list-none grid-cols-1 gap-gutter p-0", columns === 3 ? "md:grid-cols-3" : "sm:grid-cols-2")}>
         {features.map((feature) => (
           <FeatureCard key={feature.title} ratio={ratio} {...feature} />
         ))}

@@ -1,12 +1,11 @@
 import { InlineVideo } from "@/components/ui/InlineVideo";
 import { Rive } from "@/components/ui/Rive";
+import { homeMedia, workflowMedia } from "@/content/media";
 import { FeatureModal } from "../FeatureModal";
 import { ImageDraggerRoot } from "./image-dragger/ImageDraggerRoot";
 import { LayersPanel } from "./image-dragger/LayersPanel";
 
-const video = { id: "F9LrcpVtwEzOKocvTJ35CRRxcx00qY4bF", poster: "/images/video-F9LrcpVtwEzOKocv-e5bb67.jpg", width: 447, height: 782 };
-
-/** Branded templates: a picture is dropped onto a template, next to the list of its layers */
+/** A layout for a show: a picture is dropped onto it, next to the list of its layers */
 export function ImageDragger() {
   return (
     <div className="container-sm my-fluid-3xl max-sm:mt-fluid-lg">
@@ -15,7 +14,7 @@ export function ImageDragger() {
           <div className="col-span-full self-end sm:col-span-8">
             <div className="relative aspect-335/368 overflow-hidden rounded-md sm:aspect-726/569 sm:rounded-lg">
               <div className="invisible absolute inset-0" data-drop-video="">
-                <InlineVideo video={video} playMode="manual" />
+                <InlineVideo video={homeMedia.template} playMode="manual" />
               </div>
               <Rive
                 scene="img-video-draggers"
@@ -44,15 +43,13 @@ export function ImageDragger() {
         </div>
         <div className="relative mt-fluid-sm grid grid-cols-14 gap-gutter">
           <div className="col-span-full sm:col-span-7 lg:col-span-5">
-            <p className="heading-md text-pretty">
-              Build design-forward templates with editable zones and locked elements, giving your team the freedom to move faster.
-            </p>
+            <p className="heading-md text-pretty">Titles, logo and artwork get a fixed place in a layout made for your show. New episodes slot right in.</p>
             <FeatureModal
-              eyebrow="Branded Templates"
-              title="Design it once. Let the whole team fill it."
-              image="1792624800-07-branded-templates-thumbnail.webp"
-              text="Branded Templates turn the PSDs your designers already make into layouts anyone on the team can fill. Lock the layers that define your brand, leave editable the ones that change, and ship game-day graphics, announcements, and videos without a design request or a review on every post."
-              link={{ href: "/products/branded-templates", label: "Discover the product" }}
+              eyebrow="Consistent Editing"
+              title="Clip one and clip one hundred, in the same style."
+              image={workflowMedia.styles}
+              text="High volume only works when quality does not depend on who is editing that day. We set up a layout for your show, with a fixed place for titles, captions and logo, and reuse it for every recording you send."
+              link={{ href: "/services", label: "Explore our services" }}
             />
           </div>
           <div className="col-start-9 col-end-14 max-sm:hidden md:-mt-fluid-4xl xl:col-end-13">

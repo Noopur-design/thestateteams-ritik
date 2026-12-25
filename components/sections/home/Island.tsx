@@ -26,7 +26,7 @@ export function Island() {
           className={clsx("flex w-[633px] max-w-full items-center gap-5 bg-white py-2.5 pr-2.5 pl-6 md:py-4 md:pr-4 md:pl-7", pill)}
           data-island-phrase=""
         >
-          <div className="text-lg flex min-w-0 flex-1 items-baseline gap-[0.25em] md:text-[22px]" data-island-copy="">
+          <div className="text-lg flex min-w-0 flex-1 items-baseline gap-[0.25em] max-[374px]:text-[17px] md:text-[22px]" data-island-copy="">
             <span className="shrink-0 text-forest-500">Create</span>
             <Phrase />
           </div>
@@ -117,9 +117,9 @@ function Font() {
 // ---------------------------------------------------------------- the timeline of the page
 
 const sections = [
-  { name: "define", label: "Define", target: "[data-hero-carousel]" },
-  { name: "create", label: "Create", target: "[data-island-section=create]" },
-  { name: "collaborate", label: "Collaborate", target: "[data-island-section=collaborate]" },
+  { name: "define", label: "Discover", target: "[data-hero-carousel]" },
+  { name: "create", label: "Produce", target: "[data-island-section=create]" },
+  { name: "collaborate", label: "Deliver", target: "[data-island-section=collaborate]" },
 ];
 
 function goTo(selector: string) {

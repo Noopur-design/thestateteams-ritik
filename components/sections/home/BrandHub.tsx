@@ -1,7 +1,8 @@
 import { Album, Eye } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Media } from "@/components/ui/Media";
-import { getImage } from "@/lib/images";
+import { styleKitMedia, workflowMedia } from "@/content/media";
+import type { ImageData } from "@/lib/types";
 import { FeatureModal } from "../FeatureModal";
 import { AssetCard } from "./brand-hub/AssetCard";
 import { BrandHubRoot } from "./brand-hub/BrandHubRoot";
@@ -11,17 +12,14 @@ import { Track } from "./brand-hub/Track";
 import { typefaces } from "./brand-hub/typefaces";
 
 const collections = [
-  { name: "Yerba Maté", count: 10 },
-  { name: "Product Launches", count: 23 },
-  { name: "Community Stories", count: 24 },
+  { name: "Podcasts", count: 10 },
+  { name: "Interviews", count: 23 },
+  { name: "Livestreams", count: 24 },
 ];
-const colors = ["#F6B1CF", "#E72F63", "#88C1F8", "#2B3D73", "#FFD372", "#F15B40", "#0E0E0E", "#FEF7E6"];
-const photos = ["05", "01", "03", "08", "02", "09", "04", "06", "10", "07"].map((id) => `1791320444-brandhub-photo-${id}.webp`);
-const graphics = ["11", "12", "02", "05", "10", "01", "08", "06", "09", "03", "04", "07"].map((id) => `1791320737-brandhub-graphic-${id}.webp`);
-const overlays = ["01", "07", "04", "02", "05", "08", "03", "06"].map((id) => `1791320758-brandhub-overlay-${id}.webp`);
-const sounds = ["Mana_Summer_Vibes", "Can open sound", "Pouring_Sound", "Ice Drop", "Poolside_Ambience", "Pop_Transition"];
+const colors = ["lavender", "purple", "bolt", "navy", "gold", "orange", "forest-500", "clay"];
+const sounds = ["Show_Intro_Theme", "Soft Whoosh", "Caption_Pop", "Room Tone", "Crowd_Reaction", "Outro_Sting"];
 
-/** The brand hub: while scrolling, a yellow panel shrinks to a window that fills up with the brand's assets */
+/** The brand kit: while scrolling, a yellow panel shrinks to a window that fills up with a client's fonts, colors and pictures */
 export function BrandHub() {
   return (
     <BrandHubRoot>
@@ -37,24 +35,22 @@ export function BrandHub() {
       <div className="c-brand-hub_panel relative grid gap-gutter md:grid-cols-16 md:rounded-[2.5rem]">
         <div className="c-brand-hub_bg absolute inset-0 rounded-lg bg-gold" aria-hidden="true" />
         <h2 className="c-brand-hub_label text-lg z-2 text-forest-500 max-md:relative max-md:mb-fluid-md md:absolute md:top-fluid-md md:left-fluid-md">
-          Brand Hub
+          Brand Kit
         </h2>
         <header className="relative z-2 max-md:mb-fluid-2xl md:col-span-14 md:col-start-2 md:pt-fluid-4xl md:pb-fluid-7xl motion-reduce:md:pb-fluid-4xl">
-          <p className="heading-xl text-pretty max-md:max-w-[22ch] md:max-w-[18ch]">
-            Teach Slate your brand once. Every edit, graphic, and ad comes out looking like you.
-          </p>
+          <p className="heading-xl text-pretty max-md:max-w-[22ch] md:max-w-[18ch]">Share your style once. Every clip follows it.</p>
           <FeatureModal
-            eyebrow="Brand Hub"
-            title="The brand system your AI editor reads."
-            image="1792622882-04-brand-hub-thumbnail.webp"
-            text="Brand Hub holds the fonts, colors, logos, presets, templates, and licensed audio your brand team approves. Rio and every template read from it, so nothing leaves Slate off brand, whoever made it."
-            link={{ href: "/products/brand-hub", label: "Discover the product" }}
+            eyebrow="Brand Kit"
+            title="Your look, in every batch."
+            image={workflowMedia.brand}
+            text="Send us your fonts, colors, logo and a few clips you like. We turn them into one style for captions, titles and layouts, and use it for every clip. That way hundreds of clips still look like they come from the same show."
+            link={{ href: "/how-it-works", label: "See how we work" }}
           />
         </header>
         <div className="relative z-2 flex flex-col max-md:gap-fluid-xl max-md:p-unit-md md:col-start-5 md:col-end-13 md:gap-fluid-md">
           <div className="c-brand-hub_bg-ghost absolute rounded-lg max-md:inset-0 md:-inset-fluid-md" aria-hidden="true" />
           <div className="c-brand-hub_label-ghost text-lg relative z-2 w-fit text-forest-500" aria-hidden="true">
-            Brand Hub
+            Brand Kit
           </div>
           <div className="relative z-2 flex flex-col max-md:gap-fluid-sm md:gap-fluid-xs">
             <p className="text-md-medium text-forest-500">Collections</p>
@@ -69,7 +65,7 @@ export function BrandHub() {
             <div className="grid grid-cols-2 gap-gutter">
               <AssetCard title="Colors" from="left">
                 {colors.map((color) => (
-                  <Tile key={color} style={{ backgroundColor: color }} aria-hidden="true" />
+                  <Tile key={color} style={{ backgroundColor: `var(--color-${color})` }} aria-hidden="true" />
                 ))}
               </AssetCard>
               <AssetCard title="Typographies" from="right">
@@ -82,13 +78,13 @@ export function BrandHub() {
                 ))}
               </AssetCard>
               <AssetCard title="Photos & Videos" from="left">
-                {pictures(photos)}
+                {pictures(styleKitMedia.photos)}
               </AssetCard>
               <AssetCard title="Graphics" from="right">
-                {pictures(graphics)}
+                {pictures(styleKitMedia.graphics)}
               </AssetCard>
               <AssetCard title="Overlays" from="left">
-                {pictures(overlays)}
+                {pictures(styleKitMedia.overlays)}
               </AssetCard>
               <AssetCard title="Audio" from="right">
                 {sounds.map((name) => (
@@ -103,10 +99,10 @@ export function BrandHub() {
   );
 }
 
-const pictures = (images: string[]) =>
+const pictures = (images: ImageData[]) =>
   images.map((image) => (
-    <Tile key={image} className="bg-neutral-300">
-      <Media image={getImage(image)} className="size-full" sizes="(min-width: 1000px) 12vw, 30vw" />
+    <Tile key={image.src} className="bg-neutral-300">
+      <Media image={image} className="size-full" sizes="(min-width: 1000px) 12vw, 30vw" />
     </Tile>
   ));
 

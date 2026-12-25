@@ -9,9 +9,9 @@ export type ImageData = {
   animated?: boolean;
 };
 
-/** A video hosted on Mux */
-export type VideoData = {
-  id: string;
+/** A video clip: a file from public/ (`src`), or a video hosted on Mux (`id`, its playback id) */
+export type VideoData = ({ src: string; id?: undefined } | { id: string; src?: undefined }) & {
+  /** Still picture shown until the video plays, best its first frame */
   poster?: string;
   width: number;
   height: number;

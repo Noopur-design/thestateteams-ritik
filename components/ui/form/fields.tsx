@@ -57,13 +57,20 @@ export function TextArea({ label, name, required, rows = 6, ...props }: FieldPro
   );
 }
 
-/** A list to choose one option from, starting with nothing chosen */
-export function SelectField({ label, name, required, options }: FieldProps & { options: string[] }) {
+/** A list to choose one option from. Starts with nothing chosen, unless there is a `defaultValue`. */
+export function SelectField({ label, name, required, options, defaultValue = "" }: FieldProps & { options: string[]; defaultValue?: string }) {
   const { aria, ...error } = useField(name);
   return (
     <Field label={label} required={required} {...error}>
       <span className="relative block">
-        <select name={name} required={required} defaultValue="" aria-label={label} className={clsx(box, "min-h-16 appearance-none pr-14")} {...aria}>
+        <select
+          name={name}
+          required={required}
+          defaultValue={defaultValue}
+          aria-label={label}
+          className={clsx(box, "min-h-16 appearance-none pr-14")}
+          {...aria}
+        >
           <option value="" disabled>
             --
           </option>
@@ -79,15 +86,15 @@ export function SelectField({ label, name, required, options }: FieldProps & { o
   );
 }
 
-/** Name, company, phone and email: the start of every form on this site */
+/** Name, company, phone and email: the start of a form */
 export const PersonFields = () => (
   <>
     <div className="grid grid-cols-1 gap-fluid-md sm:grid-cols-2">
       <TextField label="First Name" name="firstName" autoComplete="given-name" placeholder="Jane" required />
       <TextField label="Last Name" name="lastName" autoComplete="family-name" placeholder="Smith" required />
-      <TextField label="Company Name" name="company" autoComplete="organization" placeholder="Company Name" required />
-      <TextField label="Phone Number" name="phone" type="tel" autoComplete="tel" placeholder="123-456-7890" />
+      <TextField label="Company or Channel" name="company" autoComplete="organization" placeholder="Optional" />
+      <TextField label="Phone Number" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
     </div>
-    <TextField label="Work Email" name="email" type="email" autoComplete="email" placeholder="jane@slateteams.com" required />
+    <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
   </>
 );

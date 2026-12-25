@@ -26,7 +26,10 @@ export function InlineVideo({ video, playMode = "auto", objectFit = "cover", lay
     return () => controller.unmount();
   }, []);
 
-  const size = layout === "fill" ? "size-full" : "h-auto w-full";
+  const videoClass = clsx(
+    "relative block opacity-0 transition-opacity duration-0 group-[.is-video-ready]:opacity-100",
+    layout === "fill" ? "size-full" : "h-auto w-full",
+  );
   return (
     <div
       ref={ref}
@@ -36,24 +39,35 @@ export function InlineVideo({ video, playMode = "auto", objectFit = "cover", lay
       className={clsx("c-inline-video group relative block", layout === "fill" ? "size-full" : "w-full", className)}
       style={layout === "natural" ? { aspectRatio: `${video.width} / ${video.height}` } : undefined}
     >
-      <mux-video
-        playback-id={video.id}
-        muted={true}
-        loop={true}
-        playsinline=""
-        disablepictureinpicture=""
-        disableremoteplayback=""
-        default-hidden-captions=""
-        disable-cookies=""
-        disable-tracking=""
-        preload="none"
-        suppressHydrationWarning
-        className={clsx(
-          "relative block opacity-0 transition-opacity duration-0 group-[.is-video-ready]:opacity-100",
-          size,
-          objectFit === "cover" ? "[--media-object-fit:cover]" : "[--media-object-fit:contain]",
-        )}
-      />
+      {video.src ? (
+        <video
+          src={video.src}
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          className={clsx(videoClass, objectFit === "cover" ? "object-cover" : "object-contain")}
+        />
+      ) : (
+        <mux-video
+          playback-id={video.id}
+          muted={true}
+          loop={true}
+          playsinline=""
+          disablepictureinpicture=""
+          disableremoteplayback=""
+          default-hidden-captions=""
+          disable-cookies=""
+          disable-tracking=""
+          preload="none"
+          suppressHydrationWarning
+          className={clsx(videoClass, objectFit === "cover" ? "[--media-object-fit:cover]" : "[--media-object-fit:contain]")}
+        />
+      )}
       {video.poster && (
         // Already the right size, and replaced by the video a moment later
         // eslint-disable-next-line @next/next/no-img-element

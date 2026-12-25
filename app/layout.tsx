@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header/Header";
 import { navigation } from "@/components/layout/header/navigation";
 import { PageTransitions } from "@/components/layout/PageTransitions";
 import { Preloader } from "@/components/layout/Preloader";
+import { site } from "@/content/site";
 import "@/styles/globals.css";
 
 // Four fixed weights from one file: text set at 450 is drawn at 500, as in the design
@@ -23,7 +24,11 @@ const outfit = localFont({
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  metadataBase: site.url ? new URL(site.url) : undefined,
+  icons: { icon: site.icon, apple: site.touchIcon },
+  robots: site.isSearchable ? undefined : { index: false, follow: false },
+};
 
 // Runs before anything is painted: skips the logo intro once it has played in this browser tab
 const introOnce = `try{if(sessionStorage.getItem("intro-played"))document.documentElement.classList.add("is-preloader-seen");else sessionStorage.setItem("intro-played","1")}catch(e){}`;

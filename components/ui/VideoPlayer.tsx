@@ -61,6 +61,7 @@ export function VideoPlayer({ video, autoplay = true, className }: { video: Vide
         disable-tracking=""
         disable-cookies=""
         playback-id={video.id}
+        src={video.src}
         poster={video.poster}
         accent-color="#00b72b"
         stream-type="on-demand"

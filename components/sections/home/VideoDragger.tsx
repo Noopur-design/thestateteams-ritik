@@ -1,11 +1,11 @@
 import { InlineVideo } from "@/components/ui/InlineVideo";
 import { Rive } from "@/components/ui/Rive";
+import { homeMedia, workflowMedia } from "@/content/media";
 import { FeatureModal } from "../FeatureModal";
+import { StepText } from "./StepText";
 import { VideoDraggerRoot } from "./video-dragger/VideoDraggerRoot";
 
-const video = { id: "gIIin0138Q7UxIt65h1KStYhV393IAMnM", poster: "/images/video-gIIin0138Q7UxIt6-f6fdde.jpg", width: 447, height: 782 };
-
-/** Rio, the AI editor: a prompt is typed, videos are dropped onto it, and the edited video starts playing */
+/** Step 1: a request is typed, recordings are dropped onto it, and a finished clip starts playing */
 export function VideoDragger() {
   return (
     <div className="container-sm my-fluid-4xl max-sm:mt-0">
@@ -16,7 +16,7 @@ export function VideoDragger() {
             <div className="aspect-4/3 sm:hidden" />
             <div className="relative aspect-633/771 overflow-hidden rounded-md sm:rounded-lg">
               <div className="invisible absolute inset-0" data-drop-video="">
-                <InlineVideo video={video} playMode="manual" />
+                <InlineVideo video={homeMedia.upload} playMode="manual" />
               </div>
               <Rive
                 scene="img-video-draggers"
@@ -31,15 +31,13 @@ export function VideoDragger() {
           </div>
           <div className="relative col-span-full max-sm:contents sm:max-lg:col-span-7 md:col-start-8 lg:col-end-13 xl:pt-fluid-3xl">
             <div className="col-span-full max-sm:order-3">
-              <p className="heading-md text-pretty">
-                Create with simple prompts and let AI handle the heavy lifting, so you can focus on the finishing touches.
-              </p>
+              <StepText step={1} />
               <FeatureModal
-                eyebrow="Rio: the AI Editor"
-                title="Say the edit. Rio makes it."
-                text="Rio edits your real footage by asking. Tell it the cut, the captions, or the reframe, and it builds the edit on a timeline you can finish, in your brand. It never generates video."
-                image="1793324992-01-rio-thumbnail.webp"
-                link={{ href: "/products/rio", label: "Discover the product" }}
+                eyebrow="How It Works"
+                title="What to send us."
+                text="Your long-form video in the best quality you have, plus a few notes: the platforms you publish on, the style you like, and any topics or lines to leave out. Separate camera angles and sound recordings are welcome too."
+                image={workflowMedia.upload}
+                link={{ href: "/how-it-works", label: "See the full process" }}
               />
             </div>
             <div className="pointer-events-none absolute inset-0 col-span-full max-sm:order-1">

@@ -1,4 +1,4 @@
-/** Fonts that brands can use in Slate. The samples are drawings, so the fonts themselves do not have to load. */
+/** Fonts for the captions and titles of a clip. The samples are drawings, so the fonts themselves do not have to load. */
 export const fonts = {
   arial: {
     label: "Arial",

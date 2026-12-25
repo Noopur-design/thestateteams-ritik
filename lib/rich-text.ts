@@ -7,7 +7,7 @@ export type Inline =
   | { href: string; children: Inline[]; newTab?: boolean }
   | { br: true };
 
-/** One part of an article, product update or legal page. Images are file names in public/images. */
+/** One part of a long text. Images are file names in public/images. */
 export type Block =
   | { type: "p" | "h2" | "h3" | "h4"; children: Inline[] }
   | { type: "text"; children: Inline[] }

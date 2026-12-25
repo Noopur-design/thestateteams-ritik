@@ -1,6 +1,5 @@
 import { InlineVideo } from "@/components/ui/InlineVideo";
 import { Media } from "@/components/ui/Media";
-import { getImage } from "@/lib/images";
 import type { MediaContent } from "@/lib/page-content";
 
 type Props = MediaContent & {
@@ -10,7 +9,7 @@ type Props = MediaContent & {
 };
 
 /** The image or video of a section */
-export function Picture({ image, alt, video, fit = "cover", sizes = "(min-width: 1000px) 45vw, 90vw" }: Props) {
+export function Picture({ image, video, fit = "cover", sizes = "(min-width: 1000px) 45vw, 90vw" }: Props) {
   if (video) return <InlineVideo video={video} objectFit={fit === "natural" ? "contain" : undefined} />;
-  return image && <Media image={getImage(image, { alt })} fit={fit} sizes={sizes} className={fit === "natural" ? "w-full" : "size-full"} />;
+  return image && <Media image={image} fit={fit} sizes={sizes} className={fit === "natural" ? "w-full" : "size-full"} />;
 }

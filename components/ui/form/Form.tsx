@@ -5,7 +5,7 @@ import { createContext, use, useEffect, useRef, useState, type FormEvent, type R
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
 
-export type FormValues = Record<string, string>;
+type FormValues = Record<string, string>;
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type Result = { ok: true } | { ok: false; error: string; field?: string };
 
@@ -15,7 +15,6 @@ type FormProps = {
   /** Fields from ./fields */
   children: ReactNode;
   successMessage: string;
-  onSuccess?: (values: FormValues) => void;
 };
 
 const GENERAL_ERROR = "Something went wrong. Please try again.";
@@ -27,7 +26,7 @@ const ErrorsContext = createContext<FormValues>({});
 export const useFieldError = (name: string): string | undefined => use(ErrorsContext)[name];
 
 /** A form that checks its fields, sends them to /api/forms and shows how that went */
-export function Form({ name, children, successMessage, onSuccess }: FormProps) {
+export function Form({ name, children, successMessage }: FormProps) {
   const [errors, setErrors] = useState<FormValues>({});
   const [formError, setFormError] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
@@ -69,7 +68,6 @@ export function Form({ name, children, successMessage, onSuccess }: FormProps) {
       form.reset();
       setStatus("success");
       setSentLabelShown(true);
-      onSuccess?.(values);
       return;
     }
     setStatus("idle");
@@ -88,12 +86,7 @@ export function Form({ name, children, successMessage, onSuccess }: FormProps) {
     <form className="flex flex-col gap-fluid-md" noValidate aria-busy={status === "sending" || undefined} onSubmit={handleSubmit} onChange={handleChange}>
       <ErrorsContext value={errors}>{children}</ErrorsContext>
       <p className="text-md mb-fluid-md text-forest-300 [&_a]:text-forest-300 [&_a]:underline">
-        By clicking “Submit” you agree to our <Link href="/terms">Terms & Conditions</Link> and <Link href="/privacy">Privacy Policy</Link>, and to
-        Cloudflare’s{" "}
-        <Link href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">
-          Turnstile Privacy Policy
-        </Link>
-        .
+        By clicking “Submit” you agree to our <Link href="/terms">Terms & Conditions</Link> and <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <Message role="alert" isShown={!!formError}>
         {formError}
@@ -140,9 +133,7 @@ function Message({ role, isShown, children }: { role: "alert" | "status"; isShow
       role={role}
       hidden={!isShown}
       className={`text-md flex items-start gap-3 rounded-md px-5 py-4 transition-[opacity,translate] duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none ${
-        isError
-          ? "bg-[color-mix(in_srgb,var(--color-orange),white_88%)] text-maroon"
-          : "bg-[color-mix(in_srgb,var(--color-slate),white_88%)] text-forest-500"
+        isError ? "bg-[color-mix(in_srgb,var(--color-orange),white_88%)] text-maroon" : "bg-[color-mix(in_srgb,var(--color-slate),white_88%)] text-forest-500"
       }`}
     >
       <Icon className={`mt-0.5 size-5 shrink-0 ${isError ? "text-orange" : "text-fern"}`} strokeWidth={1.75} aria-hidden="true" />

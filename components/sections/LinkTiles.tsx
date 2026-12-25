@@ -3,14 +3,13 @@ import { ArrowRightIcon } from "@/components/icons/arrows";
 import { IconButton } from "@/components/ui/IconButton";
 import { Link } from "@/components/ui/Link";
 import { Media } from "@/components/ui/Media";
-import { getImage } from "@/lib/images";
+import type { ImageData } from "@/lib/types";
 
 type LinkTilesProps = {
   title: string;
   /** A button under the title */
   action?: ReactNode;
-  /** `image` is a file name from public/images */
-  links: { href: string; title: string; image: string }[];
+  links: { href: string; title: string; image: ImageData }[];
 };
 
 /** A title on the left and links to other pages, with pictures, on the right */
@@ -27,7 +26,7 @@ export const LinkTiles = ({ title, action, links }: LinkTilesProps) => (
             <article className="white group relative isolate flex items-center gap-5 rounded-md bg-white pr-fluid-sm! before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:origin-center before:transform-gpu before:rounded-md before:bg-white before:transition-[transform,scale] before:duration-(--transition-duration-fast) before:ease-bounce before:content-[''] max-md:p-fluid-xs md:p-4.75 motion-safe:md:[@media(hover:hover)]:hover:before:scale-x-101 motion-safe:md:[@media(hover:hover)]:hover:before:scale-y-106">
               <Link className="absolute inset-0 z-1" href={href} aria-label={title} />
               <div className="size-15 shrink-0 overflow-hidden rounded-sm">
-                <Media image={getImage(image)} sizes="60px" className="size-full" />
+                <Media image={image} alt="" sizes="60px" className="size-full" />
               </div>
               <h3 className="heading-xs relative min-w-0 flex-1 leading-[105%] font-medium text-pretty text-forest-500">{title}</h3>
               <IconButton

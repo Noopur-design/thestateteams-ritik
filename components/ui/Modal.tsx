@@ -11,7 +11,7 @@ import { IconButton } from "./IconButton";
 export type ModalHandle = { open: () => void; close: () => void };
 
 type ModalProps = {
-  /** Read out by screen readers when the window opens */
+  /** Read out by screen readers, on the button and when the window opens */
   label: string;
   /** Replaces the standard round button. Any button or link inside it opens the window. Pass null for none. */
   trigger?: ReactNode;
@@ -89,7 +89,7 @@ export function Modal({ label, trigger, className, children, onClose, ref }: Mod
             open();
           }}
         >
-          {trigger ?? <IconButton icon={Maximize2} label="Open dialog" size="md" className="mt-fluid-sm" />}
+          {trigger ?? <IconButton icon={Maximize2} label={`More about: ${label}`} size="md" className="mt-fluid-sm" />}
         </div>
       )}
       <dialog

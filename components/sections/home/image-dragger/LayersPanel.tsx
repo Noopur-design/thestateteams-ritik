@@ -1,14 +1,16 @@
 import { Check, ChevronDown, Eye, Lock, type LucideIcon } from "lucide-react";
 import { Media } from "@/components/ui/Media";
-import { getImage } from "@/lib/images";
+import { homeMedia } from "@/content/media";
+
+const { text, headphones, microphone, logo } = homeMedia.layers;
 
 /** The ids are used by ImageDragger.behaviour.ts to highlight the same part in the scene */
 const layers = [
-  { id: "txt1", name: "Mana Yerba Mate", image: "thumbnail-letter.DHFZLVdH-b2c393.png" },
-  { id: "txt2", name: "Tropical Blast", image: "thumbnail-letter.DHFZLVdH-b2c393.png" },
-  { id: "illustration1", name: "Flamingo", image: "mana-illustration-01.CJ2YegYi-80cd11.jpg" },
-  { id: "illustration2", name: "Tiger", image: "mana-illustration-02.BeiDEzgu-a2d2c5.jpg" },
-  { id: "logo", name: "Logo", image: "mana-logo.B9mx9udM-2fc7a6.jpg" },
+  { id: "txt1", name: "Show title", image: text },
+  { id: "txt2", name: "Episode", image: text },
+  { id: "illustration1", name: "Headphones", image: headphones },
+  { id: "illustration2", name: "Microphone", image: microphone },
+  { id: "logo", name: "Logo", image: logo },
 ];
 
 /** The list of layers in a template, as in the editor */
@@ -35,7 +37,7 @@ export function LayersPanel() {
         >
           <div className="flex items-center gap-3">
             <div className="size-8 overflow-hidden rounded-xs border border-grey-300">
-              <Media image={getImage(image)} sizes="32px" className="size-full" />
+              <Media image={image} sizes="32px" className="size-full" />
             </div>
             <span className="text-md-medium">{name}</span>
           </div>

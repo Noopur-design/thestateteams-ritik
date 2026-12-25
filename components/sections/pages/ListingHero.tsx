@@ -2,10 +2,10 @@
 
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
-import { startForFree } from "@/content/links";
+import { getStarted } from "@/content/links";
 import { useBehaviour } from "@/hooks/useBehaviour";
 
-/** Top of /products and /solutions */
+/** Top of /services */
 export function ListingHero({ name, children }: { name: string; /** The title, with the last words in <Underlined> */ children: ReactNode }) {
   const ref = useBehaviour(() => import("./ListingHero.behaviour"), { when: "immediate" });
   return (
@@ -16,8 +16,8 @@ export function ListingHero({ name, children }: { name: string; /** The title, w
           {children}
         </h1>
         <span className="enter-pop mt-fluid-sm inline-flex">
-          <Button href={startForFree.href}>
-            <span>{startForFree.label}</span>
+          <Button href={getStarted.href}>
+            <span>{getStarted.label}</span>
           </Button>
         </span>
       </header>

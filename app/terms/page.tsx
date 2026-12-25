@@ -1,8 +1,7 @@
-import { LegalPage } from "@/components/sections/LegalPage";
-import { terms } from "@/lib/legal";
-import { pageMetadata, withSiteName } from "@/lib/metadata";
+import { LegalPage, legalMetadata } from "@/components/sections/LegalPage";
+import { terms } from "@/content/legal";
 
-export const metadata = pageMetadata(withSiteName(terms.title), terms.description);
+export const metadata = legalMetadata(terms);
 
 export default function TermsPage() {
   return <LegalPage page={terms} />;

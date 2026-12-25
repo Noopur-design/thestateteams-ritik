@@ -1,8 +1,7 @@
-import { LegalPage } from "@/components/sections/LegalPage";
-import { privacy } from "@/lib/legal";
-import { pageMetadata, withSiteName } from "@/lib/metadata";
+import { LegalPage, legalMetadata } from "@/components/sections/LegalPage";
+import { privacy } from "@/content/legal";
 
-export const metadata = pageMetadata(withSiteName(privacy.title), privacy.description);
+export const metadata = legalMetadata(privacy);
 
 export default function PrivacyPage() {
   return <LegalPage page={privacy} />;

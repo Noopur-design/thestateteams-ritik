@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
+import { getStarted, viewPricing } from "@/content/links";
+import { site } from "@/content/site";
 import { useStore } from "@/hooks/useStore";
-import { isBelow } from "@/lib/breakpoints";
-import { screenSize } from "@/lib/device";
 import { pageChange } from "@/lib/page-change";
 import { headerShown } from "@/lib/page-entrance";
 import { Logo } from "./Logo";
@@ -27,15 +27,12 @@ const findCurrent = (items: MenuItem[], pathname: string) =>
     return [href, ...links.map((link) => link.href)].some((link) => isInside(link, pathname));
   });
 
-const NO_SIZE = { width: 0, height: 0 };
-
 /** The fixed bar at the top of every page */
 export function Header({ items }: { items: MenuItem[] }) {
   const root = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const change = useStore(pageChange, null);
   const isShown = useStore(headerShown, false);
-  const isBelowLg = useStore(screenSize, NO_SIZE).width > 0 && isBelow("lg");
   const isOverPrimary = useOverPrimarySection(root);
   const { list, toggle, mode, isMoving, isIconIn, isLoginGuarded, expand, shrink, pointerProps } = useHeaderMode();
   const [active, setActive] = useState<number | null>(null);
@@ -76,8 +73,6 @@ export function Header({ items }: { items: MenuItem[] }) {
     window.location.reload();
   };
 
-  const isLogoHidden = !(isBelowLg && isMenuOpen) && (isCompact || (isBelowLg && mode === "expanded"));
-
   return (
     <header
       ref={root}
@@ -96,8 +91,8 @@ export function Header({ items }: { items: MenuItem[] }) {
     >
       <div className="c-header_container">
         <div className="c-header_inner">
-          <Link href="/" className="c-header_logo" aria-label="Slate home" onClick={onLogoClick}>
-            <Logo isHidden={isLogoHidden} />
+          <Link href="/" className="c-header_logo" aria-label={`${site.name} home`} onClick={onLogoClick}>
+            <Logo />
           </Link>
           <div className="c-header_end">
             <div className="c-header_menu max-lg:hidden">
@@ -124,12 +119,12 @@ export function Header({ items }: { items: MenuItem[] }) {
                   onMouseEnter={() => expand()}
                   onClick={(event) => expand({ focus: event.detail === 0 })}
                 />
-                <a href="https://app.slateteams.com/auth/login" target="_blank" rel="noopener" className="text-lg c-header_login z-2">
-                  <span>Log in</span>
-                </a>
+                <Link href={viewPricing.href} className="text-lg c-header_login z-2">
+                  <span>{viewPricing.label}</span>
+                </Link>
               </div>
-              <Button href="/get-in-touch" className="c-header_cta z-10 max-sm:hidden">
-                <span>Request a demo</span>
+              <Button href={getStarted.href} className="c-header_cta z-10 max-sm:hidden">
+                <span>{getStarted.label}</span>
               </Button>
               <MenuToggle
                 className="lg:hidden"

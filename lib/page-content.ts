@@ -1,20 +1,19 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
-import type { VideoData } from "./types";
+import type { ImageData, VideoData } from "./types";
 
-/** The shape of the files in content/products and content/solutions. Images are file names in public/images. */
+/** The shape of the service pages in content/services.ts, and of the parts they share with other pages */
 
 export type Icon = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 export type LinkData = { href: string; label: string };
 /** One paragraph, or several */
 export type Text = string | string[];
-export type MediaContent = { image?: string; alt?: string; video?: VideoData };
+export type MediaContent = { image?: ImageData; video?: VideoData };
 
 export type Feature = MediaContent & {
   title: string;
   text: string;
   button?: LinkData;
-  badge?: string;
   isDark?: boolean;
   /** Takes the whole row, with the text next to the picture */
   isWide?: boolean;
@@ -22,40 +21,37 @@ export type Feature = MediaContent & {
 
 export type Section =
   | { type: "features"; title: string; /** Shape of the pictures. 4 / 3 by default. */ ratio?: string; items: Feature[] }
-  | { type: "abilities"; title: string; items: { icon: Icon; text: string; /** Behind the icon */ image?: string; isLight?: boolean }[] }
-  | ({ type: "mediaText"; title: string; eyebrow?: string; mediaSide: "left" | "right"; text: Text; button?: LinkData } & MediaContent)
-  | { type: "testimonials"; /** Names from content/testimonials.json. Leave out for the default ones. */ ids?: string[]; button?: LinkData }
-  | { type: "makeItTogether"; text: string }
-  | { type: "questions"; title: string; items: { question: string; answer: Text }[] }
-  | { type: "video"; video: VideoData }
-  | { type: "customerStory"; /** An article in content/articles */ slug: string }
-  | { type: "logos"; title: string; /** Names from content/logos.json */ ids: string[] };
+  | { type: "abilities"; title: string; items: { icon: Icon; text: string }[] }
+  | ({
+      type: "mediaText";
+      title: string;
+      eyebrow?: string;
+      mediaSide: "left" | "right";
+      text: Text;
+      button?: LinkData;
+      /** Shows a vertical clip in full, on a tile of this color */
+      tile?: string;
+    } & MediaContent)
+  | { type: "questions"; title: string; items: { question: string; answer: Text }[] };
 
-export type PageContent = {
-  meta: { title: string; description: string };
-  hero: MediaContent & {
-    /** Industry pages use their own name as the title */
-    title?: string;
-    intro: Text;
-    /** Another crop for phones */
-    mobileImage?: string;
-  };
-  /** Everything below the hero, from top to bottom */
-  sections: Section[];
-};
-
-type Item = {
+export type Service = {
+  /** The last part of the address: /services/<slug> */
   slug: string;
   title: string;
+  /** One line for cards and menus */
   text: string;
+  /** Who it is for, on the home page */
+  audience: string;
   icon: Icon;
-  /** On the list page */
-  image?: string;
-  page: PageContent;
+  /** For cards and the menu */
+  cover: ImageData;
+  page: {
+    meta: { title: string; description: string };
+    hero: MediaContent & { title: string; intro: Text };
+    /** Everything below the hero, from top to bottom */
+    sections: Section[];
+  };
 };
-
-export type Product = Item & { /** On the product cards */ cardImage: string; isNew?: boolean };
-export type Solution = Item & { kind: "useCase" | "industry"; /** In the list of related solutions */ thumbnail: string };
 
 /** The items before and after this one. The last is followed by the first. */
 export function neighboursOf<T extends { slug: string }>(items: T[], slug: string) {

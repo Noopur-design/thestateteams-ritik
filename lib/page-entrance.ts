@@ -5,8 +5,8 @@ import { createStore } from "./store";
  * Coordinates the logo intro, page changes and content entrances.
  * `is-anim-ready` on <html> means "page content may animate in". The enter-* utilities and SplitLines wait for it.
  */
-export const DISMISSED = "slate:preloader-dismissed";
-export const REVEAL = "slate:preloader-reveal";
+export const DISMISSED = "site:preloader-dismissed";
+export const REVEAL = "site:preloader-reveal";
 
 const READY = "is-anim-ready";
 const INSTANT = "is-anim-instant";

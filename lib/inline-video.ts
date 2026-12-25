@@ -1,6 +1,7 @@
 import { Behaviour } from "./behaviour";
 import { observeInView } from "./in-view";
 
+/** A plain <video>, or a <mux-video>, which has one inside */
 type MuxVideo = HTMLVideoElement & { nativeEl?: HTMLVideoElement };
 
 const controllers = new WeakMap<Element, InlineVideoController>();
@@ -38,11 +39,13 @@ export class InlineVideoController extends Behaviour {
   }
 
   private async setup() {
-    await import("@mux/mux-video");
-    await customElements.whenDefined("mux-video");
-    if (this.isUnmounted) return;
-    this.video = this.$<MuxVideo>("mux-video");
-    if (!this.video) return;
+    const video = this.$<MuxVideo>("video, mux-video");
+    if (video?.localName === "mux-video") {
+      await import("@mux/mux-video");
+      await customElements.whenDefined("mux-video");
+    }
+    if (this.isUnmounted || !video) return;
+    this.video = video;
     this.video.disableRemotePlayback = true;
     this.showWhenReady(this.video);
     if ("chrome" in window && this.el.closest(".c-rail")) this.setupCanvas();
@@ -106,7 +109,7 @@ export class InlineVideoController extends Behaviour {
 
   private drawFrame() {
     const { canvas } = this;
-    const video = this.video?.nativeEl ?? this.video?.shadowRoot?.querySelector("video");
+    const video = this.video?.nativeEl ?? this.video?.shadowRoot?.querySelector("video") ?? this.video;
     const context = canvas?.getContext("2d");
     if (!canvas || !context || !video?.videoWidth || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
     const ratios = [canvas.width / video.videoWidth, canvas.height / video.videoHeight];

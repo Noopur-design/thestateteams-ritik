@@ -1,47 +1,24 @@
 import { Maximize2 } from "lucide-react";
 import { FeatureModal } from "@/components/sections/FeatureModal";
 import { IconButton } from "@/components/ui/IconButton";
-import { getImage } from "@/lib/images";
+import { portfolioMedia, workflowMedia } from "@/content/media";
 import { MediaHubStage } from "./media-hub/MediaHubStage";
 
-// Four columns of four on large screens
-const photos = [
-  "1791217031-media-hub-01.webp",
-  "1791217030-media-hub-02.webp",
-  "1791217030-media-hub-03.webp",
-  "1791217030-media-hub-04.webp",
+const modalTitle = "Finished clips, in planned batches.";
 
-  "1791217030-media-hub-05.webp",
-  "1791217030-media-hub-06.webp",
-  "1791217030-media-hub-07.webp",
-  "1791217030-media-hub-08.webp",
-
-  "1791217030-media-hub-10.webp",
-  "1791217030-media-hub-11.webp",
-  "1791217031-media-hub-12.webp",
-  "1791217030-media-hub-13.webp",
-
-  "1791217031-media-hub-14.webp",
-  "1791217030-media-hub-15.webp",
-  "1791217030-media-hub-16.webp",
-  "1791217031-media-hub-17.webp",
-];
-
-const modalTitle = "All your team’s footage, where you create.";
-
-/** A wall of photos that packs itself into a folder while the page scrolls */
+/** Delivery: a wall of clips that packs itself into a folder while the page scrolls */
 export function MediaHub() {
   return (
-    <MediaHubStage photos={photos.map((name) => getImage(name))} className="container my-fluid-4xl md:my-fluid-5xl md:mt-fluid-6xl">
+    <MediaHubStage photos={portfolioMedia} className="container my-fluid-4xl md:my-fluid-5xl md:mt-fluid-6xl">
       <div className="wysiwyg-forest heading-md wysiwyg text-balance! md:max-w-[20ch]">
-        <p>Keep every photo, video and asset organized, searchable, and ready to reuse from one central media library.</p>
+        <p>Every batch of finished clips arrives in one place, ready to post.</p>
       </div>
       <FeatureModal
-        eyebrow="Media Hub"
+        eyebrow="Delivery"
         title={modalTitle}
-        image="1792624286-05-media-hub-thumbnail.webp"
-        text="Media Hub is the shared media library inside Slate. Upload once, organize by folder and campaign, search by term, and pull photos and video straight into any project on web or in the Slate mobile app (iOS and Android). Connected to Getty Images, PhotoShelter, Greenfly, Slack, and Sprout Social, with AI search across everything you’ve shot coming soon."
-        link={{ href: "/products/media-hub", label: "Discover the product" }}
+        image={workflowMedia.library}
+        text="We agree on a schedule at the start. After that, your clips arrive in batches, in one central place, as 1080 × 1920 files. No separate editors to chase, and no links scattered across ten conversations."
+        link={{ href: "/pricing", label: "View Pricing" }}
         trigger={
           <>
             {/* The whole tile is the button, the round icon only shows it */}

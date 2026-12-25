@@ -1,20 +1,20 @@
 import { FeatureModal } from "@/components/sections/FeatureModal";
+import { workflowMedia } from "@/content/media";
 import { CollaborateScene } from "./collaborate/CollaborateScene";
+import { StepText } from "./StepText";
 
-/** Working together on a project: two animations that react to each other, with a text below */
+/** Step 4: a batch goes from review to approved, in two animations that react to each other */
 export function Collaborate() {
   return (
     <div className="container-sm my-fluid-4xl md:mb-fluid-5xl">
       <CollaborateScene>
-        <div className="wysiwyg-forest heading-md wysiwyg text-pretty">
-          <p>Invite teammates, leave feedback in context, and move every project from draft to approved in one place.</p>
-        </div>
+        <StepText step={4} />
         <FeatureModal
-          eyebrow="Collaboration"
-          title="Review where you create. Replace the round-trip."
-          image="1792622475-03-collaboration-thumbnail.webp"
-          text="Slate’s collaboration tools keep the whole team, and anyone outside it, in one shared project: cloud-saved work, external review links, comments pinned to the exact frame, @mentions, project statuses, Editor and Viewer access, and approvals from the Slate mobile app. The post gets better without the file ever leaving Slate, and without a second tool to review it in."
-          link={{ href: "/products/collaboration", label: "Discover the product" }}
+          eyebrow="How It Works"
+          title="Checked by us, then by you."
+          image={workflowMedia.delivery}
+          text="Before a batch goes out, we check captions, framing, sound and export. Then it is your turn: collect your team’s comments on the batch and send them in one go. One consolidated revision round is included."
+          link={{ href: "/how-it-works", label: "See the full process" }}
         />
       </CollaborateScene>
     </div>

@@ -12,7 +12,7 @@ import { Folder, type Peek } from "./Folder";
 const SPEEDS = [0.08, -0.06, 0.12, -0.04];
 
 type MediaHubStageProps = {
-  /** 16 photos, column by column */
+  /** 16 pictures, column by column */
   photos: ImageData[];
   className?: string;
   /** The text on the tile, below the folder */
@@ -88,7 +88,7 @@ export function MediaHubStage({ photos, className, children }: MediaHubStageProp
       >
         <div className="c-media-hub_tile-bg pointer-events-none absolute inset-0 -z-1 rounded-[inherit] bg-neutral-500" aria-hidden="true" />
         <div className="relative flex flex-col gap-fluid-lg pb-fluid-md">
-          <p className="text-lg text-forest-500">Media Hub</p>
+          <p className="text-lg text-forest-500">Your Clips</p>
           <Folder pictures={pictures} />
         </div>
         {children}

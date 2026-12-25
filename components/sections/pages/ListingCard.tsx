@@ -13,13 +13,12 @@ type Props = MediaContent & {
   icon: Icon;
   /** Small label above the title */
   eyebrow?: string;
-  isNew?: boolean;
   /** Shape of the picture */
   ratio: string;
 };
 
-/** A large card on /products and /solutions. On wide, low screens it gets a smaller button and icon. */
-export const ListingCard = ({ href, title, text, icon: Icon, eyebrow, isNew, ratio, ...media }: Props) => (
+/** A large card on /services. On wide, low screens it gets a smaller button and icon. */
+export const ListingCard = ({ href, title, text, icon: Icon, eyebrow, ratio, ...media }: Props) => (
   <article className="group/tile relative isolate" data-scroll="" data-scroll-offset="10%">
     <div className="enter-fade relative grid gap-gutter rounded-lg max-md:p-unit-md md:grid-cols-2 md:px-fluid-2xl md:py-fluid-2xl [@media(width>=1000px)_and_(min-aspect-ratio:16/7)]:p-fluid-lg [@media(width>=1000px)_and_(min-aspect-ratio:16/8)]:grid-cols-[1.3fr_0.7fr]">
       <div
@@ -33,14 +32,11 @@ export const ListingCard = ({ href, title, text, icon: Icon, eyebrow, isNew, rat
               {eyebrow}
             </Badge>
           )}
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="heading-lg text-pretty text-forest-500">
-              <Link href={href} tabIndex={-1}>
-                {title}
-              </Link>
-            </h2>
-            {isNew && <Badge className="text-md-medium">New</Badge>}
-          </div>
+          <h2 className="heading-lg text-pretty text-forest-500">
+            <Link href={href} tabIndex={-1}>
+              {title}
+            </Link>
+          </h2>
           <p className="heading-xs max-w-[38ch] text-pretty text-forest-300">{text}</p>
         </div>
         <div className="[@media(width>=1000px)_and_(min-aspect-ratio:16/8)]:hidden">

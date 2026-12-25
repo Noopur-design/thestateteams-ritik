@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Rive } from "@/components/ui/Rive";
 import { useBehaviour } from "@/hooks/useBehaviour";
 
-/** The closing call to action, where the visitor's mouse turns into one of Slate's cursors. The button goes in data-cursor-magic-cta. */
+/** The closing call to action, where the visitor's mouse turns into a colored cursor. The button goes in data-cursor-magic-cta. */
 export function CursorMagic({ children }: { children: ReactNode }) {
   const ref = useBehaviour(() => import("./CursorMagic.behaviour"));
   return (

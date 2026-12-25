@@ -6,8 +6,6 @@ gsap.registerPlugin(Flip);
 
 const HIDDEN = { autoAlpha: 0, scale: 0.85 };
 
-type MuxVideo = HTMLVideoElement;
-
 /**
  * The scene acts out how a long video is cut into clips. Then the scene gives way to the video, which makes room for a list of chapters.
  * data-split goes from "off" through "opening" to "on"; video-splitter.css has the layout of each.
@@ -23,7 +21,7 @@ export default class VideoSplitterBehaviour extends RevealScene {
   private video = this.$("[data-splitter-video]")!;
   private panel = this.$("[data-splitter-chapters]")!;
   private chapters = this.$$("[data-chapter-start]");
-  private player = this.$<MuxVideo>("mux-video")!;
+  private player = this.$<HTMLVideoElement>("video, mux-video")!;
 
   mount() {
     super.mount();
