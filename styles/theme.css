@@ -49,6 +49,18 @@
   --color-grey-400: #a5afbc;
   --color-grey-600: #94a3b8;
 
+  /* ClipBomber brand, sampled from the CB logo */
+  --color-cyan: #83d4de;
+  --color-coral: #fe547d;
+  --color-ink: #211b59;
+  --color-butter: #feda68;
+  --color-butter-soft: #fde3a0;
+  /* Supporting palette */
+  --color-electric: #2a6cf6;
+  --color-lime: #b4e80a;
+  --color-mint: #6fe3c2;
+  --color-soft-coral: #ff8e8e;
+
   /* Type sizes, which scale with the screen */
   --text-fluid-heading-3xl: clamp(3.75rem, 1.8064rem + 7.9739vw, 11.375rem);
   --text-fluid-heading-2xl: clamp(1.875rem, 1.0784rem + 3.268vw, 5rem);
