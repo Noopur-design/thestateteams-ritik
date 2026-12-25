@@ -6,14 +6,10 @@ import { Collaborate } from "@/components/sections/home/Collaborate";
 import { FormatCrop } from "@/components/sections/home/FormatCrop";
 import { FromTo } from "@/components/sections/home/FromTo";
 import { HeroCarousel } from "@/components/sections/home/HeroCarousel";
-import { ImageDragger } from "@/components/sections/home/ImageDragger";
 import { Intro } from "@/components/sections/home/Intro";
 import { Island } from "@/components/sections/home/Island";
 import { MediaHub } from "@/components/sections/home/MediaHub";
-import { MoveResizeRotate } from "@/components/sections/home/MoveResizeRotate";
 import { OneHome } from "@/components/sections/home/OneHome";
-import { PhoneClip } from "@/components/sections/home/PhoneClip";
-import { PromptBar } from "@/components/sections/home/PromptBar";
 import { ScrollBars } from "@/components/sections/home/ScrollBars";
 import { Values } from "@/components/sections/home/Values";
 import { VideoDragger } from "@/components/sections/home/VideoDragger";
@@ -46,21 +42,9 @@ export default function HomePage() {
       <div className={sectionSpace}>
         <Values />
       </div>
-      <div>
-        <BrandHub />
-        <ImageDragger />
-      </div>
       <div className={sectionSpace}>
-        <ServicesCarousel
-          title="Clipping services for every kind of long video."
-          action={
-            <Button href={allServices.href} variant="white">
-              {allServices.label}
-            </Button>
-          }
-        />
+        <Audience />
       </div>
-      <PromptBar />
 
       {/* How It Works, steps 1 to 3 */}
       <div data-island-section="create">
@@ -83,32 +67,13 @@ export default function HomePage() {
         <ScrollBars />
       </div>
 
-      {/* Step 4, the editing styles and the result */}
+      {/* Step 4 */}
       <div data-island-section="collaborate">
         <Collaborate />
-        <MediaHub />
-        <MoveResizeRotate />
-        <EditingStyles />
-        <PhoneClip />
-        <OneHome />
       </div>
 
-      {testimonials.length > 0 && (
-        <div className={sectionSpace}>
-          <TestimonialsCarousel
-            items={testimonials}
-            header={
-              <CarouselHeader>
-                <h2>What our clients say.</h2>
-              </CarouselHeader>
-            }
-          />
-        </div>
-      )}
-      <div className={sectionSpace}>
-        <Audience />
-      </div>
-      <section id="pricing" className={`container-sm ${sectionSpace}`}>
+      {/* The timeline at the bottom of the screen ends here, so that it never covers a price */}
+      <section id="pricing" className={`container-sm ${sectionSpace}`} data-island-hide="">
         <header className="mb-fluid-xl grid gap-x-gutter gap-y-fluid-md max-sm:grid-cols-1 sm:grid-cols-14">
           <CarouselHeader
             action={
@@ -123,6 +88,34 @@ export default function HomePage() {
         <PlanGrid />
       </section>
       <Included />
+
+      {/* What the clips look like, and for which videos */}
+      <BrandHub />
+      <EditingStyles />
+      <div className={sectionSpace}>
+        <ServicesCarousel
+          title="Clipping services for every kind of long video."
+          action={
+            <Button href={allServices.href} variant="white">
+              {allServices.label}
+            </Button>
+          }
+        />
+      </div>
+      {testimonials.length > 0 && (
+        <div className={sectionSpace}>
+          <TestimonialsCarousel
+            items={testimonials}
+            header={
+              <CarouselHeader>
+                <h2>What our clients say.</h2>
+              </CarouselHeader>
+            }
+          />
+        </div>
+      )}
+      <MediaHub />
+      <OneHome />
       <Questions title="Frequently asked questions" items={faq} />
     </main>
   );

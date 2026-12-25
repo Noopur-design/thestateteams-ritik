@@ -6,7 +6,7 @@ import { VideoStandout } from "./VideoStandout";
 
 /** The dark section with our tagline, and a video of one recording that becomes many clips */
 export const OneHome = () => (
-  <div className="my-fluid-4xl" data-island-hide="">
+  <div className="my-fluid-4xl">
     <div
       className="reveal-section white relative bg-forest-500 selection:bg-neutral-300! selection:text-forest-500!"
       data-header-theme="primary"
