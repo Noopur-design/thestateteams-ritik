@@ -1,0 +1,5 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@media (scripting:enabled){@media (prefers-reduced-motion:no-preference){c-split-lines:not(.is-split-done):not(.is-split-playing)>*,.is-split-lines-host:not(.is-intro-done):not(.is-intro-playing) [data-split-lines]{opacity:0}}}c-split-lines.is-split-playing .split-lines-mask,.is-split-lines-playing .split-lines-mask{margin-bottom:-.45em;padding-bottom:.45em}
+c-whats-new-listing [data-whats-new-results]{--whats-new-enter-ms:var(--transition-duration)}@keyframes whats-new-card-enter{0%{opacity:0;translate:0 40px}to{opacity:1;translate:0}}@media (prefers-reduced-motion:no-preference){c-whats-new-listing [data-whats-new-results].is-entering>*{animation:whats-new-card-enter var(--whats-new-enter-ms) ease-out both}}@media (prefers-reduced-motion:reduce){c-whats-new-listing [data-whats-new-results].is-entering>*{animation:none}}
+c-segmented-tab[aria-selected=true]{color:var(--color-white)}
+
