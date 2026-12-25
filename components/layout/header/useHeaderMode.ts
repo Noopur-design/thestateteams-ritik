@@ -1,7 +1,7 @@
 "use client";
 
 import { Flip } from "gsap/Flip";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { prefersReducedMotion, screenSize } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 import { pageChange } from "@/lib/page-change";
@@ -11,8 +11,8 @@ gsap.registerPlugin(Flip);
 
 /**
  * full: at the top of the page, everything is visible.
- * compact: scrolled down, the menu has shrunk into one round button.
- * expanded: scrolled down, and opened again from that button.
+ * compact: scrolling down, the menu has shrunk into one round button and the header is out of view (see header.css).
+ * expanded: further down the page, and brought back by scrolling up.
  */
 export type HeaderMode = "full" | "compact" | "expanded";
 
@@ -149,8 +149,9 @@ export function useHeaderMode() {
     expand,
     shrink: () => goTo("compact"),
     pointerProps: {
-      onMouseEnter: () => void (isPointerInside.current = true),
-      onMouseLeave: () => {
+      // A finger never "leaves", so only a mouse can hold the header open
+      onPointerEnter: (event: PointerEvent) => void (isPointerInside.current = event.pointerType === "mouse"),
+      onPointerLeave: () => {
         isPointerInside.current = false;
         scrollMark.current = scrollState.get().scroll;
       },

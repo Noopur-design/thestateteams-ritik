@@ -24,6 +24,17 @@
     }
   }
 
+  /* Out of the way while scrolling down. Scrolling up, the keyboard and the open menu bring it back. */
+  html:not(.has-menu-open) .c-header.is-compact:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-header {
+      transition-duration: 0s;
+    }
+  }
+
   @media not all and (width>=1200px) {
     .c-header {
       padding: var(--spacing, 0.25rem) 0;
