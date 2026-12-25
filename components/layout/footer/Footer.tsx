@@ -11,7 +11,7 @@ import { Logo } from "../header/Logo";
 import { CursorMagic } from "./CursorMagic";
 import { FooterTextures } from "./FooterTextures";
 
-/** A link without an address shows "coming soon" */
+/** A link without an address is left out */
 const columns: { title: string; href: string; links: [label: string, href: string][] }[] = [
   {
     title: "Explore",
@@ -30,8 +30,8 @@ const columns: { title: string; href: string; links: [label: string, href: strin
     title: "Contact",
     href: "/get-in-touch",
     links: [
-      [site.contact.email || "Email", site.contact.email && `mailto:${site.contact.email}`],
-      [site.contact.phone || "Phone", site.contact.phone && `tel:${site.contact.phone.replace(/[^+\d]/g, "")}`],
+      [site.contact.email, site.contact.email && `mailto:${site.contact.email}`],
+      [site.contact.phone, site.contact.phone && `tel:${site.contact.phone.replace(/[^+\d]/g, "")}`],
       [getStarted.label, getStarted.href],
       ["Privacy Policy", "/privacy"],
       ["Terms & Conditions", "/terms"],
@@ -43,7 +43,7 @@ const social = [
   { name: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
   { name: "YouTube", href: site.social.youtube, Icon: YouTubeIcon },
   { name: "LinkedIn", href: site.social.linkedin, Icon: LinkedInIcon },
-];
+].filter(({ href }) => href);
 
 const textures = ["1787780537-prefooter-texture-2-6d516b.webp", "1787836834-prefooter-texture-2-3aa67e.webp", "1787779991-prefooter-texture-3-7fde12.webp"];
 
@@ -108,17 +108,15 @@ const FooterMenu = () => (
           </Link>
         </h3>
         <ul className="flex flex-col" aria-labelledby={`footer-${title.toLowerCase()}`}>
-          {links.map(([label, to]) => (
-            <li key={label}>
-              {to ? (
+          {links
+            .filter(([, to]) => to)
+            .map(([label, to]) => (
+              <li key={label}>
                 <Link href={to} className={clsx(line, lineHover)}>
                   {label}
                 </Link>
-              ) : (
-                <span className={line}>{label}: coming soon</span>
-              )}
-            </li>
-          ))}
+              </li>
+            ))}
         </ul>
       </div>
     ))}
@@ -133,27 +131,22 @@ const FooterBar = () => (
       </Link>
       <p className="text-md max-w-[36ch] text-pretty text-forest-300">{site.description}</p>
     </div>
-    <div className="flex gap-x-gutter max-md:col-span-2 max-sm:order-2 max-sm:col-span-1 max-sm:flex-col max-sm:gap-y-5.5 sm:items-end sm:justify-between">
-      <div className="sm:ml-auto">
-        <ul className="flex gap-1.5 sm:flex-col sm:justify-self-end">
-          {social.map(({ name, href, Icon }) => (
-            <li key={name}>
-              {href ? (
+    {social.length > 0 && (
+      <div className="flex gap-x-gutter max-md:col-span-2 max-sm:order-2 max-sm:col-span-1 max-sm:flex-col max-sm:gap-y-5.5 sm:items-end sm:justify-between">
+        <div className="sm:ml-auto">
+          <ul className="flex gap-1.5 sm:flex-col sm:justify-self-end">
+            {social.map(({ name, href, Icon }) => (
+              <li key={name}>
                 <a href={href} target="_blank" rel="noopener noreferrer" className={clsx(iconBox, iconBoxHover)}>
                   <Icon className="w-full" aria-hidden="true" />
                   <span className="sr-only">{name}</span>
                 </a>
-              ) : (
-                <span className={iconBox} title={`${name}: coming soon`}>
-                  <Icon className="w-full opacity-50" aria-hidden="true" />
-                  <span className="sr-only">{name}: coming soon</span>
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    )}
     <div className="h-px bg-forest-300/20 max-sm:order-4 sm:col-span-2" />
     <p className="text-sm font-normal text-forest-500 max-sm:order-5 max-sm:text-center">
       © {new Date().getFullYear()} {site.name}. All rights reserved

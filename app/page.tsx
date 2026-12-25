@@ -24,7 +24,7 @@ import { Questions } from "@/components/sections/Questions";
 import { ServicesCarousel } from "@/components/sections/ServicesCarousel";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
 import { Button } from "@/components/ui/Button";
-import { showClientQuotes, testimonials } from "@/content/clients";
+import { testimonials } from "@/content/clients";
 import { faq } from "@/content/faq";
 import { allServices } from "@/content/links";
 import { pageMetadata } from "@/lib/metadata";
@@ -93,13 +93,13 @@ export default function HomePage() {
         <OneHome />
       </div>
 
-      {showClientQuotes && (
+      {testimonials.length > 0 && (
         <div className={sectionSpace}>
           <TestimonialsCarousel
             items={testimonials}
             header={
               <CarouselHeader>
-                <h2>{testimonials.length ? "What our clients say." : "Client stories, coming soon."}</h2>
+                <h2>What our clients say.</h2>
               </CarouselHeader>
             }
           />

@@ -9,8 +9,7 @@ import type { ImageData, Testimonial } from "@/lib/types";
 export const clients: { name: string; industry?: string; logo: ImageData }[] = [];
 
 /**
- * TODO: quotes from real clients, with their permission. While this list is empty, the home page shows empty cards in their place.
- * To hide that section until then, set `showClientQuotes` below to false.
+ * TODO: quotes from real clients, with their permission. The section on the home page appears once this list has a quote in it.
  *
  *   {
  *     quote: "What they said about working with us.",
@@ -20,5 +19,3 @@ export const clients: { name: string; industry?: string; logo: ImageData }[] = [
  *   }
  */
 export const testimonials: Testimonial[] = [];
-
-export const showClientQuotes = true;

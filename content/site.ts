@@ -1,7 +1,7 @@
 /**
  * The company itself: name, contact details and links. The header, footer, contact page and link previews all read from here.
  *
- * Fields that are still empty show a quiet "Coming soon" on the site. Fill one in, and the real link takes its place.
+ * Fields that are still empty are left out of the site. Fill one in, and its link appears.
  */
 export const site = {
   name: "ClipBomber",
@@ -35,3 +35,6 @@ export const site = {
     linkedin: "",
   },
 };
+
+/** Whether visitors can write or call us directly */
+export const hasContactDetails = Boolean(site.contact.email || site.contact.phone);
