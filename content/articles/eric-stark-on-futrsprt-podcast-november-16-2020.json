@@ -1,0 +1,30 @@
+{
+  "title": "Eric Stark on FUTRSPRT Podcast (November 16, 2020)",
+  "intro": "Take a listen to Slate's CEO, Eric Stark, on FUTRSPRT Podcast. He talks how he got started, his background, and all things Slate.",
+  "category": "company",
+  "publishedAt": "2021-02-27T07:00:00-05:00",
+  "order": 7,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898769-v7vmpqubsqxhee5ka8xbuefta0.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "\"Eric Stark took his experience working for the NFL and the SF 49ers into the founding of Slate which is designed to help teams, leagues, and brands meet their digital marketing and media needs in real-time.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://podcasts.apple.com/ca/podcast/eric-stark-coo-slate/id1459426269?i=1000498864718",
+          "children": [
+            "To listen to the episode"
+          ]
+        }
+      ]
+    }
+  ]
+}

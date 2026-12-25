@@ -1,0 +1,143 @@
+{
+  "title": "Better, Faster Edits—Now on iOS",
+  "intro": "Slate’s latest iOS update brings essential mobile editing tools—inline text editing, circle crop, sticker effects, and one-tap duplicate—so social teams can",
+  "category": "product-updates",
+  "publishedAt": "2025-12-10T07:00:00-05:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791893554-rjg4en6aqiuqbxslts1gfxanuw.webp",
+    "alt": "A promotional graphic for Slate announcing “New iOS Editing Tools.” The left side shows the Slate logo and headline text. On the right, a phone screen displays a woman’s video thumbnail with a circular crop and bright green editing handles around it. A small UI-style duplicate icon appears in the corner, and the words “Fix text FAST” sit at the bottom of the image in a green label."
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "There’s a very specific kind of panic that happens when you’re editing a post on your phone. You’re trying to hold the concept of the content in your head while also—",
+        {
+          "text": "somehow",
+          "italic": true
+        },
+        "—turning it into something publishable. You’re pinching to zoom, rewatching the same three seconds of audio until your brain starts to melt, and praying the text doesn’t jump when you touch it. Every social lead knows this feeling. And the thing that drives all of us up the wall is having to constantly bounce between five different apps to do basic fixes."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This iOS update cuts down that nonsense. We brought the core everyday tools into one place so you can make the edits you normally need without leaving Slate."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Here’s what’s new"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "In-Line Text Editing"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Adjust font, size, and color directly on the canvas."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893562-azmzbkca52locont611mntpa95u.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "When you’re on mobile, “fix this one word” shouldn’t turn into “why did the entire text box just move.” Being able to edit a single line without digging through menus is the kind of quality-of-life improvement you don’t notice until you use it — and then you can’t go back."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Circle Crop"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A simple circle crop. Yes, really."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893571-pkeiswhlxjvvm78qmg8ryvmwac.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Profile photos, product cutouts, stickers, team headshots… you use circles constantly. Now you can do it in Slate instead of taking the scenic route through three other apps."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Media as Sticker Effects"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Give images and videos rounded corners, outlines, or drop shadows that match your brand colors automatically."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893581-epy4aiyje92bhg0o6zgiqfh9aq.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "This makes assets feel intentional instead of “I dropped this PNG here and hoped for the best.” It’s the fastest way to add structure and depth without manually styling anything — which is ideal when you’re doing this on your phone, in motion, under time pressure."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "One-Tap Duplicate"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Tap once to clone anything."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893590-ijgwpxiwco0galacioezvldb8.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Anyone who builds carousels or multi-callout layouts already understands the value here. Keeping spacing consistent on mobile is usually a pain. Duplicate does the math for you."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Why It Matters"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Mobile editing shouldn’t feel like the downgraded version of your actual workflow. Social teams don’t get the luxury of waiting until they’re back at a laptop — things break, approvals change, trends move."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This release isn’t trying to be flashy. It’s meant to make the everyday edits faster, cleaner, and fully doable inside Slate. The bar for social content is high, even on mobile. Your tools should meet that standard."
+      ]
+    }
+  ]
+}

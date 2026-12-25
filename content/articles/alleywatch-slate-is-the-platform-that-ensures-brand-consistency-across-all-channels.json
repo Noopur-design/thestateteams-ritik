@@ -1,0 +1,36 @@
+{
+  "title": "AlleyWatch - Slate is the Platform That Ensures Brand Consistency Across All Channels",
+  "intro": "AlleyWatch recently interviewed Will Brooke, one of the co-founders of Slate. Check out the conversation here!",
+  "category": "company",
+  "publishedAt": "2021-02-26T07:00:00-05:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898802-daamcyfcc6jaq502hryr1qvnci.webp"
+  },
+  "body": [
+    {
+      "type": "h2",
+      "children": [
+        "AlleyWatch profiled Slate and its work in social media by interviewing co-founder Will Brooke:"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "\"Maintaining brand consistency across all the various social media channels is a difficult challenge and even more so on mobile. Founded by a team of social media veterans, Slate helps social media enterprise teams reconstruct the content creation process, incorporating a set of brand assets directly onto mobile. Social teams can build, design, and post content within seconds all from their mobile phones while staying on-brand.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.alleywatch.com/2020/12/slate-social-media-brand-assets-platform-will-brooke/",
+          "children": [
+            "To read the full article on AlleyWatch"
+          ]
+        }
+      ]
+    }
+  ]
+}

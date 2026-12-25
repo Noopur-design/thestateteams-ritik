@@ -1,0 +1,7 @@
+.c-footer-textures[data-webgl] .footer-mask {
+  visibility: hidden;
+}
+
+.c-footer-textures:not([data-webgl]) [data-footer-textures-canvas] {
+  display: none;
+}

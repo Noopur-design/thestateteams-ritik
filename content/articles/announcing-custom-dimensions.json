@@ -1,0 +1,250 @@
+{
+  "title": "Announcing Custom Dimensions 📐",
+  "intro": "With an influx of requests to expand our design capabilities, we realized that our users have grown beyond just social media designs. Whether you're a content",
+  "category": "product-updates",
+  "publishedAt": "2023-08-13T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791897235-arxiytwh61adhicfgasgasjzlk4.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "There is a saying in the creative world,\"The only limit is your imagination.\"But sometimes, technology has limitations. At Slate, we've always aimed to push those boundaries, enabling creators to truly reflect their unique vision.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "So, What's New? ✨"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Based on your feedback and requests, we're thrilled to announce our ",
+        {
+          "href": "/help-center/how-to-use-custom-size-dimensions-in-the-web-creation-studio/",
+          "children": [
+            "Custom Dimensions feature"
+          ]
+        },
+        ". Gone are the days when you had to confine your creativity to the standard 1:1, 4:5, 9:16, or 16:9 ratios. Whether you're designing for a niche platform, creating offline prints, or just experimenting with a fresh format, we’ve got you covered."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        {
+          "text": "Go Beyond Social Media",
+          "italic": true
+        },
+        "🖥️"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "With an influx of requests to expand our design capabilities, we realized that our users have grown beyond just social media designs. Whether you're a content creator, an advertiser, or an artist, you can now set adhoc custom sizes tailored to your specific needs."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "How It Works:"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Customize Size",
+                "bold": true
+              },
+              ": Enter your desired dimensions in pixels, and our tool will resize the canvas once both X & Y values are in place. Plus, we've added a nifty tool that calculates the aspect ratio, ensuring any filters or templates you use will match your custom size."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Locking Aspect Ratio",
+                "bold": true
+              },
+              ": Want to maintain a specific aspect ratio? You can lock it! Once locked, any changes you make will proportionally scale, ensuring your design's consistency."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791897247-1lislqmws5olkqdn2n2psmybgs.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        {
+          "text": "Handling Errors Like a Pro",
+          "italic": true
+        },
+        "🤩",
+        {
+          "text": ":",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Errors are inevitable, but handling them effectively is the game-changer. For videos, we've put in specific validations:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Divisibility",
+                "bold": true
+              },
+              ": Dimensions must be divisible by two. It ensures smooth processing and flawless output."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Dimension Cap",
+                "bold": true
+              },
+              ": There's a cap on how big the dimensions can be. We strive for quality, and over-sized videos might compromise that. If your desired size doesn't fit the criteria, worry not! We'll suggest the closest matching size that maintains your aspect ratio, making sure your designs look great without any hitches."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791897277-nhqorgsc4fqbduv9pqikff7m8.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "The Fine Print (aka Constraints)❗️:"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "While we're empowering you with these new capabilities, there are a few technical limitations for video exports:"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Dimensions need to be divisible by two."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "There's a maximum size limit for exported dimensions."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Videos can only be exported in Full HD"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791897292-1kb7jbxysxbppgcjq7wklr3n3ag.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "NOTE: Filters, templates and backgrounds are uploaded for 1:1, 4:5, 9:16, or 16:9 aspect ratios only. These assets cannot be used on any custom dimensions.",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "How will we evolve Custom Dimensions 🚀?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Every new feature brings new possibilities, Custom Dimensions is the first step towards a bigger feature we’re working hard to release towards the end of this year - Content Types. Content Types will give creators the ability to select from smarter defaults by either platform or content type, further expanding what’s possible in the Web Creation Studio."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "But for now we're eager to see the innovative ways you use Custom Dimensions. Dive in, experiment, and create something that's never been done before in Slate! We're supporting your journey every pixel of the way."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791897304-rm5r5dhl5cby3jdrkpcjqvnfio.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Dive into Custom Dimensions and experience the possibilities of creating your content in one place. Ready to take a look?",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "href": "/request-a-demo/",
+          "children": [
+            {
+              "text": "Book a demo",
+              "italic": true,
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": "today.",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

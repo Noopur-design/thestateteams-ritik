@@ -1,0 +1,126 @@
+{
+  "title": "Match Made in Heaven: Using Multiple Features at Once",
+  "intro": "If you’ve been with Slate for a while, my guess is that you’re careening straight into basic feature mastery. Heck, even if you haven’t been with Slate for",
+  "category": "product-updates",
+  "publishedAt": "2024-11-12T07:00:00-05:00",
+  "author": "mike-mcginnis",
+  "image": {
+    "file": "1791896355-faiw5g54ax0oiahelcnqekjf5yo.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "If you’ve been with Slate for a while, my guess is that you’re careening straight into basic feature mastery. Heck, even if you haven’t been with Slate for more than a few weeks, you’re still probably pretty confident in your abilities to use graphics, filters, backgrounds, text and templates."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "(PSA: If you haven’t tried our ",
+        {
+          "href": "https://support.slateteams.com/templates#SwappableAssets",
+          "children": [
+            "swappable and lockable layers for templates"
+          ]
+        },
+        " yet, stop what you’re doing and get into it because, I’m telling you, it’s a game changer. Now back to our regularly scheduled programming.)",
+        {
+          "br": true
+        },
+        "With your skills leveled all the way up when it comes to the basic functionalities of Slate, we’re left with no choice but to start getting tricky. It’s time to tag team functions and reach new heights by combining what you already know."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Backgrounds + Graphics for IG Reshares"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "There is nothing that sends my brain into blah mode faster than a reshare of a post with a boring, flat, brandless background. Instead, no matter where you’re resharing from, bring that branded flavor to your story with a background and then level up once more with some graphics to provide a pro-level layered look."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791896367-srgioe1hdvsfd6mu0elthu2emru.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Template + Animated Filter"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Templates have seen incredible innovation with the release of ",
+        {
+          "href": "https://support.slateteams.com/templates#SwappableAssets",
+          "children": [
+            "swappable and lockable layers"
+          ]
+        },
+        " and each season we see more and more eye-catching movement via animated filters. But it’s a rare event to see the two combined for a customized, animated experience. If you’re looking to dabble in one of the rarest Slate use-cases, create your template, save it, and reupload to add an animated filter on top."
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "SI00S64FcQ401X37bCuzTrh2oVqIhVbbSK",
+        "poster": "/images/video-SI00S64FcQ401X37-af8489.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Captions + Sponsorship"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Alright fine, it’s not two features at once but we’re going off the beaten path here to suggest a combo that doesn’t need a ton of creative to work. In fact, all you need is Slate’s built in caption feature and a prime piece of sponsored content. It’s easy; think about what you can add captions to and then figure out how to integrate it with your current sponsors."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This is a win-win because not only do you make your content more accessible with captions, but you do it while boosting your partnerships. That’s a match made in heaven."
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "gLtJQscScB100o9i01SKQSqldjHnqGzoNR",
+        "poster": "/images/video-gLtJQscScB100o9i-6ce271.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Got ideas we haven’t tackled yet? New tricks you haven’t seen anyone do before? We want to hear about it and feature you and your team! Contact your Customer Success team member and send us your mix and match mastery so we can shine a spotlight on your genius.And as always, make sure to ",
+        {
+          "href": "https://www.instagram.com/slate.teams/",
+          "children": [
+            "follow us on social "
+          ]
+        },
+        "for a ton of helpful ",
+        {
+          "href": "https://www.instagram.com/p/DA4M69Gs_Vg/",
+          "children": [
+            "tutorials and examples"
+          ]
+        },
+        " to help you stay on top of the Slate game!"
+      ]
+    }
+  ]
+}

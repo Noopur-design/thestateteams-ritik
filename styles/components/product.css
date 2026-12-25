@@ -1,0 +1,29 @@
+@layer components {
+  [blossom-carousel] .c-product:before,
+  [blossom-carousel] .c-product_media {
+    scale: 0.9;
+  }
+
+  [blossom-carousel] .c-product_media {
+    transition-property: scale;
+  }
+
+  [blossom-carousel] .c-product.is-in-view:before,
+  [blossom-carousel] .c-product.is-in-view .c-product_media {
+    scale: 1;
+  }
+}
+
+[blossom-carousel] .c-product:before,
+[blossom-carousel] .c-product_media {
+  transition-duration: 0.5s;
+  transition-timing-function: var(--ease-bounce);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [blossom-carousel] .c-product:before,
+  [blossom-carousel] .c-product_media {
+    transition: none !important;
+    scale: 1 !important;
+  }
+}

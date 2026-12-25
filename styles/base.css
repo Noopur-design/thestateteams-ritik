@@ -1,0 +1,111 @@
+@layer components {
+  html.has-menu-open {
+    overflow: hidden;
+  }
+}
+
+:root {
+  --unit-sm: 10px;
+  --unit-md: 20px;
+  --grid-column: calc(
+    (100% - (2 * var(--unit-md)) - ((var(--grid-columns) - 1) * var(--spacing-gutter))) /
+      var(--grid-columns)
+  );
+  --inset-container-sm: var(--unit-md);
+}
+
+@media not all and (width>=1000px) {
+  :root {
+    --grid-columns: 6;
+    --button-size-sm: calc(var(--spacing) * 8);
+    --button-size-md: calc(var(--spacing) * 12);
+    --button-size-lg: calc(var(--spacing) * 14);
+  }
+}
+
+@media (width>=1000px) {
+  :root {
+    --grid-columns: 16;
+    --button-size-sm: calc(var(--spacing) * 10);
+    --button-size-md: calc(var(--spacing) * 14);
+    --button-size-lg: calc(var(--spacing) * 17);
+    --radius-lg: 35px;
+    --inset-container-sm: calc(var(--grid-column) + var(--unit-md) * 2);
+  }
+}
+
+html {
+  --adjacent-vt-duration: 0.65s;
+  --adjacent-vt-ease: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+[data-scroll-speed].is-parallax-frozen {
+  transform: var(--parallax-freeze) !important;
+}
+
+::view-transition-group(site-header) {
+  z-index: 120;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  opacity: 1;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-new(site-header) {
+  display: none;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-gutter: stable;
+  font-weight: 500;
+}
+
+body {
+  background: var(--color-neutral-300);
+  color: var(--color-forest-500);
+}
+
+::selection {
+  background-color: var(--color-forest-500);
+  color: var(--color-neutral-300);
+  text-shadow: none;
+}
+
+.lucide :is(path, circle, ellipse, line, polyline, polygon, rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-speed] {
+    transform: none !important;
+  }
+}
+
+@media not all and (width>=1200px) {
+  :root {
+    --header-height: calc(calc(var(--spacing, 0.25rem) * 17) + (var(--spacing, 0.25rem) * 2));
+  }
+}
+
+@media (width>=1200px) {
+  :root {
+    --header-height: calc(calc(var(--spacing, 0.25rem) * 18) + (var(--unit-md) * 2));
+  }
+}
+
+/* The intro has already played in this tab */
+html.is-preloader-seen .c-preloader {
+  display: none;
+}

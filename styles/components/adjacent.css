@@ -1,0 +1,167 @@
+html.is-adjacent-enter section.container-sm.enter-fade-up,
+html.is-adjacent-enter [data-adjacent-sheet-target].enter-fade-up {
+  opacity: 1;
+  transition: none;
+  translate: none;
+}
+
+html.is-adjacent-navigating::view-transition {
+  clip-path: none;
+}
+
+html:not(.is-anim-ready) [data-adjacent-rail="prev"] a,
+html:not(.is-anim-ready) [data-adjacent-rail="prev"] [data-adjacent-sheet],
+html.is-adjacent-rail-hidden [data-adjacent-rail="prev"] a,
+html.is-adjacent-rail-hidden [data-adjacent-rail="prev"] [data-adjacent-sheet] {
+  pointer-events: none;
+  transform: translate(-100%);
+}
+
+html:not(.is-anim-ready) [data-adjacent-rail="next"] a,
+html:not(.is-anim-ready) [data-adjacent-rail="next"] [data-adjacent-sheet],
+html.is-adjacent-rail-hidden [data-adjacent-rail="next"] a,
+html.is-adjacent-rail-hidden [data-adjacent-rail="next"] [data-adjacent-sheet] {
+  pointer-events: none;
+  transform: translate(100%);
+}
+
+html.is-adjacent-navigating [data-adjacent-rail] a {
+  pointer-events: none;
+  background-color: #0000;
+}
+
+[data-adjacent-rail].is-sheet-armed [data-adjacent-sheet] {
+  transition: none;
+  translate: 0 -50%;
+}
+
+[data-adjacent-rail].is-sheet-armed a[data-adjacent] {
+  transition: none;
+  translate: 0;
+}
+
+[data-adjacent-rail].is-sheet-armed [data-adjacent-chevron] {
+  transition: none;
+  scale: 0;
+}
+
+[data-adjacent-rail="prev"].is-sheet-armed [data-adjacent-chevron] {
+  translate: -10px;
+}
+
+[data-adjacent-rail="next"].is-sheet-armed [data-adjacent-chevron] {
+  translate: 10px;
+}
+
+[data-adjacent-rail].is-chrome-out [data-adjacent-chrome] {
+  opacity: 1 !important;
+  transition: none !important;
+  translate: 0 !important;
+}
+
+[data-adjacent-rail].is-chrome-out [data-adjacent-chrome]:before {
+  transition: none !important;
+  scale: 1 !important;
+}
+
+[data-adjacent-rail].is-chrome-out [data-adjacent-chrome] svg {
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+@keyframes adjacentChromeOut {
+  to {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+::view-transition-group(adjacent-chrome-0),
+::view-transition-group(adjacent-chrome-1),
+::view-transition-group(adjacent-chrome-2) {
+  z-index: 10;
+  animation: none;
+  overflow: visible;
+}
+
+::view-transition-old(adjacent-chrome-0),
+::view-transition-old(adjacent-chrome-1),
+::view-transition-old(adjacent-chrome-2) {
+  animation: adjacentChromeOut 0.32s var(--adjacent-vt-ease) both;
+}
+
+::view-transition-new(adjacent-chrome-0),
+::view-transition-new(adjacent-chrome-1),
+::view-transition-new(adjacent-chrome-2) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(adjacent-chrome-0),
+  ::view-transition-group(adjacent-chrome-1),
+  ::view-transition-group(adjacent-chrome-2),
+  ::view-transition-old(adjacent-chrome-0),
+  ::view-transition-old(adjacent-chrome-1),
+  ::view-transition-old(adjacent-chrome-2) {
+    animation: none !important;
+  }
+  html:not(.is-anim-ready) [data-adjacent-rail="prev"] a,
+  html:not(.is-anim-ready) [data-adjacent-rail="next"] a,
+  html:not(.is-anim-ready) [data-adjacent-rail] [data-adjacent-sheet] {
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+html.is-adjacent-navigating::view-transition-group(adjacent-sheet) {
+  z-index: 1;
+  animation-duration: var(--adjacent-vt-duration);
+  animation-timing-function: var(--adjacent-vt-ease);
+  overflow: clip;
+}
+
+html.is-adjacent-navigating::view-transition-image-pair(adjacent-sheet),
+html.is-adjacent-navigating::view-transition-old(adjacent-sheet),
+html.is-adjacent-navigating::view-transition-new(adjacent-sheet) {
+  object-fit: fill !important;
+  object-position: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  inset: 0 !important;
+}
+
+@keyframes adjacentSlideToLeft {
+  to {
+    transform: translate(-100%);
+  }
+}
+
+@keyframes adjacentSlideToRight {
+  to {
+    transform: translate(100%);
+  }
+}
+
+::view-transition-group(adjacent-exit) {
+  z-index: 1;
+  animation-duration: var(--adjacent-vt-duration);
+  animation-timing-function: var(--adjacent-vt-ease);
+  overflow: visible;
+}
+
+html[data-page-direction="forward"]::view-transition-old(adjacent-exit) {
+  animation: adjacentSlideToLeft var(--adjacent-vt-duration) var(--adjacent-vt-ease) both;
+}
+
+html[data-page-direction="back"]::view-transition-old(adjacent-exit) {
+  animation: adjacentSlideToRight var(--adjacent-vt-duration) var(--adjacent-vt-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(adjacent-sheet),
+  ::view-transition-group(adjacent-exit),
+  html[data-page-direction="forward"]::view-transition-old(adjacent-exit),
+  html[data-page-direction="back"]::view-transition-old(adjacent-exit) {
+    animation: none !important;
+  }
+}

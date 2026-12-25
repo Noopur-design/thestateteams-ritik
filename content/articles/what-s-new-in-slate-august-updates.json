@@ -1,0 +1,167 @@
+{
+  "title": "What's New in Slate: August Updates",
+  "intro": "Discover new Slate updates from August, including per-user project sharing, a new right panel in the editor with color and tone editing options, and a Kanban",
+  "category": "product-updates",
+  "publishedAt": "2026-08-31T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894415-lfmcn7ccgdr7ya68b4ox6udcipq.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "August brought a mix of updates across Slate, focused on smoother collaboration and more control inside the editor. You can now share projects with specific people, organize work in a new board view, and fine-tune color, tone, effects, and audio without leaving Slate. Here’s what shipped."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Right panel for media and asset settings"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Settings for the media and assets you are working on now sit in one right hand panel. Adjust a clip or asset right where you are looking, instead of hunting for controls in different places."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894423-egzng2isanfxlskm3qeh9iaruws.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Adjustments for color, tone, and effects"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can tune your footage's look inside Slate. Push color and tone, add effects, and get the shot closer to what you pictured without exporting to another tool first."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1789570803-kqarkdvfgerne0jglkihm8rhmb8.webp",
+      "alt": "What's New in Slate: August Updates"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Captions highlight animation"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Your captions can light up word by word as they are spoken. It is the karaoke-style emphasis people stop scrolling for, and you get it without animating anything by hand."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1789570836-vyccumniuxxr4pzivtixnbfum.webp",
+      "alt": "What's New in Slate: August Updates"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Audio fade in, fade out, and volume boost"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can fade audio in and out on a clip and lift quiet audio without leaving the editor. Your cuts land softly rather than starting and stopping abruptly, and low recordings are easier to hear."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1789570866-zm63pv7vwcbkva7qt7amcsgalru.webp",
+      "alt": "What's New in Slate: August Updates"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Per-user project sharing"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can share a project with specific people instead of your whole account. They see it in their own projects list, and everyone else can't access it."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1789570904-gpxe9ow9z79iycbkuiksqiybmc.webp",
+      "alt": "What's New in Slate: August Updates"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Shortcuts project sharing"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Projects you start in Shortcuts can be shared with the rest of your account, the same way you share a regular project. Work started in Shortcuts no longer sits with one person."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894506-k3j1jpbpb4rdof8pdxetfvkfqua.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Kanban view on the home page"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can see your projects as cards on a board instead of only a list. Drag work between columns to track what is in progress and what is done, so the state of everything your team is making is visible at a glance."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894515-pgrg9vwj1ik2z0ozdlyzphycmcq.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Also in August:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Media upload tracking on shared projects"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Automatic cleanup of media files that sit unused for 30 days"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "See you in September!"
+      ]
+    }
+  ]
+}

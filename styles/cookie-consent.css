@@ -1,0 +1,64 @@
+/* Site colours for the cookie banner */
+#cc-main {
+  --cc-font-family: var(--font-sans);
+  --cc-bg: var(--color-white);
+  --cc-primary-color: var(--color-forest-500);
+  --cc-secondary-color: var(--color-forest-300);
+  --cc-btn-primary-bg: var(--color-forest-500);
+  --cc-btn-primary-border-color: var(--color-forest-500);
+  --cc-btn-primary-color: var(--color-white);
+  --cc-btn-primary-hover-bg: var(--color-forest-300);
+  --cc-btn-primary-hover-border-color: var(--color-forest-300);
+  --cc-btn-primary-hover-color: var(--color-white);
+  --cc-btn-secondary-bg: var(--color-neutral-300);
+  --cc-btn-secondary-color: var(--color-forest-500);
+  --cc-btn-secondary-hover-bg: var(--color-neutral-500);
+  --cc-btn-secondary-hover-color: var(--color-forest-500);
+  --cc-separator-border-color: var(--color-neutral-500);
+  --cc-cookie-category-block-bg: var(--color-neutral-300);
+  --cc-cookie-category-block-border: var(--color-neutral-500);
+  --cc-cookie-category-block-hover-bg: var(--color-ice);
+  --cc-toggle-on-bg: var(--color-slate);
+  --cc-toggle-off-bg: var(--color-forest-300);
+  --cc-link-color: var(--color-forest-500);
+  --cc-z-index: 2147480000;
+  z-index: 2147483647;
+}
+
+/* The buttons of the banner sit next to each other when there is room */
+@media screen and (width >= 641px) {
+  #cc-main .cm__btn-group {
+    display: flex;
+    flex-direction: row;
+    gap: --spacing(2);
+  }
+}
+
+#cc-main .cm__btn {
+  font-weight: var(--font-weight-medium);
+}
+
+#cc-main .cm__btn[data-role] {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* In the settings window, "Save preferences" is the main button */
+#cc-main .pm__btn[data-role="save"] {
+  background-color: var(--color-forest-500);
+  color: var(--color-white);
+}
+
+#cc-main .pm__btn[data-role="save"]:hover {
+  background-color: var(--color-forest-300);
+  color: var(--color-white);
+}
+
+#cc-main .pm__btn[data-role="all"] {
+  --cc-btn-primary-color: var(--color-forest-500);
+  --cc-btn-primary-bg: var(--color-neutral-300);
+  --cc-btn-primary-border-color: var(--cc-btn-secondary-border-color);
+  --cc-btn-primary-hover-bg: var(--color-neutral-500);
+  --cc-btn-primary-hover-border-color: var(--cc-btn-secondary-hover-border-color);
+  --cc-btn-primary-hover-color: var(--color-forest-500);
+}

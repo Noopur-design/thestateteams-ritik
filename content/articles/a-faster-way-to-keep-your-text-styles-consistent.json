@@ -1,0 +1,223 @@
+{
+  "title": "A Faster Way to Keep Your Text Styles Consistent",
+  "intro": "Text Presets let social teams save full typography styles and apply them instantly—making content creation faster and more consistent.",
+  "category": "product-updates",
+  "publishedAt": "2025-11-17T07:00:00-05:00",
+  "order": 1,
+  "author": "slate-team",
+  "image": {
+    "file": "1791895303-mpsu0kpoxkyx3amfomnubuhzkkk.webp",
+    "alt": "nterface panel showing a list of text presets in various neon green styles, including outlined text, bold boxed text, and italic script, under a header labeled “Text Presets.”"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "Most social teams care about the small details more than anyone realizes. Not because they’re precious about typography, but because those details add up. When you’re creating assets for multiple platforms, series, and campaigns, the difference between “on brand” and “almost” usually comes down to text styling."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The problem is that styling takes time. And for most tools, a “brand kit” starts and ends with fonts and colors. That doesn’t help when your IG Story announcements look different from your creator series titles, or when your team switches between boxed text on TikTok and clean, unboxed headlines for LinkedIn."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Text Presets were built to solve that exact gap."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What Text Presets Actually Do"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A preset saves the full styling of a text element—not just the font or color, but the look as it’s meant to appear in your content. If your team uses a bold, yellow background box for episodic titles, you can save that once. Same for subtitles, story headers, creator callouts, and anything else you need to repeat across formats."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The benefit is simple: instead of rebuilding these styles every time, you apply them with one click. It keeps the output consistent no matter who’s editing."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895312-lyuh1p30dkfmxu4dfstexhnjm98.webp",
+      "alt": "Screenshot of the Slate Marketing Brand Hub showing brand colors, a “Text Presets” section with examples like Rounded Highlight, Video Hook, and Video Captions, alongside overlay templates and graphics options."
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Why This Matters for How Social Teams Work"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Most teams don’t create with one universal style. They juggle different formats depending on the platform or the project. For example:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Story announcements"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Ongoing episodic titles"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Game day or event callouts"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "TikTok subtitles"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Creator collaboration formats"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "These aren’t edge cases — they’re weekly work. Presets let you store each style as its own reusable option so the team can move between them quickly without recreating the look from memory."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895321-mpgxaytdorqhhbqgyw2rqufiene.webp",
+      "alt": "Three vertical social video frames featuring creators speaking to the camera with bold text overlays: “Part 1: Social Media hot takes SO hot they melt butter,” “Vanity Fair: one of the most iconic brands on social,” and “Instagram’s NEWEST TREND!!!”"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Consistency Without Extra Steps"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "From a CMO’s perspective, this is less about saving seconds and more about removing places where teams drift off-brand. When styling is handled manually, the differences show up over time — slightly different padding, a shade off on the background box, text that’s aligned a little differently. None of it is intentional. It’s just the result of moving fast."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Presets turn those variables into fixed decisions. The team doesn’t need to think about them. They’re applied the same way, every time."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "A Quick Example of How This Plays Out"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Imagine your team is launching a new Instagram Reels series where you introduce different guests. Each Reel uses the same title style—heavy weight text with a bright highlight treatment that stands out against any background."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Normally, someone would have to recreate that styling every time, or dig through old projects to copy it over. With text presets, you save the style once and your team can apply it instantly to every new guest intro."
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "zaVSJ3aUuJVOSf6OBAs00pUZb1ksHtsur",
+        "poster": "/images/video-zaVSJ3aUuJVOSf6O-d7a67a.jpg",
+        "width": 2048,
+        "height": 1368
+      }
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Where This Fits Into Your Workflow"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "It keeps output consistent across teammates."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Makes brand expression clearer without adding new rules."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Reduces review and correction cycles."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Helps teams produce more without the usual styling drift."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "It’s not meant to replace creativity. It’s meant to remove the repetitive parts so you can put that energy toward something better than resizing text boxes."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Text Presets are now available in Slate. Build your styles once, and keep them steady across everything your team publishes."
+      ]
+    }
+  ]
+}

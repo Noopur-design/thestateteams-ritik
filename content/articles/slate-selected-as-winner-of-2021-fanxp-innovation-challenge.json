@@ -1,0 +1,37 @@
+{
+  "title": "Slate selected as winner of 2021 FanXP Innovation Challenge",
+  "intro": "\"The winner has been announced for the 2021 FanXP Innovation Challenge, with Slate taking the prize in the biggest basketball startup competition in the world.",
+  "category": "company",
+  "publishedAt": "2021-07-08T08:00:00-04:00",
+  "order": 1,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898943-byqxl5jynlotd0qo8xxaglvggm.webp"
+  },
+  "metaDescription": "",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "\"The winner has been announced for the 2021 FanXP Innovation Challenge, with Slate taking the prize in the biggest basketball startup competition in the world."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Nine of the 38 entries were selected for the finals and faced a review by an expert jury, whose members concluded that the best entry came from Slate, a new platform that US pro sports social media teams have quickly adopted to create more engaging content.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.euroleaguebasketball.net/euroleague-basketball/news/i/bmfpesbcbb3cqakk/winner-announced-in-2021-fanxp-innovation-challenge",
+          "children": [
+            "Read the full article here"
+          ]
+        }
+      ]
+    }
+  ]
+}

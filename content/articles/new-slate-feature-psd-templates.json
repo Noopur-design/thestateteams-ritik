@@ -1,0 +1,189 @@
+{
+  "title": "New Slate Feature: PSD Templates!",
+  "intro": "Upload your PSD templates and edit the copy within the Slate mobile app, before sharing straight to social media!",
+  "category": "product-updates",
+  "publishedAt": "2022-04-07T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898654-avp7qvbgxav9eo3nib13vqycpwk.webp"
+  },
+  "body": [
+    {
+      "type": "h2",
+      "children": [
+        "Slate's new PSD Templates feature is here!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Our new PSD Templates feature adds a game-changing level of functionality to the Slate platform and further streamlines the workflow between design and social media teams. Your team can now take PSD files and upload them directly to Slate, turning them into easy to use templates for content creators in the Slate mobile app."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Getting Started"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "To get started with templates, you need to ensure your PSD files are formatted correctly before you upload them into Slate’s web dashboard. (Check out more about compatibility requirements ",
+        {
+          "href": "/help-center/how-to-create-upload-and-use-psd-templates/",
+          "children": [
+            "here"
+          ]
+        },
+        "). From there follow these three simple steps to start using templates!"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "1. Upload your PSD file to your Slate Web Portal"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791898663-itkiwxyyulxb3lyqzsmn8nnyxvm.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Once you have confirmed that your PSD file meets compatibility standards, head to the \"Templates\" tab in your team's Web Portal. Upload your PSD files by dragging and dropping or manually selecting your file & publish the changes to your account!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Helpful Hint: Make sure any fonts that are editable in your PSD file, are also uploaded to your team's Web Portal!",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Want to see slate in action?"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Fill in the form to watch the 3-min demo video."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://info.slateteams.com/slate-in-action-lp",
+          "children": [
+            " Watch the Video "
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "2. Create content using your new template on the Slate mobile app"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791898671-2ychncm0rz1gyhhmqs4rpvijngq.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "To start using your new templates, open your Slate mobile app and click \"Templates\" in the lower navigation bar. Select your Template, edit the text of your choosing, and add media or any additional design elements you would like!"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "3. Share directly to social!"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791898679-6czimk9zu3kspby88kndraqoyw.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Voila! You can now take content that would require a computer to edit and push it live from your phone in seconds!"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Why should you use templates in Slate?"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "You can have your favorite and most used designs ready to personalize straight from your phone!"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Plan ahead and bulk upload designs you know you’ll be using months in advance"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Become the ‘reactive’ marketer that brands require you to be."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can read more about how Slate’s templates feature allows social teams to be more agile ",
+        {
+          "href": "/resources/3-ways-slates-psd-templates-feature-allows-social-teams-to-be-more-agile",
+          "children": [
+            "here"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Watch the Webinar: Introducing PSD Templates"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Watch Slate's co-founder and CEO, Michael Horton walk through all there is to know about Slate's newest feature: PSD Templates!"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Watch now:"
+      ]
+    }
+  ]
+}

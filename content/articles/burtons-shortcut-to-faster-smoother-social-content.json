@@ -1,0 +1,150 @@
+{
+  "title": "Burton’s Shortcut to Faster, Smoother Social Content",
+  "intro": "Burton’s social team now edits, captions, and publishes videos in-house, saving time and scaling output with Slate.",
+  "category": "customer-stories",
+  "publishedAt": "2025-08-22T14:31:12-04:00",
+  "brand": {
+    "name": "Burton",
+    "industry": "Consumer Brands",
+    "logo": {
+      "file": "1788212039-burton.svg",
+      "alt": "Burton"
+    }
+  },
+  "accentColor": "#0022CC",
+  "image": {
+    "file": "1792973620-burton-back.webp"
+  },
+  "body": [
+    {
+      "type": "callout",
+      "quote": "Normally, a video project would take us a week to complete. Thanks to Slate, we've been able to crank out three to five videos a week.",
+      "name": "Chas Truslow",
+      "role": "Global Head of Organic Social, Burton",
+      "photo": {
+        "file": "1792537150-chas-5705a9.webp"
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Burton used Slate to speed up video production, reduce approval delays, and create more content in less time, turning week-long edits into 3–5 videos a week, all without needing design support."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Backstory"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Founded in 1977, ",
+        {
+          "text": "Burton Snowboards",
+          "bold": true
+        },
+        " is one of the most iconic brands in snowboarding, credited with helping transform the sport from a backyard hobby into a global phenomenon. As a leader in snow culture, Burton doesn’t just sell gear, it tells stories. But with growing demand for real-time content, even a legendary brand can hit workflow walls."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "“We would constantly not be able to react fast enough to make content for social without multiple layers of red tape and approval processes.”",
+            {
+              "br": true
+            },
+            "— Chas Truslow, Global Head of Organic Social, Burton"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Shift"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Burton’s team started using Slate to streamline social video production, especially for their ",
+        {
+          "text": "Zoom interview series with Team Riders",
+          "bold": true
+        },
+        ". The platform gave their social team the ability to handle editing, graphics, thumbnails, and captions on their own — no designer required."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "“Normally, a video project would take us a week to complete. Thanks to Slate, we've been able to crank out three to five videos a week.”"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Faster output meant faster feedback, giving Burton the agility to test, adjust, and optimize their content in real time."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791907690-wmi51kub5sgvwjsrrbkhhvfttg.webp"
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Feature That Surprised Them"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "One tool stood out: ",
+        {
+          "text": "closed captions",
+          "bold": true
+        },
+        "."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "“Surprisingly, the closed captions feature has saved us countless hours and allowed us to rapidly create content that easily speaks to our audience, even if their sound is off.”"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "By speeding up both production and post-production, Slate gave Burton the tools to create engaging, on-brand video content that matched"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "their pace and voice — without the usual bottlenecks."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791907708-lhyoufcbdblqbbrgebz4yebnfbw.webp",
+      "alt": "Burton captions videos with Slate"
+    }
+  ]
+}

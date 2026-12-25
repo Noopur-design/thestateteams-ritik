@@ -1,0 +1,49 @@
+@layer components {
+  [blossom-carousel] .c-testimonial_bg,
+  [blossom-carousel] .c-testimonial .c-tile-author_bg {
+    transform-origin: 50%;
+    transition: transform 0.5s var(--ease-bounce);
+    will-change: transform;
+  }
+
+  [blossom-carousel] .c-testimonial_bg {
+    transform: scale(0.9);
+  }
+
+  [blossom-carousel] .c-testimonial .c-tile-author_bg {
+    transform: scale(0.6);
+  }
+
+  [blossom-carousel] .c-testimonial_logo {
+    transform-origin: 50%;
+    transition: transform 0.5s var(--ease) 70ms;
+    will-change: transform;
+    transform: scale(0);
+  }
+
+  [blossom-carousel] .c-testimonial.is-in-view .c-testimonial_bg,
+  [blossom-carousel] .c-testimonial.is-in-view .c-tile-author_bg,
+  [blossom-carousel] .c-testimonial.is-in-view .c-testimonial_logo {
+    transition-timing-function: var(--ease-bounce);
+    will-change: auto;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [blossom-carousel] .c-testimonial_bg,
+    [blossom-carousel] .c-testimonial .c-tile-author_bg,
+    [blossom-carousel] .c-testimonial_logo {
+      will-change: auto;
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+.quotes:before {
+  content: "“";
+}
+
+.quotes:after {
+  content: "”";
+}

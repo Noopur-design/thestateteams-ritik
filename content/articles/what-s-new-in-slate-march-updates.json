@@ -1,0 +1,374 @@
+{
+  "title": "What's New in Slate: March Updates",
+  "intro": "March brought one of Slate’s biggest product updates yet—introducing Shared Projects, faster asset management, new creative tools, and mobile improvements",
+  "category": "product-updates",
+  "publishedAt": "2026-04-03T08:00:00-04:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791893437-7e1karzzelgjpfpt3fb0c7f49m.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "March was one of our biggest months yet. We shipped updates across both web and mobile that touch nearly every part of the Slate experience, from how your team collaborates to how you organize assets to brand new creative tools on the canvas. Here's what's live."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Search Capability"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893445-qyvzbkzqfln5ccnu49yxc4g6hkq.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Need a logo, a font, or a clip you uploaded last week? You can now search across all your assets directly from the editor—no more scrolling through folders or switching tabs to find what you need."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Just type what you're looking for and Slate surfaces it instantly, whether it's in your uploads, brand assets, or graphics. It's a small change that saves a surprising amount of time when you're deep in an edit."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Shared Projects"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This one's been a long time coming."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now share projects with other members of your account and collaborate on the same content — no more exporting, re-uploading, or guessing who has the latest version."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "How it works:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Create a project and set it as shared or private."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Other users on your account can see shared projects on their Home page."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Take over an active project from another user to continue editing."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Changes are preserved automatically. No manual saves. No version confusion."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For teams where multiple people touch the same content (social media managers handing off to designers or producers creating clips that editors finish), this removes a lot of back and forth."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Shared Projects is rolling out to accounts now — if you don't see it yet, you will soon.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Background Removal"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893449-vqipgxsrxz0qbzowzawy9m4xiiu.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Remove backgrounds directly on the web canvas — no need to switch to Photoshop or an external tool."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Select any image, apply Background Removal, and Slate handles the rest. It's fast enough to use mid-edit without breaking your flow."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "This is especially useful for:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Isolating players, products, or speakers for highlight graphics"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Creating clean cutouts for lower thirds and overlays"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Building layered compositions without pre-editing every asset"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Background Removal is available now on web for all accounts.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Redesigned Content Hub"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893457-omcj97fxs3mglysixlll30amzvc.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "We gave Content Hub a refresh to make it easier to find and manage the content your team creates."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "What changed:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Cleaner Layout with Improved Navigation."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Creator avatars now appear on media cards, so you can see who made what at a glance."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Project names are visible on cards too, so no more opening a file just to figure out where it came from."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A Toast notification links you directly to a collection page when you can create one."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For teams producing a high volume of content, these small additions save real time, especially when you're scanning through dozens of assets to find the right one"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Drop Shadow"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893465-4afgai8szvpgfrjvym1ktahao.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "A straightforward creative tool that gives your content more depth."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now apply a drop shadow to any media element on the web canvas. It's a simple effect, but it makes a noticeable difference for:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Making text and graphics pop over busy backgrounds"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Adding dimension to flat layouts"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Giving thumbnails and social cards a more polished look."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Adjust shadow distance, blur, and opacity directly in the editor."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Scoreplay Integration on iOS"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893473-9yjchjrzrwcvk8ef79zw1rnse.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "For teams using Scoreplay, you can now access your Scoreplay media library directly from the iOS app."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Browse and pull assets into your timeline through the native media picker — no downloading, no file transfers, no switching apps."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This is Phase 1 of the integration, with an updated media picker design coming in a future release."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "More Updates"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Reorder pinned assets — Drag and drop to arrange your pinned Brand Hub assets in the order that works for you"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Hide empty collections — Collections with no items no longer clutter Brand Hub or the iOS app"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Split graphics and text in timeline (iOS) — Split graphic and text elements independently for more precise edits"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "March was about making Slate faster to work in, easier to collaborate on, and more flexible for teams who need creative control without the complexity. We're just getting started."
+      ]
+    }
+  ]
+}

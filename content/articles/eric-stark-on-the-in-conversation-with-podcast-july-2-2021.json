@@ -1,0 +1,30 @@
+{
+  "title": "Eric Stark on the In Conversation With Podcast (July 2, 2021)",
+  "intro": "Take a listen to Slate's CEO, Eric Stark, on In Conversation With. He talks how he got started, his background, and all things Slate.",
+  "category": "company",
+  "publishedAt": "2021-07-08T08:00:00-04:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898933-ninh84jqqdjhlgnkiiebbdgypeg.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "“Brands outside of sports are becoming more experiential, and we see a lot of use cases for other brands using Slate and trying become more consistent as new platforms continue to arise.”"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://open.spotify.com/episode/7eM7ouVp59gUVsqoqKDAwu?si=oANadw3CR8aWbZ3cc26avA&dl_branch=1",
+          "children": [
+            "To listen to the podcast"
+          ]
+        }
+      ]
+    }
+  ]
+}

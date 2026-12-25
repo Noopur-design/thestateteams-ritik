@@ -1,0 +1,99 @@
+.c-island {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.c-island[data-ready]:not([data-hidden]) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.c-island[data-settled]:not([data-hidden]) {
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.34, 1.45, 0.45, 1),
+    visibility;
+}
+
+.c-island[data-hidden] {
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.72;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.6s cubic-bezier(0.34, 1.45, 0.45, 1),
+    visibility 0s linear 0.6s;
+}
+
+/* The one that is not shown lies on top, so the other one decides the size */
+.c-island[data-mode="phrase"] [data-island-timeline],
+.c-island[data-mode="timeline"] [data-island-phrase] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.c-island[data-mode="phrase"] [data-island-marker] {
+  opacity: 0;
+}
+
+.c-island[data-mode="timeline"] [data-island-timeline] {
+  pointer-events: auto;
+}
+
+.c-island_indicator {
+  clip-path: inset(10px var(--to, 100%) 10px var(--from, 0px) round 99px);
+}
+
+[data-island-tick] {
+  transition: background-color 0.2s;
+}
+
+[data-island-tick].is-passed {
+  background-color: #fff;
+}
+
+.c-island_ticker {
+  animation: island-ticker 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+}
+
+@keyframes island-ticker {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.c-island_tip {
+  pointer-events: none;
+  z-index: 10;
+  background-color: var(--color-forest-500);
+  letter-spacing: 0.24px;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0;
+  border-radius: 2px;
+  padding: 3px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity 0.15s;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50%;
+}
+
+.group:hover > .c-island_tip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-island[data-settled]:not([data-hidden]),
+  .c-island[data-hidden] {
+    transition: none;
+  }
+
+  .c-island_ticker {
+    animation-duration: 0s;
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "title": "What's New in Slate: May Updates",
+  "intro": "Eight updates, one big month. New creative controls, smarter workflows, and a rebuilt mobile experience.",
+  "category": "product-updates",
+  "publishedAt": "2026-05-31T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894668-iztyuxck8tzfh42enkua9w8tpjc.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "May was chock-full of feature launches to continuously upgrade your experience in Slate. Eight updates shipped across the web and iOS. New creative controls, smarter workflows, and a rebuilt mobile experience that raise the bar for what fast editing looks like. Here's what's new:"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Text Outline & Drop Shadow on Templates: Web & iOS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now add outline borders and drop shadows to text inside templates. If you've ever had text get lost against a busy background, this is the fix. The same polish tools available on free-form text editing are now available everywhere templates are used."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Video Thumbnail Hover Preview: Web"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Hover over any video thumbnail in your project library or Brand Hub, and you'll see a scrubbing preview instantly without needing to click into the asset. For teams managing large asset libraries, this one meaningfully speeds up content selection. Finding the right clip no longer means opening everything to check."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894682-qpco0hiptnkcoj1lnuzazdhgl6o.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Copy/Paste Media from Your OS Clipboard: Web"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Copy an asset from anywhere on your computer and paste it directly onto the Slate canvas, just like you would in a doc or a slide deck. No downloading, no uploading, no interruption to your editing session. It's a small change that adds up fast when you're moving quickly."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Option/Alt+Drag to Duplicate Assets: Web"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Hold Option (Mac) or Alt (Windows) while dragging any asset on the canvas to instantly duplicate it in place. If you've used other editing tools, this one will feel immediately at home. Faster layouts, faster iteration, fewer extra steps."
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "eK76dpj9LQXO7QyDzLrla01nnXDiwRGNw",
+        "poster": "/images/video-eK76dpj9LQXO7QyD-4883b4.jpg",
+        "width": 900,
+        "height": 430
+      }
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Redesigned Media Picker: iOS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The iOS media picker has been completely rebuilt with a cleaner interface, smoother navigation, and noticeably better performance. Mobile editing sessions should feel faster and more reliable across the board. Less loading lag, fewer hiccups when browsing through your library."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Smarter Timeline Lane Placement: Web"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "When you add an asset to the timeline, Slate now automatically finds existing space in a lane instead of always stacking a new track. Timelines stay compact and easier to manage, especially on longer or more complex projects."
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "TsDXbjwNVy2ayOIx4cIKGhPxU7JWLJLH",
+        "poster": "/images/video-TsDXbjwNVy2ayOIx-e3c817.jpg",
+        "width": 558,
+        "height": 266
+      }
+    },
+    {
+      "type": "h2",
+      "children": [
+        "LUT Color Grading Filters: Web & iOS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Apply ready-to-use cinematic LUT filters to your images and videos directly in Slate, or upload your own. LUTs give your content a consistent, polished look without any external editing. Pick a grade, apply it to your assets at once, and done."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894700-axazhxamihikgactk2upd4iug.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Multiple Overlay Stacking: Web"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Stack multiple overlays on the canvas at once. More creative flexibility for teams building layered, visually complex content without having to work around single-overlay limits."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894709-8fv1gam5ubyowkimhrxk2sg86ns.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Also in May — iOS App Updates"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The May iOS releases also included:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Replace for Stickers",
+                "bold": true
+              },
+              " — swap stickers in a project without removing and re-adding them"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "New Layout Options",
+                "bold": true
+              },
+              " — additional layout presets for faster project setup"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Clip Speed voice fix",
+                "bold": true
+              },
+              " — resolved an issue where slight speed adjustments could trigger an unintended pitch shift"
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Slate selected for \"Best Supplier\" award at World Football Summit",
+  "intro": "Learn more about Slate's \"Best Supplier\" award win at World Football Summit!",
+  "category": "company",
+  "publishedAt": "2021-09-18T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898340-hog6hinot6bdqx9y8aqjnochp3w.webp"
+  },
+  "metaDescription": "Learn more about Slate's ",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "\"... social media content creation platform ",
+        {
+          "text": "Slate",
+          "bold": true
+        },
+        " will be taking home the ",
+        {
+          "text": "Best Supplier",
+          "bold": true
+        },
+        "award, presented by SportsTechX, in recognition of their outstanding work in helping clubs, leagues and federations to create high-quality and engaging social media content."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The Slate platform can be customized to each sport property’s identity, which has allowed the likes of UEFA, the Bundesliga, Manchester City and Tottenham Hotspur to create content that delivers unique digital first sponsorships.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://worldfootballsummit.com/uefa-president-aleksander-ceferin-named-wfs-awards-best-executive-after-super-league-win-and-euro-2020-success/",
+          "children": [
+            "Read the full article here"
+          ]
+        }
+      ]
+    }
+  ]
+}

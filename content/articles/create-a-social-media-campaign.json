@@ -1,0 +1,2452 @@
+{
+  "title": "Create a Social Media Campaign: A Practical Step‑by‑Step Guide",
+  "intro": "Learn how to create a social media campaign step by step. This practical guide covers goals, audience targeting, content planning, budgeting, launch, and",
+  "category": "tips",
+  "publishedAt": "2026-02-23T07:00:00-05:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894922-1qvyuiumxnnfqxml2wrc0nmudu.webp",
+    "alt": "Social media Campaign"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "Running a ",
+        {
+          "href": "/resources/social-media-campaign",
+          "children": [
+            "social media campaign"
+          ]
+        },
+        " that actually delivers results requires more than posting content and hoping for the best. Whether you’re launching a new product, driving webinar registrations, or building ",
+        {
+          "href": "/resources/brand-awareness-strategies",
+          "children": [
+            "brand awareness"
+          ]
+        },
+        ", a well-structured campaign transforms scattered posts into a coordinated marketing effort with measurable outcomes. Some of the most memorable efforts in advertising history have been social media campaigns, earning lasting recognition for their impact and creativity."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This guide walks you through every stage—from defining goals to reporting results—with concrete examples, realistic timelines, and practical tools to help you execute your next social media campaign with confidence. Drawing inspiration from the best social media campaigns, we’ll highlight what sets them apart in terms of creativity, engagement, and strategic planning."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Key Takeaways"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "A social media campaign is a time-bound, goal-driven series of posts and assets across selected platforms, distinct from routine daily posting."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Success depends on clear objectives, measurable business objectives, sharp audience targeting, and consistent, on-brand creative that resonates across social media channels."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Tools like ",
+              {
+                "href": "/",
+                "children": [
+                  "Slate"
+                ]
+              },
+              " simplify campaign execution by centralizing assets, streamlining collaboration, and accelerating workflows."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "The guide covers planning, production, launch, optimization, and reporting with concrete examples and dates ranging from late 2025 through 2026."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Brands that follow structured campaign processes see 3-6x higher ROI compared to ad-hoc posting efforts."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What Is a Social Media Campaign (and What Makes It Different)?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A social media campaign is a coordinated series of ",
+        {
+          "href": "/resources/best-free-social-media-post-makers-2025",
+          "children": [
+            "posts"
+          ]
+        },
+        ", stories, videos, and ads designed around a single objective, theme, and timeframe. Unlike day-to-day posting that maintains your brand’s presence, a campaign focuses resources on achieving a specific, measurable outcome within a defined period. Social campaigns are targeted, goal-oriented efforts within digital marketing, designed to stand out and achieve objectives such as brand awareness or follower growth."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Think of it this way: your regular ",
+        {
+          "href": "/resources/social-media-strategy",
+          "children": [
+            "social media strategy"
+          ]
+        },
+        " keeps the lights on, while a campaign is the spotlight event. A product launch running from April through May 2026, for instance, involves planned phases, targeted messaging, and dedicated assets—all working toward one primary goal."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Campaigns combine organic and paid distribution across social media platforms like Instagram, TikTok, LinkedIn, and YouTube. It's important to note that not all social media channels or metrics are created equal—understanding these differences is crucial for campaign success. They share several defining traits:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Campaign Element"
+          ],
+          [
+            "Description"
+          ]
+        ],
+        [
+          [
+            "Fixed dates"
+          ],
+          [
+            "Clear start and end points (e.g., 6 weeks)"
+          ]
+        ],
+        [
+          [
+            "Primary KPI"
+          ],
+          [
+            "One main success metric to track"
+          ]
+        ],
+        [
+          [
+            "Core concept"
+          ],
+          [
+            "A unifying creative theme or idea"
+          ]
+        ],
+        [
+          [
+            "Specific audience"
+          ],
+          [
+            "Well-defined target segments"
+          ]
+        ],
+        [
+          [
+            "Planned phases"
+          ],
+          [
+            "Tease, launch, sustain, and close stages"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Real-world examples:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "A Black Friday 2025 discount push running November 20–30, driving 500 purchases through Instagram and Facebook paid ads"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A university’s Fall 2026 enrollment drive spanning June through August, generating 2,000 application starts via TikTok and YouTube"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 1: Define Clear, Measurable Campaign Goals"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Goal clarity is the single most important step in any ",
+        {
+          "href": "/resources/social-media-marketing-goal",
+          "children": [
+            "social media marketing campaign"
+          ]
+        },
+        ". Before touching creative concepts or platform selection, you need absolute precision on what success looks like. Setting measurable business objectives allows you to measure success using relevant metrics such as reach, impressions, and engagement. Research suggests that 70% of campaigns fail without clear goals—a statistic that reinforces why this step deserves dedicated attention."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Common campaign goal categories include:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Awareness (e.g., increase brand awareness)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Engagement"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Lead generation"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Sales/conversions"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Choosing Your Objectives"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Start by selecting one primary objective and 1–2 secondary objectives. Your primary objective drives all decisions; secondary objectives provide additional value without diluting focus. The campaign's objectives will guide your choice of social media channels, content strategies, and budget allocation, ensuring that each element is aligned to achieve your desired outcomes."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Common campaign goal categories:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Awareness:",
+                "bold": true
+              },
+              " Reach, impressions, video views"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Engagement:",
+                "bold": true
+              },
+              " Saves, comments, shares, engagement rate"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Traffic:",
+                "bold": true
+              },
+              " Link clicks, website traffic, sessions"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Conversion:",
+                "bold": true
+              },
+              " Leads, sales, trials, sign-ups"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Turning Vague Ideas into SMART Goals"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A vague goal like “get more webinar sign-ups” becomes actionable when structured as a ",
+        {
+          "href": "https://www.forbes.com/advisor/business/smart-goals/",
+          "children": [
+            "SMART goal"
+          ]
+        },
+        ":"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "“Increase sign-ups for our June 15, 2026 webinar by 30% compared to our March 2026 event via a 4-week LinkedIn and X campaign running May 18–June 14.”"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This goal is:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Specific:",
+                "bold": true
+              },
+              " Webinar sign-ups for a particular event"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Measurable:",
+                "bold": true
+              },
+              " 30% increase"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Achievable:",
+                "bold": true
+              },
+              " Based on past performance"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Relevant:",
+                "bold": true
+              },
+              " Aligned with lead generation priorities"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Time-bound:",
+                "bold": true
+              },
+              " 4-week campaign window"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Document your goals in a one-page brief that creative, media, and leadership teams all approve. This alignment prevents scope creep and ensures everyone measures campaign success against the same benchmarks."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 2: Know Your Audience and Positioning"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Precise targeting reduces wasted spend and shapes every downstream decision—from creative direction to channel selection to posting times. Without a clear picture of who you’re speaking to, even brilliant content falls flat. Identifying and understanding the right audience is crucial for tailoring your content and messaging effectively, ensuring your campaign resonates and drives engagement."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Building Buyer Personas"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Develop 1–3 concrete buyer personas that go beyond basic demographics. Each persona should include:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Persona Element"
+          ],
+          [
+            "Example"
+          ]
+        ],
+        [
+          [
+            "Name and age"
+          ],
+          [
+            "Sara, 32"
+          ]
+        ],
+        [
+          [
+            "Job role"
+          ],
+          [
+            "Social media lead at a DTC brand"
+          ]
+        ],
+        [
+          [
+            "Location"
+          ],
+          [
+            "London, UK"
+          ]
+        ],
+        [
+          [
+            "Platforms used"
+          ],
+          [
+            "Instagram, TikTok, LinkedIn"
+          ]
+        ],
+        [
+          [
+            "Content preferences"
+          ],
+          [
+            "Short-form video, behind the scenes content"
+          ]
+        ],
+        [
+          [
+            "Pain points"
+          ],
+          [
+            "“Creating content takes too long,” “Brand voice inconsistent across markets”"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Practical Sources of Audience Research"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Platform analytics:",
+                "bold": true
+              },
+              " Meta Business Suite, TikTok Analytics, LinkedIn Page Analytics"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Google Analytics data:",
+                "bold": true
+              },
+              " Demographics, interests, and behavior flow"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "CRM data:",
+                "bold": true
+              },
+              " Purchase history, engagement patterns, customer lifetime value"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Customer interviews:",
+                "bold": true
+              },
+              " 5–10 conversations run in January–February 2026"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Social listening:",
+                "bold": true
+              },
+              " Monitoring conversations about your brand and competitors"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Mapping Pain Points to Messaging"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Once you understand what keeps your campaign audience up at night, map those pain points directly to your campaign messaging:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Audience Pain Point"
+          ],
+          [
+            "Campaign Message"
+          ]
+        ],
+        [
+          [
+            "“Creating content takes too long”"
+          ],
+          [
+            "“Create on-brand posts in minutes, not hours”"
+          ]
+        ],
+        [
+          [
+            "“Hard to maintain branding consistent across teams”"
+          ],
+          [
+            "“One template library. Consistent content everywhere.”"
+          ]
+        ],
+        [
+          [
+            "“Analytics are scattered across platforms”"
+          ],
+          [
+            "“See all your campaign performance in one dashboard”"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate helps teams maintain consistent brand positioning across all audience segments by providing shared templates, fonts, and asset libraries that anyone can access."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Conducting Competitive Analysis"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Conducting a competitive analysis is a crucial step in building a successful social media campaign. By researching and analyzing your competitors’ ",
+        {
+          "href": "/resources/social-media-marketing-strategies-for-success",
+          "children": [
+            "social media marketing strategies"
+          ]
+        },
+        ", you gain valuable insights into what’s working in your industry—and where there’s room to stand out. This process helps you refine your own social media strategy, improve campaign performance, and set realistic marketing goals for your next media campaign."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Identifying Key Competitors"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Start by pinpointing the ",
+        {
+          "href": "/resources/best-instagram-brands",
+          "children": [
+            "brands or businesses"
+          ]
+        },
+        " that most closely align with your own. These are typically companies that target the same audience, offer similar products or services, and are active on the same social media platforms. Use social listening tools to monitor conversations and discover which competitors are resonating with your target audience. Pay special attention to those who are consistently active and engaging on the social media channels you plan to use for your campaign."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Benchmarking Social Performance"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Once you’ve identified your key competitors, it’s time to benchmark their social media performance. Use ",
+        {
+          "href": "/resources/social-media-and-analytics",
+          "children": [
+            "social media analytics tools"
+          ]
+        },
+        " to track metrics such as engagement rates, follower growth, and content reach. Compare these numbers to your own to see where you stand. This analysis will reveal strengths to build on and areas where you can improve your own social media marketing efforts. Regular benchmarking ensures your media campaign stays competitive and aligned with industry standards."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Spotting Content Gaps and Opportunities"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Analyzing your competitors’ content can help you spot gaps and opportunities to create content that truly resonates with your target audience. Look for topics, themes, or formats that your competitors are missing or not executing well. Are there questions your audience is asking that aren’t being answered? Are there content types—like behind-the-scenes videos or ",
+        {
+          "href": "/resources/user-generated-content",
+          "children": [
+            "user generated content"
+          ]
+        },
+        "—that are underutilized? By identifying these gaps, you can create a unique social media campaign that fills unmet needs and positions your brand as a leader in your space."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 3: Choose the Right Channels and Campaign Type"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "No brand needs to be everywhere. Channel selection must follow your goals and where your target audience spends their time not trends or competitor pressure. Analyzing performance metrics and engagement across all major social platforms helps inform your choices and ensures your campaign is optimized for success. Spreading resources thin across every platform dilutes impact and exhausts teams."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Platform Selection by Audience and Objective"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Platform"
+          ],
+          [
+            "Best For"
+          ],
+          [
+            "Primary Age Range"
+          ]
+        ],
+        [
+          [
+            "Instagram"
+          ],
+          [
+            "Visual storytelling, product launches, lifestyle brands"
+          ],
+          [
+            "18–34"
+          ]
+        ],
+        [
+          [
+            "TikTok"
+          ],
+          [
+            "Awareness, younger audiences, viral potential"
+          ],
+          [
+            "16–30"
+          ]
+        ],
+        [
+          [
+            "LinkedIn"
+          ],
+          [
+            "B2B lead generation, thought leadership"
+          ],
+          [
+            "30–55"
+          ]
+        ],
+        [
+          [
+            "YouTube"
+          ],
+          [
+            "Tutorials, long-form storytelling, education"
+          ],
+          [
+            "25–54"
+          ]
+        ],
+        [
+          [
+            "X (Twitter)"
+          ],
+          [
+            "Real-time events, news, conversations"
+          ],
+          [
+            "25–49"
+          ]
+        ],
+        [
+          [
+            "Facebook"
+          ],
+          [
+            "Community building, events, older demographics"
+          ],
+          [
+            "35–65"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "p",
+      "children": [
+        "LinkedIn campaigns generate 3x more B2B leads than other major social networks, while TikTok content can achieve up to 10x virality compared to traditional platforms."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Core Campaign Types"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Product launch:",
+                "bold": true
+              },
+              " Introducing a new SaaS feature in Q3 2026"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Brand awareness campaigns:",
+                "bold": true
+              },
+              " Building brand awareness among new audience segments"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Lead generation:",
+                "bold": true
+              },
+              " Driving webinar registrations or demo requests"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Seasonal promotions:",
+                "bold": true
+              },
+              " Black Friday 2025, back-to-school August 2026"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "UGC challenges:",
+                "bold": true
+              },
+              " User generated content campaigns that encourage participation"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Matching Objectives to Formats"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Awareness:",
+                "bold": true
+              },
+              " Reels, TikToks, YouTube Shorts"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "B2B thought leadership:",
+                "bold": true
+              },
+              " LinkedIn carousels, articles"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Lead generation:",
+                "bold": true
+              },
+              " Facebook/LinkedIn lead gen forms"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Engagement:",
+                "bold": true
+              },
+              " Instagram Stories, polls, Q&As"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Focus on 1–3 primary platforms and repurpose content intelligently. A 60-second product video can become a 15-second Instagram Story, a 9:16 TikTok, and a 30-second LinkedIn cut—but each version needs platform-specific optimization, not identical copying."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 4: Plan the Campaign Structure and Timeline"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Structure prevents last-minute chaos and enables better collaboration and approvals across teams. A clear plan also helps teams stay focused on campaign objectives and deadlines. Without a clear timeline, campaigns tend to drift, deadlines get missed, and quality suffers."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Typical Campaign Phases"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For a 6-week campaign running April–May 2026:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Phase"
+          ],
+          [
+            "Timing"
+          ],
+          [
+            "Focus"
+          ]
+        ],
+        [
+          [
+            "Tease"
+          ],
+          [
+            "Week 1–2 (April 1–14)"
+          ],
+          [
+            "Build anticipation, hint at what’s coming"
+          ]
+        ],
+        [
+          [
+            "Launch"
+          ],
+          [
+            "Week 3–4 (April 15–28)"
+          ],
+          [
+            "Full campaign rollout, maximum visibility"
+          ]
+        ],
+        [
+          [
+            "Sustain"
+          ],
+          [
+            "Week 5–6 (April 29–May 12)"
+          ],
+          [
+            "Maintain momentum, share results, testimonials"
+          ]
+        ],
+        [
+          [
+            "Wrap-up"
+          ],
+          [
+            "Final days"
+          ],
+          [
+            "Recap content, last CTAs, transition messaging"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Building Your Content Calendar"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Your calendar should include:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Date and time:",
+                "bold": true
+              },
+              " When each piece publishes"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Platform:",
+                "bold": true
+              },
+              " Instagram, TikTok, LinkedIn, etc."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Format:",
+                "bold": true
+              },
+              " Feed post, Story, Reel, carousel"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Owner:",
+                "bold": true
+              },
+              " Who’s responsible for creation"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Status:",
+                "bold": true
+              },
+              " Draft, in review, approved, scheduled"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Copy and assets:",
+                "bold": true
+              },
+              " Links to final files"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Aligning with External Events"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Consider real-world events and internal milestones when planning:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Trade shows (e.g., SXSW March 2026)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Product release dates"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Fiscal year-end reporting periods"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Major holidays (Thanksgiving 2025, New Year 2026)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Competitor activity windows"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A tool like Slate centralizes your calendar, approval process, and asset versions so teams in different time zones execute on the same plan without version confusion or missed deadlines."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 5: Develop the Core Message, Creative Concept, and Assets"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A strong creative concept and message make the campaign memorable and shareable. This is where your social media strategy transforms from a plan into something your audience actually wants to engage with. Effective creative concepts and messaging not only drive engagement but also help turn your followers into loyal customers."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Crafting Your Campaign Promise"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Distill your entire campaign into a single, clear promise or big idea:"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "“Create on-brand social content in 5 minutes, not 50.”"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This promise should:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Address a specific pain point"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Be memorable and repeatable"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Adapt naturally across different social media platforms"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Support your brand voice"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Developing Visual Identity"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For campaign content, establish:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Color palette:",
+                "bold": true
+              },
+              " 2–3 primary colors, 1–2 accent colors"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Typography:",
+                "bold": true
+              },
+              " Headline and body fonts"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Layout rules:",
+                "bold": true
+              },
+              " Grid systems, spacing, logo placement"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Visual style:",
+                "bold": true
+              },
+              " Photography aesthetic, illustration approach"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Document how these elements appear across formats—Instagram feed posts, TikTok covers, LinkedIn banners, and Stories."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Asset Planning for a 6-Week Campaign"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For a mid-size brand in 2026, plan approximately:"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Asset Type"
+          ],
+          [
+            "Quantity"
+          ],
+          [
+            "Purpose"
+          ]
+        ],
+        [
+          [
+            "Static images"
+          ],
+          [
+            "12–18"
+          ],
+          [
+            "Feed posts, carousels"
+          ]
+        ],
+        [
+          [
+            "Short-form videos"
+          ],
+          [
+            "15–20"
+          ],
+          [
+            "Reels, TikToks, Stories"
+          ]
+        ],
+        [
+          [
+            "Carousels"
+          ],
+          [
+            "6–8"
+          ],
+          [
+            "Educational content, product features"
+          ]
+        ],
+        [
+          [
+            "Story sets"
+          ],
+          [
+            "20–30"
+          ],
+          [
+            "Daily engagement, behind the scenes"
+          ]
+        ],
+        [
+          [
+            "Hero videos"
+          ],
+          [
+            "2–3"
+          ],
+          [
+            "Launch moments, major announcements"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate lets teams build reusable templates, lock brand elements like logos and fonts, and generate on-brand variations quickly—reducing back-and-forth with design teams and accelerating content creation."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Building and Engaging with the Community"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "/resources/mastering-community-branding-strategies-for-engagement",
+          "children": [
+            "Building and engaging with your community"
+          ]
+        },
+        " is essential for a successful social media campaign. A loyal, active community not only amplifies your message but also drives ongoing engagement, increases brand awareness, and helps you achieve your marketing goals. When your followers feel connected to your brand, they’re more likely to share your content, advocate for your business, and contribute to campaign success."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Strategies for Community Growth"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "To grow and engage your community, focus on delivering valuable, relevant content that speaks directly to your audience’s interests and needs. Consider running giveaways or contests to spark excitement and attract new followers. Social media advertising can also help you reach new audience segments and expand your community quickly."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Actively engage with your followers by responding to comments, direct messages, and mentions. Use social listening tools to monitor conversations about your brand and address customer questions or concerns in real time. This level of community management builds trust and fosters loyalty."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Encourage ",
+        {
+          "href": "/resources/user-generated-content-marketing-in-2025",
+          "children": [
+            "user generated content "
+          ]
+        },
+        "by inviting your audience to share their own experiences with your brand. Feature their posts in your campaign content to create a sense of belonging and ",
+        {
+          "href": "/resources/best-social-media-strategies-for-engagement-growth",
+          "children": [
+            "boost engagement"
+          ]
+        },
+        ". By leveraging these strategies, you’ll create a vibrant, interactive community that supports your social media campaign and drives measurable results for your brand."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 6: Build a Realistic Budget and Resource Plan"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Even small budgets need clear allocation across production, media, and tools. Without defined spending categories, costs spiral unpredictably and ROI becomes impossible to calculate."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Cost Category Breakdown"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Category"
+          ],
+          [
+            "Examples"
+          ],
+          [
+            "Typical Spend"
+          ]
+        ],
+        [
+          [
+            "Creative production"
+          ],
+          [
+            "Photography (March 2026), video shoots, design"
+          ],
+          [
+            "20–40%"
+          ]
+        ],
+        [
+          [
+            "Platform ad spend"
+          ],
+          [
+            "Meta ads, TikTok Spark Ads, LinkedIn Sponsored"
+          ],
+          [
+            "40–60%"
+          ]
+        ],
+        [
+          [
+            "Influencer partnerships"
+          ],
+          [
+            "Creator fees, product gifting"
+          ],
+          [
+            "10–20%"
+          ]
+        ],
+        [
+          [
+            "Tools and software"
+          ],
+          [
+            "Scheduling, analytics, asset management"
+          ],
+          [
+            "5–10%"
+          ]
+        ],
+        [
+          [
+            "Internal hours"
+          ],
+          [
+            "Team time for strategy, community management"
+          ],
+          [
+            "Variable"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Budget Splits by Campaign Type"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Performance-driven campaign (lead gen, sales):",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "30% production"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "60% media spend"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "10% tools"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Brand storytelling campaign (awareness, positioning):",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "50% production"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "40% media spend"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "10% tools"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Defining Team Roles"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For a successful campaign, assign clear ownership:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Campaign owner:",
+                "bold": true
+              },
+              " Overall strategy, timeline, and stakeholder communication"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Content creators:",
+                "bold": true
+              },
+              " Writing copy, scripting videos"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Designer:",
+                "bold": true
+              },
+              " Visual assets, templates, motion graphics"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Paid media specialist:",
+                "bold": true
+              },
+              " Ad setup, targeting, optimization"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Community manager:",
+                "bold": true
+              },
+              " Comments, direct messages, social listening"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Small teams often share roles—a ",
+        {
+          "href": "/resources/11-skills-that-every-social-media-manager-should-possess",
+          "children": [
+            "social media manager "
+          ]
+        },
+        "might handle ",
+        {
+          "href": "/resources/content-creation-tool",
+          "children": [
+            "content creation"
+          ]
+        },
+        " and ",
+        {
+          "href": "/resources/brand-community-guide",
+          "children": [
+            "community management"
+          ]
+        },
+        " while outsourcing design."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate reduces production overhead by enabling marketers, not just designers, to generate on-brand assets directly from a shared asset library—helping teams boost productivity without sacrificing quality."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 7: Launch, Monitor, and Optimize in Real Time"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Launch day is the start of learning, not the end of planning. How you monitor metrics and adjust during the campaign often determines whether you hit your goals or fall short. Reviewing campaign results is crucial for refining future strategies, assessing performance across channels, and demonstrating success to stakeholders."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Soft-Launch Strategy"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Before scaling your entire campaign, test 2–3 creative variations in the first 3–5 days:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Different hooks or opening lines"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Varied visual styles"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Alternate CTAs"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This approach lets you identify gaps and double down on what resonates before committing your full advertising budget."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Key Metrics by Goal"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Goal"
+          ],
+          [
+            "Primary Metrics"
+          ],
+          [
+            "Benchmark Examples"
+          ]
+        ],
+        [
+          [
+            "Awareness"
+          ],
+          [
+            "Reach, impressions, video views"
+          ],
+          [
+            "500K impressions for $5K spend"
+          ]
+        ],
+        [
+          [
+            "Engagement"
+          ],
+          [
+            "ER%, saves, shares"
+          ],
+          [
+            "3–6% engagement rate"
+          ]
+        ],
+        [
+          [
+            "Traffic"
+          ],
+          [
+            "CTR, sessions, bounce rate"
+          ],
+          [
+            "2–4% CTR on ads"
+          ]
+        ],
+        [
+          [
+            "Conversion"
+          ],
+          [
+            "CPL, ROAS, conversion rate"
+          ],
+          [
+            "$15–50 CPL, 3:1 ROAS"
+          ]
+        ]
+      ],
+      "hasHeader": true
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Optimization Cadence"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "48 hours post-launch:",
+                "bold": true
+              },
+              " First performance check, pause underperformers"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Twice weekly:",
+                "bold": true
+              },
+              " Adjust targeting, creative rotation, budget allocation"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Weekly:",
+                "bold": true
+              },
+              " Deeper analysis, audience feedback review, competitive analysis"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Track success using platform analytics combined with Google Analytics for website traffic attribution."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Common optimizations include:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Swapping underperforming visuals"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Adjusting copy based on audience engagement"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Shifting budget toward top-performing ad sets"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Testing new audience segments"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Centralizing creative in Slate makes rapid iteration easier—teams can tweak text, swap visuals, and export updated assets without recreating designs from scratch."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Step 8: Report, Learn, and Turn Campaigns into Repeatable Systems"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Reporting isn’t just about proving value—it’s how you win future campaigns and budget approval. A well-structured post-campaign report transforms one-time efforts into systems that improve over time."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Building Your Post-Campaign Report"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Compare results against your original SMART goals and benchmarks from previous campaigns or industry averages:"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Report sections:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Executive summary (1 paragraph)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Goal vs. actual performance comparison"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Top-performing content with key performance indicators"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Audience insights and surprises"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Learnings and recommendations for future campaigns"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Visual Elements to Include"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Trend charts:",
+                "bold": true
+              },
+              " KPIs over the campaign period"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Creative comparisons:",
+                "bold": true
+              },
+              " Side-by-side of top vs. low performers"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Summary slide:",
+                "bold": true
+              },
+              " What to repeat vs. change"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Documenting Concrete Learnings"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Capture 3–5 specific insights that inform your next social media campaign:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "“Short vertical video outperformed static images by 2.3x CTR on Instagram in Q4 2025”"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "“LinkedIn carousels drove 40% more saves than single-image posts”"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "“Posting at 7 AM GMT generated 25% higher engagement than afternoon slots”"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Turn these learnings into updated internal best practices and share them across teams."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "With Slate, brands can convert their best-performing layouts and story formats into locked templates—creating a repeatable system rather than starting from zero each campaign."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "How Slate Helps You Run Better Social Media Campaigns"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Every step outlined above becomes easier when your team works from a centralized system. Slate connects directly to the challenges social teams face: fragmented assets, inconsistent branding, slow approvals, and creative bottlenecks."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Centralized Brand Assets"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate maintains a single source of truth for logos, colors, fonts, stickers, and motion elements. Campaign creators always access the latest approved assets—no digging through folders or using outdated files."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Rapid Content Customization"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Marketing and social teams can quickly customize on-brand posts and stories for different social media platforms and markets. Instead of waiting in design queues, marketers generate valuable content directly from shared templates."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Streamlined Collaboration"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Shared templates, comment threads, and approval flows keep agencies and in-house teams aligned. Whether you’re managing organic campaigns across three markets or coordinating paid campaigns with external partners, Slate ensures consistent formatting and faster turnaround from brief to publish."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Scale Without Sacrificing Quality"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "As campaign volume grows, Slate helps teams actively engage across multiple channels without losing brand consistency. The same templates that work for one product launch adapt easily for your next seasonal promotion."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Ready to simplify your 2025–2026 social media campaign roadmap? Visit ",
+        {
+          "href": "/",
+          "children": [
+            "www.slateteams.com"
+          ]
+        },
+        " to see real campaign examples and explore how Slate fits into your workflow."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "FAQ"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "How long should a social media campaign run?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Most campaigns run 4–12 weeks, depending on objectives and complexity. A 4-week flash sale in November 2025 suits tactical promotions with clear purchase deadlines. An 8-week app launch in early 2026 allows time for awareness building before driving conversions. A 12-week enrollment push for a September 2026 university intake accommodates the longer decision cycles of B2B or high-consideration offers."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "At minimum, your campaign duration should allow enough time to test creative variations, optimize targeting, and gather statistically meaningful data—typically at least 3–4 weeks for reliable insights."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "How much budget do I need for a first campaign?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Budget ranges vary significantly by scale and objectives. Small local brands might start with $1,000–$3,000 in paid spend plus basic production costs for existing customers and lookalike audiences. Growth-stage brands often invest $10,000–$50,000 across multiple channels for awareness or lead generation goals."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Prioritize one or two channels and a limited set of high-quality assets rather than spreading a tiny budget thin. Using social media tools like Slate can lower ongoing production costs by enabling template reuse—reducing per-asset expenses by 30% or more after initial setup."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Do I need separate content for each platform?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The core idea and raw footage can be shared across different social media platforms, but each channel needs its own optimized version. This includes format (9:16 vs. 1:1 vs. 16:9), length (15 seconds vs. 60 seconds), caption style, and CTAs."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For example, a 60-second product video becomes:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "A 9:16 TikTok with trending audio and quick cuts"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A 15-second Instagram Story with a swipe-up CTA"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A 30-second LinkedIn cut with professional context and subtitles"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate helps create multiple on-brand crops and variants from the same base creative, making it practical to tailor content for each network without duplicating effort."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "How many posts do I need for a 6‑week campaign?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For a mid-size brand running a 6-week campaign, plan approximately:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "2–3 Instagram feed posts per week (12–18 total)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "3–5 Instagram Stories per week (18–30 total)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "2–3 TikToks per week (12–18 total)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "2 LinkedIn posts per week (12 total)"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Frequency depends on audience tolerance and internal capacity. Quality plus consistency beats sheer volume every time. Plan “evergreen” support content for steady presence, plus 1–2 “big moment” hero posts for each phase (tease, launch, sustain) to keep your audience engaged."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "When should I bring in a tool like Slate versus using native apps only?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Consider social media management platforms like Slate once your team manages multiple brands, markets, or monthly campaigns—and struggles with asset chaos, inconsistent branding, or slow approval cycles. Native apps work fine for single-brand teams with low posting volume."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate adds the most value when several people (social managers, designers, agencies) need to work from the same templates and asset library at speed. If you’re planning significant 2025–2026 campaigns and want to scale production without sacrificing brand control, explore how ",
+        {
+          "href": "/",
+          "children": [
+            "Slate"
+          ]
+        },
+        " can support your emerging trends and creative ideas."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+/* The video fills the stage under the scene. Once it is split ("opening", then "on") it shares the stage with the chapters. */
+@layer components {
+  .c-video-splitter_stage {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--color-neutral-300);
+  }
+
+  .c-video-splitter_video {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform-origin: center;
+  }
+
+  .c-video-splitter[data-blurred="true"] .c-video-splitter_video {
+    scale: 1.1;
+    filter: blur(35px);
+  }
+
+  .c-video-splitter_chapters {
+    display: flex;
+    width: 100%;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (width >= 1000px) {
+    .c-video-splitter_stage {
+      border-radius: var(--radius-lg);
+    }
+
+    .c-video-splitter_chapters {
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      width: 58%;
+    }
+  }
+
+  .c-video-splitter:not([data-split="off"]) {
+    .c-video-splitter_stage {
+      display: flex;
+      gap: calc(var(--spacing) * 4);
+      overflow: visible;
+      border-radius: 0;
+      background-color: transparent;
+    }
+
+    .c-video-splitter_scene {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .c-video-splitter_video {
+      position: relative;
+      inset: auto;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border-radius: var(--radius-lg);
+
+      img {
+        object-position: right;
+      }
+    }
+
+    .c-video-splitter_chapters {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      height: 100%;
+      border-radius: var(--radius-lg);
+    }
+
+    @media (width < 1000px) {
+      .c-video-splitter_stage {
+        flex-direction: column;
+        gap: calc(var(--spacing) * 3);
+        height: auto;
+        min-height: 0;
+      }
+
+      .c-video-splitter_video {
+        order: 1;
+        flex: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 700 / 438;
+        border-radius: var(--radius-md);
+      }
+
+      .c-video-splitter_chapters {
+        order: 2;
+        flex: none;
+        height: auto;
+        min-height: min-content;
+        border-radius: var(--radius-md);
+      }
+    }
+  }
+
+  .c-video-splitter[data-split="on"] .c-video-splitter_chapters {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

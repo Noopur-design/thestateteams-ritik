@@ -1,0 +1,258 @@
+{
+  "title": "What's New in Slate: February Updates",
+  "intro": "Mobile animations, smoother transitions, clip speed controls, and smarter caption tools. See everything new in Slate’s February update.",
+  "category": "product-updates",
+  "publishedAt": "2026-03-01T07:00:00-05:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791893518-darebvso4xzgbq97rhympes.webp"
+  },
+  "body": [
+    {
+      "type": "youtube",
+      "id": "daRjb15Y28g"
+    },
+    {
+      "type": "p",
+      "children": [
+        "We shipped mobile editing upgrades this month, along with a few workflow improvements across Slate."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Here’s what’s new."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Mobile Editing Upgrades"
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "jTQiDxRIsodP8AlfazrE7154QMbkW5u8",
+        "poster": "/images/video-jTQiDxRIsodP8Alf-049469.jpg",
+        "width": 2048,
+        "height": 1536
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Animations, transitions, and clip speed are now live in ",
+        {
+          "href": "https://www.linkedin.com/posts/michaelhorton1_three-of-our-most-requested-features-ever-activity-7432478634419847169-Lxd0?utm_source=share&utm_medium=member_desktop&rcm=ACoAABrLP5cBAnTvG-9QAJ8bp_wmPnABvGLQZcA",
+          "children": [
+            "Slate Mobile"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Add text and element animations"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Insert transitions between clips"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Adjust clip speed"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you were exporting into another app just to smooth cuts or adjust pacing, you don’t need to anymore. Everything can stay inside Slate."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Workflow Improvements"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Caption Translations"
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "kCxkx8om3DR2tbjHvh4bSsTbg2pdSVNk",
+        "poster": "/images/video-kCxkx8om3DR2tbjH-51ccd4.jpg",
+        "width": 1212,
+        "height": 1080
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Translate captions directly inside Slate."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Supported languages include English (US/UK), Spanish, French, German, Portuguese (Brazil/Portugal), Japanese, Korean, Chinese, and 20+ others."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you manage regional accounts or global campaigns, this removes a separate translation step."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Download Captions as TXT (Alongside SRT)"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893532-yw2ichzhlennzmtylgk6zhyl1bw.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now download captions as a TXT file directly from the export panel. The toggle appears next to “Download SRT.”"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you need plain text for:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Repurposing into LinkedIn copy"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Dropping into email or newsletters"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Sharing transcripts internally"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Feeding into reporting"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You no longer need to copy from preview or convert an SRT file. Turn on “Download TXT” and export."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Outline Effects for Media"
+      ]
+    },
+    {
+      "type": "inlineVideo",
+      "video": {
+        "id": "urNLlDygaGnNALWQvbGMxZE4YlSkNojb",
+        "poster": "/images/video-urNLlDygaGnNALWQ-10b851.jpg",
+        "width": 1326,
+        "height": 1038
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Add outline effects to media elements. You can use your brand colors from the color picker. No external design tool needed for borders or emphasis."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "PDF Export for Carousel Content"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791893545-kbypapynd5n8iafhaviaxfjjlm.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now export carousel content as a multi-page PDF. Each slide becomes its own page. Dimensions match automatically. This makes it easier to publish ",
+        {
+          "href": "https://www.linkedin.com/posts/amy-c-watts_the-b2b-carousel-formula-activity-7429450712960581632-EJxS?utm_source=share&utm_medium=member_desktop&rcm=ACoAABrLP5cBAnTvG-9QAJ8bp_wmPnABvGLQZcA",
+          "children": [
+            "LinkedIn-ready carousel posts"
+          ]
+        },
+        " without rebuilding files manually."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Everything above is live. ",
+        {
+          "href": "/",
+          "children": [
+            "Try it out today"
+          ]
+        },
+        "!"
+      ]
+    }
+  ]
+}

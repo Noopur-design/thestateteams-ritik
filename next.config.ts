@@ -26,7 +26,15 @@ const moved: [string, string][] = [
 const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
-  turbopack: { root: path.resolve(".") },
+  turbopack: {
+    root: path.resolve("."),
+    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } },
+  },
+  images: {
+    localPatterns: [{ pathname: "/images/**", search: "" }],
+    qualities: [75, 85],
+    formats: ["image/webp"],
+  },
   outputFileTracingRoot: path.resolve("."),
   async redirects() {
     return moved.map(([source, destination]) => ({ source, destination, permanent: false }));

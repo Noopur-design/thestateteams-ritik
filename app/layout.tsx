@@ -1,28 +1,46 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import type { Viewport } from "next";
-import { read } from "@/lib/site";
+import { CookieConsent } from "@/components/layout/CookieConsent";
+import { Footer } from "@/components/layout/footer/Footer";
+import { Header } from "@/components/layout/header/Header";
+import { navigation } from "@/components/layout/header/navigation";
+import { PageTransitions } from "@/components/layout/PageTransitions";
+import { Preloader } from "@/components/layout/Preloader";
+import "@/styles/globals.css";
+
+// Four fixed weights from one file: text set at 450 is drawn at 500, as in the design
+const outfit = localFont({
+  src: [
+    { path: "./fonts/outfit.woff2", weight: "400" },
+    { path: "./fonts/outfit.woff2", weight: "500" },
+    { path: "./fonts/outfit.woff2", weight: "600" },
+    { path: "./fonts/outfit.woff2", weight: "700" },
+  ],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-// Skip the logo intro once it has played in this tab
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
+// Runs before anything is painted: skips the logo intro once it has played in this browser tab
 const introOnce = `try{if(sessionStorage.getItem("intro-played"))document.documentElement.classList.add("is-preloader-seen");else sessionStorage.setItem("intro-played","1")}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="antialiased" data-consent-cookie="cc_cookie" data-consent-slate="slate_consent" data-consent-regime="opt-out" suppressHydrationWarning>
+    <html lang="en" className={`${outfit.variable} antialiased`} suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: "@layer theme, base, components, utilities;" }} />
-        <style dangerouslySetInnerHTML={{ __html: "html.is-preloader-seen c-preloader{display:none}" }} />
         <script dangerouslySetInnerHTML={{ __html: introOnce }} />
-        <style dangerouslySetInnerHTML={{ __html: read("fonts.css") }} />
-        <link rel="preload" as="font" type="font/woff2" href="/_astro/fonts/14701263b3cb1ab6.woff2" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="/_astro/rootSiteQuery.wfo8qx63.css" />
       </head>
-      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
-        {children}
-        <script type="module" src="/_astro/Layout.astro_astro_type_script_index_0_lang.DGp4tl99.js" />
-        <script type="module" src="/_astro/Layout.astro_astro_type_script_index_1_lang.jGG7VrvM.js" />
+      <body className="flex min-h-dvh flex-col">
+        <Preloader />
+        <PageTransitions header={<Header items={navigation} />}>
+          {children}
+          <Footer />
+        </PageTransitions>
+        <CookieConsent />
       </body>
     </html>
   );

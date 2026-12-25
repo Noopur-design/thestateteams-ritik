@@ -1,0 +1,207 @@
+{
+  "title": "What’s New in Slate: September Updates",
+  "intro": "Slate’s September updates take two big headaches off your plate: export transcripts and captions without rewatching, and fine-tune AI clips so they actually",
+  "category": "product-updates",
+  "publishedAt": "2025-10-01T08:00:00-04:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791895498-kr0qwwhvautjyntnvv7vyuugete.webp",
+    "alt": "Interface mockup showing a transcript editing tool with highlighted text, a play button, and adjustable markers to select and refine video moments."
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "If you’ve ever wasted 20 minutes rewatching a video just to grab one quote, or had AI clip a highlight that cuts off mid-sentence, this one’s for you."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "September’s release solves two of the most common workflow headaches:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Getting transcripts and captions without the busywork"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Fixing AI-pulled moments before they actually get downloaded"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Here’s what’s live 👇"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Transcript Exports"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Scrubbing through a 10-minute video just to grab one quote is a special kind of hell. Now you don’t have to."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Slate automatically turns your video into text, so you can:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Copy it straight to your clipboard.",
+                "bold": true
+              },
+              " Drop a line into Slack or a doc without rewatching."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Export captions (.srt).",
+                "bold": true
+              },
+              " Upload to YouTube or LinkedIn and skip the manual typing."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Download the full transcript.",
+                "bold": true
+              },
+              " Use it as the bones of a blog post or newsletter."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895532-b6rgrsi3efvyz8h3yxiwmlic.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Adjustable Moments"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "AI is great at pulling highlights. But sometimes it chops off the laugh too soon, or leaves in a pause that kills the vibe. That's why we believe that AI is a great tool to help you find the clips, but you should always be able to stay in control. Now you can fix that instantly."
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Drag handles to trim or extend."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Preview changes live."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895551-bzlhmll7i3clqjtlhj6x9e1a7k.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Why It Matters"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Running social isn’t just about posting. It’s about staying fast without losing control. Small things like digging for a quote or re-editing AI clips eat up time you don’t have, and they chip away at the quality of the final post."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This release helps cut out some of that busywork. Transcripts mean you don’t stall on copy. Adjustable Moments mean you don’t settle for clips that feel ",
+        {
+          "text": "off",
+          "italic": true
+        },
+        ". Together, they give you more speed and more say in how your content lands."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Both features are live in Slate today—open a project, test them out, and see how much time you save."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        {
+          "text": "And if you want to see the bigger picture of what Slate’s been building—beyond just September—you can explore the full changelog of our product updates",
+          "italic": true
+        },
+        {
+          "href": "/new",
+          "children": [
+            {
+              "text": "here",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "italic": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "7 Steps to Social Media Success | Webinar",
+  "intro": "Are you ready to boost your social media success for you and your customers? Check out Slate's webinar on how to make it happen!",
+  "category": "tips",
+  "publishedAt": "2022-02-07T07:00:00-05:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898529-jvpv722dwqsqf98x4lnamkekza.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "https://youtu.be/G6M9D_8Omgw"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Social media marketing is the quickest and easiest way to regularly communicate with your customers, fans and online community. And the key to success in your communication on social media in an ever evolving digital landscape starts with a strong strategic foundation."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate’s Social & Content Manager, ",
+        {
+          "href": "https://www.linkedin.com/in/jasveena-sahota-68724b5b/",
+          "children": [
+            "Jazveena Sahota"
+          ]
+        },
+        " and Director of Customer Success, ",
+        {
+          "href": "https://www.linkedin.com/in/retoth/",
+          "children": [
+            "Becca Toth"
+          ]
+        },
+        ", who have a combined 20+ years of social media experience, walk you through the processes and plans your team needs to jumpstart success on social!"
+      ]
+    }
+  ]
+}

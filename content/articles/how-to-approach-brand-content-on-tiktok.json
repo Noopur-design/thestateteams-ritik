@@ -1,0 +1,50 @@
+{
+  "title": "How to Approach Brand Content on TikTok | Webinar",
+  "intro": "Watch a recap of our own, Becca Toth , Emma Kaptein (New York Giants), Olivia Mittleman (WNBA), and Becca Genecov (Dallas Mavericks), as they talk about",
+  "category": "tips",
+  "publishedAt": "2021-10-26T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898380-y37ybe9wtwk6zwrplhsjreih1a.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "Watch a recap of our own, ",
+        {
+          "href": "https://www.linkedin.com/in/retoth/",
+          "children": [
+            "Becca Toth"
+          ]
+        },
+        ", ",
+        {
+          "href": "https://www.linkedin.com/in/emmakaptein/",
+          "children": [
+            "Emma Kaptein"
+          ]
+        },
+        " (New York Giants), ",
+        {
+          "href": "https://www.linkedin.com/in/olivia-mittleman-b202a211b/",
+          "children": [
+            "Olivia Mittleman"
+          ]
+        },
+        " (WNBA), and ",
+        {
+          "href": "https://www.linkedin.com/in/becca-genecov-93b709a8/",
+          "children": [
+            "Becca Genecov"
+          ]
+        },
+        " (Dallas Mavericks), as they talk about TikTok. They cover each panelist’s approach and strategy to the platform, best practices they abide by and their predictions for the future of the platform, and how they anticipate adapting."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791898389-mldnagptcjnopejgmvpeim56swq.webp"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+@layer components {
+  .c-carousel {
+    --carousel-col-count: 6;
+    --carousel-slide-span: 5;
+    --container-sm-max: calc(var(--spacing) * 550);
+    --container-sm-width: min(100cqi, var(--container-sm-max));
+    --carousel-inset-inline: var(--unit-md);
+    --carousel-content-inset: var(--unit-md);
+    container-type: inline-size;
+  }
+
+  @media (width>=1000px) {
+    .c-carousel {
+      --carousel-col-count: 14;
+      --carousel-slide-span: 7;
+      --container-sm-pad: calc(
+        (var(--unit-md) * 2) + (100cqi - (2 * var(--unit-md)) - 15 * var(--spacing-gutter)) / 16
+      );
+      --carousel-side: max(0px, (100cqi - var(--container-sm-width)) / 2);
+      --carousel-inset-inline: calc(var(--carousel-side) + var(--container-sm-pad));
+      --carousel-content-inset: calc(var(--carousel-side) + var(--container-sm-pad));
+    }
+  }
+
+  @media (width>=1200px) {
+    .c-carousel {
+      --carousel-slide-span: 6;
+    }
+  }
+
+  @media (width>=1000px) {
+    .c-carousel.is-contained {
+      --carousel-inset-inline: 0;
+    }
+    .c-carousel.is-contained [blossom-carousel].c-carousel_track {
+      --carousel-col: calc(
+        (
+            100cqi - 2 * var(--carousel-content-inset) - (var(--carousel-col-count) - 1) *
+              var(--spacing-gutter)
+          ) /
+          var(--carousel-col-count)
+      );
+      inline-size: 100% !important;
+    }
+  }
+
+  [blossom-carousel].c-carousel_track {
+    --carousel-col: calc(
+      (100% - (var(--carousel-col-count) - 1) * var(--spacing-gutter)) / var(--carousel-col-count)
+    );
+    box-sizing: border-box;
+    grid-template-columns: repeat(var(--carousel-col-count), var(--carousel-col));
+    grid-auto-columns: var(--carousel-col);
+    padding-inline: var(--carousel-inset-inline);
+    scroll-padding-inline: var(--carousel-inset-inline);
+    overscroll-behavior-x: contain;
+    grid-auto-flow: column;
+    overflow: auto clip;
+    white-space: normal !important;
+    inline-size: 100cqi !important;
+    max-inline-size: none !important;
+  }
+
+  [blossom-carousel].c-carousel_track > * {
+    grid-column: span var(--carousel-slide-span);
+    white-space: normal;
+    min-inline-size: 0;
+  }
+}

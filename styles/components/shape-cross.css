@@ -1,0 +1,6 @@
+/* A star that falls out of the ribbons on the customers page */
+.c-shape-unzip_star {
+  z-index: 3;
+  mask: url("/images/shape-cross.png") center / contain no-repeat;
+  position: absolute;
+}

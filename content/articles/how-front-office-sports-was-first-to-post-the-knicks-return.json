@@ -1,0 +1,231 @@
+{
+  "title": "How Front Office Sports Was First to Post the Knicks’ Return",
+  "intro": "Front Office Sports shot and edited the Knicks’ return to New York on a phone with Slate, going from raw footage to a published, on-brand video in minutes and posting first.",
+  "category": "customer-stories",
+  "publishedAt": "2026-10-27T11:27:10-04:00",
+  "brand": {
+    "name": "Front Office Sports",
+    "industry": "Media",
+    "logo": {
+      "file": "1793115897-front-office-sports.webp",
+      "alt": "Front Office Sports logo"
+    }
+  },
+  "accentColor": "#242424",
+  "image": {
+    "file": "1793345270-fos-back.webp"
+  },
+  "metaDescription": "Front Office Sports used Slate’s mobile-first video app to shoot, edit, and post the Knicks’ return to New York first, in minutes rather than hours.",
+  "body": [
+    {
+      "type": "facts",
+      "items": [
+        {
+          "label": "220K+",
+          "text": "Likes across all FOS platforms"
+        },
+        {
+          "label": "1.1K+",
+          "text": "Comments across all platforms"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "quote": "“FOS was the first to post, and the speed made all the difference in how far that video traveled.”",
+      "name": "Christine Thuruthiyil",
+      "role": "Director, Social",
+      "photo": {
+        "file": "1793114281-christine-thuruthiyil-44b635.webp",
+        "alt": "Christine Thuruthiyil, Director, Social, Front Office Sports"
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Last NBA season, ",
+        {
+          "text": "Front Office Sports",
+          "bold": true
+        },
+        "’s social team leaned on Slate to solve one of the biggest challenges in live coverage: speed."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Challenge: Moments Won or Lost in Minutes"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The defining test came when the Knicks landed back in New York after winning the NBA Championship. Moments like that are won or lost in minutes, with no room for a slow handoff between filming and publishing."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Shift: Shoot, Edit, and Publish From a Phone"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Using ",
+        {
+          "text": "Slate’s mobile-first video app",
+          "bold": true
+        },
+        ", FOS shot footage directly on a phone at the scene and edited it right in the app, with:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "No file transfers"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "No separate editing software"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "No waiting to get back to the desk"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Cutting out those steps took the team from raw footage to a published, on-brand video in minutes rather than hours."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1793114281-fos-knicks-reel.webp",
+      "alt": "Front Office Sports Reel of the Knicks landing in New York after winning the NBA Championship"
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "text": "“Slate helps us move fast. When the Knicks landed back in New York after winning the NBA Championship, I captured the moment on my phone and edited it in the Slate app. FOS was the first to post, and the speed made all the difference in how far that video traveled.”",
+              "bold": true
+            },
+            {
+              "br": true
+            },
+            {
+              "text": "— Christine Thuruthiyil, Director, Social, Front Office Sports",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Impact: First to Post"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The payoff was clear: FOS was ",
+        {
+          "text": "first to post video of the Knicks’ return",
+          "bold": true
+        },
+        ", driving significant reach and engagement as other accounts picked it up."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The moment sparked conversation across the FOS community:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "220K+ likes",
+                "bold": true
+              },
+              " across all FOS platforms"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "1.1K+ comments",
+                "bold": true
+              },
+              " across all platforms"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Making Headlines"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The coverage made headlines, as major outlets carried the big moments to a national audience, including the ",
+        {
+          "text": "New York Post",
+          "bold": true
+        },
+        " and the ",
+        {
+          "text": "Daily Mail",
+          "bold": true
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "What’s Next"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The moment set the blueprint. As the new NBA season tips off, FOS is building Slate into its coverage and social workflow all year long, so the team can keep capturing the moments that matter and getting them to fans first."
+      ]
+    }
+  ]
+}

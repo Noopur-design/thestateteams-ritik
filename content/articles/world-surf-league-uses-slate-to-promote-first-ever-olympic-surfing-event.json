@@ -1,0 +1,60 @@
+{
+  "title": "Promoting the first ever Olympic Surfing Event with Slate",
+  "intro": "Tennis Australia used Slate to streamline content creation and saw a significant boost in Story impressions during the Australian Open.",
+  "category": "customer-stories",
+  "publishedAt": "2025-09-04T12:10:29-04:00",
+  "brand": {
+    "name": "World Surf League",
+    "logo": {
+      "file": "1793037726-world_surf_league_logo.webp"
+    }
+  },
+  "accentColor": "#003057",
+  "image": {
+    "file": "1792974145-olympic-back.webp"
+  },
+  "metaDescription": "World Surf League creates social content from a far using Slate while covering the first inaugural Olympic surfing competitions.",
+  "body": [
+    {
+      "type": "facts",
+      "items": [
+        {
+          "label": "45+",
+          "text": "Posts Created"
+        },
+        {
+          "label": "7m",
+          "text": "Instagram Impressions"
+        },
+        {
+          "label": "3000+",
+          "text": "Comments on posts"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "quote": "The results we saw were insane. People were interacting with our content in numbers we hadn't seen before.",
+      "name": "Elise Crigar",
+      "role": "Director of Social Media"
+    },
+    {
+      "type": "p",
+      "children": [
+        "The inaugural Olympic surfing competitions took place in Tokyo for the 2021 games. World Surf League, the professional surfing governing body, knew how important this advancement was for their sport and wanted to highlight the moment. To do so, they included Slate in their plan in order to create social content."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The WSL held the qualifying rounds for the Olympics but then moved into a role similar to that of an independent media organization when competition moved to Tokyo. To operate within Olympic guidelines, WSL knew they would need to get creative in their approach. They created a multitude of assets to celebrate their athletes from various countries, preparing for quick turnarounds and any potential pivots in strategy."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Their hard work paid off. Throughout the competition, WSL was quick to reshare their athletes' posts as well as create new content across platforms using Slate. While they weren't awarding the gold medals themselves, they were able to create moments on their own channels to celebrate their athletes and promote the momentous event for the sport of surfing."
+      ]
+    }
+  ]
+}

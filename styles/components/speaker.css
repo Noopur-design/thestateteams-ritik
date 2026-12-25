@@ -1,0 +1,20 @@
+@layer components {
+  [blossom-carousel] .c-speaker:before,
+  [blossom-carousel] .c-speaker_media {
+    transition: scale 0.5s var(--ease-bounce);
+    scale: 0.9;
+  }
+
+  [blossom-carousel] .c-speaker.is-in-view:before,
+  [blossom-carousel] .c-speaker.is-in-view .c-speaker_media {
+    scale: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [blossom-carousel] .c-speaker:before,
+    [blossom-carousel] .c-speaker_media {
+      transition: none !important;
+      scale: 1 !important;
+    }
+  }
+}

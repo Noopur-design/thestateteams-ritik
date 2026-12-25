@@ -1,0 +1,135 @@
+{
+  "title": "What's New in Slate: September Updates",
+  "intro": "Discover new Slate updates from September, including new AI image tools, flexible layering, Google SSO, default project sharing settings, and video transitions.",
+  "category": "product-updates",
+  "publishedAt": "2026-10-05T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894324-8fjumefajal8xximogqmrqvi.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "September brought a brand new stock audio library, more creative control in the Web Creation Studio, new AI Image Tools, and a couple of account updates that make it easier to sign in and share work. Here’s what shipped."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Stock Audio in Slate"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Preview, trim, and drop from over a million tracks and sound effects directly on your Web Creation Studio timeline. Every track is licensed for social and digital channels, so every post stays live, without takedowns or muted reels. Learn more about how it works and how to safelist your accounts ",
+        {
+          "href": "https://support.slateteams.com/en/articles/17340838-using-stock-audio-in-your-projects",
+          "children": [
+            {
+              "text": "here",
+              "bold": true
+            }
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894332-tducolvyspksvgkrvagt86qjm8w.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Flexible Layer Ordering"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can put any layer in front of or behind any other layer, including sending text behind your media. Lock finished layers so they stay put, hide the ones you're not using, and reorder intros and outros like any other layer."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894341-gfzex0orb0njhnpg1ygntqdhpfe.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Slate AI Image Tools"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Remove backgrounds or logos, add Light Rays, change the time of day with Sunlight, or light a shot with Studio Light presets. It all happens inside the Web Creation Studio."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Some features are available only for Slate AI customers, and usage limits may be set in the future.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894349-nvvqioztec0fvyzngxo4xtjjhs4.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Default Project Visibility"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can choose whether new projects start as Private or Shared for all users across your account. Set it once in Company Settings and it applies to every new project from then on."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894358-ma1ikei3uwi4mumkqwbwpepkw.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Google SSO"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can sign in to Slate with your Google account on web and iOS. That's one less password to remember, and new teammates can get started faster."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "And a special peek at a feature rolling out now…Transitions"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "In the Web Creation Studio, you can add smooth transitions between clips right on the timeline. Pick a style like Cross Fade, Wipe or Zoom, set the direction and length, and preview it on your own footage. Transitions is rolling out now and will be available to everyone by October 9."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894378-arvnu6gsuupfouyb4fwgtbhkze.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "See you next month!"
+      ]
+    }
+  ]
+}

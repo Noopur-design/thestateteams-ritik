@@ -1,0 +1,77 @@
+.c-resources-listing [data-resources-results] {
+  --resources-enter-ms: 0.5s;
+}
+
+@keyframes article-card-bg-enter {
+  0% {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes article-card-media-enter {
+  0% {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.is-anim-ready:not(.is-anim-instant) .c-article-card:before {
+    animation: article-card-bg-enter 0.5s var(--ease-bounce) var(--enter-delay, 0s) backwards;
+  }
+  html.is-anim-ready:not(.is-anim-instant) .c-article-card_media {
+    animation: article-card-media-enter 0.5s var(--ease-bounce) var(--enter-delay, 0s) backwards;
+  }
+}
+
+html.is-anim-instant .c-article-card:before,
+html.is-anim-instant .c-article-card_media,
+.c-resources-listing [data-resources-results].is-enter-settled .c-article-card:before,
+.c-resources-listing [data-resources-results].is-enter-settled .c-article-card_media {
+  animation: none !important;
+}
+
+.c-resources-listing [data-resources-results].is-entering .c-article-card,
+.c-resources-listing [data-resources-results].is-entering .c-article-card:before,
+.c-resources-listing [data-resources-results].is-entering .c-article-card_media {
+  transition: none !important;
+  animation: none !important;
+}
+
+.c-resources-listing [data-resources-results].is-entering .c-article-card {
+  opacity: 0;
+}
+
+.c-resources-listing [data-resources-results].is-entering .c-article-card:before {
+  transform: scale(0.95) !important;
+}
+
+.c-resources-listing [data-resources-results].is-entering .c-article-card_media {
+  transform: scale(0.9) !important;
+}
+
+.c-resources-listing [data-resources-results].is-entering.is-enter-play .c-article-card {
+  opacity: 1;
+  transition: opacity var(--resources-enter-ms) ease var(--enter-delay, 0s) !important;
+}
+
+.c-resources-listing [data-resources-results].is-entering.is-enter-play .c-article-card:before,
+.c-resources-listing [data-resources-results].is-entering.is-enter-play .c-article-card_media {
+  transition: transform var(--resources-enter-ms) var(--ease-bounce) var(--enter-delay, 0s) !important;
+  transform: scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-resources-listing [data-resources-results].is-entering .c-article-card,
+  .c-resources-listing [data-resources-results].is-entering .c-article-card:before,
+  .c-resources-listing [data-resources-results].is-entering .c-article-card_media {
+    opacity: 1 !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

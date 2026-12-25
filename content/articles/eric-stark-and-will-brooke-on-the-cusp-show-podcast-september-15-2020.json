@@ -1,0 +1,30 @@
+{
+  "title": "Eric Stark and Will Brooke on The CUSP Show Podcast (September 15, 2020)",
+  "intro": "Check out two of our CEOs, Eric Stark and Will Brooke, on The CUSP Show Podcast, talking all things Slate!",
+  "category": "company",
+  "publishedAt": "2021-02-27T07:00:00-05:00",
+  "order": 9,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898752-ankc0uornvbfihksuw4zuy1zrw.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "\"Joe and Tom sit down with Co-founders of Slate, Eric Stark and William Brooke, to discuss their social media tool, Slate. Slate is a real-time social-content tool that allows teams to create image and video templates for Instagram, Twitter, and other social platforms. This creates the opportunity to create consistent, on-brand content using pre-approved assets. Creators can then resize, adjust, trim, crop, and watermark content in Slate to share to at the proper dimensions.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.blogtalkradio.com/thecuspshow/2020/09/15/episode-194-talking-social-media-with-slate-teams#",
+          "children": [
+            "To listen to the episode"
+          ]
+        }
+      ]
+    }
+  ]
+}

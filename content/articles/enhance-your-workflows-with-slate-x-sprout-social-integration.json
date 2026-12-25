@@ -1,0 +1,118 @@
+{
+  "title": "Enhance your Workflows With Slate x Sprout Social Integration",
+  "intro": "Streamline your content creation workflow with the Slate x Sprout Social integration. Use Slate to craft branded, impactful social content anytime, anywhere.",
+  "category": "product-updates",
+  "publishedAt": "2024-07-23T08:00:00-04:00",
+  "author": "becca",
+  "image": {
+    "file": "1791896860-5i2ucqrcgmhh37htbhm9schqj3c.webp"
+  },
+  "body": [
+    {
+      "type": "h3",
+      "children": [
+        "A social media manager’s job is never done, and only seems to be getting harder the more tools and platforms we have. We’re strapped for time, and looking for ways to streamline our efforts and make our work work harder for us. Wouldn’t it be nice if your tools talked to each other and streamlined your workflow? We think so too."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Introducing the Slate x Sprout Social integration"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Streamline your content creation workflow with the Slate x ",
+        {
+          "href": "https://www.google.com/aclk?sa=l&ai=DChcSEwjMhPHY9Z-HAxXB1cIEHcKAAygYABADGgJwdg&ase=2&gclid=Cj0KCQjwhb60BhClARIsABGGtw9RGxnMwOWPvGAPpPX4uEYoGWBcEftlVMh30OBAGqRRbxI9FEfB3bsaApIYEALw_wcB&sig=AOD64_041Rt51rxP7i2jv2rqFrrQjAJKQQ&q&nis=4&adurl&ved=2ahUKEwiso-zY9Z-https://sproutsocial.com/integrations/?utm_source=slate&utm_medium=referral&utm_campaign=integration_partner&utm_content=&utm_term=",
+          "children": [
+            "Sprout Social"
+          ]
+        },
+        " integration. Use Slate to craft branded, impactful social content anytime, anywhere. Publish it immediately, or schedule directly through Sprout Social. Then, track your performance in Sprout for instant insights."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "How it works",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Create content in Slate’s Web Editor and push it directly to Sprout Social*, without downloading and reuploading. Schedule your drafted content to Sprout’s ",
+        {
+          "href": "https://support.sproutsocial.com/hc/en-us/articles/360000121343-How-do-I-use-the-Publishing-Calendar",
+          "children": [
+            "Calendar"
+          ]
+        },
+        ", or leave it unscheduled and find it in the ",
+        {
+          "href": "https://support.sproutsocial.com/hc/en-us/articles/360000575103-Drafts",
+          "children": [
+            "Draft"
+          ]
+        },
+        " folder. Head to Sprout and give it a final review before officially scheduling it (and pushing it out of a draft state)."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "*Note: You’ll need Sprout Social’s Premium Analytics package to make this integration connection.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791896878-wlsqi6ia2ufu12t0goabbrq00sa.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Want to repurpose or reuse top-performing content? Easy! Head to your ",
+        {
+          "href": "https://support.slateteams.com/sharing-content-to-you-content-hub",
+          "children": [
+            "Content Hub "
+          ]
+        },
+        "in Slate, find your content and then push it to Sprout Social to schedule and publish."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791896895-5db2ponsaeez7fal7krxdjbusw.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "You’ve published your content - now what?",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Head over to Sprout Social and pop open the Post Performance Report to quickly cull out your Slate content and track its ROI. Want to make this even easier? ",
+        {
+          "href": "https://support.sproutsocial.com/hc/en-us/articles/206560096-Internal-tagging",
+          "children": [
+            "Tag"
+          ]
+        },
+        " your Slate content in Sprout Social and easily pull reports that just focus on the content you’re looking for."
+      ]
+    }
+  ]
+}

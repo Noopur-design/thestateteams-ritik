@@ -1,0 +1,29 @@
+{
+  "title": "Eric Stark on the Work In Sports Podcast (March 3, 2021)",
+  "intro": "Take a listen to Slate's CEO, Eric Stark, on the Work in Sports podcast. He talks how he got started, his background, and all things Slate.",
+  "category": "company",
+  "publishedAt": "2021-03-03T07:00:00-05:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898794-vrgkqlfg3nqldqjmt5plvxwnmli.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "“We’ve seen a lot more teams basically monetize their social media in ways that they probably would’ve have done before the pandemic. It became, especially, during March, April, May, when none of these leagues were operating, their only touch point to the outside world when you think about it.”"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.workinsports.com/blog/maximizing-social-media-in-sports-with-eric-stark-slate-co-founder/",
+          "children": [
+            "To listen to the podcast"
+          ]
+        }
+      ]
+    }
+  ]
+}

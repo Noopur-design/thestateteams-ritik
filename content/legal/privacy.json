@@ -1,0 +1,839 @@
+{
+  "title": "Privacy Policy",
+  "description": "Slate Digital Inc. (\"Slate\") respects the privacy of our customers and users. This Privacy Policy describes how we collect, use, disclose, and protect personal data through www.slateteams.com and asso...",
+  "updated": "2026-11-20",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "Slate Digital Inc. (\"",
+        {
+          "text": "Slate",
+          "bold": true
+        },
+        "\") respects the privacy of our customers and users. This Privacy Policy describes how we collect, use, disclose, and protect personal data through ",
+        {
+          "href": "/",
+          "children": [
+            "www.slateteams.com"
+          ]
+        },
+        " and associated mobile applications under our control that link to this Privacy Policy (collectively, the \"",
+        {
+          "text": "Slate Platform",
+          "bold": true
+        },
+        "\") and through the use of the Slate services (the “",
+        {
+          "text": "Services",
+          "bold": true
+        },
+        "”), and the rights available in relation to that data. This Privacy Policy should be read together with the Slate Master Services Agreement or Slate Self-Serve Subscription Terms, as applicable, and the Acceptable Use Policy."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "1. PERSONAL DATA WE COLLECT"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "\"Personal data\" means information (or a combination of information) that can reasonably allow you to be identified or is reasonably linkable to you as a specific individual."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Personal data we collect from you"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Information that you Provide",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We collect the following categories of personal data directly from you:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "children": [
+              "name;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "email address;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "company name;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "title;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "account credentials;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "communications from you;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "billing and payment information, which is collected and processed by our payment processor, Stripe (we store only a Stripe customer identifier, not full card details);"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "content and related data you or your Authorized Users upload, submit, transmit or otherwise provide through the Slate Platform (“",
+              {
+                "text": "Customer Content",
+                "bold": true
+              },
+              "”), as further described in the applicable agreement governing the Services; and"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "audio and video content you upload, which may include the faces and voices of individuals appearing in that content (see \"Facial and Voice Processing\" below)."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We also collect and use your personal data, including your contact details, account information and related business information, when you:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "children": [
+              "request a demo;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "subscribe to a newsletter;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "contact us via the Slate Platform (or otherwise);"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "register for a new account or log into an existing account;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "purchase or manage a subscription; or"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "upload content or otherwise use the features of the Slate Platform."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Information that We Collect Automatically",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We may also automatically collect information, some of which may qualify as personal information, about your use of the Slate Platform, including device and connection information (such as IP address, browser and device type, and operating system), log data, and usage and interaction data (such as features used and actions taken)."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Cookies are small files that a site or its service providers use to capture and remember certain information. If you choose not to accept certain cookies, you may not have access to certain features of the Slate Platform. Your browser may be configured to reject cookies or notify you when a cookie is set."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We use cookies and similar technologies to provide functionality, understand how users interact with the Slate Platform, and support marketing and advertising activities. Where required by law, we provide a cookie consent mechanism and honor applicable opt-out preference signals, such as Global Privacy Control (GPC). We use analytics and marketing tools, including Google Analytics, Amplitude and Customer.io, to help us understand how the Slate Platform is used and how we can improve our services and communications. These tools may collect information about your interactions with the Slate Platform, such as pages or features used, frequency of use, device and browser information, and similar usage data."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Amplitude may also record how you navigate and interact with pages of the Slate Platform (session replay) to help us identify usability issues and errors, subject to your cookie choices. We also allow advertising partners, such as Google, Meta and LinkedIn, to place cookies and pixels on our marketing website. These partners collect information such as device identifiers, IP address, browser information and the pages you visit, and use it to show you Slate ads on other websites and platforms and to measure ad performance. They may combine this information with information they collect elsewhere, as described in their own privacy policies. You can manage advertising cookies through the cookie settings on our website. See also \"Sale and Sharing of Personal Data\" in Section 3."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Some areas of the Slate Platform may contain electronic images known as web beacons (sometimes known as clear gifs) that allow us and our third-party providers to count users who have visited certain portions of the website."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "2. HOW WE USE YOUR PERSONAL DATA AND THE LEGAL BASIS FOR THIS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We may use your personal data for the purposes set out in the table below. We have also set out our \"legal basis\" for each of these uses."
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            "Use"
+          ],
+          [
+            "Purpose"
+          ],
+          [
+            "Legal basis for use"
+          ]
+        ],
+        [
+          [
+            "Identification and Authentication"
+          ],
+          [
+            "We use your contact and account information to verify your identity when you access and interact with the Slate Platform."
+          ],
+          [
+            "Performance of a contract and our legitimate interests."
+          ]
+        ],
+        [
+          [
+            "Operating and Marketing the Slate Platform"
+          ],
+          [
+            "We use the personal data we collect to operate the Slate Platform, and we use your contact and account information to market the Slate Platform and provide you with information about it, such as to make demos available upon request. We do not use Customer Content for marketing or advertising."
+          ],
+          [
+            "Performance of a contract and our legitimate interests."
+          ]
+        ],
+        [
+          [
+            "Analytics and Improving the Slate Platform"
+          ],
+          [
+            "We use personal information that you directly provide and related data that we collect automatically to perform analytics about how users interact with the Slate Platform and to improve and update the Slate Platform."
+          ],
+          [
+            "Our legitimate interests."
+          ]
+        ],
+        [
+          [
+            "Communicating with You"
+          ],
+          [
+            "We use the contact information that you provide when we communicate with you. This may include sending marketing to you such as our newsletter."
+          ],
+          [
+            "Performance of a contract; our legitimate interests; and, as applicable, consent."
+          ]
+        ],
+        [
+          [
+            "Complying with our Obligations"
+          ],
+          [
+            "We use all of the categories of personal data that we collect to comply with legal or regulatory requirements, for example, cooperating with law enforcement and enforcing and defending our legal rights."
+          ],
+          [
+            "Compliance with our legal obligations, performance of a contract, and our legitimate interests."
+          ]
+        ],
+        [
+          [
+            "Billing and payments"
+          ],
+          [
+            "We use your contact, account and billing information, together with our payment processor, Stripe, to process payments, manage subscriptions, send receipts and renewal notices, and prevent payment fraud."
+          ],
+          [
+            "Performance of a contract; compliance with our legal obligations (such as tax and accounting requirements); and our legitimate interests in preventing fraud."
+          ]
+        ],
+        [
+          [
+            "Providing AI Features"
+          ],
+          [
+            "We process Customer Content and related inputs, including audio and video, to provide AI-powered features you choose to use, such as transcription, captioning, reframing and editing, including through the third-party AI service providers listed on our subprocessor page. See \"AI Features and Model Training\" below."
+          ],
+          [
+            "Performance of a contract and our legitimate interests."
+          ]
+        ],
+        [
+          [
+            "Improving AI Features and Models"
+          ],
+          [
+            "We and our service providers use Customer Content and related inputs and outputs to evaluate, test, develop, train and improve AI features and models, as described in \"AI Features and Model Training\" below."
+          ],
+          [
+            "Our legitimate interests. Where applicable law gives you a right to object, you may do so as described in Section 5."
+          ]
+        ],
+        [
+          [
+            "Advertising"
+          ],
+          [
+            "We and our advertising partners, such as Google, Meta and LinkedIn, use cookies and pixels on our marketing website to show you Slate ads on other websites and platforms and to measure how our ads perform."
+          ],
+          [
+            "Consent, where required by applicable law (including in the EEA and UK), which you can withdraw at any time through our cookie settings; otherwise, our legitimate interests, subject to your opt-out rights."
+          ]
+        ],
+        [
+          [
+            "Security and Fraud Prevention"
+          ],
+          [
+            "We use device, connection, log and account information to protect the Slate Platform and our users, detect and prevent fraud, abuse and security incidents, and enforce our Acceptable Use Policy."
+          ],
+          [
+            "Our legitimate interests and, where applicable, compliance with our legal obligations."
+          ]
+        ]
+      ],
+      "hasHeader": true,
+      "isPlain": true
+    },
+    {
+      "type": "h3",
+      "children": [
+        "AI Features and Model Training"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We process Customer Content and related inputs to provide AI-powered features you choose to use, and to operate, secure, troubleshoot and improve the Services. We use third-party AI service providers, listed on our subprocessor page, to power certain features. These providers process Customer Content under their own terms, and some of those terms permit the provider to use content it receives to develop, train or improve its own models. We and our service providers may also use Customer Content, together with related inputs and outputs, to evaluate, test, develop, train and improve AI and machine-learning models and features. Customers on a negotiated enterprise agreement may have different terms, including restrictions on the use of Customer Content for model training by Slate and by third-party AI providers. Unless you have a negotiated agreement with Slate that provides otherwise, there is no contractual opt-out from these uses except where a right to opt out or object is required by applicable law."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Facial and Voice Processing.",
+          "bold": true
+        },
+        " Slate does not create or store voiceprints, faceprints, or scans of face geometry to identify individuals, does not maintain a biometric database, and does not recognize or match individuals across videos, users, or accounts. Certain features process faces and voices in uploaded content on a temporary, per-file basis. If you upload content depicting or containing personal data of other individuals, you are responsible for providing any notices and obtaining any consents or other authorizations required by applicable law in connection with your upload and use of that content through the Services:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Speaker detection (automatic reframing).",
+                "bold": true
+              },
+              " To keep the active speaker in frame, our systems, which may run on computing infrastructure operated by our subprocessors, compute temporary numerical representations of faces detected in a video, used only to determine, within that same video, whether faces belong to the same person. These representations are held in memory only while that video is processed, are then discarded, and are not stored or compared with any other video. We retain only face-position coordinates, speaking scores, and anonymous per-video labels (e.g., \"Person 1\")."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Speaker labels in transcripts.",
+                "bold": true
+              },
+              " Our transcription service providers distinguish between voices within a recording so a transcript can be labeled \"Speaker A,\" \"Speaker B,\" and so on. Slate receives only transcript text and anonymous speaker labels; we do not receive, store, or use voice representations. These providers process audio under their own data processing terms."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "On-device face detection.",
+                "bold": true
+              },
+              " Certain editing tools detect face positions within your browser. This runs on your device, and no facial data is sent to Slate."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Frame analysis.",
+                "bold": true
+              },
+              " Some features analyze individual video frames to determine framing or describe visual content, which may involve sending frames to the AI subprocessors listed on our subprocessor page. This processing may use techniques to detect faces, but does not identify individuals or create biometric templates."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "3. HOW AND WHEN WE MAY SHARE YOUR PERSONAL DATA"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We may share all of the categories of your personal data that we collect to the following categories of recipients:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "children": [
+              "with service providers and business partners that provide business services for us for the purposes set out above, such as marketing platforms and hosting providers."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "with the customer on whose behalf you are using the Slate Platform, including details about your engagement with the Slate Platform;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "with our payment processor (Stripe) to process payments, and with AI and infrastructure service providers who process content and data to provide the Services; a current list of our subprocessors is available at ",
+              {
+                "href": "https://trust.slateteams.com/",
+                "children": [
+                  "trust.slateteams.com/"
+                ]
+              },
+              " and may be updated from time to time;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "with advertising partners, for advertising and related measurement purposes, as described in \"Sale and Sharing of Personal Data\" below;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "with law enforcement agencies, regulators, courts, other government authorities or other third parties where we believe disclosure is necessary to comply with a legal or regulatory obligation, or otherwise to protect our rights or the rights of any third party; or"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "with potential transaction partners, service providers, advisors, and other third parties in connection with the consideration, negotiation, or completion of a corporate transaction in which we are acquired by or merged with another company or we sell or transfer all or a portion of our assets or business."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Sale and Sharing of Personal Data.",
+          "bold": true
+        },
+        " We do not sell personal data for monetary consideration. We allow advertising partners, such as Google, Meta and LinkedIn, to collect information through cookies and pixels on our marketing website (such as device identifiers, IP address and pages visited) to show you Slate ads on other sites and measure their effectiveness. Under some U.S. state laws, this may be considered \"sharing\" personal information for cross-context behavioral advertising, \"targeted advertising,\" or a \"sale.\" You can opt out by using the \"Cookie Settings\" link in our website footer and rejecting advertising cookies in our cookie settings, or enabling a Global Privacy Control signal. We do not use Customer Content for advertising."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "4. INTERNATIONAL DATA TRANSFER"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We are based in the U.S., where we host and provide the Slate Platform and our services from. Where we provide services to customers or users based outside of the U.S., including in the European Economic Area (EEA), the United Kingdom (UK), and Switzerland, we rely on appropriate safeguards (such as the EU Standard Contractual Clauses and the UK International Data Transfer Addendum), applicable adequacy decisions, or derogations, as appropriate and in accordance with applicable legal requirements governing international transfers of personal data."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "5. YOUR RIGHTS OVER YOUR PERSONAL DATA"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Direct marketing opt-out"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can unsubscribe or opt-out of receiving marketing communications from us by clicking the appropriate link at the bottom of any email from us. You can also unsubscribe or opt-out by emailing us at any time at ",
+        {
+          "href": "mailto:hello@slateteams.com",
+          "children": [
+            "hello@slateteams.com"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Data Subjects in the European Economic Area (\"EEA\") or United Kingdom (\"UK\")"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You have certain legal rights regarding the personal data we hold about you. For example, if you are based in the UK or the EEA, you can exercise the:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right of access",
+                "bold": true
+              },
+              ": to see what personal data we hold about you;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right to erasure",
+                "bold": true
+              },
+              ": to erase your personal data;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right to data portability",
+                "bold": true
+              },
+              ": to receive your personal data in a structured, commonly used and machine readable format, or for us to port your personal data to another data controller;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right to restrict processing",
+                "bold": true
+              },
+              ": to restrict our use of your personal data;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right to rectification",
+                "bold": true
+              },
+              ": to correct inaccurate personal data;"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right to object",
+                "bold": true
+              },
+              ": to object to processing based on our legitimate interests, including direct marketing; and"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              {
+                "text": "Right to withdraw consent",
+                "bold": true
+              },
+              " at any time where processing is based on consent."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Please note that we will likely require additional information from you in order to honor your requests. If you would like to exercise any of these rights, send us an email at ",
+        {
+          "href": "mailto:privacy@slateteams.com",
+          "children": [
+            "privacy@slateteams.com"
+          ]
+        },
+        ". You may also have a right to complain to your local data protection authority (such as the Information Commissioner’s Office in the UK via ",
+        {
+          "href": "https://ico.org.uk/make-a-complaint",
+          "children": [
+            "https://ico.org.uk/make-a-complaint"
+          ]
+        },
+        ")."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "U.S. State Privacy Rights (California and Other States)"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Depending on your state of residence (including California, and states such as Virginia, Colorado, Connecticut, Utah, and Texas), you may have the right to: know and access the personal information we collect, use, and disclose; request deletion or correction; opt out of any sale or sharing of personal information and of targeted advertising; limit the use of sensitive personal information; and not be discriminated against for exercising these rights. To opt out of the sale or sharing of your personal information or of targeted advertising, use the \"Cookie Settings\" link in our website footer, adjust your cookie settings, or enable a Global Privacy Control signal. To exercise these rights, email ",
+        {
+          "href": "mailto:privacy@slateteams.com",
+          "children": [
+            "privacy@slateteams.com"
+          ]
+        },
+        "; you may use an authorized agent. We will verify your request, respond within the timeframes required by law, and offer an appeal where required. We honor opt-out preference signals (such as GPC) where applicable."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Additional Data Protection Rights"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Depending on the jurisdiction in which you reside, you may have the following data protection rights: To access; correct; delete; restrict or object to our processing of your personal data. We respond to all requests we receive from individuals wishing to exercise their data protection rights in accordance with applicable data protection laws. We may ask you to verify your identity in order to help us respond efficiently to your request. In certain circumstances, you may also make a request through an authorized agent."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate’s role with respect to personal data depends on the context and purpose of the processing. For registration, account, billing and other personal data for which Slate determines the purposes and means of processing, Slate acts as a controller (or business, as applicable). For Customer Content that Slate processes solely on behalf of a customer and in accordance with that customer’s instructions, Slate acts as a processor (or service provider) under our Data Processing Addendum, available at ",
+        {
+          "href": "/dpa",
+          "children": [
+            "slateteams.com/dpa"
+          ]
+        },
+        ". To the extent Slate processes Customer Content for its own purposes expressly permitted under the applicable agreement, including service improvement and development, training, testing or improvement of Slate’s AI and machine-learning models, Slate may act as a controller (or business) for that processing, as applicable."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "6. LINKED WEBSITES"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For your convenience, some hyperlinks may be posted on the Slate Platform that link to other websites not under our control. We are not responsible for, and this Privacy Policy does not apply to, the privacy practices of those sites or of any companies that we do not own or control. We encourage you to seek out and read the privacy policy of each website that you visit."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "7. SOCIAL MEDIA PLATFORMS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you choose to publish or share content created using the Slate Platform through a social media platform, website or other third-party service, that publication is subject to the terms and privacy practices of the applicable third party. Slate is not responsible for how content is collected, used, disclosed or otherwise handled after you publish or share it through a third-party service."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "8. INFORMATION SECURITY AND STORAGE"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We implement commercially reasonable security measures designed to safeguard and maintain the integrity and confidentiality of your personal data. We evaluate and update these measures on a regular basis. However, no information system can be completely secure, so we cannot guarantee the absolute security of your personal data."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We keep your personal data for as long as we have a legitimate business purpose for retaining the information. When deciding how long to keep personal data after our relationship with you has ended, we may retain some data for limited purposes such as legal compliance or to enforce or defend our legal rights. Following cancellation or termination of the account, we will delete Customer Content within thirty (30) days, except where retention is required by applicable law or as otherwise described in the applicable agreement. Residual copies in backups are overwritten in the ordinary course within thirty-five (35) days."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "9. CHILDREN"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The Slate Platform is intended only for users who are 18 years of age or older. We do not knowingly collect personal data from individuals under 18 through the Slate Platform. If we learn that we have collected personal data from an individual under 18 in violation of this policy, we will take appropriate steps to delete or otherwise address that information in accordance with applicable law. Parents, guardians, and organizations may contact us at ",
+        {
+          "href": "mailto:privacy@slateteams.com",
+          "children": [
+            "privacy@slateteams.com"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "10. CONTACT US"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you have questions or concerns regarding the way in which your personal data has been used, or to exercise any of the data protection rights described above, please contact us at ",
+        {
+          "href": "mailto:privacy@slateteams.com",
+          "children": [
+            "privacy@slateteams.com"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "11. CHANGES TO THIS POLICY"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We may modify or update this Privacy Policy from time to time. Where required by applicable law, or where a change materially affects how we process personal data, we will provide appropriate notice before the change takes effect. The date at the top of this Privacy Policy indicates when it was last updated."
+      ]
+    }
+  ]
+}

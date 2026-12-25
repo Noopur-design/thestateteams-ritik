@@ -1,0 +1,179 @@
+{
+  "title": "What's New in Slate: July Updates",
+  "intro": "Discover new Slate updates from July, including a unified Media Hub, a redesigned web editor with timeline control, and the full Google Fonts catalog.",
+  "category": "product-updates",
+  "publishedAt": "2026-07-31T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894547-fziyocmhhpn24zq86dcy3jbapia.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "July was a big month for the editor and your media library. We brought your assets together in one home, gave the web editor a fresh look with real timeline control, and made a stack of everyday tasks faster and smoother. Here’s what’s new:"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Media Hub"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now manage your entire media library from a single home. Upload assets, organize them into folders, preview them, and drop them straight into the Web Creation Suite or the iOS app. No more digging through scattered files to find what you need."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894547-fziyocmhhpn24zq86dcy3jbapia.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Versionless assets"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Say goodbye to the “Publish Changes” button. Edits you make to an asset now flow into your creation apps automatically, so what you see is always the latest version."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Google Fonts"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The full Google Fonts catalog is now available as a font source. Your brand kits and projects can use the exact typefaces your team already works in, right out of the box."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894569-kjbhfxg6vk13qrkixkhlvebgq.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Redesigned editor with timeline lane controls"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The web editor has a refreshed look with optional dark mode, along with powerful new editing controls. Manage your timeline with lane locking, hiding, and muting; copy and paste directly on the canvas; Option-drag to duplicate elements; fine-tune clip speed; toggle audio waveforms; animate text and graphics with in and out effects; and preview thumbnails right from the export menu."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894581-temom2kpv0nqvndqpmwiqgwrgyw.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Detach captions"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Captions no longer have to live on their default lane. You can now pull them off and position them anywhere on the timeline, giving you finer control over how your captions are laid out."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894605-erwn2btlxzl1qcwd6n3fvm9rm.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Automatic graphics resizing on upload"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Drop in a graphic at any resolution, and Slate scales it to a compatible size on the fly. No more resizing files by hand before you upload."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894617-sj8qbibwaywiyckrf4hvdtlvpk.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Updated Media drawer tiles"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The Media drawer got a redesign, with cleaner tiles that make your assets easier to scan and find at a glance."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894647-pkgryw5d6rpwefffifptwn20ko.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Drag and drop files onto the timeline"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now drag files straight onto the timeline. Everything lands at the scrubber position, exactly the same as adding it from the Media drawer."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Drag and drop audio onto the Audio drawer"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Drop audio files onto the Audio drawer and Slate automatically switches to the Uploads drawer and adds them there, the same as dropping them in directly."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894656-maytxzcpljdpzs4gq9qmpgtwhs.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Also in July:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Faster bulk uploads with an upload window that opens the instant you make a selection, deeper media fetch on Content Hub so you can reach your oldest exported and uploaded files, and a refreshed Media Picker on iOS that sorts by most recently saved."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Catch you in August!"
+      ]
+    }
+  ]
+}

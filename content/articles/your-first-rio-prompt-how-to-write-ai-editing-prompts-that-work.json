@@ -1,0 +1,601 @@
+{
+  "title": "Your First Rio Prompt: How to Write AI Editing Prompts That Work",
+  "intro": "Spend less time guessing and more time creating. Our beginner's guide to Rio covers the simple prompting habits that turn plain words into polished edits.",
+  "category": "rio-prompt-guide-ai-editing-tips",
+  "publishedAt": "2026-12-01T11:05:40-05:00",
+  "image": {
+    "file": "1796156099-rio-blog-hero-first-prompt.webp"
+  },
+  "body": [
+    {
+      "type": "h2",
+      "children": [
+        {
+          "text": "Welcome to the Rio Prompt Library",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "New tool, who dis? 👋"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Rio, Slate's new AI video editor, just launched and it's already changing how people edit on Slate. The secret to getting the most out of it is knowing ",
+        {
+          "text": "how",
+          "italic": true
+        },
+        " to ask. Below you'll find our team's favorite tried-and-tested ",
+        {
+          "text": "Rio prompts for AI video editing",
+          "bold": true
+        },
+        ". Copy them, tweak them, make them yours."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Let’s dig in."
+      ]
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "How to Set Up Your Timeline with Rio's AI Editor"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Rio was made for all types of editors, even the ones just getting started. So let's start at step one, setting up the timeline!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "When prompting Rio, the key is to be specific. A simple \"set up my timeline and cut out the bad takes\" will work, but the more detail you give Rio, the better your starting edit will be."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Example:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Make a 60-second vertical video from these mini mic interviews. Alternate between the speakers so each person answers the same question back to back. Use the best take of each answer and keep each one to 10–20 seconds.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Notice the specifics?",
+          "italic": true
+        },
+        " This prompt tells Rio exactly what footage it's working with (mini mic interviews), how to structure the edit (alternating between interviewees), and how long each answer should be (10–20 seconds). Rio doesn't have to guess, so you spend less time fixing things afterward and more time on the fun parts. You can get even more granular with your asks"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "\"",
+              {
+                "text": "pick the funny moments and add them to the end of the edit",
+                "italic": true
+              },
+              "\""
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "\"",
+              {
+                "text": "Start with the questions from the interviewer and then add the answers",
+                "italic": true
+              },
+              "\""
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "\"",
+              {
+                "text": "alternate the clips between question and answer",
+                "italic": true
+              },
+              "\""
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "videoPlayer",
+      "video": {
+        "id": "fSuN4ZO6f7hXIELqxetVDl0000b4fSIDGH",
+        "poster": "/images/video-fSuN4ZO6f7hXIELq-b06960.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "type": "h3",
+      "children": [
+        {
+          "text": "Storyboard It Your Way: Pick Your Best Takes with AI",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Not ready to hand over the wheel? Totally fair. Rio's storyboard feature gives you the best takes and leaves the creative calls to you."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Just ask Rio to cut down your imported clips. It'll ask you a few quick questions about what to look for, like the best moments or the cleanest takes, and then do the trimming. From there, open up the storyboard and arrange your clips however ",
+        {
+          "text": "you",
+          "italic": true
+        },
+        " want them on the timeline."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Rio does the heavy lifting, and you call the shots."
+      ]
+    },
+    {
+      "type": "videoPlayer",
+      "video": {
+        "id": "6hz99ecNwoPyL2PgnbE01sdqHfvWY6C5U",
+        "poster": "/images/video-6hz99ecNwoPyL2Pg-6765ac.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Time to get creative: Prompts for Zooms, Cuts and B-Roll"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You've got your rough timeline, so now comes the fun part: making your edit more dynamic. \"Dynamic\" means something different to everyone, but most great edits start with the same basics: slow zooms, quick cuts and B-roll. Tell Rio the effect you want and why you want it, and it'll handle the rest."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Slow zooms",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "A slow push-in adds a bit of movement and keeps an audience's attention."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Add a slow zoom-in on the first and second clip, starting wide and ending slightly tighter. Keep it subtle so it feels natural, not distracting.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"When the speaker makes a key point, add a gradual push-in to emphasize it.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Quick cuts",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "Quick cuts keep the energy up and the pacing tight, which is perfect for social content."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Remove all pauses longer than half a second and cut out filler words like 'um' and 'uh.'\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Add a quick jump cut every few seconds during longer answers to keep the pacing snappy.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "B-roll",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "Don't be boring add B-roll! This gives the viewer something else to look at!"
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Find moments where the speaker mentions [topic] and cover them with matching B-roll from my imported clips.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Add B-roll over any jump cuts so the transitions feel seamless.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Don't be afraid to experiment. If the first result isn't quite right, tell Rio what to change, like \"make the zooms slower\" or \"use less B-roll,\" and keep refining until it feels like ",
+        {
+          "text": "you",
+          "italic": true
+        },
+        ". The best part? If you don't want to prompt it, go into the timeline and do it yourself."
+      ]
+    },
+    {
+      "type": "videoPlayer",
+      "video": {
+        "id": "O6636b7uCB01HTs8kFifKA5WKllnmW01PE",
+        "poster": "/images/video-O6636b7uCB01HTs8-086f92.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Extra, Extra! Read all about it! Pro Editing Tips for Captions, Music and Color",
+        {
+          "br": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Okay, now for some extra creative tips that will take your edit from \"nice\" to \"wait, ",
+        {
+          "text": "you",
+          "italic": true
+        },
+        " made that?!\" These finishing touches make people stop scrolling.",
+        {
+          "br": true
+        },
+        {
+          "br": true
+        },
+        {
+          "text": "Captions",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "Animate any caption, resize certain words for emphasis, use your brand colors and fonts."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Add bold, animated captions that fade in and out with [specific font + color]. Keep them centered on the screen. Any time the speaker mentions [words of choice] make it larger on screen and add a subtle glow\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Music that matches the mood",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "We all know the right track sets the whole vibe. Ask Rio for one track, or let it give you options to choose from."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Give me a selection of 5 upbeat background music tracks that aren't too distracting for a talking head video\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"When adding the music, lower the volume anytime someone is speaking on screen, then raise the volume again when there are only visuals.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Sound effects",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "A well-placed whoosh or pop makes an edit feel polished."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Add a subtle whoosh sound effect on each transition and a mouse click when text appears on screen.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Color that sets the tone",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "A consistent look ties everything together, especially when clips were filmed in different places with different lighting. Add reference images to help you match something you're inspired by!"
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Color-match all the interview clips with a specific LUT so all the clips look consistent\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Match the color and mood of my footage to the attached reference image.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Text overlays and titles",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "Introduce your speakers or call out big moments."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Add a lower-third using [font name + colour choice] with the name + title the first time each person appears on screen.\""
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Hook them early",
+          "bold": true
+        },
+        {
+          "br": true
+        },
+        "The first three seconds decide if someone keeps watching. Use the most entertaining/interesting part of a clip at the beginning"
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "\"Find the most attention-grabbing line from the interviews and move it to the very start of the video as a hook.\"",
+            {
+              "br": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "h3",
+      "children": [
+        {
+          "text": "That's a Wrap on",
+          "bold": true
+        },
+        " Tips for Writing Better Rio Prompts!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "And there you have it: your first steps into the world of prompting with Rio! You've set up your timeline, picked your best takes, added some movement and finished it all off with some extra flair."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Remember, there's no \"perfect\" prompt. The best way to learn is to play around! A few things to keep in mind:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Be specific with your words, but remember you can always iterate"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Find videos you're inspired by online, and take those ideas into Rio."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "If it didn't produce the results you wanted the first time, you can always try again."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Now go open Slate and make something awesome. We can't wait to see what you create!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Stay tuned:",
+          "bold": true
+        },
+        " In our next post, we're diving into ",
+        {
+          "text": "key framing with Rio",
+          "bold": true
+        },
+        ", where we'll show you how to animate, move and transform your footage with just a few words. Trust us, you won't want to miss it!"
+      ]
+    }
+  ]
+}

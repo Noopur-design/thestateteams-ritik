@@ -1,0 +1,261 @@
+{
+  "title": "How to Increase Accessibility with Captions",
+  "intro": "In the digital era, where video content dominates social media feeds and everyone is listening/watching three things at once (just me?), captioning has emerged",
+  "category": "tips",
+  "publishedAt": "2024-04-08T08:00:00-04:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791899610-g32nkmxa2b8irjnyau727g9sju.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "In the digital era, where video content dominates social media feeds and everyone is listening/watching three things at once (just me?), captioning has emerged as THE tool for ensuring accessibility and engagement. I’m talking about straight up Words. On. Screens.",
+          "bold": true
+        },
+        "No matter who you are, you know that audio isn’t always a viable option. Between that experience and the fact that a significant portion of Millennial and Gen Z audiences are now opting for subtitles or muted audio, captions have never been more important. Words on screens!"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Captions = Accessibility"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "It’s as simple as that. Captioned content is way more accessible to all audiences than non-captioned media. That seems like reason enough to start factoring in captions to your everyday output but if you’re searching for a few more examples of why you should marry the audio and visual word experience, look no further than the list below."
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Captions cater to individuals with hearing impairments, ensuring that they can access and understand video content."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Captions benefit individuals in noisy environments or situations where audio cannot be played, allowing for engagement despite external factors."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Captions aid language learners by providing visual reinforcement of spoken words, facilitating comprehension."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Captions assist individuals with cognitive disabilities by offering textual representation of spoken content, enhancing accessibility."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Starting to make sense? The bottom line is that captions promote inclusivity, ensuring that all individuals, regardless of their hearing ability or environmental constraints, can fully participate in and enjoy video content. Isn’t that what we all want? For people to delight in the creative ideas you’re putting out into the world. That’s what I’m talking about. ",
+        {
+          "text": "This is where ",
+          "italic": true
+        },
+        {
+          "text": "Slate",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": " comes in.",
+          "italic": true
+        },
+        "Slate offers a user-friendly solution, empowering content creators to effortlessly add on-brand captions to their videos, encouraging accessibility and enhancing viewer’s experience."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791899620-wchc4app3fvzvzn6zfzezykmqg0.webp"
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Why use Slate captions?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "There are plenty of captioning tools out there so why use Slate? Here are three reasons:"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Keep Your Brand Consistency:",
+                "bold": true
+              },
+              " Your brand is the most important thing you own and being able to stay consistent across all platforms and using captions with your own fonts and colors reinforces brand recognition and trust across your audience."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Stand Out from the Crowd:",
+                "bold": true
+              },
+              "Custom captions help your content stand out in the sea of native social media posts. By incorporating your brand’s unique captions, fonts and color schemes, you create a distinctive visual identity that sets your brand apart from competitors using the same native captioning tools."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Encourage Engagement:",
+                "bold": true
+              },
+              "With a recognizable look and feel, Slate branded captions not only foster brand affinity, they also increase engagement by keeping the viewers attention, creating clear communication no matter the circumstances."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Quiet the Noise, Literally:",
+                "bold": true
+              },
+              "Have busy background noise or unauthorized audio? Remove or adjust the background sound of your video with our Remove Noise feature on the web timeline editor."
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              "Using Captions in Slate"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Now that you’re ready to leverage Slate for captioning, it’s time for the nitty gritty. Here’s what you need to do next.",
+        {
+          "text": "Captions on Web",
+          "bold": true
+        },
+        "One of our most powerful Slate features is the customization available through captions on web. You can access it via the ",
+        {
+          "href": "https://app.slateteams.com/creation/editor",
+          "children": [
+            "Web Creation Studio"
+          ]
+        },
+        " in your ",
+        {
+          "href": "https://app.slateteams.com/dashboard",
+          "children": [
+            "Brand Hub"
+          ]
+        },
+        ". There you’ll find the ability to customize timing, edits, colors, and fonts. You’ll also be able to create highlights, drop shadows, spacing, animation and more. There’s a whole world of possibility when it comes to accessible captions through Slate’s WCS and you can learn more in our ",
+        {
+          "href": "https://support.slateteams.com/how-to-add-branded-captions-in-the-web-creation-studio",
+          "children": [
+            "easy-to-follow how-to guide"
+          ]
+        },
+        ". ",
+        {
+          "text": "Captions on Mobile",
+          "bold": true
+        },
+        "We know that a lot of content is made on the fly with content in front of you and phone in hand. That’s why our captions for mobile have been the perfect fit for so many creators. Creating branded captions with a few clicks has never been easier. A quick and simple way to increase accessibility for all. Here’s ",
+        {
+          "href": "https://support.slateteams.com/auto-transcribe-branded-captions",
+          "children": [
+            "how to add captions on mobile"
+          ]
+        },
+        ".",
+        {
+          "text": "Customer Success Stories",
+          "bold": true
+        },
+        "Slate captions have been a game changer for content creators across the globe. From ",
+        {
+          "href": "https://www.tiktok.com/@ravens/video/7327721500906212650?lang=en",
+          "children": [
+            "‘24 NFL MVP Lamar Jackson giving his playoff thoughts"
+          ]
+        },
+        " to ",
+        {
+          "href": "https://www.instagram.com/p/C1lEZ1JJoVb/",
+          "children": [
+            "Grand Canyon University’s player appreciation"
+          ]
+        },
+        ", you can find teams upping their accessibility across all platforms. You’ll even find ",
+        {
+          "href": "https://www.instagram.com/p/C45JF2cKFp9/",
+          "children": [
+            "Slate captions in the F1 racing scene"
+          ]
+        },
+        " for driver interviews and reactions to the weekend performances. ",
+        {
+          "text": "Stay Accessible with Slate",
+          "bold": true
+        },
+        "Alright, one more time for the people in the back—Accessibility is paramount to creating captivating interactions for your followers. Fortunately, whether you’re at your computer or on your phone, Slate’s captioning tools allow you to produce high-quality content that’s available for everyone to enjoy, no matter the time, place, or platform."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Create with Slate"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Whether you’re trying to catch the latest trends (more theme songs, please), produce high quality content, or just get more efficient creating for TikTok, ",
+        {
+          "href": "/",
+          "children": [
+            "Slate"
+          ]
+        },
+        " is your one-stop shop for slick, quick, branded content."
+      ]
+    }
+  ]
+}

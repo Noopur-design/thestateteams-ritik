@@ -1,0 +1,219 @@
+{
+  "title": "What’s New This Summer",
+  "intro": "From bulk edits to smarter captions and LinkedIn-safe designs, this summer’s Slate updates are all about saving you time and keeping your edits flawless across",
+  "category": "product-updates",
+  "publishedAt": "2025-09-09T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791895633-ojfu5qaoozbja9otr9gic70yj4a.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "We’ve overhauled the editing experience on web. These “little big” changes add up to save you serious time on every edit ",
+        {
+          "text": "and",
+          "italic": true
+        },
+        " make creating social content smoother than ever."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Multi-Select Editing"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Editing clips one at a time is a drag. With multi-select, you can grab a group of clips and make changes all at once—copy, paste, trim, or move them in seconds. Bulk edits that used to eat minutes now take a couple of clicks."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895649-lb2yxcce9isiqszxcfddhh7yso.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Timeline Shortcuts"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Early cuts don’t need to be slow. Now you can:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Press ",
+              {
+                "text": "S",
+                "bold": true
+              },
+              " to instantly split every clip under the playhead"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Use a new toolbar that shows the right actions when you need them"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Snap clips perfectly into place with visual guides"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "No more hunting through menus—just faster rough cuts and smoother alignment."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895664-hgjruwlpxs0w7bnfmni9fb4os.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Gap Control"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Moving clips around used to throw your whole timeline out of sync—frustrating, right? Now you can insert new media, remove empty spaces with one click, and trim without messing up your spacing. Your edit stays smooth, so you can keep creating without losing flow."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895683-uowz54twmeqjuzyengfurismhu.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Smarter Captions"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Fixing captions after every cut was a pain. Now they automatically stay in sync as you rearrange clips, so you spend less time adjusting and more time finishing your edit."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895699-wigrsc51mwmlgzydhn6e5rovyvk.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Zoomable Captions"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Sometimes you need big-picture styling, sometimes you need precision timing. With zoomable captions, you can zoom out to edit them all at once or zoom in to fine-tune individual phrases."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895718-muuq9fvsckbmf0ncpzepda6xuxu.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Crop in Canvas"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Cropping used to feel like editing blind. Now you can crop media directly on the canvas while seeing captions, overlays, and every other layer—so you know exactly how everything fits together."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895738-xedpjqhkwy7y912twgbfj5rd7r8.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Custom Audio Uploads"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Bringing in your own soundtracks just got easier. Upload audio straight from your computer, drop it into the timeline, and apply noise removal in one step. Clean audio, no extra tools required."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895755-qnwfb7c7v8lrm9buemgzjtgpvvc.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "LinkedIn Safe Zones"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Ever had text cut off after you post? Built-in safe zones now guide your design for LinkedIn (plus updated overlays for IG and TikTok). That means you can publish with confidence, knowing your content looks right before it goes live."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895774-dbnukfvofyforejruqooo1vatve.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Instagram 3:4 Support"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Instagram’s new 3:4 aspect ratio is here — and Slate supports it. Switch between 3:4, 9:16, 1:1, or a custom size without rework, so your edits are always ready for the feed."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895791-zqhkhddnkv6nu43rdxyonm9sq4.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Try These Updates Now"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "All of these features are live in Slate. Explore them today and see how much faster your editing flow feels."
+      ]
+    }
+  ]
+}

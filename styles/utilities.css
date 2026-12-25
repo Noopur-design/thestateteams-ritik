@@ -1,0 +1,349 @@
+/* Site-specific utilities. They work with every Tailwind prefix, e.g. md:heading-lg. */
+
+/* Themes: put class="dark" or class="white" on a section, and "neutral" to opt a child back out */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.neutral, .neutral *)));
+@custom-variant white (&:where(.white, .white *):not(:where(.neutral, .neutral *)));
+
+/* True once the logo intro has finished and page content may animate in */
+@custom-variant anim-ready (&:where(.is-anim-ready, .is-anim-ready *));
+
+/* Text styles */
+@utility heading-3xl {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-3xl);
+  @apply font-medium leading-[105%] tracking-[-0.02em];
+}
+
+@utility heading-2xl {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-2xl);
+  @apply font-semibold leading-[105%] tracking-[-0.02em];
+}
+
+@utility heading-xl {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-xl);
+  @apply font-bold leading-[105%] tracking-[-0.02em];
+}
+
+@utility heading-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-lg);
+  @apply font-semibold leading-[105%] tracking-[-0.02em];
+}
+
+@utility heading-md {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-md);
+  @apply font-semibold leading-[105%] tracking-[-0.02em];
+}
+
+@utility heading-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-sm);
+  @apply font-[450] leading-[125%] tracking-[-0.02em];
+}
+
+@utility heading-xs {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-heading-xs);
+  @apply font-normal leading-[135%] tracking-[-0.02em];
+}
+
+@utility text-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-text-lg);
+  @apply font-medium leading-[135%] tracking-[-0.02em];
+}
+
+@utility text-md {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-text-md);
+  @apply font-normal leading-[115%] tracking-[-0.02em];
+}
+
+@utility text-md-medium {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-text-md);
+  @apply font-medium leading-[115%] tracking-[-0.02em];
+}
+
+@utility text-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-text-sm);
+  @apply font-medium leading-[115%] tracking-[-0.02em];
+}
+
+/* Layout */
+@utility container {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: var(--spacing-unit-md);
+}
+
+@utility container-sm {
+  width: 100%;
+  max-width: calc(var(--spacing) * 550);
+  margin-inline: auto;
+  padding-inline: var(--inset-container-sm);
+}
+
+@utility py-grid-column {
+  padding-block: var(--grid-column);
+}
+
+@utility surface {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding-inline: var(--spacing-unit-md);
+
+  @variant md {
+    padding-inline: calc((100% - 13 * var(--spacing-gutter)) / 14 + var(--spacing-gutter));
+  }
+}
+
+@utility st-columns {
+  @variant md {
+    & > :not(.wysiwyg-full) {
+      margin-inline: calc((100% + var(--spacing-gutter)) / 6);
+    }
+  }
+}
+
+/* Entrances: content fades, slides or pops in when the page is ready */
+@utility enter-fade {
+  transition-property: opacity;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: ease-in-out;
+
+  @variant motion-safe {
+    @variant not-anim-ready {
+      opacity: 0;
+    }
+  }
+
+  @variant anim-ready {
+    opacity: 1;
+  }
+
+  @variant motion-reduce {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+@utility enter-fade-up {
+  transition-property: opacity, translate;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: ease-in-out;
+
+  @variant motion-safe {
+    @variant not-anim-ready {
+      opacity: 0;
+      translate: 0 80px;
+    }
+  }
+
+  @variant anim-ready {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @variant motion-reduce {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+@utility enter-fade-left {
+  transition:
+    opacity 0.45s cubic-bezier(0.215, 0.61, 0.355, 1),
+    translate 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @variant motion-safe {
+    @variant not-anim-ready {
+      opacity: 0;
+      translate: -20vw;
+    }
+  }
+
+  @variant anim-ready {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @variant motion-reduce {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+@utility enter-fade-scale {
+  transform-origin: 50%;
+  transition:
+    opacity var(--transition-duration-fast) ease-in-out,
+    transform var(--transition-duration) var(--ease-bounce);
+
+  @variant motion-safe {
+    @variant not-anim-ready {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  @variant anim-ready {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @variant motion-reduce {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@utility enter-pop {
+  transform-origin: 50%;
+  transition-property: transform;
+  transition-duration: 0.5s;
+  transition-timing-function: var(--ease-bounce);
+
+  @variant motion-safe {
+    @variant not-anim-ready {
+      transform: scale(0);
+    }
+  }
+
+  @variant anim-ready {
+    transform: scale(1);
+  }
+
+  @variant motion-reduce {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Scroll effects, driven by --progress */
+@utility reveal-section {
+  @variant motion-safe {
+    clip-path: inset(
+      calc(var(--unit-md) * (1 - var(--progress, 0))) round
+        calc(var(--radius-lg) * (1 - var(--progress, 0)))
+    );
+  }
+}
+
+@utility footer-mask {
+  isolation: isolate;
+  clip-path: polygon(0% var(--mask-left-end), 100% var(--mask-right-end), 100% 100%, 0% 100%);
+
+  & :is(.c-dato-image, img) {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @variant md {
+    @variant pointer-fine {
+      @variant motion-safe {
+        clip-path: polygon(
+          0% calc(var(--mask-left-start) + (var(--mask-left-end) - var(--mask-left-start)) * var(--progress, 0)),
+          100% calc(var(--mask-right-start) + (var(--mask-right-end) - var(--mask-right-start)) * var(--progress, 0)),
+          100% 100%,
+          0% 100%
+        );
+      }
+    }
+  }
+}
+
+/* Dark green text, for the typography plugin's "wysiwyg" class */
+@utility wysiwyg-forest {
+  --tw-prose-body: var(--color-forest-500);
+  --tw-prose-headings: var(--color-forest-500);
+  --tw-prose-bullets: var(--color-forest-500);
+}
+
+/* Long-form text (articles and product updates). Builds on the typography plugin's "wysiwyg" class. */
+@utility slate-wysiwyg {
+  /* Both class names, so these win from the plugin's own styles */
+  &.wysiwyg {
+    --tw-prose-body: var(--color-forest-300);
+    --tw-prose-bold: var(--color-forest-500);
+    --tw-prose-bullets: var(--color-forest-500);
+    --tw-prose-headings: var(--color-forest-500);
+    --tw-prose-links: var(--color-fern);
+    --tw-prose-quotes: var(--color-forest-500);
+    --tw-prose-quote-borders: var(--color-neutral-500);
+    @apply max-w-none font-normal;
+
+    & :where(h2):not(:where([class~="not-wysiwyg"], [class~="not-wysiwyg"] *)) {
+      @apply font-[450] tracking-[-0.02em];
+    }
+
+    & :where(h3):not(:where([class~="not-wysiwyg"], [class~="not-wysiwyg"] *)) {
+      @apply font-normal tracking-[-0.02em];
+    }
+
+    & :where(p):not(:where([class~="not-wysiwyg"], [class~="not-wysiwyg"] *)) {
+      @apply leading-[150%];
+    }
+
+    & :is(h1, h2, h3, h4, h5, h6) {
+      text-wrap: pretty;
+    }
+
+    & h2 {
+      margin-top: 2.02222em;
+    }
+
+    & h3 {
+      margin-top: 2.08em;
+    }
+
+    & :is(h4, h5, h6) {
+      margin-top: 2.34em;
+    }
+
+    & > :is(h1, h2, h3, h4, h5, h6):first-child {
+      margin-top: 0;
+    }
+
+    & li > p {
+      margin-block: 0;
+    }
+
+    & :is(blockquote, q) {
+      quotes: none;
+    }
+
+    & :is(blockquote, q, blockquote p)::before,
+    & :is(blockquote, q, blockquote p)::after {
+      content: none;
+    }
+
+    & blockquote {
+      @apply max-md:my-fluid-xl md:my-fluid-2xl;
+    }
+
+    & :is(blockquote p) {
+      @apply heading-md not-italic;
+    }
+
+    & :is(blockquote footer) {
+      @apply text-md text-forest-300 not-italic;
+    }
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}

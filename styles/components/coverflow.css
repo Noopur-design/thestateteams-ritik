@@ -1,0 +1,83 @@
+@layer components {
+  .c-coverflow {
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .c-coverflow:active,
+  .c-coverflow:active *,
+  .c-coverflow.is-dragging,
+  .c-coverflow.is-dragging * {
+    cursor: grabbing;
+  }
+
+  .c-coverflow img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  .c-coverflow_stage {
+    perspective: 1600px;
+    perspective-origin: 50%;
+    transform-style: preserve-3d;
+    position: absolute;
+    inset: 0;
+  }
+
+  .c-coverflow_item {
+    aspect-ratio: 274/524;
+    border-radius: var(--radius-lg);
+    transform-origin: 50%;
+    width: 43.2%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    backface-visibility: hidden;
+    clip-path: inset(0 round var(--radius-lg));
+    transition: clip-path 0.3s var(--ease-bounce);
+    background-color: #00000014;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: hidden;
+  }
+
+  .c-coverflow.is-dragging .c-coverflow_item {
+    clip-path: inset(0.5% round var(--radius-lg));
+  }
+
+  /* Until the script has started, only the first picture is shown */
+  .c-coverflow:not(.is-ready) .c-coverflow_item {
+    transform: translate(-50%, -50%);
+  }
+
+  .c-coverflow:not(.is-ready) .c-coverflow_item:not(:first-child) {
+    opacity: 0;
+  }
+
+  .c-coverflow_media {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s var(--ease-in-out);
+    transform: scale(1);
+  }
+
+  .c-coverflow.is-dragging .c-coverflow_media {
+    transform: scale3d(1.02, 1.02, 1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-coverflow .c-coverflow_item {
+      will-change: auto;
+      transition: none;
+      clip-path: inset(0 round var(--radius-lg));
+    }
+
+    .c-coverflow .c-coverflow_media {
+      transition: none;
+      transform: none;
+    }
+  }
+}

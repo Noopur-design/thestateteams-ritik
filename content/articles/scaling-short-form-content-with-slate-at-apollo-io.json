@@ -1,0 +1,127 @@
+{
+  "title": "Scaling Short-Form Content with Slate at Apollo.io",
+  "intro": "Apollo.io used Slate’s AI Shortcuts to turn long videos into short-form content, freeing up the video team and speeding up social publishing.",
+  "category": "customer-stories",
+  "publishedAt": "2025-08-05T12:09:35-04:00",
+  "brand": {
+    "name": "Apollo",
+    "industry": "Technology",
+    "logo": {
+      "file": "1788212039-apollo.svg",
+      "alt": "Apollo"
+    }
+  },
+  "accentColor": "#000000",
+  "image": {
+    "file": "1792974521-apollo-back.webp"
+  },
+  "body": [
+    {
+      "type": "callout",
+      "quote": "“It’s empowered non-video team members and freed up our video team to focus on what really matters.”",
+      "name": "Michelle Drennan",
+      "role": "Sr. Content Strategist",
+      "photo": {
+        "file": "1794282702-michelle-1e5dfe.webp"
+      }
+    },
+    {
+      "type": "p",
+      "children": [
+        "Apollo.io uses Slate to turn long-form videos into social-ready clips in minutes. With AI Shortcuts, the marketing team can create content fast, freeing up the video team to focus on high-priority work."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Challenge"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "At Apollo.io, video content was in high demand, but capacity was limited. The in-house video team was overloaded, and creating short-form clips for social media kept getting pushed down the priority list."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "“Our video team was overloaded, and short-form content for social was often deprioritized, even though we knew we needed to be posting more regularly.” - Michelle Drennan, Sr. Content Strategist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Creating a single 60-second clip often meant hours of editing, feedback loops, and back-and-forth between marketing and production. What they needed was a way to move faster, without sacrificing quality or burning out their team."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Shift"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Enter ",
+        {
+          "text": "Slate’s AI Shortcuts",
+          "bold": true
+        },
+        ". Now, Apollo.io can upload long-form video content and have Slate instantly surface the most compelling moments, apply brand captions, and get it ready for social in minutes, not hours."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "“The AI Shortcuts feature is a game changer. It automatically finds and formats the moments that are most shareable, and the captions are auto-generated right away.” - Michelle Drennan, Sr. Content Strategist"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Thanks to Slate’s intuitive timeline and caption editor, non-video team members can now edit, finalize, and publish clips on their own. no need for design tools, editing experience, or a long feedback chain."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "The Impact"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "By giving the marketing team more control over content creation, Apollo.io didn’t just speed up their workflow, they protected their creative resources. The video team can now focus on high-impact projects, while the marketing team keeps social channels active and on-brand."
+      ]
+    },
+    {
+      "type": "quote",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            "“It’s empowered non-video team members and freed up our video team to focus on what really matters.”"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The result? More content. Less friction. And a workflow built for speed - without sacrificing quality."
+      ]
+    }
+  ]
+}

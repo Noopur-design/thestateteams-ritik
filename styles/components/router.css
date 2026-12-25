@@ -1,0 +1,14 @@
+[data-router-container] {
+  transition: opacity 0.2s;
+}
+
+[data-router-container].is-leaving,
+[data-router-container].is-entering {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-router-container] {
+    transition: none;
+  }
+}

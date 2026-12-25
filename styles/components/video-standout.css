@@ -1,0 +1,88 @@
+@layer components {
+  .c-video-standout_slot {
+    width: 100%;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  @media (width>=1000px) {
+    .c-video-standout_slot {
+      width: calc((12 / 14) * (100% - 13 * var(--spacing-gutter)) + 11 * var(--spacing-gutter));
+    }
+  }
+
+  .c-video-standout_frame {
+    transform-origin: 50%;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s var(--ease-bounce);
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (width>=1000px) {
+    .c-video-standout_frame {
+      transform: scale(0.666667);
+    }
+    .c-video-standout.is-expanded .c-video-standout_frame {
+      transform: scale(1);
+    }
+  }
+
+  .c-video-standout_toggle {
+    right: calc(var(--spacing, 0.25rem) * 4);
+    bottom: calc(var(--spacing, 0.25rem) * 4);
+  }
+
+  @media (width>=1000px) {
+    .c-video-standout_toggle {
+      right: calc((100% * 2 / 12) + calc(var(--spacing, 0.25rem) * 4));
+      bottom: calc((100% * 2 / 12) + calc(var(--spacing, 0.25rem) * 4));
+      transition:
+        right 0.55s var(--ease-bounce),
+        bottom 0.55s var(--ease-bounce);
+    }
+    .c-video-standout.is-expanded .c-video-standout_toggle {
+      right: calc(var(--spacing, 0.25rem) * 4);
+      bottom: calc(var(--spacing, 0.25rem) * 4);
+    }
+  }
+
+  .c-video-standout_icon {
+    will-change: transform, opacity;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: absolute;
+    inset: 0;
+  }
+
+  .c-video-standout_icon[data-icon="expand"] {
+    transition: transform 0.35s 80ms var(--ease-bounce);
+    transform: scale(1);
+  }
+
+  .c-video-standout_icon[data-icon="collapse"],
+  .c-video-standout.is-expanded .c-video-standout_icon[data-icon="expand"] {
+    pointer-events: none;
+    transition: transform 0.2s;
+    transform: scale(0);
+  }
+
+  .c-video-standout.is-expanded .c-video-standout_icon[data-icon="collapse"] {
+    pointer-events: auto;
+    transition: transform 0.35s 80ms var(--ease-bounce);
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-video-standout_frame,
+    .c-video-standout_toggle,
+    .c-video-standout_icon[data-icon="expand"],
+    .c-video-standout_icon[data-icon="collapse"],
+    .c-video-standout.is-expanded .c-video-standout_icon[data-icon="expand"],
+    .c-video-standout.is-expanded .c-video-standout_icon[data-icon="collapse"] {
+      transition: none !important;
+    }
+  }
+}

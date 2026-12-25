@@ -1,0 +1,378 @@
+{
+  "title": "How High Performing Brands Produce Content at Scale",
+  "intro": "Learn how leading brands scale high quality content with better workflows, AI, automation, approvals, and content operations that eliminate bottlenecks.",
+  "category": "insights",
+  "publishedAt": "2026-08-12T08:00:00-04:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1789571056-ckeznn6ncivhdex2t5supriesqo.webp",
+    "alt": "How High Performing Brands Produce Content at Scale"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "Most brands don't have a content problem. They have a coordination problem. The ideas are there, the talent exists, and the tools keep getting better, but somewhere between \"great concept\" and \"published post,\" everything slows to a crawl. Feedback loops stretch across days. Approvals sit in someone's inbox. A single short-form video takes three weeks to ship. The brands that consistently produce high volumes of quality content aren't doing it because they have bigger teams or unlimited budgets. Instead, they've built systems that remove the friction between people, and they've made deliberate structural choices that let creativity move faster."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We decided to investigate the common bonds in brands producing high-quality content at scale."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Building a Scalable Content Infrastructure"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Before you worry about volume, you need a foundation that won't crack under pressure. Most teams skip straight to \"make more stuff\" without asking whether their underlying systems can handle it. That's how you end up with inconsistent branding, duplicated work, and a Slack channel full of people asking \"where's the latest version?\""
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Defining Editorial Standards and Brand Guidelines"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A style guide collecting dust in a Google Doc doesn't count. High-output teams maintain living brand guidelines that cover voice, tone, visual identity, and platform-specific formatting rules. These documents are accessible inside the tools people actually use, not buried in a shared drive folder from 2023."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The key is specificity. \"Sound approachable\" isn't a guideline. \"Use contractions, keep sentences under 20 words on social, and avoid corporate jargon\" is. When your freelancer in Austin and your in-house editor in London can both produce work that sounds like the same brand without a phone call, your guidelines are doing their job."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Centralizing the Content Management System (CMS)"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Scattered workflows kill speed. When your video drafts live in Dropbox, your copy lives in Google Docs, your feedback lives in email, and your publishing schedule lives in a spreadsheet, you've created five chokepoints instead of one clear pipeline."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The fix is consolidation. Teams that produce at volume tend to run everything through a single platform where drafts, feedback, approvals, and publishing happen in one place. Slate, for example, was built specifically for this problem: bringing every stage of social content creation into a shared workspace so nothing gets lost between tools. Whatever system you choose, the principle is the same. One source of truth beats five scattered ones every time."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Optimizing Workflows and Team Roles"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Infrastructure gets you the foundation. But how you organize the people doing the work determines whether that foundation actually supports speed or just looks good on paper."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Implementing Agile Content Production Sprints"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Borrowed from software development, sprint-based production cycles work surprisingly well for content teams. Instead of a vague monthly calendar, you break work into one- or two-week sprints with clear deliverables, daily check-ins, and a defined review process."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A typical sprint might look like this:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Days 1-2: Ideation and brief creation based on current performance data and trending topics"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Days 3-5: Production (writing, filming, designing)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Days 6-7: Internal review, revisions, and approval"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Days 8-10: Scheduling and publishing across channels"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This cadence creates predictability so that your team knows exactly what's expected and when. It also surfaces bottlenecks quickly: if review always takes longer than production, that's a structural problem you can fix."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Balancing In-House Talent with Specialized Agencies"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The \"build vs. buy\" question comes up constantly, and the honest answer is: you need both. In-house teams own brand voice, institutional knowledge, and day-to-day responsiveness. External partners bring specialized skills, fresh perspectives, and the ability to absorb volume spikes without permanent headcount."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The mistake most brands make is treating agencies like vending machines. You put a brief in, content comes out. That model produces mediocre work. The brands doing this well treat their external partners like embedded team members, giving them access to the same tools, guidelines, and feedback channels as internal staff. When an agency contributor can self-serve brand assets and submit work directly into your approval workflow, you've eliminated an entire layer of back-and-forth."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Leveraging Automation and AI for Efficiency"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Automation isn't about replacing people. It's about freeing them from the tasks that don't require human judgment so they can spend more time on the work that does."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Automating Administrative and Distribution Tasks"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The unglamorous truth about scaling content is that a huge percentage of the work isn't creative at all. It's resizing assets for different platforms, scheduling posts, tagging content in your CMS, sending approval reminders, and generating performance reports. These tasks eat hours every week, and almost all of them can be automated."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Smart teams set up automated publishing queues, platform-specific reformatting rules, and triggered notifications that move content through the approval pipeline without someone manually nudging each stakeholder. Slate handles much of this by automating the handoff between creation, review, and publishing stages, which means your team spends less time project-managing and more time creating. Even simple automations, like auto-generating caption variations for different platforms, can save a content manager several hours per week."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Using Generative AI for Research and Ideation"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "AI won't write your best-performing post. But it can dramatically accelerate the early stages of content creation. Think of it as a research assistant that never sleeps: summarizing competitor content, generating topic clusters from seed keywords, drafting rough outlines, or producing first-pass copy that a human editor then shapes into something worth publishing."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The teams getting real value from AI in 2026 are using it for volume tasks like generating 15 caption variations to A/B test, pulling data summaries for infographic scripts, or transcribing and timestamping long-form video for repurposing. They're not asking AI to be creative. They're asking it to handle the grunt work so humans can focus on strategy, storytelling, and the nuanced decisions that actually differentiate a brand."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "The Pillar Content and Repurposing Strategy"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Creating more content doesn't necessarily mean creating more from scratch. The most efficient content operations treat every major piece as raw material for dozens of smaller ones."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Creating High-Value Long-Form Assets"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Pillar content: think in-depth guides, original research reports, long-form video series, or comprehensive how-to resources: serves as the foundation of your content ecosystem. These pieces require more upfront investment, but they pay dividends for months."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "A single 3,000-word research report can fuel an entire quarter of social content. A 30-minute expert interview can be sliced into weeks of short-form clips. The key is designing these assets with repurposing in mind from the start. That means recording video alongside podcast audio, structuring written content with standalone sections, and capturing pull quotes and data points that work as independent social posts."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Transforming Single Pieces into Multi-Channel Snippets"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Repurposing isn't just copying and pasting a blog excerpt into a LinkedIn post. It's rethinking the core idea for each platform's native format and audience expectations."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "From one pillar piece, you might extract:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "5-8 short-form video clips (15-60 seconds each) for TikTok and Reels"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A carousel breaking down key findings for LinkedIn and Instagram"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A thread-style series of posts for X"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "An email newsletter summarizing the main insights"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "A series of quote graphics for Pinterest and Stories"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Each derivative piece should feel native to its platform, not like a fragment torn from something larger. This is where having clear brand guidelines and a centralized workflow pays off: your team can produce these variations quickly because the creative direction and approval process are already established."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Data-Driven Content Governance and Performance Tracking"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Producing content at scale without measuring what works is like running a factory with no quality control. You'll ship a lot, but you won't know what's worth shipping."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Establishing Feedback Loops Between Data and Creative"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The gap between your analytics team and your creative team is often the widest chasm in a content operation. Data people look at engagement rates, reach, and conversion metrics. Creative people care about craft, storytelling, and brand integrity. Neither is wrong, but they rarely talk to each other in structured ways."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "High-performing teams close this gap by building formal feedback loops into their sprint cycles. At the end of each sprint, performance data from the previous cycle informs the next one. Which formats drove the most engagement? Which topics underperformed? What posting times correlated with higher reach? These aren't just numbers on a dashboard: they're creative briefs waiting to happen. When your data directly shapes your next round of ideation, you stop guessing and start compounding what works."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "Monitoring Quality Control at High Velocity"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Speed and quality pull in opposite directions, and pretending otherwise is naive. The more content you produce, the higher the risk that something off-brand, factually wrong, or just plain mediocre slips through."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The solution isn't more gatekeepers: that just creates new bottlenecks. It's tiered review processes where the level of scrutiny matches the risk. A quick Instagram Story might need one reviewer. A branded video campaign might need three. Defining these tiers in advance, and building them into your workflow tool, means quality checks happen automatically without someone manually deciding \"who needs to see this?\" every single time."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Scaling Without Losing Your Mind"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The brands that produce content at high volume and high quality aren't doing anything magical. They've made structural decisions that remove friction: centralized tools, clear guidelines, sprint-based workflows, smart automation, and data-informed creative cycles. None of these ideas are complicated individually. The hard part is implementing them together as a system rather than a collection of disconnected improvements."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you're feeling the pressure to produce more with the same team, start with the biggest chokepoint in your current process. For most teams, that's the space between \"content is done\" and \"content is live\": the approval and coordination layer. Fix that first, and you'll be surprised how much capacity your existing team already has when the systems are more robust."
+      ]
+    }
+  ]
+}

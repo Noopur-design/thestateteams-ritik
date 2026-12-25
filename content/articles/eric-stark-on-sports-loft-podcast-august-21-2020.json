@@ -1,0 +1,30 @@
+{
+  "title": "Eric Stark on Sports Loft Podcast (August 21, 2020)",
+  "intro": "Take a listen to Slate's CEO, Eric Stark, on Sports Loft Podcast. He talks how he got started, his background, and all things Slate.",
+  "category": "company",
+  "publishedAt": "2021-02-27T07:00:00-05:00",
+  "order": 2,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898743-ocdmma62yqehfyharteulohvpla.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "\"Yanni Andreopoulos from Sports Loft chats to Slate's co-founder and COO Eric Stark for our member series. They discuss the company's founding, Eric's experience at NFL, and the growing role social media plays in connecting sports teams with their fans. They debate how covid has increased social media's importance for teams, who found they had no other touchpoint with fans during the lockdown. There's a look to the future and how social media can be monetized by teams, as long as they focus on authentic content.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.sportsloft.co/podcast/episode/ab67a9f2/sports-loft-member-series-an-interview-with-slate-coo-eric-stark",
+          "children": [
+            "To listen to the podcast"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "title": "Slate's Ultimate Content Size Guide for 2023 🌟",
+  "intro": "Ready to bring these dimensions to life? Use Slate's Custom Dimensions tool in our Web Creation Studio to effortlessly create stunning, brand-consistent",
+  "category": "tips",
+  "publishedAt": "2023-08-31T08:00:00-04:00",
+  "author": "bailey-hand",
+  "image": {
+    "file": "1791893599-nxv539zi63taaoufk9rjj3ymdm.webp"
+  },
+  "body": [
+    {
+      "type": "h2",
+      "children": [
+        "Hello, savvy marketers and content creators! Welcome to Slate's Ultimate Content Size Guide for 2023🤩."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "In the digital realm, as technology and user behavior evolves, maintaining adaptability and attention to detail in your content becomes crucial! Investing time and effort into creating the right size content is not just about adhering to platform standards; it's about elevating brand credibility, maximizing audience reach, and ensuring that every visual interaction resonates effectively with its intended audience. In essence, the right image size is a subtle yet powerful tool in crafting a compelling digital narrative."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "That's why we've compiled this handy guide to ensure your visuals are always on point, no matter the platform."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Table of Contents"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Instagram"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Facebook"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Twitter"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "LinkedIn"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "TikTok"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Pinterest"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "YouTube"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Email Marketing"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Paid Ads"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Website Graphics"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Instagram 📸"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Profile Photo",
+          "bold": true
+        },
+        ": 320 x 320 px",
+        {
+          "text": "Landscape",
+          "bold": true
+        },
+        ": 1080 x 566 px",
+        {
+          "text": "Portrait",
+          "bold": true
+        },
+        ": 1080 x 1350 px",
+        {
+          "text": "Square",
+          "bold": true
+        },
+        ": 1080 x 1080 px",
+        {
+          "text": "Stories and Reels",
+          "bold": true
+        },
+        ": 1080 x 1920 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": Instagram loves high-res images. Make sure to upload your content in the highest resolution possible to make those visuals pop!",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Facebook 👍"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Profile Photo",
+          "bold": true
+        },
+        ": 170 x 170 px",
+        {
+          "text": "Landscape",
+          "bold": true
+        },
+        ": 1200 x 630 px",
+        {
+          "text": "Portrait",
+          "bold": true
+        },
+        ": 630 x 1200 px",
+        {
+          "text": "Square",
+          "bold": true
+        },
+        ": 1200 x 1200 px",
+        {
+          "text": "Stories",
+          "bold": true
+        },
+        ": 1080 x 1920 px",
+        {
+          "text": "Cover Photo",
+          "bold": true
+        },
+        ": 851 x 315 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": Facebook cover photos display differently on mobile and desktop. Keep all text and graphics in the center to ensure they appear correctly on all devices.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "X (Twitter) 🐦"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Profile Photo",
+          "bold": true
+        },
+        ": 400 x 400 px",
+        {
+          "text": "Landscape",
+          "bold": true
+        },
+        ": 1024 x 512 px",
+        {
+          "text": "Portrait",
+          "bold": true
+        },
+        ": 1080 x 1350 px",
+        {
+          "text": "Square",
+          "bold": true
+        },
+        ": 1080 x 1080 px",
+        {
+          "text": "Cover Photo",
+          "bold": true
+        },
+        ": 1500 x 1500 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": X/Twitter compresses images, so upload PNG files to maintain quality.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "LinkedIn 👔"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Profile Photo",
+          "bold": true
+        },
+        ": 400 x 400 px",
+        {
+          "text": "Landscape",
+          "bold": true
+        },
+        ": 1200 x 627 px",
+        {
+          "text": "Portrait",
+          "bold": true
+        },
+        ": 627 x 1200 px",
+        {
+          "text": "Square",
+          "bold": true
+        },
+        ": 1080 x 1080 px",
+        {
+          "text": "Cover Photo",
+          "bold": true
+        },
+        ": 1128 x 191 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": LinkedIn is the platform for professionals. Make sure your images are as polished as your resume.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "TikTok 🎵"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Profile Photo",
+          "bold": true
+        },
+        ": 200 x 200 px",
+        {
+          "text": "Landscape",
+          "bold": true
+        },
+        ": 1920 x 1080 px",
+        {
+          "text": "Portrait",
+          "bold": true
+        },
+        ": 1080 x 1920 px",
+        {
+          "text": "Square",
+          "bold": true
+        },
+        ": 1080 x 1080 px",
+        {
+          "text": "Stories",
+          "bold": true
+        },
+        ": 1080 x 1920 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": TikTok is all about capturing attention quickly. Use vibrant colors and dynamic visuals to make your content stand out.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Pinterest 📌"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Standard Pin",
+          "bold": true
+        },
+        ": 1000 x 1500 px",
+        {
+          "text": "Square Pin",
+          "bold": true
+        },
+        ": 1000 x 1000 px",
+        {
+          "text": "Carousel Pin",
+          "bold": true
+        },
+        ": 1000 x 1500 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": Vertical pins perform better on Pinterest. Use detailed imagery and text overlays for maximum engagement.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "YouTube 🎬"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Profile Photo",
+          "bold": true
+        },
+        ": 800 x 800 px",
+        {
+          "text": "Video Thumbnail",
+          "bold": true
+        },
+        ": 1280 x 720 px",
+        {
+          "text": "Channel Cover",
+          "bold": true
+        },
+        ": 2560 x 1440 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": Thumbnails are crucial on YouTube. Make them compelling to improve click-through rates.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Email Marketing 💌"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Header",
+          "bold": true
+        },
+        ": 600 x 200 px",
+        {
+          "text": "Body Images",
+          "bold": true
+        },
+        ": 600 x 400 px",
+        {
+          "text": "Footer",
+          "bold": true
+        },
+        ": 600 x 100 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": Keep your email images lightweight to ensure quick loading times and a smooth user experience.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "PPC Ads 💰"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Banner Ad",
+          "bold": true
+        },
+        ": 728 x 90 px",
+        {
+          "text": "Square Ad",
+          "bold": true
+        },
+        ": 250 x 250 px",
+        {
+          "text": "Skyscraper Ad",
+          "bold": true
+        },
+        ": 160 x 600 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": For paid ads, less is more. Keep the design clean and the message clear for maximum impact.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Website Graphics 🌐"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Hero Image",
+          "bold": true
+        },
+        ": 1920 x 1080 px",
+        {
+          "text": "Thumbnail",
+          "bold": true
+        },
+        ": 400 x 300 px",
+        {
+          "text": "Footer",
+          "bold": true
+        },
+        ": 1920 x 250 px",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": High-quality images are key for website graphics. Optimize for both desktop and mobile views.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "In summary, the dimensions of our digital visuals are more than mere specifications; they shape the narrative and effectiveness of our online presence and are important for these reasons:"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Optimal Visibility🧐:",
+                "bold": true
+              },
+              " Properly sized graphics ensure that ads appear clear and compelling, making them more engaging."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Avoiding Cropping📐:",
+                "bold": true
+              },
+              " Incorrect sizes may lead to essential content being unintentionally cut off, diluting the ad's message."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Improved Engagement🫶:",
+                "bold": true
+              },
+              " Clear and well-optimized visuals can enhance click-through rates and conversions."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Professional Appearance🤩:",
+                "bold": true
+              },
+              " Correct sizing reflects attention to detail and professionalism, bolstering brand credibility."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Enhanced Mobile Experience📲:",
+                "bold": true
+              },
+              " Many users access social media on mobile, so properly sized ads ensure optimal display across devices, maximizing reach and impact."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Feel free to bookmark this guide for future reference. We're here to make your content creation journey as smooth as possible. Happy creating! 🌟"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        {
+          "text": "Streamlining Content Creation with Slate",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Creating branded content has never been easier with Slate’s powerful content creation tool — and that’s why so many brands lean on us for all their social media marketing needs. The Slate creation studio allows for content to be created with ease in new and exciting ways. Ready to take a look? ",
+        {
+          "href": "/request-a-demo/",
+          "children": [
+            {
+              "text": "Book a demo",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": "today.",
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

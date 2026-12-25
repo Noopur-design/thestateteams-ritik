@@ -1,0 +1,30 @@
+{
+  "title": "Eric Stark and Minnesota Timberwolves’ Director of Digital Content Shahbaz Khan on Sports Loft Podcast (February 23, 2021)",
+  "intro": "How is the value sports teams get from social media changing? It starts with the increased emphasis on social content. Listen to the podcast.",
+  "category": "company",
+  "publishedAt": "2021-02-27T07:00:00-05:00",
+  "order": 3,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898743-ocdmma62yqehfyharteulohvpla.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "\"How is the value sports teams get from social media changing? What role does social media play for teams and how has this changed? We talk to Eric Stark, founder of Sports Loft member company Slate and Minnesota Timberwolves’ Director of Digital Content Shahbaz Khan about the increased importance of social media in sport and the demand for innovation and adaptability for digital content within sports teams, specifically the NBA.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.sportsloft.co/podcast/episode/9b4171b5/how-is-the-value-sports-teams-get-from-social-media-changing",
+          "children": [
+            "To listen to the podcast"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+@layer components {
+  .c-preloader {
+    z-index: var(--z-index-preloader);
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .c-preloader.is-revealing {
+    pointer-events: none;
+  }
+
+  .c-preloader.is-playing .c-preloader_placeholder {
+    display: none;
+  }
+
+  .c-preloader_stage {
+    z-index: 0;
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  .c-preloader_rive,
+  .c-preloader_rive canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (orientation: portrait) {
+    .c-preloader:not([data-orientation="landscape"]) .c-preloader_stage {
+      width: auto;
+      height: 100%;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%);
+    }
+    .c-preloader:not([data-orientation="landscape"]) .c-preloader_rive,
+    .c-preloader:not([data-orientation="landscape"]) .c-preloader_rive canvas {
+      width: auto;
+      height: 100%;
+    }
+  }
+
+  .c-preloader[data-orientation="portrait"] .c-preloader_stage {
+    width: auto;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%);
+  }
+
+  .c-preloader[data-orientation="portrait"] .c-preloader_rive,
+  .c-preloader[data-orientation="portrait"] .c-preloader_rive canvas {
+    width: auto;
+    height: 100%;
+  }
+}

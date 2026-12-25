@@ -1,0 +1,76 @@
+"use client";
+
+import clsx from "clsx";
+import { useEffect, useRef } from "react";
+import { InlineVideoController } from "@/lib/inline-video";
+import type { VideoData } from "@/lib/types";
+
+type InlineVideoProps = {
+  video: VideoData;
+  /** manual: something else starts it, such as the modal it sits in */
+  playMode?: "auto" | "manual";
+  objectFit?: "cover" | "contain";
+  /** natural: the video keeps its own shape instead of filling its box */
+  layout?: "fill" | "natural";
+  className?: string;
+};
+
+/** A silent looping video, with a still picture until it is ready */
+export function InlineVideo({ video, playMode = "auto", objectFit = "cover", layout = "fill", className }: InlineVideoProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const controller = new InlineVideoController(ref.current);
+    controller.mount();
+    return () => controller.unmount();
+  }, []);
+
+  const size = layout === "fill" ? "size-full" : "h-auto w-full";
+  return (
+    <div
+      ref={ref}
+      data-inline-video=""
+      data-play-mode={playMode}
+      data-object-fit={objectFit}
+      className={clsx("c-inline-video group relative block", layout === "fill" ? "size-full" : "w-full", className)}
+      style={layout === "natural" ? { aspectRatio: `${video.width} / ${video.height}` } : undefined}
+    >
+      <mux-video
+        playback-id={video.id}
+        muted={true}
+        loop={true}
+        playsinline=""
+        disablepictureinpicture=""
+        disableremoteplayback=""
+        default-hidden-captions=""
+        disable-cookies=""
+        disable-tracking=""
+        preload="none"
+        suppressHydrationWarning
+        className={clsx(
+          "relative block opacity-0 transition-opacity duration-0 group-[.is-video-ready]:opacity-100",
+          size,
+          objectFit === "cover" ? "[--media-object-fit:cover]" : "[--media-object-fit:contain]",
+        )}
+      />
+      {video.poster && (
+        // Already the right size, and replaced by the video a moment later
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={video.poster}
+          width={video.width}
+          height={video.height}
+          alt=""
+          aria-hidden="true"
+          loading={playMode === "manual" ? "eager" : "lazy"}
+          decoding="async"
+          className={clsx(
+            "pointer-events-none absolute inset-0 z-0 size-full opacity-100 transition-opacity duration-300 group-[.is-video-ready]:opacity-0",
+            objectFit === "cover" ? "object-cover" : "object-contain",
+          )}
+        />
+      )}
+    </div>
+  );
+}

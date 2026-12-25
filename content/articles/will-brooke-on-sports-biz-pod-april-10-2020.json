@@ -1,0 +1,36 @@
+{
+  "title": "Will Brooke on Sports Biz Pod (April 10, 2020)",
+  "intro": "Co-founder and Chief Growth Officer, Will Brooke, joins Nick Hayden on the Sports Biz Pod.",
+  "category": "company",
+  "publishedAt": "2021-02-27T07:00:00-05:00",
+  "order": 4,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898725-dlbrvaw9epfxiw8klyenia8xys.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "Co-founder and Chief Growth Officer, Will Brooke, joins Nick Hayden on the Sports Biz Pod."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "\"Rundown of the week in Sports Biz News, Events, Careers, and More. Special guest: Will Brooke founder at Slate. Slate helps sports teams and leagues create on-brand social content from your phone. Their content creation platform has clients like the Baltimore Ravens, Golden State Warriors, Kansas City Chiefs, and more. On this episode Will & Nick breakdown sports updates with COVID-19, and various opportunities in the sports economy.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://www.sportsbizpod.com/episodes/sports-biz-rundown-4-6-2020-4-10-2020",
+          "children": [
+            "To listen to the episode"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "title": "Introducing Asset Collections: Simplifying Content Management on Slate",
+  "intro": "Introducing Asset Collections: A customizable way to organize your brand on Slate, saving time, enhancing content creation and management.",
+  "category": "product-updates",
+  "publishedAt": "2023-07-24T08:00:00-04:00",
+  "order": 1,
+  "author": "bailey-hand",
+  "image": {
+    "file": "1791898137-xtvdunym9m4bihs2kphe5tcc6qi.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "We've all been there: clicking and scrolling, endlessly searching through an ever-growing library of brand assets. It's a time-consuming task that can quickly turn content creation from an enjoyable process into a tedious one. Here at Slate, we believe in creating joy—not just in the final product but also in the process which is what lead us to create Asset Collections.",
+          "bold": true
+        },
+        {
+          "text": "That's why we're thrilled to introduce a new feature that we believe will change the game for content creators and managers alike: Asset",
+          "italic": true
+        },
+        {
+          "href": "/help-center/how-to-create-edit-and-use-collections/",
+          "children": [
+            {
+              "text": "Collections",
+              "italic": true,
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What Are Asset Collections? 📂"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Collections are a sleek and savvy new way to organize your brand assets on Slate. Essentially, Collections are your personal digital boxes where you can bundle your brand assets together. And the best part? The rules and structure are entirely up to you. Want to group all your summer-themed content together? You can do that. Want to compile all the assets for your latest product launch? Consider it done. Collections are about making your life easier, giving you less scrolling and more time to focus on creating content."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "The Power of Asset Collections 💥"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "With Collections, you gain full control over your content organization. You can easily create a new collection, add assets to it, and arrange them for convenient access. Collections are flexible enough to include multiple types of assets, and adding tags makes them even more accessible. And yes, your previously uploaded assets can be added to your new collections, so nothing gets left behind or lost in the shuffle."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Moreover, you can control the visibility of your collections. This feature allows you to work on a collection and only make it visible when it's time to be used—perfect for keeping your upcoming campaigns under wraps until they're ready for the spotlight."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What's Next for Asset Collections 👀"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We're committed to continually improving and expanding the functionality of Collections. Soon, you'll be able to reorder assets within a collection, making it easier to prioritize your content based on your current needs. And while Collections are only available to access and use on our mobile app, we're excited to announce that they will be coming to our web users later this year."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Collections: A Win-Win for Managers and Creators 🤝"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Whether you're a manager or a creator, Collections has something for you. For managers, Collections means more efficient grouping of content and easier library management. No longer will you need to hunt through a disorganized library for that one asset. Instead, all related content can be neatly grouped in one place, readily accessible when you need it."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For creators, Collections means less time spent scrolling and searching for content. With Collections, you only see the assets in the collection you're using, minimizing distractions and allowing you to focus more on creating."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We're excited to bring you Collections, a feature designed to streamline your content creation and management processes on Slate. We believe in creating tools that not only enhance the final product but also enrich the journey getting there. Try out Collections today and experience a smoother, more focused content creation journey."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Here's to less clutter and more creativity!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Happy organizing!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Dive into Collections and experience the simplicity of managing your brand assets in one place. Ready to take a look!",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "href": "/request-a-demo/",
+          "children": [
+            {
+              "text": "Book a demo",
+              "italic": true,
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": "today.",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

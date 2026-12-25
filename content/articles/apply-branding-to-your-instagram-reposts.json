@@ -1,0 +1,121 @@
+{
+  "title": "How to Customize Backgrounds on Instagram Reposts",
+  "intro": "Ready to boost your content game on Instagram? Learn more about Slate's customizable background tool and how easy it is to use!",
+  "category": "tips",
+  "publishedAt": "2020-05-08T08:00:00-04:00",
+  "author": "slate-team",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "https://www.youtube.com/watch?v=6w1yfnkX8-8"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Adding feed posts to your Instagram story or re-sharing stories you've been tagged in is common practice on Instagram. It's a great way to repurpose content or showcase partners, influencers & fans. Unfortunately, the default backgrounds in Instagram won't really let your content shine, let alone look on brand."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "There's a quick and easy way to add custom backgrounds to these reposted tweets in Instagram. This should introduce more brand consistency and make your shared content much more engaging to followers."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791899116-lbxugouxbwnoshp3jh3fztji7sc.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Here’s how to do it:"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Get the feed post or Instagram story you’d like to share and hit 'Add to your story'."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Once you have the resposted content in your Instagram Stories editor, before posting, open your Slate app."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "In Slate, find the background you’d like to use in the backgrounds drawer*"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Once you see the background in the backgrounds drawer, ",
+              {
+                "text": "long press",
+                "bold": true
+              },
+              "(tap and hold the background in the drawer for 2 seconds) in order to copy the background to your phone's clipboard."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Now switch back to your Instagram app and you'll see an ‘Add Sticker’ option pop up with the background you just copied."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Simply tap 'Add Sticker' and your custom background will drop into Instagram as a sticker for you to reposition. Once the background is in place you can add native @handles, #hashtags, and more."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "When adding a background to your Slate app you'll want to design the background with an empty space. Feel free to download this ",
+        {
+          "href": "https://drive.google.com/file/d/1L-SErNpD46wa1xnkO6JpdwEgSY8KLOFX/view?usp=sharing",
+          "children": [
+            "Photoshop template"
+          ]
+        },
+        " to easily create a background in seconds, or email ",
+        {
+          "href": "mailto:support@slateteams.com",
+          "children": [
+            "support@slateteams.com"
+          ]
+        },
+        " if you need help!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Also, if the 'Add sticker' pop up goes away before you get a chance to tap it, you can also paste anything copied to your phone's clipboard using the Instagram text field. Tap to bring up the text functionality. Instead of typing, long press to bring up the \"Paste\" option. Hit Paste and your background will drop into your Instagram Story."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "title": "What's New in Slate: April Updates",
+  "intro": "Shared Projects is now available to every team, plus new export controls, opacity on the canvas, and a round of Brand Hub improvements.",
+  "category": "product-updates",
+  "publishedAt": "2026-04-30T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894737-bzuxewhdkmewsex4slynfsp1h1u.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "April was about giving every team access to collaboration, more control over your exports, and creative tools that used to require leaving Slate. Here's what shipped."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Shared Projects — Now Live for Everyone"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894756-h5byn3tfkz5wx80edrhy6w40gqk.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now share projects with your team and collaborate on the same content—no exporting, no re-uploading, no version confusion. Set a project as shared or private, and anyone on your account can pick it up and keep going."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For teams where content passes through multiple hands—social managers handing off to designers, producers starting clips that editors finish—this is the update that removes the most back-and-forth from your week."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Export Resolution Control"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894776-odsxlzkfzmeryxynm0gkvnrlvk.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Choose your output resolution before exporting from the web editor."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you're posting the same content across Instagram feed, Stories, LinkedIn, and your website, those platforms want different quality levels. Instead of exporting once and hoping it works everywhere, or re-exporting at different settings, you set the resolution you need and move on."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Opacity Control"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791894794-krbhryqnaojeq5lhanigoua.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Adjust the transparency of any image or graphic directly on the canvas."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Faded backgrounds, overlay stacking, watermark-style layering—anything that used to mean opening Photoshop for a quick transparency tweak now happens mid-edit in Slate. Combined with the refreshed context menu (grouped icons, tooltips, cleaner layout), the canvas editing experience feels meaningfully faster."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Also Shipped"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Brand colors in the editor—your brand palette now shows up in every color picker across the web editor (fill, highlight, stroke, shadow, font drawers), so you stay on-brand without switching tabs or memorizing hex codes. Font picker sorts by your pinned order too."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Text preset duplication—clone any existing text preset on Brand Hub or Collections and tweak one setting instead of rebuilding from scratch."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Multi-select improvements on Brand Hub—select multiple assets more intuitively for bulk actions like organizing, deleting, or moving."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Brand Hub polish—tighter form spacing, slider-based opacity controls, tooltips on font size / letter spacing / line height / text casing, and unified \"Add / Edit\" naming across all asset screens."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "April was about more control in the places you already spend your time. Less switching between tools, more staying in the flow."
+      ]
+    }
+  ]
+}

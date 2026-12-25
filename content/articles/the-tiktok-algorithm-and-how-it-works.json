@@ -1,0 +1,595 @@
+{
+  "title": "The TikTok Algorithm and How it Works",
+  "intro": "Learn how the TikTok algorithm works in 2025. Understand key factors like user activity, video info, and trends to boost engagement and go viral.",
+  "category": "insights",
+  "publishedAt": "2022-05-26T08:00:00-04:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898240-d3iayg3shcmnxbztiwx8xj5y.webp",
+    "alt": "Tiktok on mobile phone"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "With over",
+          "bold": true
+        },
+        {
+          "href": "https://wallaroomedia.com/blog/social-media/tiktok-statistics/",
+          "children": [
+            {
+              "text": "1 billion",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": "monthly users, active users in 155 countries around the world, and the average time spent on the platform at 52 minutes, it’s fair to say that TikTok is doing pretty darn well as the new kid on the social platform block.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The short-form ",
+        {
+          "href": "/resources/best-video-editing-tools-2025-slate-shortcuts",
+          "children": [
+            "video-sharing"
+          ]
+        },
+        " app has become intensely popular over the past few years for many reasons. But one of the top reasons why it has captured the attention of ",
+        {
+          "href": "/resources/keeping-on-top-of-industry-trends-as-a-social-media-manager",
+          "children": [
+            "social media managers"
+          ]
+        },
+        ", creators and brands alike is the platform’s ability to allow its users to more easily garner engagement and grow a following. Older and more established platforms such as Facebook, Instagram and YouTube have become notorious for how challenging it can be in today’s age for a new, budding user to grow a large following and make it big. On TikTok, however, pretty much anyone has the power to become an overnight sensation.",
+        {
+          "text": "“",
+          "bold": true
+        },
+        {
+          "text": "But how?!",
+          "italic": true
+        },
+        {
+          "text": "” we hear you ask…",
+          "bold": true
+        },
+        "Well, the not-so-secret recipe to an increased chance of ",
+        {
+          "href": "/resources/what-is-social-media",
+          "children": [
+            "social media "
+          ]
+        },
+        "success all lies with TikTok’s unique algorithm. Keep reading to find out more!"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What is the TikTok Algorithm?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The TikTok algorithm is a machine-learning system that makes personalised content recommendations per user. This is what forms the curated feed you see on your ‘For You’ page. No two people will see the same videos on their For You page since the videos presented here change constantly based on the viewing preferences of the user. The complex system is designed to serve users content that it believes to be of high interest to them. So, someone who watches lots of videos on ",
+        {
+          "href": "/resources/social-media-marketing-is-storytelling-not-selling",
+          "children": [
+            "social media marketing"
+          ]
+        },
+        " will be served up more content around this niche. But a friend who mostly watches sports videos will rarely come across the same videos as you.As we mentioned, the types of content you are presented with will change over time depending on your viewing habits. Plus, TikTok likes to throw ",
+        {
+          "href": "/resources/best-social-media-video-editor-for-stunning-videos",
+          "children": [
+            "video content "
+          ]
+        },
+        "that isn’t strictly in your niche every now and then to ‘",
+        {
+          "href": "/resources/the-tiktok-algorithm-and-how-it-works",
+          "children": [
+            "diversify recommendations"
+          ]
+        },
+        "’ and offer users opportunities to “stumble upon” fresh content.Maybe a recipe video on “",
+        {
+          "text": "how to make the best avocado toast”",
+          "italic": true
+        },
+        " one day makes it onto your feed. You like the look of it and save it. The following day you are served more cooking content… excuse the pun. The more you engage with a niche, the more TikTok will present you with similar content. According to a leaked internal document reported on by ",
+        {
+          "href": "https://www.nytimes.com/2021/12/05/business/media/tiktok-algorithm.html",
+          "children": [
+            {
+              "text": "The New York Times",
+              "italic": true
+            },
+            " outlining how the TikTok algorithm works"
+          ]
+        },
+        ", the main goals of the video-sharing social network's algorithm were said to be:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "User value:",
+                "bold": true
+              },
+              " Providing value to the platform’s users"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Long-term user value",
+                "bold": true
+              },
+              ": Keeping users coming back daily"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Creator value:",
+                "bold": true
+              },
+              " Giving value to the platform’s creators"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Platform value:",
+                "bold": true
+              },
+              "Using the algorithm to improve the TikTok app as a platform"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "So now we have a brief understanding of what the TikTok algorithm is and its overall objectives, let’s take a look at ",
+        {
+          "text": "how",
+          "italic": true
+        },
+        " the TikTok algorithm actually works."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Want to see slate in action?"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Fill in the form to watch the 3-min demo video."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://info.slateteams.com/slate-in-action-lp",
+          "children": [
+            " Watch the Video "
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "How the TikTok Algorithm works"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We now know that the TikTok algorithm is a complex system with multiple factors influencing how content is served to its users. In this next section, we’re going to break each of these factors down."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "#1 — User Activity"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The TikTok algorithm makes its recommendations based on a user’s interactions with content on the app. These interactions basically act as indicators of what a user likes or dislikes. Positive indicators that impact the algorithm include:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Likes"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Comments"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Shares"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Video completions and re-watches"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Videos added to favourites"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Accounts followed"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Content created"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "#2 — Video information"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "As well as taking a user's activity into account when making content recommendations, TikTok factors in information on the video to help understand the subject matter. The following video details are taken into account:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Captions",
+                "bold": true
+              },
+              "(picking up on keywords that help decipher the subject matter)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Hashtags",
+                "bold": true
+              },
+              " (again, helping to categorise the content)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Audio",
+                "bold": true
+              },
+              " (sounds that help identify trending audio content and serve to relevant audience)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Effects",
+                "bold": true
+              },
+              " (helping to identify tending themes)"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "#3 — Device and account settings"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The TikTok algorithm also uses the device and account setting of a user when deciding what content may be of interest to them. However, while these are definitely taken into consideration, it is not at the same level as user activity and video information mentioned above. Some of the influencing settings included in the algorithm include:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Language preference"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Country setting (i.e. you are more likely to see content from users in your own country)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Mobile device type"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "The ‘categories of interest’ you first selected when setting up the account"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "#4 — User feedback"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "In addition to taking in positive indicators of a user’s content preference such as likes, comments and shares, the TikTok algorithm also takes into account the following feedback:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Video content marked as “Not Interested” by a user"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Other TikTok creators you have hidden"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Video content you skip through"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What factors don’t influence the TikTok algorithm?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "So we’ve discussed the factors that work together to influence how the TikTok algorithm serves its users with content. Now we’re going to talk about a couple of factors that do not have influence — which we think social media marketers and creators will like to hear!"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Follower count (The platform does not base recommendations on follower count)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Whether the user has previous high-performing content (the virality of a user’s past content doesn’t impact the recommendation system)"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This is awesome news for new TikTok users or those who are yet to build a large following. Even ",
+        {
+          "href": "https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you",
+          "children": [
+            "TikTok"
+          ]
+        },
+        " says this itself:",
+        {
+          "text": "“You may come across a video in your feed that doesn’t appear to … have amassed a huge number of likes…. Bringing a diversity of videos into your For You feed gives you additional opportunities to stumble upon new content categories, discover new creators, and experience new perspectives.”.",
+          "italic": true
+        },
+        "This intentional component of TikTok’s system means that any creator or business has the opportunity to “go viral”. This means that as long as the content speaks directly to the audience it intends to target, a new user has as much chance of landing on someone's For You page as some of the biggest TikTok stars."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "A couple of quick TikTok marketing tips:"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Now we’re clued up on which factors impact the TikTok algorithm, we’re going to leave you with a few ‘hacks’ on how to get the TikTok algorithm to work in your favour in terms of building your content creation strategy and boosting your performance. ",
+        {
+          "text": "Now… don’t say we don’t treat you!",
+          "italic": true
+        },
+        {
+          "text": "Start with a strong hook:",
+          "bold": true
+        },
+        "With TikTok explaining that video completions are a strong indicating factor of user interest, ensuring your video has an intriguing hook to keep viewers interested is vital. TikTok moves fast, and if you aren’t instantly grabbing the attention of viewers, you risk your content being lost in the deep depths of a scrolling session…",
+        {
+          "text": "Focus on a niche:",
+          "bold": true
+        },
+        " The more content you are creating around a certain niche or subculture, the more likely it is that the TikTok algorithm will recognise your account as an expert in it, thus serving your content to users who have shown an interest in that niche. To further help TikTok categorise your content, ensure you are incorporating keywords related to your niche into your captions and video content.",
+        {
+          "text": "Use trending sounds:",
+          "bold": true
+        },
+        " The platform has made it quite clear that the use of trending sounds helps to expand reach. And with ",
+        {
+          "href": "https://newsroom.tiktok.com/en-us/new-studies-quantify-tiktoks-growing-impact-on-culture-and-music?platform=twitter&attr_source=social&channel=social-organic-post-culture-driver-44398&attr_source=social&attr_medium=organic-post&attr_campaign=social-organic-post-culture-driver-44398&attr_agency=gbmhq",
+          "children": [
+            "two-thirds"
+          ]
+        },
+        " of TikTok users reporting the preference for brand videos featuring popular or tending sounds, this is a factor you simply cannot ignore. Keep on top of trending sounds and themes, and think of creative ways to apply these to your niche in a way that will resonate with your target audience.",
+        {
+          "text": "Switch to a Pro account:",
+          "bold": true
+        },
+        "Whilst this isn’t directly related to the TikTok algorithm, having a pro account will give you access to heaps of valuable metrics and insights that will help you understand who your audience is, when they’re most active, and what content they are finding most engaging. We’ve written a whole blog on important TikTok metrics to track — check it out ",
+        {
+          "href": "https://docs.google.com/document/d/1MEOAmkGHu-p2pEQX2C6__u3aizC34Y_vnE3uSbScyP8/edit?usp=sharing",
+          "children": [
+            "here"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Social media has become saturated with brands competing for your target audience’s attention. If you want to get your social media posts noticed, you must find ways to stand out from the sea of posts from better-established brands.",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Learn more about how",
+          "bold": true
+        },
+        {
+          "href": "/",
+          "children": [
+            {
+              "text": "Slate",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": "can help transform your social media content and",
+          "bold": true
+        },
+        {
+          "href": "/request-a-demo/",
+          "children": [
+            " schedule a demo"
+          ]
+        },
+        " ",
+        {
+          "text": "today.",
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

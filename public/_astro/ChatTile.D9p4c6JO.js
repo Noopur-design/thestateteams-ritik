@@ -1,1 +1,0 @@
-import{n as e}from"./intercom.Bvcow3_5.js";var t=class extends HTMLElement{connectedCallback(){this.querySelector(`button`)?.addEventListener(`click`,()=>{e()})}};customElements.define(`c-chat-tile`,t);export{t as default};

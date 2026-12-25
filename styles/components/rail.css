@@ -1,0 +1,36 @@
+@layer components {
+  .c-rail {
+    display: block;
+    overflow: hidden;
+  }
+
+  .c-rail.is-draggable {
+    touch-action: pan-y;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .c-rail.is-dragging {
+    cursor: grabbing;
+  }
+
+  .c-rail.is-draggable img,
+  .c-rail.is-draggable a {
+    -webkit-user-drag: none;
+  }
+
+  .c-rail_container {
+    white-space: nowrap;
+    will-change: transform;
+    align-items: center;
+    display: flex;
+  }
+
+  .c-rail_pattern {
+    align-items: center;
+    gap: var(--spacing-fluid-sm);
+    padding-right: var(--spacing-fluid-sm);
+    display: flex;
+  }
+}

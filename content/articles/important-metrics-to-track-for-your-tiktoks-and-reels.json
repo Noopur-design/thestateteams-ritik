@@ -1,0 +1,589 @@
+{
+  "title": "Important Metrics to Track for your TikToks and Reels",
+  "intro": "The rise of short-form, vertical video has truly skyrocketed in recent years. Driving this consumer love is newbie in the social platform game, TikTok . The",
+  "category": "tips",
+  "publishedAt": "2022-06-06T08:00:00-04:00",
+  "order": 5,
+  "author": "slate-team",
+  "image": {
+    "file": "1791898250-fabwny1vhd3baz2yzwi0uybniiw.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "The rise of short-form, vertical video has truly skyrocketed in recent years. Driving this consumer love is newbie in the social platform game, ",
+        {
+          "href": "https://www.tiktok.com/",
+          "children": [
+            "TikTok"
+          ]
+        },
+        ". The app was the ",
+        {
+          "href": "https://blog.hootsuite.com/tiktok-stats/",
+          "children": [
+            "most downloaded in 2021"
+          ]
+        },
+        " — the ",
+        {
+          "href": "https://www.forbes.com/sites/johnkoetsier/2021/12/27/top-10-most-downloaded-apps-and-games-of-2021-tiktok-telegram-big-winners/?sh=27c2a8953a1f",
+          "children": [
+            "third year in a row"
+          ]
+        },
+        " that it has held the number one spot. And whether you love or loathe the app, TikTok is becoming increasingly hard to ignore for social media marketers, with its audience numbers across demographics growing more significant by the day."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This sudden surge in audience interest for short “snackable” video content led to other platforms with no choice other than to keep up with the trend, with YouTube and Instagram releasing their own versions, Shorts and Reels retrospectively.Realising the potential to grow and reach a larger audience via these platforms, brands big and small are working rapidly on their short-video strategy. But how can they measure success on these relatively ‘new’ platforms? Fortunately, both TikTok and Reels have released integral ‘Insights’ sections to help social media managers measure and track their performance. Like all areas of marketing, analytics can really help brands and influencers take some of the guesswork out of their content creation strategy, allowing them to create videos that generate more views and boost visibility. In this latest Slate blog, we’ll talk you through some of the most important metrics to track for both your TikTok and Reel content."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Understanding your performance on TikTok"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Where can I find TikTok insights?",
+          "bold": true
+        },
+        {
+          "text": "To explore analytics on TikTok, simply head to your profile, click on the three dots in the right-hand corner, tap ‘Creator Tools’ and then ‘Analytics’. This will give you your overview metrics. For individual insights per TikTok, head to the video you would like data on, tap the three buttons on the right, then tap ‘Analytics’.",
+          "italic": true
+        },
+        "For TikTok, the data and analytics around your content are separated into three separate tabs: ",
+        {
+          "text": "Overview",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ",",
+          "italic": true
+        },
+        {
+          "text": "Content",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ", and",
+          "italic": true
+        },
+        {
+          "text": "Followers",
+          "italic": true,
+          "bold": true
+        },
+        ". Each section provides valuable data for social media marketers that can help them understand things such as what type of content is getting the most engagement, what video length works best, what content isn’t working so well, and so on. Let’s look at each tab in more depth."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Overview metrics",
+          "bold": true
+        },
+        "The ‘Overview’ section of the Analytics tab does exactly what it says on the tin. Here you’ll find more general insights from a choice of the last seven days, 28 days, 60 days, or your own customisable date range up to 60 days. The metrics you will find in the Overview tab include:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Video views",
+                "bold": true
+              },
+              ": number of times your video is watched within the selected period"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Profile views:",
+                "bold": true
+              },
+              " how many times your profile was visited within the selected period"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Likes:",
+                "bold": true
+              },
+              " the number of likes your videos received over the selected time period"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Comments:",
+                "bold": true
+              },
+              " the number of comments your videos received over the time period selected"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Shares:",
+                "bold": true
+              },
+              " the number of shares your videos received over the time period chosen"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Followers:",
+                "bold": true
+              },
+              " The total number of users who follow your account"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Content:",
+                "bold": true
+              },
+              " The number of videos shared from your profile over the selected time period"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "LIVE:",
+                "bold": true
+              },
+              " the number of live videos you have hosted over the selected time period"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Want to see slate in action?"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Fill in the form to watch the 3-min demo video."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "https://info.slateteams.com/slate-in-action-lp",
+          "children": [
+            " Watch the Video "
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Content metrics",
+          "bold": true
+        },
+        "The Content tab uncovers valuable data around your video content including ‘top trending’ videos for the past week, those videos with the fastest growth. It’s important to note here that all content metrics are available for the last 7 days only.In the ‘Content metrics’ tab, you can also access deeper insights with extended data and analytics per individual video post (you can also access this data by heading to your published video). Here you will find information such as ",
+        {
+          "text": "total views, total likes, comments and shares",
+          "bold": true
+        },
+        ", as well as:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Average watch time:",
+                "bold": true
+              },
+              " the amount of time spent watching your video once"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Watched full video:",
+                "bold": true
+              },
+              " the percentage of viewers who watched the entire video"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Traffic source type:",
+                "bold": true
+              },
+              " where viewers found your video i.e. your profile, the For You page etc"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Audience territories:",
+                "bold": true
+              },
+              " where your video traffic is coming from by country"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Follower metrics",
+          "bold": true
+        },
+        "The last section is the Followers tab. It is here where you will discover useful insights about your followers. This includes:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Follower count",
+                "bold": true
+              },
+              ": total number of followers plus how many followers you’ve gained or lost week over week"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Gender",
+                "bold": true
+              },
+              ": the distribution of followers by gender"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Top Territories:",
+                "bold": true
+              },
+              " where your followers are located per country. (Hint: This is useful information for understanding if you are reaching the target audience for your brand.)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Follower activity:",
+                "bold": true
+              },
+              " shows what time your followers are most active on the platform - (hint: extremely helpful for understanding the best time to post content"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Understanding your performance on Instagram Reels"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Where can I find Reel insights?",
+          "bold": true
+        },
+        {
+          "text": "To access analytics on Reels, first open the Instagram mobile app, tap the ‘Insights’ button just below the bio of your business or creator account. Here you will get an overview. If you would like to see the analytics for specific Reels, you’ll need to head to the Reels section of your profile, click on the video you want, tap the three dots on the right-hand side, and then tap ‘View insights’.",
+          "italic": true
+        },
+        "For Instagram Reels, data to help social media professionals better understand and evaluate their performance is broken down into two categories: ‘Insights’ and ‘Interactions’. ",
+        {
+          "text": "Reels Insights",
+          "bold": true
+        },
+        "Here users can find metrics for individual posts including:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Duration:",
+                "bold": true
+              },
+              "the length of the Reel"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Reach",
+                "bold": true
+              },
+              ": this tells you how many unique IG users saw your Reel at least once"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Plays:",
+                "bold": true
+              },
+              " the number of times your Reel has been played"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Reels Interactions",
+          "bold": true
+        },
+        "Next up is Reel Interactions, which is home to your engagement metrics. This includes:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Likes",
+                "bold": true
+              },
+              ": the number of people who ‘Liked’ your Reel"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Comments:",
+                "bold": true
+              },
+              " the number of comments your Reel received"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Shares:",
+                "bold": true
+              },
+              " how many times someone shared your Reel with another user (hint: this helps highlight share-worthy content topics)"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Saved:",
+                "bold": true
+              },
+              " the number of people who “saved” your post"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Why it’s important to track analytics for TikTok and Reels"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Platforms such as Instagram Reels and TikTok can be an absolute goldmine of a marketing opportunity for brands and businesses across all industries. As these channels become an integral component of brands’ content strategies, social media marketers must understand the value of analysing data in order to get the most out of short-form video. Tracking performance via the metrics outlined above can provide you with rich data such as:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Whether your audience tends to prefer shorter or longer clips"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Which topics gain the most interest from your audience"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "What content style is driving the most success"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "What time of day is best for posting in terms of engagement"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "If the hashtags you are using are driving traffic to your profile"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "… plus so much more.By identifying what content is performing best in terms of reach and engagement, you can focus on creating more of the same which will no doubt lead to increased growth for your brand.But while analytics are extremely useful in helping social media professionals understand the performance of their video content, it’s important not to get too lost in them. As TikTok itself ",
+        {
+          "href": "http://deeptiktok.com/creators/creator-portal/en-us/tiktok-content-strategy/understanding-your-analytics/",
+          "children": [
+            "suggests"
+          ]
+        },
+        ":",
+        {
+          "text": "“It’s best to consider the bigger picture, lean lightly on analytics, and use them as a source for insight rather than strategy.”",
+          "italic": true
+        },
+        "Basically, don’t get too disheartened if some of your videos perform differently than others. Fluctuations in activity are completely normal and sometimes, no matter how brilliant a piece of content may be, the algorithms just simply don’t work in our favour. Nevertheless, taking time out each month to review your performance is an important task in the journey of creating content that truly resonates with your audience. And finally, remember — experimentation is a key part of the creation process for TikTok and Reels. Don’t be afraid to take risks with your content and be a trend-setter rather than a trend-follower. Don’t let the data stifle your creativity in the journey of business growth!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Social media has become saturated with brands competing for your target audience’s attention. If you want to get your social media posts noticed, you must find ways to stand out from the sea of posts from better-established brands.",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Learn more about how Slate can help transform your social media content and",
+          "bold": true
+        },
+        {
+          "href": "/request-a-demo/",
+          "children": [
+            " schedule a demo"
+          ]
+        },
+        " ",
+        {
+          "text": "today.",
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

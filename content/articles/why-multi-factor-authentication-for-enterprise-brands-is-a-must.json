@@ -1,0 +1,127 @@
+{
+  "title": "Why Multi-Factor Authentication for Enterprise Brands is a Must",
+  "intro": "Boost security with Slate's Multi-Factor Authentication (MFA) for enterprise brands. Learn why MFA is key to protecting digital assets.",
+  "category": "insights",
+  "publishedAt": "2023-09-19T08:00:00-04:00",
+  "author": "bailey-hand",
+  "image": {
+    "file": "1791897314-ekste5sith8et6tnkqv6q0y7v7a.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "In today's digital landscape, security is not just an option; it's a necessity. That's why we're diving into the world of Multi-Factor Authentication (MFA) for Enterprise Brands. At Slate, we understand the importance of robust security measures, especially for enterprises that manage a plethora of digital assets.",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "The Risks of Single-Factor Authentication"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "When it comes to security, relying solely on passwords is like walking on a tightrope without a safety net. While specific statistics are hard to come by, the impacts of healthcare data breaches on operations, security, and even patient safety are far-ranging, as emphasized by ",
+        {
+          "href": "https://healthitsecurity.com/features/why-are-healthcare-data-breaches-so-expensive",
+          "children": [
+            {
+              "text": "Health IT Security",
+              "bold": true
+            }
+          ]
+        },
+        ". Discover eye-opening insights about the limitations of single-factor authentication and why it's time to level up your security game."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791897323-iiz4qyvuy4hyl2oytyfuurzxdni.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "What is Multi-Factor Authentication?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Multi-Factor Authentication (MFA) is not just another tech buzzword; it's an essential layer of security that every enterprise should implement. MFA adds an extra layer of protection by requiring two or more verification methods—a password, a security token, or even a fingerprint. While we couldn't find a specific statistic on the time it takes to implement MFA, rest assured that setting it up is a straightforward process that can be completed in minutes."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Why MFA is Crucial for Enterprise Brands"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you're still on the fence about MFA, consider this: a lack of robust security measures can result in substantial financial losses. According to ",
+        {
+          "href": "https://techbullion.com/the-importance-of-multi-factor-authentication-in-safeguarding-digital-identities/",
+          "children": [
+            {
+              "text": "Tech Bullion",
+              "bold": true
+            }
+          ]
+        },
+        ", implementing MFA can save organizations from the hefty expenses linked to data breach recovery and damages. Why are enterprise brands turning to MFA? Because it's not just about security; it's about safeguarding your brand's reputation and financial health."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791897331-jtzvzkkj1bpz7ckunekex2ak.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "How Slate's MFA Feature Works"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "At Slate, we're committed to providing solutions that are as secure as they are user-friendly. Our MFA feature is designed to integrate seamlessly with your existing security protocols. For added convenience, we recommend using MFA apps like ",
+        {
+          "text": "Google Authenticator (Free)",
+          "bold": true
+        },
+        ", ",
+        {
+          "text": "LastPass (Free)",
+          "bold": true
+        },
+        ", and ",
+        {
+          "text": "1Password",
+          "bold": true
+        },
+        " (Paid). For a step-by-step guide on setting up MFA on Slate, check out our ",
+        {
+          "href": "/help-center/how-to-set-up-and-use-multi-factor-authentication-for-your-slate-account/",
+          "children": [
+            {
+              "text": "Help Center",
+              "bold": true
+            }
+          ]
+        },
+        ".",
+        {
+          "text": "Security is not a one-size-fits-all solution, especially for enterprise brands that manage a wide array of digital assets. With recent statistics from Microsoft revealing that 67% of organizations employ MFA for some user segments, it's clear that MFA is becoming an industry standard. Don't be left behind; enable Multi-Factor Authentication on Slate today!",
+          "italic": true
+        }
+      ]
+    }
+  ]
+}

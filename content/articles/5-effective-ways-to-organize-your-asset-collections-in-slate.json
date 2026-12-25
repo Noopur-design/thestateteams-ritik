@@ -1,0 +1,155 @@
+{
+  "title": "5 Effective Ways to Organize Your Asset Collections in Slate",
+  "intro": "Organization is key to a smooth content creation process, and at Slate, we understand that. With our Collections feature, we've made it easier than ever to",
+  "category": "tips",
+  "publishedAt": "2023-10-11T08:00:00-04:00",
+  "order": 1,
+  "author": "slate-team",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Organization is key to a smooth content creation process, and at Slate, we understand that. With our Collections feature, we've made it easier than ever to keep your assets organized. But how can you make the most of this tool? Here are five powerful naming conventions to elevate your organizational prowess:",
+          "italic": true,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "1. Project-Based Naming"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Aligning your collections with specific projects or campaigns keeps everything related in one place. It's like having a dedicated folder for each project, making tracking and access a breeze. ",
+        {
+          "text": "Example: \"Summer2023_Campaign\" or \"ProductLaunch_Q4\".",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "2. Event/Schedule-Based Naming"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "By chronicling your content through dates and events, you provide a clear timeline or schedule for your content. This approach helps you access assets when needed without any hassle. ",
+        {
+          "text": "Example: \"Assets_July2023\" or \"Graphics_Week29\".",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "3. Content-Type Naming"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Organizing by content type allows you to quickly find specific content types without sifting through unrelated files. It's like having a dedicated shelf for each type of content. ",
+        {
+          "text": "Example: \"Infographics\" or \"Blog_Images\".",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "4. Client/Sponsor-Based Naming"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you're handling multiple clients or sponsors, tailoring collections to each one helps you keep everything sorted and easily accessible. It's personalized organization at its best. ",
+        {
+          "text": "Example: \"ClientA_Promotion\" or \"ClientB_Branding\".",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "5. Platform-Based Naming"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Keeping it platform-specific streamlines your workflow. By aligning collections with specific social media platforms, you ensure efficient content deployment. ",
+        {
+          "text": "Example: “Twitter”, “IG Story”, etc.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "💬 Bonus Tip:"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Consider creating an archive folder to safely store assets that are no longer active but not ready to part with yet",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Enhance Your Content Creation Workflow with Collections"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "These five naming conventions are more than just tips; they're strategies to transform your content creation workflow in Slate. By implementing them, you can make the most of the Collections feature, ensuring a more organized and efficient process."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        {
+          "text": "Streamlining Content Creation with Slate",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Creating branded content has never been easier with Slate’s powerful content creation tool — and that’s why so many brands lean on us for all their social media marketing needs. The Slate app allows for social media content to be created with ease in new and exciting ways. Ready to take a look? ",
+        {
+          "href": "/request-a-demo/",
+          "children": [
+            {
+              "text": "Book a demo",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "text": "today.",
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

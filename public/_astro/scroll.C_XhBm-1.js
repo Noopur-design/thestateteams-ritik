@@ -1,1 +1,0 @@
-import{t as e}from"./map.Byil1xIH.js";var t=e({scroll:window.scrollY,limit:0,velocity:0,direction:0,progress:0});export{t};

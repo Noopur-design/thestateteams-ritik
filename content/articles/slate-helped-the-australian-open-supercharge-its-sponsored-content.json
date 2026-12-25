@@ -1,0 +1,61 @@
+{
+  "title": "Australian Open Supercharging Sponsored Content With Slate",
+  "intro": "Tennis Australia used Slate to streamline content creation and saw a significant boost in Story impressions during the Australian Open.",
+  "category": "customer-stories",
+  "publishedAt": "2025-09-04T12:10:10-04:00",
+  "brand": {
+    "name": "Australian Open",
+    "logo": {
+      "file": "1791907802-dwumx09fmsbsarr1roqmfriq1k.webp",
+      "alt": "Australian Open"
+    }
+  },
+  "accentColor": "#0291D2",
+  "image": {
+    "file": "1792974279-ao-back.webp"
+  },
+  "metaDescription": "The Australian Open had to integrate sponsored content in its social media strategy. Enter Slate: built to create effortless social content.",
+  "body": [
+    {
+      "type": "facts",
+      "items": [
+        {
+          "label": "20",
+          "text": "Sponsors Serviced"
+        },
+        {
+          "label": "50%",
+          "text": "Increase in Instagram Story Impressions"
+        },
+        {
+          "label": "300+",
+          "text": "Posts created with Slate"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "quote": "We can seamlessly integrate our partners into our content with Slate, and push the bar higher around ideation and execution",
+      "name": "Chris Marris",
+      "role": "Head of Content Strategy and Operations"
+    },
+    {
+      "type": "p",
+      "children": [
+        "In the run up to the Australian Open, held annually in January and February, Chris Marris, Head of Content and Operations for Tennis Australia, sought out Slate. At the very least, he knew Slate would streamline a social media production process that had grown clunky."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Tennis Australia's partners soon learned that Slate's Stories could accomplish what they used to expect out of more traditional three- to-five-minute video series. Indirectly, Slate also increased quality control over these posts. Marris' social media crew felt compelled to come up with raw content that lived up to the quality of the already-built assets living within the app."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The Tennis Australia executive said he saw a \"significant uplift\" in impressions originating from Stories during the Open, which couldn't be said for all the organization's social media channels. That achievement, plus the improved sponsored content, gives Marris high hopes for incorporating Slate before, during and after the next iteration of the Australian Open."
+      ]
+    }
+  ]
+}

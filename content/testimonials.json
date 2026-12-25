@@ -1,0 +1,591 @@
+{
+  "gemma-donahoe": {
+    "quote": "Slate has 10x’d our output and our social media channels are performing better because of the consistency they’ve been able to establish!",
+    "name": "Gemma Donahoe",
+    "role": "Social Media Producer at Mamamia",
+    "photo": {
+      "file": "1792536500-gemma-528237.webp"
+    },
+    "logo": {
+      "file": "1792536444-mamamia-logo.webp"
+    }
+  },
+  "angela-leaf": {
+    "quote": "What would have taken days, I finished in just a few hours without sacrificing quality using Slate.",
+    "name": "Angela Leaf",
+    "role": "Product Communications at Atlassian",
+    "photo": {
+      "file": "1792536642-angela-f365ec.webp"
+    },
+    "logo": {
+      "file": "1792614666-atlassian.webp"
+    }
+  },
+  "sarah-morse": {
+    "quote": "It is clear Slate was made by people who understand the needs of social media teams.",
+    "name": "Sarah Morse",
+    "role": "Director of Social at Vanity Fair",
+    "photo": {
+      "file": "1792107183-morse-24a84e.webp"
+    },
+    "logo": {
+      "file": "1792615801-vanity-fair.webp"
+    }
+  },
+  "adena-jones": {
+    "quote": "Slate is a total game changer for our content team",
+    "name": "Adena Jones",
+    "role": "Director of Social & Digital at New York Knicks",
+    "photo": {
+      "file": "1792536998-adena-b4c18e.webp"
+    },
+    "logo": {
+      "file": "1792614665-knicks.webp"
+    }
+  },
+  "christine-thuruthiyil": {
+    "quote": "When the Knicks landed back in New York after the championship, I captured it on my phone and edited it in Slate. FOS was first to post.",
+    "name": "Christine Thuruthiyil",
+    "role": "Director, Social at Front Office Sports",
+    "photo": {
+      "file": "1793114281-christine-thuruthiyil-44b635.webp",
+      "alt": "Christine Thuruthiyil, Director, Social, Front Office Sports"
+    },
+    "logo": {
+      "file": "1793115897-front-office-sports.webp",
+      "alt": "Front Office Sports logo"
+    }
+  },
+  "chas-truslow": {
+    "quote": "Slate helps our social team move faster without relying on a designer. We’re now producing 5x more videos a week, testing and optimizing in real time.",
+    "name": "Chas Truslow",
+    "role": "Global Head of Organic Social, Burton at Burton",
+    "photo": {
+      "file": "1792537150-chas-5705a9.webp"
+    },
+    "logo": {
+      "file": "1788212039-burton.svg",
+      "alt": "Burton"
+    }
+  },
+  "daniel-venn": {
+    "quote": "We did one season without Slate and it changed our lives when we got it.",
+    "name": "Daniel Venn",
+    "role": "Social Media Manager at St. Louis Cardinals",
+    "photo": {
+      "file": "1792108693-danielvenn-a259cb.webp"
+    },
+    "logo": {
+      "file": "1792109009-logo-st-louis-cardinals.svg",
+      "alt": "St. Louis Cardinals logo"
+    }
+  },
+  "jason-miller": {
+    "quote": "Our engagement numbers have gone up across the board, and it’s opened the door for more of our team to contribute creatively.",
+    "name": "Jason Miller",
+    "role": "Associate Director at Arizona State University",
+    "logo": {
+      "file": "1792156078-logo-arizona-state-university.svg",
+      "alt": "Arizona State University logo"
+    }
+  },
+  "jacqui-morgan": {
+    "quote": "Slate is a tool that allows us to move very quickly and on brand when it comes to social creation.",
+    "name": "Jacqui Morgan",
+    "role": "Director of Social & Brand Campaigns at CoreWeave",
+    "logo": {
+      "file": "1792614665-coreweave.webp"
+    }
+  },
+  "isabelle-hasslund": {
+    "quote": "SSC webinars feel like watching your really smart friends have a passionate, fun conversation on topics I've been trying to figure out as a social team of one. There's also something magical that happens in the chat where I've made connections that turn into long-term relationships.",
+    "name": "Isabelle Hasslund",
+    "role": "Social Media @ AirDNA",
+    "photo": {
+      "file": "1793393886-1778763888475-465834.webp"
+    }
+  },
+  "caela-aout": {
+    "quote": "Been attending these webinars for a year now, and I'm still learning new hacks every time. Love it.!",
+    "name": "Caéla Aout",
+    "role": "Head of Communicaton @ STORDATA",
+    "photo": {
+      "file": "1793393344-1736243501350-3fb6d8.webp"
+    }
+  },
+  "melissa-dawson": {
+    "quote": "y'all are truly changing the game for b2b social content ... less sales-y, more value, bigger community.",
+    "name": "Melissa Dawson",
+    "role": "Sr. Social Media Lead @ WD",
+    "photo": {
+      "file": "1793393643-1787757984176-2f1b31.webp"
+    }
+  },
+  "julia-stern": {
+    "quote": "This tool is incredible. This is actually incredible.",
+    "name": "Julia Stern",
+    "role": "Social Media Lead at Amazon",
+    "photo": {
+      "file": "1792107610-juliastern-171db0.webp"
+    },
+    "logo": {
+      "file": "1792614666-amazon.webp"
+    }
+  },
+  "marcela-quintela": {
+    "quote": "My old process was five tools. With Rio I did it all in one place. It found the moments and gave me the reasoning for each one. Absolutely amazing.",
+    "name": "Marcela Quintela",
+    "role": "Senior Social Manager at Spectro Cloud",
+    "photo": {
+      "file": "1793919596-1791748602162-778bb5.webp"
+    },
+    "logo": {
+      "file": "1793922668-spectro-cloud-logo.webp",
+      "alt": "Spectro Cloud logo"
+    }
+  },
+  "emma-clark": {
+    "quote": "Rio helps get you to a first cut faster while keeping you in control of the final edit, so you can spend less time on repetitive tasks and more time creating.",
+    "name": "Emma Clark",
+    "role": "Video Producer at ALLCITY Network",
+    "logo": {
+      "file": "1794282362-allcity.webp"
+    }
+  },
+  "jennifer-delubac": {
+    "quote": "I’m a rookie when it comes to video editing. I have to say that I’m blown away by how easy it is to edit a video with Rio!! Love it.",
+    "name": "Jennifer Delubac",
+    "role": "Account Manager at Uber",
+    "photo": {
+      "file": "1793919504-1768358817510-7022d0.webp"
+    }
+  },
+  "michelle-drennan": {
+    "quote": "A short-form social clip used to take hours and several back-and-forths. Now it takes minutes.",
+    "name": "Michelle Drennan",
+    "role": "Sr. Content Strategist at Apollo.io",
+    "photo": {
+      "file": "1794282702-michelle-1e5dfe.webp"
+    },
+    "logo": {
+      "file": "1794282717-apolloio_logo.webp"
+    }
+  },
+  "tyler-cox": {
+    "quote": "I gave it footage of someone answering two questions and asked for a 90-second vertical on one. It pulled the right clips and built a succinct answer. Job well done, Rio.",
+    "name": "Tyler Cox",
+    "role": "Brand Marketing Manager at Rupt",
+    "photo": {
+      "file": "1793919764-1778878994437-8eaf43.webp"
+    }
+  },
+  "tess-smith": {
+    "quote": "It helps me review all the footage and recommends different cuts.",
+    "name": "Tess Smith",
+    "role": "Director of Content Marketing and Creative at CreatorIQ"
+  },
+  "madeline-stone": {
+    "quote": "This blows Canva straight out of the water. Canva can get the job done but it’s clunky. This is so much more intuitive.",
+    "name": "Madeline Stone",
+    "role": "Sr. Social Strategist at GSD&M",
+    "logo": {
+      "file": "1792156044-logo-gsd-m.webp",
+      "alt": "GSD&M logo"
+    }
+  },
+  "harry-mcintire": {
+    "quote": "Where Slate comes in the most handy is being able to make real-time content better, especially since 85 percent of the time we’re not on site.",
+    "name": "Harry McIntire",
+    "role": "Director, Digital at SPORTFIVE",
+    "logo": {
+      "file": "1792156050-logo-sportfive.svg",
+      "alt": "SPORTFIVE logo"
+    }
+  },
+  "carolyn-lasky": {
+    "quote": "It was gamechanging using Slate at the Super Bowl.",
+    "name": "Carolyn Lasky",
+    "role": "Vice President, Digital Strategy at MikeWorldWide"
+  },
+  "angela-leaf-2": {
+    "quote": "What would have taken days, I finished in just a few hours without sacrificing quality using Slate.",
+    "name": "Angela Leaf",
+    "role": "Product Communication at Atlassian",
+    "logo": {
+      "file": "1792614666-atlassian.webp"
+    }
+  },
+  "aubrey-sawicki": {
+    "quote": "It’s so easy to just pop in and make a meme with our brand colors and fonts.",
+    "name": "Aubrey Sawicki",
+    "role": "Social Media Lead at Vanta",
+    "logo": {
+      "file": "1792156037-logo-vanta.svg",
+      "alt": "Vanta logo"
+    }
+  },
+  "tess-smith-2": {
+    "quote": "I am confident this AI editor is going to be a huge unlock in familiarizing new folks with video editing.",
+    "name": "Tess Smith",
+    "role": "Director of Content Marketing and Creative at CreatorIQ"
+  },
+  "kayla-monis": {
+    "quote": "Having all of our graphics and the brand guidelines alone is such a value add.",
+    "name": "Kayla Monis",
+    "role": "Social and Community Manager at Later"
+  },
+  "julia-green": {
+    "quote": "Slate has not only elevated our content, but we’ve really enjoyed the insights and collaboration when working with this team.",
+    "name": "Julia Green",
+    "role": "Social Media Manager at HOKA"
+  },
+  "michael-schwartz": {
+    "quote": "I just opened Slate, cut the content down, added overlays, and had it ready to go, all from my phone. It looked clean, on-brand, and polished.",
+    "name": "Michael Schwartz",
+    "role": "Brand Manager at BetMGM",
+    "logo": {
+      "file": "1793037464-the-story-behind-the-betmgm-logo-3.webp"
+    }
+  },
+  "jay-rodriguez": {
+    "quote": "We’ve been having a blast with Slate.",
+    "name": "Jay Rodriguez",
+    "role": "Social Media at Wilson",
+    "logo": {
+      "file": "1792614666-wilson.webp"
+    }
+  },
+  "ryan-carney": {
+    "quote": "To be able to just pop that stuff in and get five to seven assets for each campaign was super helpful.",
+    "name": "Ryan Carney",
+    "role": "Commerce Marketing Specialist at Sierra Nevada Brewing Co.",
+    "logo": {
+      "file": "1791907646-c8dzccl1awzdtzgnpppptqfwa.webp",
+      "alt": "Sierra Nevada"
+    }
+  },
+  "kyndal-poore": {
+    "quote": "I love Slate. It really helps with keeping everything consistent across our brand standards.",
+    "name": "Kyndal Poore",
+    "role": "Brand Content Specialist at JD Sports",
+    "logo": {
+      "file": "1792156071-logo-jd-sports.svg",
+      "alt": "JD Sports logo"
+    }
+  },
+  "emma-kramer": {
+    "quote": "I’m Slate’s biggest fan.",
+    "name": "Emma Kramer",
+    "role": "Social Media Manager at Sierra Nevada Brewing Co.",
+    "logo": {
+      "file": "1791907646-c8dzccl1awzdtzgnpppptqfwa.webp",
+      "alt": "Sierra Nevada"
+    }
+  },
+  "zach-stipe": {
+    "quote": "It’s been tremendously helpful. We’ve taken a huge load off of our graphic design department, so we’re able to do much better on social with it.",
+    "name": "Zach Stipe",
+    "role": "Associate AD, Communications and Strategic Brand Engagement at University of Cincinnati",
+    "logo": {
+      "file": "1792156081-logo-university-of-cincinnati.svg",
+      "alt": "University of Cincinnati logo"
+    }
+  },
+  "katie-hewitt": {
+    "quote": "We were using Canva and they just couldn’t match the style. The main thing was brand consistency.",
+    "name": "Katie Hewitt",
+    "role": "Assistant Athletic Director, Digital and Creative Content at University of Michigan",
+    "logo": {
+      "file": "1792614667-university-michigan.webp"
+    }
+  },
+  "meredith-moser": {
+    "quote": "Things get done fast, they look nice and high quality, and my interns don’t have to use Canva anymore.",
+    "name": "Meredith Moser",
+    "role": "Assistant Director, Game Presentation & Fan Experience at University of Michigan",
+    "logo": {
+      "file": "1792614667-university-michigan.webp"
+    }
+  },
+  "rachael-harris": {
+    "quote": "We love Slate. It’s a key part of what we’re trying to do.",
+    "name": "Rachael Harris",
+    "role": "Assistant Athletic Director, 12th Man Creative at Texas A&M University",
+    "logo": {
+      "file": "1792156097-logo-texas-a-m-university.webp",
+      "alt": "Texas A&M University logo"
+    }
+  },
+  "jayne-orenstein": {
+    "quote": "This has completely changed how our reporters create social content for the better.",
+    "name": "Jayne Orenstein",
+    "role": "Senior Executive Producer, Reporter Video at The Athletic",
+    "photo": {
+      "file": "1792107738-jayne-0eb750.webp"
+    },
+    "logo": {
+      "file": "1792614666-athletic.webp"
+    }
+  },
+  "gina-kirby": {
+    "quote": "Our news teams love Slate.",
+    "name": "Gina Kirby",
+    "role": "Senior Manager, Publishing & Optimization at Sinclair Inc.",
+    "photo": {
+      "file": "1792107288-gina-78e582.webp"
+    },
+    "logo": {
+      "file": "1792614666-sinclair.webp"
+    }
+  },
+  "luke-lacey": {
+    "quote": "Whether it’s for post game interviews, captioning, overlays, it’s all great. The borders for the individual teams which we use every week is awesome as well.",
+    "name": "Luke Lacey",
+    "role": "Sr Content Producer at NFL on Prime Video",
+    "photo": {
+      "file": "1792107511-luke-d7b29d.webp"
+    },
+    "logo": {
+      "file": "1792156018-logo-nfl-on-prime-video.svg",
+      "alt": "NFL on Prime Video logo"
+    }
+  },
+  "gabby-thibault": {
+    "quote": "So easy to use, so fast, and so smooth.",
+    "name": "Gabby Thibault",
+    "role": "Senior Editor at The Athletic",
+    "logo": {
+      "file": "1792614666-athletic.webp"
+    }
+  },
+  "emma-alperovich": {
+    "quote": "The timeline editing is really good. I prefer to use Slate instead of CapCut.",
+    "name": "Emma Alperovich",
+    "role": "Social Media Producer at ALLCITY Network",
+    "logo": {
+      "file": "1794282362-allcity.webp"
+    }
+  },
+  "katie-parkes": {
+    "quote": "I’ve tried Klap, I’ve tried Wistia, I’ve tried Opus... your Shortcuts is by far the best.",
+    "name": "Katie Parkes",
+    "role": "Director of Social at Apollo.io"
+  },
+  "erwan-cotard": {
+    "quote": "Slate makes life so much easier, especially when you’re on-site at an event and need to react quickly and adapt to whatever comes your way.",
+    "name": "Erwan Cotard",
+    "role": "Digital Content Manager at A.S.O."
+  },
+  "oliver-lemarchand": {
+    "quote": "We’re using it a lot on site with phone-shot content, and it really helped uplift the content.",
+    "name": "Oliver Lemarchand",
+    "role": "Senior Social Media Manager at ATP Media"
+  },
+  "nicole-cabral": {
+    "quote": "Putting logos, sponsors, and bugs on 100 pieces of content is a pain. With Slate it’s pretty foolproof.",
+    "name": "Nicole Cabral",
+    "role": "Sr. Manager, Social Media at Miami Dolphins",
+    "logo": {
+      "file": "1793400352-logo-miami-dolphins.svg",
+      "alt": "Miami Dolphins logo"
+    }
+  },
+  "ella-cornett": {
+    "quote": "Everything we use Slate for, graphics and video editing, is perfect for us on social.",
+    "name": "Ella Cornett",
+    "role": "Social Media Content Creator at Churchill Downs",
+    "logo": {
+      "file": "1793400361-logo-churchill-downs.svg",
+      "alt": "Churchill Downs logo"
+    }
+  },
+  "martha-veltri": {
+    "quote": "We run events with tens of thousands of attendees, so denoise is the feature we use most. Hearing the speaker over the crowd has made a real difference.",
+    "name": "Martha Veltri",
+    "role": "Senior Manager, Integrated Marketing, Paid and Social Media at Transamerica"
+  },
+  "shannon-lynch": {
+    "quote": "Slate is my favorite product.",
+    "name": "Shannon Lynch",
+    "role": "Social Content Manager at NFL",
+    "logo": {
+      "file": "1793637962-logo-nfl.svg",
+      "alt": "NFL logo"
+    }
+  },
+  "alec-palmer": {
+    "quote": "Slate allows us to leverage the LA Kings brand by creating more assets than what we may be limited to without it.",
+    "name": "Alec Palmer",
+    "role": "Senior Manager, Social Content at Los Angeles Kings",
+    "photo": {
+      "file": "1792108803-alecpalmer-738556.webp"
+    },
+    "logo": {
+      "file": "1792109015-logo-los-angeles-kings.svg",
+      "alt": "Los Angeles Kings logo"
+    }
+  },
+  "hiren-joshi": {
+    "quote": "From on-brand graphics to real-time content, Slate keeps our team looking sharp and moving fast.",
+    "name": "Hiren Joshi",
+    "role": "Director of Social at Houston Rockets",
+    "logo": {
+      "file": "1793400364-logo-houston-rockets.svg",
+      "alt": "Houston Rockets logo"
+    }
+  },
+  "ruben-dominguez": {
+    "quote": "With its easy interface and expert tools, we turn content quickly to tell our story. It’s a vital tool.",
+    "name": "Ruben Dominguez",
+    "role": "Director of Social at MLS",
+    "logo": {
+      "file": "1792614666-mls.webp"
+    }
+  },
+  "gian": {
+    "quote": "Slate has been such a key ally for us over the last few years. It makes things so simple in the moment.",
+    "name": "Gian",
+    "role": "Social Media Editor at Arsenal",
+    "logo": {
+      "file": "1792614666-arsenal.webp"
+    }
+  },
+  "rachel-horton": {
+    "quote": "I can’t really imagine doing what we do without it.",
+    "name": "Rachel Horton",
+    "role": "Manager, At-Track Production at NASCAR",
+    "logo": {
+      "file": "1792614666-nascar.webp"
+    }
+  },
+  "eric-russo": {
+    "quote": "It gave us so many opportunities to do different things and made life a lot easier. Couldn’t be happier with it.",
+    "name": "Eric Russo",
+    "role": "Director, Digital Content and Social Media at Boston Bruins",
+    "logo": {
+      "file": "1793400371-logo-boston-bruins.svg",
+      "alt": "Boston Bruins logo"
+    }
+  },
+  "fran-manzano": {
+    "quote": "We can have it done, whether it’s web or phone, literally in 30 seconds or less.",
+    "name": "Fran Manzano",
+    "role": "Social Media Manager at Minnesota Timberwolves",
+    "logo": {
+      "file": "1793400377-logo-minnesota-timberwolves.svg",
+      "alt": "Minnesota Timberwolves logo"
+    }
+  },
+  "grant-little": {
+    "quote": "We use Slate across the first team, second team, stadium accounts, everything. It keeps our brand identity consistent in every post.",
+    "name": "Grant Little",
+    "role": "Social Media Manager at Columbus Crew",
+    "logo": {
+      "file": "1793400358-logo-columbus-crew.svg",
+      "alt": "Columbus Crew logo"
+    }
+  },
+  "jesse-clark": {
+    "quote": "One of our top priorities is bringing our brand to more spaces. Using our fonts, colors, and other brand elements in Slate immediately accomplished that goal.",
+    "name": "Jesse Clark",
+    "role": "Social Media Manager at Kansas City Royals",
+    "logo": {
+      "file": "1793037638-kc.webp"
+    }
+  },
+  "matthew-gold": {
+    "quote": "It’s been really easy, and it’s saved us a bunch of time messing with Photoshop files after a hectic win.",
+    "name": "Matthew Gold",
+    "role": "Manager, Digital Content at Cleveland Cavaliers",
+    "logo": {
+      "file": "1792109030-logo-cleveland-cavaliers.svg",
+      "alt": "Cleveland Cavaliers logo"
+    }
+  },
+  "kaylee-herndon": {
+    "quote": "I don’t come from a design background, and just about every goal graphic is flipped in Slate. I use it every single day.",
+    "name": "Kaylee Herndon",
+    "role": "Senior Marketing Manager at PWHL",
+    "logo": {
+      "file": "1793400400-logo-pwhl.svg",
+      "alt": "PWHL logo"
+    }
+  },
+  "jordan-doyle": {
+    "quote": "We love Slate, huge fans. We have a lot of templates, and it makes our life easier.",
+    "name": "Jordan Doyle",
+    "role": "Director of Content & Social Media at Chicago White Sox",
+    "logo": {
+      "file": "1792109033-logo-chicago-white-sox.svg",
+      "alt": "Chicago White Sox logo"
+    }
+  },
+  "shaneil-patel": {
+    "quote": "The best tool we have for captioning.",
+    "name": "Shaneil Patel",
+    "role": "Head of Social Media at Tottenham Hotspur",
+    "logo": {
+      "file": "1793400388-logo-tottenham-hotspur.svg",
+      "alt": "Tottenham Hotspur logo"
+    }
+  },
+  "julia-woodworth": {
+    "quote": "Almost every single thing goes through Slate and is exported in multiple sizes and versions.",
+    "name": "Julia Woodworth",
+    "role": "Social Media Specialist at INDYCAR",
+    "logo": {
+      "file": "1793400393-logo-indycar.svg",
+      "alt": "INDYCAR logo"
+    }
+  },
+  "jenny-jeffries": {
+    "quote": "Other companies are always impressed that we have such coordinated assets, and it’s like, yeah, we use Slate.",
+    "name": "Jenny Jeffries",
+    "role": "Vice President, Social & Content at Athletes Unlimited"
+  },
+  "katie-dupre": {
+    "quote": "It’s fully integrated in our day to day. We love it.",
+    "name": "Katie DuPre",
+    "role": "Director of Social Media at Atlanta Hawks",
+    "logo": {
+      "file": "1793400381-logo-atlanta-hawks.svg",
+      "alt": "Atlanta Hawks logo"
+    }
+  },
+  "ryan-frankson": {
+    "quote": "A lot of this we can do on our own instead of bugging the video team. Lots of efficiencies.",
+    "name": "Ryan Frankson",
+    "role": "Senior Director, Social & Digital Content at Vegas Golden Knights",
+    "logo": {
+      "file": "1793400396-logo-vegas-golden-knights.svg",
+      "alt": "Vegas Golden Knights logo"
+    }
+  },
+  "tyler-mcbee": {
+    "quote": "The fact that I can do all that in Slate now eliminates Premiere from the workflow, which is always a plus in my book.",
+    "name": "Tyler McBee",
+    "role": "Social Media Manager at Sporting Kansas City",
+    "logo": {
+      "file": "1793400459-logo-sporting-kansas-city.svg",
+      "alt": "Sporting Kansas City logo"
+    }
+  },
+  "matt-boyer": {
+    "quote": "They already love Slate, as familiar as they are with it over just a couple of weeks.",
+    "name": "Matt Boyer",
+    "role": "Senior Director of Digital Content at Utah Jazz",
+    "logo": {
+      "file": "1793400430-logo-utah-jazz.svg",
+      "alt": "Utah Jazz logo"
+    }
+  },
+  "james-price": {
+    "quote": "It keeps the feed clean and this is something different.",
+    "name": "James Price",
+    "role": "Director of Social Media at Oklahoma City Thunder",
+    "logo": {
+      "file": "1793400425-logo-oklahoma-city-thunder.svg",
+      "alt": "Oklahoma City Thunder logo"
+    }
+  }
+}

@@ -1,0 +1,1210 @@
+{
+  "title": "Terms of Service",
+  "description": "Slate Master Services Agreement This Slate Master Services Agreement (this “Agreement”) is entered into by and between Slate Digital Inc., a Delaware corporation having a principal place of business...",
+  "updated": "2026-11-20",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Slate Master Services Agreement",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This Slate Master Services Agreement (this “",
+        {
+          "text": "Agreement",
+          "bold": true
+        },
+        "”) is entered into by and between Slate Digital Inc., a Delaware corporation having a principal place of business at 347 Fifth Avenue Suite 1402-553, New York, NY 10016 (“",
+        {
+          "text": "Slate",
+          "bold": true
+        },
+        "”), and the customer identified in an Order Document (as defined below) that references this Agreement (“",
+        {
+          "text": "Customer",
+          "bold": true
+        },
+        "”) (Customer and Slate individually each, a “",
+        {
+          "text": "Party",
+          "bold": true
+        },
+        "” and collectively, the “",
+        {
+          "text": "Parties",
+          "bold": true
+        },
+        "”). This Agreement is effective as of the effective date of the first Order Document executed by the Parties that references this Agreement (the “",
+        {
+          "text": "Effective Date",
+          "bold": true
+        },
+        "”)."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "By executing an Order Document that references this Agreement, Customer acknowledges that it has read and understood this Agreement and agrees to be bound by it. The individual executing an Order Document on behalf of Customer represents that he or she has the authority to bind Customer to this Agreement. The use of an electronic signature process to accept and sign an Order Document or this Agreement, including a click-through or click-wrap process presented on a Slate website, shall constitute effective execution and delivery of this Agreement.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This Agreement applies to subscriptions to the Slate Platform purchased under an Order Document. Self-serve subscriptions and free trials purchased or started through Slate’s website or application are governed by the Slate Self-Serve Subscription Terms at ",
+        {
+          "href": "/self-serve-subscription-terms",
+          "children": [
+            "https://slateteams.com/self-serve-subscription-terms"
+          ]
+        },
+        " and not by this Agreement."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Background"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "WHEREAS",
+          "bold": true
+        },
+        ", Slate has developed a web and mobile software platform that is capable of, among other things, enabling content management and content creation (the “",
+        {
+          "text": "Slate Platform",
+          "bold": true
+        },
+        "”);"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "WHEREAS",
+          "bold": true
+        },
+        ", Customer desires to procure from Slate, and Slate desires to provide to Customer, a non-exclusive license to the Slate Platform and certain related services, on the terms and conditions set forth herein."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "NOW",
+          "bold": true
+        },
+        ", ",
+        {
+          "text": "THEREFORE",
+          "bold": true
+        },
+        ", for and in consideration of the premises and mutual promises contained herein, and other good and valuable consideration, the receipt and sufficiency of which is hereby acknowledged, Slate and Customer agree as follows:"
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "1. TERM"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "1.1.",
+          "bold": true
+        },
+        " Term of Agreement. Unless earlier terminated pursuant to Section 12, the initial term of this Agreement shall begin on the Effective Date and shall continue through the term set forth in the Order Document (the “",
+        {
+          "text": "Initial Term",
+          "bold": true
+        },
+        "”). Upon expiration of the Initial Term, the term of this Agreement shall automatically renew for additional periods of one (1) year each (each a “",
+        {
+          "text": "Renewal Period",
+          "bold": true
+        },
+        "”), unless either Party provides the other Party with notice of its intent not to renew at least sixty (60) days prior to expiration of the Initial Term or the then-current Renewal Period (as applicable). The Initial Term and each Renewal Period shall collectively be referred to as the “",
+        {
+          "text": "Term",
+          "bold": true
+        },
+        ".”"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "1.2.",
+          "bold": true
+        },
+        " Term of Order Document. Unless earlier terminated pursuant to Section 12, the initial term of each Order Document (as defined below) shall begin on the applicable effective date of the Order Document and shall continue for a period of ",
+        {
+          "text": "one (1)",
+          "bold": true
+        },
+        " year thereafter, or such other term as set forth in such Order Document (the “",
+        {
+          "text": "Initial Order Term",
+          "bold": true
+        },
+        "”). Upon expiration of the Initial Order Term of an applicable Order Document, the term of such Order Document shall automatically renew for additional periods of one (1) year each (each, an “",
+        {
+          "text": "Order Extension Period",
+          "bold": true
+        },
+        "”), subject to changes in pricing based on Slate’s then-current rates, unless either Party provides the other Party with notice of its intent not to renew at least sixty (60) days prior to expiration of the Initial Order Term or the then-current Order Extension Period. The Initial Order Term and each Order Extension Period shall collectively be referred to as the “",
+        {
+          "text": "Order Term",
+          "bold": true
+        },
+        "”."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "2. SCOPE OF SERVICES"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "2.1.",
+          "bold": true
+        },
+        " Services. Slate will use commercially reasonable efforts to provide to Customer the services (“",
+        {
+          "text": "Services",
+          "bold": true
+        },
+        "”) and, if any, the deliverables (“",
+        {
+          "text": "Deliverables",
+          "bold": true
+        },
+        "”) specifically identified in each order document executed by the Parties hereunder (each, an “",
+        {
+          "text": "Order Document",
+          "bold": true
+        },
+        "”), subject to the terms and conditions of this Agreement and any additional terms and condition set forth in an applicable Order Document. All Order Documents shall be in writing and executed by both Parties and are incorporated into, and governed by, this Agreement. Unless expressly stated otherwise herein, in the event of any inconsistency or conflict between this Agreement and an Order Document, the provisions of the Order Document shall prevail solely with respect to the Services, Deliverables or commercial terms covered by that Order Document."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "2.2.",
+          "bold": true
+        },
+        " Right to Access and Use the Slate Platform."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "(a) Subject to the terms and conditions set forth herein and the Slate Acceptable Use Policy set forth at ",
+        {
+          "href": "/acceptable-use-policy",
+          "children": [
+            "https://slateteams.com/acceptable-use-policy"
+          ]
+        },
+        " (the “",
+        {
+          "text": "Acceptable Use Policy",
+          "bold": true
+        },
+        "”), Slate grants to Customer a limited, non-exclusive, non-transferable, non-sublicensable right to access and use the Slate Platform during the Term solely for its internal business purposes and as otherwise expressly permitted hereunder. Nothing in the Agreement will be interpreted or construed as a sale, purchase, or assignment of the Slate Platform."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "(b) To the extent Customer has paid for access by Customer Users (as defined below), Customer may allow Customer Users to access the Slate Platform using a unique login ID and password for each Customer User. Customer is responsible for the Customer Users’ access and use of the Slate Platform and their compliance with this Agreement. Customer is fully responsible for maintaining the confidentiality of the login credentials of Customer Users. Customer shall not allow multiple individuals to share one common login credential. “",
+        {
+          "text": "Customer User",
+          "bold": true
+        },
+        "” means the employees of Customer who are authorized by Customer to access and use the Slate Platform in accordance with this Agreement."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "(c) Customer will prevent any unauthorized use of the Slate Platform and immediately notify Slate of any unauthorized use that comes to Customer’s attention. If there is unauthorized use by anyone who obtained access to the Slate Platform, directly or indirectly, through Customer, Customer will take all steps reasonably necessary to terminate the unauthorized use. Customer will cooperate and assist with any actions taken by Slate to prevent or terminate any unauthorized use of the Slate Platform."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "2.3.",
+          "bold": true
+        },
+        " Use Restrictions. Customer will not, and will not permit or authorize Customer Users or other third parties to: (a) license, sublicense, sell, resell, rent, lease, transfer, assign, distribute, reproduce, provide on a service bureau basis or otherwise commercially exploit, make available or allow any third party to access the Slate Platform in any way; (b) modify or make derivative works based on the Slate Platform; (c) create Internet “links” to the Slate Platform or “frame” or “mirror” the Slate Platform; (d) use any part of the Slate Platform to send spam or otherwise duplicative or unsolicited messages in violation of applicable law; (e) use any part of the Slate Platform to send or store infringing, obscene, harassing, threatening, libelous, or otherwise unlawful or tortious material, including material that is harmful to children or violates third party privacy rights, or to send or store material that promotes bigotry, racism, hatred or harm; (f) send or store viruses, worms, time bombs, Trojan horses or other harmful or malicious code, files, scripts, agents or programs within any part of the Slate Platform; (g) interfere with or disrupt the integrity or performance of any part of the Slate Platform or data contained therein; (h) circumvent or disable any technological features or measures in the Slate Platform; (i) attempt to gain unauthorized access to any part of the Slate Platform or its related systems or networks; (j) decipher, decompile or reverse engineer the Slate Platform or otherwise access or attempt to access the Slate Platform in any manner not expressly permitted herein, including accessing the Slate Platform in order to (i) build a competitive product or service or develop, train or improve a competing product, service or machine-learning model, (ii) build a product using ideas, features, functions or graphics similar to those on any part of the Slate Platform, or (iii) view any code or algorithm or copy any ideas, features, functions or graphics of any part of the Slate Platform; (k) disclose any of the confidential aspects of the Slate Platform; (l) use the Slate Platform for any illegal purpose or in violation of any local, state, national, or international law; (m) violate any right of a third party, including by infringing or misappropriating any third party intellectual property right; (n) use any Third Party Services (defined below) in conjunction with any part of the Slate Platform except in accordance with the Third Party Terms; or (o) use the Slate Platform, Services or Deliverables in violation of the Acceptable Use Policy."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "2.4.",
+          "bold": true
+        },
+        " Third Party Services and Licensed Content. If Customer accesses or uses third party software, products, platforms, services, content or materials made available in connection with this Agreement or through the Slate Platform (“",
+        {
+          "text": "Third Party Services",
+          "bold": true
+        },
+        "”), such access or use is subject to the terms and conditions applicable to such Third Party Services or Third Party Content, including any applicable acknowledgements, license terms, restrictions and disclaimers (the “",
+        {
+          "text": "Third Party Terms",
+          "bold": true
+        },
+        "”). Customer shall and shall ensure that Customer Users comply with the applicable Third Party Terms. Third party content made available through the Slate Platform (“",
+        {
+          "text": "Third Party Content",
+          "bold": true
+        },
+        "”), including licensed music, sound effects and stock assets, is licensed, not sold, and may be used only within the scope of Slate’s applicable rights from the provider. Without limiting the foregoing, music and sound effects made available by Epidemic Sound US Inc. are subject to Epidemic Sound’s applicable end-user terms, available in Appendix A, and Customer may not make such underlying licensed content available on a standalone basis or use it for AI training, text/data mining or similar machine-learning purposes except to the extent expressly permitted by Epidemic Sound. In the event of a conflict between this Agreement and the applicable Third Party Terms, the Third Party Terms will control solely with respect to Customer’s and Customer Users’ use of the relevant Third Party Services or Third Party Content. Customer acknowledges that Slate shall not be responsible for any actions, claims or liabilities arising from such Third Party Services or Third Party Content, or from the failure of Customer or Customer Users to comply with the applicable Third Party Terms."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "2.5.",
+          "bold": true
+        },
+        " Updates and Support. Slate will offer updates to the Slate Platform from time to time during the Term. Customer shall accept all updates, patches, maintenance and service packs (collectively, “",
+        {
+          "text": "Updates",
+          "bold": true
+        },
+        "”) necessary for the proper function and security of the Slate Platform as such Updates are released by Slate or its third party providers. Slate reserves the right to update, modify, change or remove any functionality of the Slate Platform, in its sole discretion, at any time. Slate will provide reasonable technical support for Customer in its use of the Slate Platform."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "3. CHANGE ORDER"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If a Party requests a change to an Order Document, the Parties shall execute a written change order (the \"",
+        {
+          "text": "Change Order",
+          "bold": true
+        },
+        "\"), which shall identify in reasonable detail: (a) a complete summary of the change requested; (b) the impact on the agreed upon Term; (c) the impact on the Services and Deliverables (if any); and (d) the impact on the fees and expenses, if any. For the avoidance of doubt, all Change Orders are subject to the written approval of Customer and Slate. Slate shall not be responsible for providing any additional services until a Change Order is signed by both Parties."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "4. COMPENSATION, TAXES AND PAYMENT"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "4.1.",
+          "bold": true
+        },
+        " Compensation. In consideration for the rights granted hereunder and Slate’s performance of the Services and delivery of the Deliverables pursuant to this Agreement, Customer shall (a) pay Slate fees and other compensation set forth in each applicable Order Document in accordance with the payment schedule set forth therein and (b) reimburse Slate for all reasonable out-of-pocket expenses incurred by Slate on behalf of Customer or in connection with the performance of Slate’s duties relating to this Agreement or an Order Document, including travel, lodging, meals, as well as other expenses incurred as a result of travel."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "4.2.",
+          "bold": true
+        },
+        " Taxes. All fees and expenses payable by Customer to Slate do not include any taxes, duties, levies, deductions or similar governmental charges, however designated, which may be imposed by any jurisdiction, including withholding, customs, privilege, excise, sales, use, value-added and property taxes, taxes levied or based upon gross revenue, and taxes based upon the receipt or use of the Services or Deliverables (collectively, “",
+        {
+          "text": "Taxes",
+          "bold": true
+        },
+        "”). Customer shall be solely and exclusively responsible for the payment of any Taxes and shall pay or reimburse Slate, at Slate’s discretion, for all such Taxes, except for those taxes based upon or measured by Slate’s net income."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "4.3.",
+          "bold": true
+        },
+        " Payment. Unless otherwise specified in an Order Document, all invoiced amounts due from Customer shall be paid in full within thirty (30) days from the invoice date. Expenses will be invoiced to Customer on a monthly basis, as incurred. Customer agrees to provide advance payment of any invoiced third party costs, as needed by Slate to ensure that Slate is “in funds” prior to issuing third party payments. If any amount is more than thirty (30) days past due, then Slate may suspend Customer’s access to the Slate Platform and any associated Services and/or terminate this Agreement and any or all Order Documents, without liability, by providing notice to Customer."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "5. INDEPENDENT CONTRACTOR"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The relationship between Customer and Slate shall, within the context of this Agreement and each Order Document, be that of an independent contractor, and nothing in this Agreement or any Order Document should be construed to create a partnership, joint venture, or employer-employee relationship. Each Party shall, at all times during the term of this Agreement and each Order Document, perform the duties and responsibilities herein without any control by the other Party. Either Party may realize a profit or loss in connection with performing the Services. This Agreement is non-exclusive, and Slate may render services similar to the Services for the benefit of others. Neither Party is an agent of the other Party and neither Party is authorized to make any representation, contract, or contract commitment on behalf of the other Party."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "6. INTELLECTUAL PROPERTY RIGHTS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "6.1.",
+          "bold": true
+        },
+        " Rights to Slate Property. Notwithstanding any other provision herein, as between Customer and Slate, Slate is and shall remain the sole and exclusive owner of all right, title, and interest in and to the Slate Platform and the Deliverables, and any and all hardware, software, networks, content, data, know-how, ideas, techniques, processes, features, functionalities, and other information and materials provided by or on behalf of Slate or used to develop, incorporated into, or used in provision of the Slate Platform, the Services, or the Deliverables (excluding Customer Data and Customer-Owned Deliverables (as each term is defined below)), in each case including all modifications, enhancements, and derivative works thereof (collectively, the “",
+        {
+          "text": "Slate Property",
+          "bold": true
+        },
+        "”) and all copyrights, patents, trademarks, trade secrets, and any other intellectual property and proprietary rights in, to or under the Slate Property. Customer shall not acquire any rights in and to such Slate Property or any intellectual property or proprietary rights thereto, except as expressly granted herein. All rights not expressly granted to Customer in this Agreement are reserved and retained by Slate."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "6.2.",
+          "bold": true
+        },
+        " Customer Data. As between Customer and Slate, Customer shall retain ownership and has the necessary rights over any data, content, or information, including all fonts and user-generated content, submitted to Slate or the Slate Platform by Customer or Customer Users (“",
+        {
+          "text": "Customer Data",
+          "bold": true
+        },
+        "”), also referred to as “Customer Content” in Slate’s Privacy Policy and Data Processing Addendum. Customer hereby grants to Slate, its affiliates and their third party providers the right to host, use, process, display and transmit Customer Data as reasonably necessary to provide, operate, maintain and secure the Slate Platform, the Services, and the Deliverables, improve the Services, and, unless otherwise set forth in the applicable Order Document, develop, train, test and improve Slate’s artificial-intelligence and machine-learning models and systems. Slate may use third party AI service providers in connection with features or functionality of the Services; if used, such providers may process Customer Data subject to their applicable terms and practices. Customer has sole responsibility for the accuracy, quality, integrity, legality, reliability, and appropriateness of the Customer Data, and for making any and all necessary disclosures and obtaining any and all necessary rights, licenses, consents, authorizations and approvals regarding the collection, disclosure, processing, transfer or use of Customer Data by Slate as contemplated under this Agreement in compliance with applicable law. Unless otherwise set forth in the applicable Order Document, Slate will delete Customer Data within thirty (30) days after Customer’s access to the applicable Services ends, subject to any retention required by applicable law and as further described in Slate’s Privacy Policy."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "6.3.",
+          "bold": true
+        },
+        " Rights to Aggregate Data. Notwithstanding anything to the contrary contained in Section 6.2, Slate, its affiliates and their third party providers shall have a perpetual, irrevocable right to use, copy, store, modify, or otherwise exploit in any manner any aggregated data or information derived from the access to or use of the Slate Platform by Customer or the Customer Users (including any Customer Data); ",
+        {
+          "text": "provided",
+          "italic": true
+        },
+        ", ",
+        {
+          "text": "that",
+          "italic": true
+        },
+        " such data and information shall not be specifically identifiable to Customer or Customer Users."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "6.4.",
+          "bold": true
+        },
+        " Customer-Owned Deliverables. To the extent any Deliverables are to be owned by Customer (“",
+        {
+          "text": "Customer-Owned Deliverables",
+          "bold": true
+        },
+        "”), such Customer-Owned Deliverables and all rights thereto shall be specifically and expressly set forth in the applicable Order Document. Subject to applicable law and unless otherwise set forth in an applicable Order Document, as between Slate and Customer, Customer owns content generated specifically for Customer through the Services in response to Customer Data or instructions (“",
+        {
+          "text": "Output",
+          "bold": true
+        },
+        "”), excluding Slate Property, Third Party Content and materials owned by others. Customer acknowledges that AI-generated Output may not be unique and that the same or similar output may be generated for other users."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "6.5.",
+          "bold": true
+        },
+        " Customer’s Marks. Customer hereby grants to Slate a limited, non-exclusive, non-transferable license to use, reproduce, publish, display, distribute and transmit Customer’s trade names, trademarks, service marks, logos, marks, indicia and other business identifiers (“",
+        {
+          "text": "Customer Marks",
+          "bold": true
+        },
+        "”), using the Customer Marks as authorized pursuant to Section 8, or as otherwise necessary to provide the Slate Platform, the Services and the Deliverables and display the Customer Data and the Deliverables as contemplated hereunder."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "6.6.",
+          "bold": true
+        },
+        " Ownership of Feedback. Slate shall exclusively own any suggestions, ideas, feedback, error identifications, or other information related to the Slate Platform, the Services, or the Deliverables, or the use thereof, provided, whether orally or in writing, by Customer or Customer Users."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "7. CONFIDENTIALITY"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "7.1.",
+          "bold": true
+        },
+        " Definition. Each Party (the “",
+        {
+          "text": "Receiving Party",
+          "bold": true
+        },
+        "”) understands that the other Party (the “",
+        {
+          "text": "Disclosing Party",
+          "bold": true
+        },
+        "”) has disclosed or may disclose, whether orally or in writing, non-public or proprietary data or information, which at the time of disclosure either (a) is marked as “Confidential” or “Proprietary”, or (b) is otherwise reasonably identifiable as the confidential or proprietary information of the Disclosing Party (“",
+        {
+          "text": "Confidential Information",
+          "bold": true
+        },
+        "”). Confidential Information shall not include information that is (i) in the public domain through no fault of the Receiving Party; (ii) obtained independently from a third party without an obligation of confidentiality to the Disclosing Party and without breach of this Agreement; or (iii) independently developed by the Receiving Party without reference to the Confidential Information of the Disclosing Party. For the avoidance of doubt, at all times, this Agreement and the Slate Property shall be deemed to be Confidential Information of Slate."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "7.2.",
+          "bold": true
+        },
+        " Survival of Obligation. The confidentiality obligations in this Section will continue during the Term and for five (5) years after the termination or expiration of this Agreement, provided that obligations with respect to Slate Property will continue for so long as such Slate Property remains confidential and proprietary."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "7.3.",
+          "bold": true
+        },
+        " Permitted Disclosure. Notwithstanding Section 7.1, Customer and Slate shall be permitted to disclose relevant aspects of the other’s Confidential Information to its employees, contractors, and agents, to the extent such disclosure is not restricted under any laws or this Agreement and only to the extent that such disclosure is reasonably necessary for the performance of the Party’s duties and obligations (or the determination, preservation or exercise of its rights and remedies) under this Agreement; provided, that for each such disclosure the Disclosing Party shall cause the Confidential Information to be protected, held in confidence and only used by any such recipient for the purposes permitted under this Agreement."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "7.4.",
+          "bold": true
+        },
+        " Compelled Disclosure. Notwithstanding Section 7.1, this Agreement shall not restrict any disclosure of Confidential Information pursuant to any law; provided, that the Receiving Party (to the extent it is legally permitted) shall give prior notice to the Disclosing Party so that the Disclosing Party may seek an appropriate protective order or other remedy or waive the provisions of this Agreement, and the Receiving Party shall cooperate with the Disclosing Party to obtain such protective order."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "7.5.",
+          "bold": true
+        },
+        " Remedies. The Parties agree that a breach by one Party of these obligations of confidentiality will result in the substantial likelihood of irreparable harm and injury to the other Party for which monetary damages alone would be an inadequate remedy, and which damages are difficult to measure accurately. Accordingly, without limiting any other rights or remedies, the Parties agree that the non-breaching Party shall have the right, in addition to any other remedies available, to obtain immediate injunctive relief as well as other equitable relief allowed by the federal and state courts."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "8. ACCREDITATION/PROMOTIONS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Either Party, subject to the other’s reasonable approval, may describe its role in relation to the other and, if applicable, the Services provided to the other Party on its website and in other promotional materials."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate retains the right to publish and display the affiliation with Customer on Slate websites, apps, or in media for the purposes of recognition of creative excellence or professional advancement, and to be credited with the Services provided."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "9. WARRANTIES AND DISCLAIMER"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Customer represents and warrants to Slate that: (a) Customer is a legal entity duly organized, validly existing and in good standing under the laws of the State of its incorporation or formation and that it has obtained and shall maintain the power and authority to enter into the Agreement; (b) Customer is not a party to any agreement that would prohibit or restrict it from performing its obligations under this Agreement; (c) Customer is not a party to any pending litigation, the resolution of which would be reasonably likely to adversely affect its ability to fully perform its obligations under this Agreement; (d) Customer shall comply with all applicable laws, including any data privacy and protection laws, in the performance of its obligations under this Agreement and its receipt and use of the Slate Platform; (e) Customer has all necessary rights, licenses, approvals, notices, consents, and authorizations necessary to provide and use the Customer Data and to permit Slate, its affiliates and service providers to process and use Customer Data as contemplated under this Agreement, including, as applicable, for service improvements and AI/model training under Section 6.2; (f) Customer has obtained all necessary rights and consents relating to third party intellectual property, personal data, and any third party name, likeness, image, voice or other identifying characteristic included in Customer Data; and (g) use by Slate of such Customer Data, as contemplated by this Agreement will not infringe or violate the intellectual property, privacy, publicity or other rights of any third party. Customer is solely responsible for its use of Output. In the event that Customer is in breach of any of its obligations under this Agreement, then Slate shall not be responsible for any failure in the Services (including the Slate Platform) resulting as a direct or indirect result thereof and Slate may terminate or suspend support in relation to the Services without prejudice to any pre-existing rights and obligations of either Party."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate shall use reasonable efforts consistent with prevailing industry standards to maintain the Services in a manner which minimizes errors and interruptions in the Services and shall perform the Services in a professional and workmanlike manner. Services may be temporarily unavailable for scheduled maintenance or for unscheduled emergency maintenance, either by Slate or by third party providers, or because of other causes beyond Slate’s reasonable control, but Slate shall use reasonable efforts to provide advance notice in writing or by e-mail of any scheduled service disruption. However, Slate does not warrant that the Services will be uninterrupted or error free; nor does it make any warranty as to the results that may be obtained from use of the Services or the Deliverables. Certain features of the Services may use artificial-intelligence or machine-learning technologies, and Customer acknowledges that AI-generated Output may be inaccurate, incomplete, misleading, non-unique or otherwise unsuitable and should be independently reviewed by Customer before use or publication. Slate does not represent or warrant how any third party AI provider has developed or trained its models or how such provider will use Customer Data, except to the extent Slate expressly agrees otherwise."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "EXCEPT AS EXPRESSLY SET FORTH IN THIS SECTION, THE SLATE PLATFORM, THE SERVICES, THE DELIVERABLES, AI FEATURES, OUTPUT AND THIRD PARTY CONTENT ARE PROVIDED “AS IS” AND SLATE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. SLATE DOES NOT WARRANT THE ACCURACY, COMPLETENESS, UNIQUENESS OR RELIABILITY OF AI-GENERATED OUTPUT."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "10. INDEMNIFICATION"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "10.1.",
+          "bold": true
+        },
+        " Slate Obligation. Slate shall defend or settle, at Slate’s option and expense, any third party claim brought against Customer alleging that the Slate Platform infringes the third party’s United States patent or registered copyrights existing as of the Effective Date (“",
+        {
+          "text": "Slate IP Claim",
+          "bold": true
+        },
+        "”) and will pay any damages finally awarded by a court or those amounts agreed to in a monetary settlement of such action; ",
+        {
+          "text": "provided, that",
+          "italic": true
+        },
+        ": (a) Customer immediately advises Slate of the claim upon learning of the assertion of the claim; and (b) Slate is given the sole right to control the defense and/or settlement of the claim, in litigation or otherwise. Slate shall have no obligation to defend Customer or pay any amounts for any third party claim pursuant to this Section 10.1, nor be required to pay losses, damages or expenses under this Section 10.1, if Customer agrees to settle any such claim without the prior written consent of Slate or to the extent any Slate IP Claim results from: (i) Customer having modified the Slate Platform; (ii) Third Party Services or Third Party Content; (iii) the combination, operation or use of the Slate Platform with software or data not provided by Slate (including any Customer Data); (iv) Slate’s adherence to Customer’s written specifications or requirements; or (v) use of the Slate Platform in violation of this Agreement. In the event Slate becomes aware of a Slate IP Claim, or in the event Slate believes such a Slate IP Claim is likely, Slate may, in its sole discretion, either (1) appropriately modify the Slate Platform or substitute a non-infringing version of the infringing component of the Slate Platform, but, where reasonably possible, maintaining substantially similar functionality of the Slate Platform, or (2) obtain a license to allow for continued use of the Slate Platform. If, after exercising commercially reasonable efforts, Slate is unable to provide either of the remedies stated in subsections (1) and (2), then Slate may require Customer to immediately cease using the infringing portion of the Slate Platform and refund any unused, prepaid fees Customer may have paid for such portion of the Slate Platform. The obligations set forth in this Section 10.1 shall constitute Slate’s entire liability and Customer’s sole remedy for any actual or alleged infringement of proprietary and intellectual property rights."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "10.2.",
+          "bold": true
+        },
+        " Customer Obligation. Customer shall indemnify, defend, and hold harmless Slate and its affiliates, and their respective officers, directors, agents, representatives, and employees from and against any demands, claims, losses, liabilities, proceedings, damages and expenses (including fees for attorneys and other professional advisors) arising out of or in connection with (a) any claim or allegation relating to the Customer Data, Customer Marks, or, to the extent attributable to specifications required by Customer, the Customer-Owned Deliverables; (b) any breach by Customer or any Customer User of the obligations or requirements set forth in this Agreement (including the restrictions set forth in Section 2.3 and Customer’s obligations concerning rights, licenses, notices and consents required for Slate or its service providers to use Customer Data as contemplated by this Agreement, including, as applicable, for AI/model training; or (c) any claim relating to third party intellectual property, privacy, publicity, likeness, voice, personal data or other rights arising from Customer Data or Customer’s use of Output)."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "11. LIMITATION OF LIABILITY"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "NOTWITHSTANDING ANYTHING TO THE CONTRARY, SLATE, ITS AFFILIATES AND THEIR RESPECTIVE DIRECTORS, OFFICERS, EMPLOYEES, AGENTS, REPRESENTATIVES, AND THIRD PARTY PROVIDERS (INCLUDING TO ALL EQUIPMENT AND TECHNOLOGY SUPPLIERS) SHALL NOT BE RESPONSIBLE OR LIABLE WITH RESPECT TO ANY SUBJECT MATTER OF THIS AGREEMENT OR TERMS AND CONDITIONS RELATED THERETO UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY OR OTHER THEORY: (A) FOR ERROR OR INTERRUPTION OF USE OR FOR LOSS OR INACCURACY OR CORRUPTION OF DATA OR COST OF PROCUREMENT OF SUBSTITUTE GOODS, SERVICES OR TECHNOLOGY OR LOSS OF BUSINESS; (B) FOR ANY INDIRECT, EXEMPLARY, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES; (C) FOR ANY MATTER BEYOND SLATE’S REASONABLE CONTROL; OR (D) FOR ANY AMOUNTS THAT, TOGETHER WITH AMOUNTS ASSOCIATED WITH ALL OTHER CLAIMS, EXCEED THE FEES PAID BY CUSTOMER TO SLATE FOR THE SERVICES UNDER THIS AGREEMENT IN THE 12 MONTHS PRIOR TO THE ACT THAT GAVE RISE TO THE LIABILITY, IN EACH CASE, WHETHER OR NOT SLATE HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "12. SUSPENSION AND TERMINATION"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "12.1.",
+          "bold": true
+        },
+        " Suspension. Slate reserves the right, in its sole discretion, to suspend or terminate Customer’s or any of Customer User’s access to or use of the Slate Platform and the Services, or any portion thereof, with or without prior notice: (a) in response to any violation or suspected violation of this Agreement (including Section 2.3 or the Acceptable Use Policy); (b) in response to any violation or suspected violation of the applicable Third Party Terms by Customer or any Customer Users; (c) if Customer fails to pay amounts when due; (d) if Slate reasonably believes Customer’s or Customer User’s use of the Services creates a material security, legal or operational risk or threatens the functionality, security, integrity, or availability of the Slate Platform; or (e) if Slate is required to do so by applicable law or an applicable third party provider."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "12.2.",
+          "bold": true
+        },
+        " Termination. This Agreement may be terminated by either Party upon 30 days' prior written notice following expiration of the last remaining Order Document, or immediately upon notice if the other Party materially breaches this Agreement and such breach is not cured within 30 days following receipt of written notice of such breach."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "12.3.",
+          "bold": true
+        },
+        " Effective of Expiration or Termination. Expiration or termination of this Agreement by either Party shall not affect the rights and obligations of the Parties accrued prior to the effective date of the expiration or termination. Upon expiration or termination of this Agreement, (a) Customer and Customer Users shall immediately cease all access to and use of the Slate Platform provided under this Agreement , and Slate may immediately revoke all login credentials issued to Customer and Customer Users and deny Customer and Customer Users access to and use of the Slate Platform, (b) all Customer Marks will be removed; (c) Customer will immediately destroy all copies, in any form or media, of the Confidential Information within its possession, custody or control; (d) Customer shall pay Slate any unpaid fees set forth in an associated Order Document for Services provided through the date of termination, unless such termination was in connection with a breach or alleged breach by Slate; (e) deletion of Customer Data pursuant to Section 6.2 does not require Slate to retrain or modify models previously trained using Customer Data in accordance with this Agreement, except to the extent required by applicable law; and (f) rights in Third Party Content and completed productions incorporating Third Party Content will be governed by the applicable Third Party Terms."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "13. MISCELLANEOUS"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.1. DISPUTES"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "In the event one Party believes the other Party to be in breach of this Agreement (“",
+        {
+          "text": "Dispute",
+          "bold": true
+        },
+        "”), the aggrieved Party shall notify the other Party or its counsel (“",
+        {
+          "text": "Notice",
+          "bold": true
+        },
+        "”) of the alleged breach or violation, and the Parties shall attempt in good faith to resolve or clarify the Dispute (“",
+        {
+          "text": "Negotiation",
+          "bold": true
+        },
+        "”). In the event the Parties are unable to cooperatively resolve the Dispute, they shall attempt, in good faith, to mediate the matter in a mutually acceptable location (“",
+        {
+          "text": "Mediation",
+          "bold": true
+        },
+        "”), engaging the services of a mediator familiar with subject matter at issue and acceptable to both Parties. Applicable mediation fees shall be borne equally by the Parties. The requirement of Mediation shall be deemed satisfied if the filing Party proposed a qualified mediator and offered to make itself reasonably available during the 60 days following Notice, but Mediation did not take place or conclude within such 60-day period."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The requirements of Mediation and Negotiation may be waived upon mutual written consent of the Parties. Further, notwithstanding the foregoing, either Party may seek injunctive relief against a Party related to the acts or omissions of such Party that breach this Agreement and cause or are likely to cause irreparable harm to the other Party, without the requirement of Mediation or Negotiation."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.2. GOVERNING LAW"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of laws rules. Customer hereby irrevocably consents to the jurisdiction of the state and federal courts of the State of Delaware for any dispute arising out of or relating to this Agreement or the services hereunder."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.3. AUDIT"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Promptly following the written request of Slate, Slate may audit Customer’s compliance with the terms of this Agreement and usage of the Slate Platform, and Customer hereby agrees to provide all reasonable assistance and access to information in order to allow Slate to conduct such audit. Any Slate audit shall not unreasonably interfere with Customer’s normal business operations."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.4. NOTICE"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Any notice, request, demand or other communication required or permitted hereunder shall be in writing and shall be deemed given as of the date it is: (a) delivered by hand; (b) received by Registered or Certified Mail, postage prepaid, return receipt requested; or (c) solely to the extent expressly permitted hereunder, delivered by e-mail. All notices and payments to a Party will be sent to the addresses set forth below or to such other address or person as such Party may designate by notice to each other Party hereunder."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "If to Slate:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "Slate Digital Inc.",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate Legal"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "347 Fifth Avenue Suite 1402-553"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "New York, NY 10016"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "href": "mailto:legal@slateteams.com",
+          "children": [
+            "legal@slateteams.com"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "If to Customer: ",
+          "bold": true
+        },
+        "the notice address set forth in the applicable Order Document."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.5. FORCE MAJEURE"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate will not be liable for any failure or delay in performance of any of its obligations under this Agreement, or for any damages caused thereby, if such failure or delay is caused or contributed to by any act of God, terrorism, act of public authority, injunction, war, embargo, strike, lock out, failure or delay of supplier or carrier, failure of public utility, Internet failure, casualty, epidemic, pandemic, or natural disaster, or any other accident, cause, circumstance, or condition, whether pre-existing or supervening and whether similar or dissimilar to the foregoing, that is beyond the reasonable control of Slate, ",
+        {
+          "text": "provided, that",
+          "italic": true
+        },
+        " Slate uses reasonable commercial efforts to avoid such occurrence and minimize its duration."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.6. ASSIGNMENT"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This Agreement may not be assigned or otherwise transferred by either Party without the prior approval of the other, except no such approval is required for assignment by Slate to an affiliate or in the event of a transfer in a (i) transaction involving a change in control of Slate or (ii) sale or other disposition of all or substantially all of the assets of the business or operations of Slate."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.7. SEVERABILITY"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "In case any one or more of the provisions contained in this Agreement or any duly executed Order Document shall, for any reason, be held to be invalid, illegal, or unenforceable in any respect, such invalidity, illegality or unenforceability shall not affect any other provisions of this Agreement, and this Agreement shall be construed as if such provision(s) had never been contained herein, provided that such provision(s) shall be curtailed, limited or eliminated only to the extent necessary to remove the invalidity, illegality or unenforceability."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.8. SUCCESSORS AND ASSIGNS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The benefits of this Agreement shall inure to the benefit of the Parties, their respective successors, assigns and representatives, and the obligations and liabilities assumed in this Agreement by the Parties shall be binding upon their respective successors and assigns."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.9. LIMITATION ON ACTIONS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Any legal action brought by Customer arising out of or relating to this Agreement or the services hereunder must be commenced within one (1) year after the cause of action arises, or it will be time-barred and waived. Customer agrees to waive any statute of limitations to the contrary."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.10. CUMULATIVE REMEDIES"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Except where a remedy is expressly identified as an exclusive or sole remedy with respect to a particular situation, the rights of Slate under this Agreement are cumulative, and no exercise or enforcement by Slate of any remedy hereunder will preclude the exercise or enforcement by it of any other right or remedy hereunder, or to which Slate is entitled by law or in equity."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.11. HEADINGS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The headings herein are inserted for convenience of reference only and are not intended to be part of or to affect the meaning or interpretation of this Agreement."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.12. COUNTERPARTS"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This Agreement may be executed in counterparts, each of which shall be deemed to be an original, but all of which shall constitute one and the same agreement."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.13. SURVIVAL"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The following sections shall survive the expiration or termination of this Agreement: Section 2.3 (Use Restrictions), Section 4.3 (Payment), Section 6 (Intellectual Property Rights), Section 7 (Confidentiality), Section 10 (Indemnification), Section 11 (Limitation of Liability), Section 12.3 (Effective of Expiration or Termination), and Section 13 (Miscellaneous). In addition, such other terms set forth herein, as the context requires, shall survive the expiration or termination of this Agreement to the extent required to provide full force and effect to the Parties’ obligations and remedies with respect thereto."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.14. CONSTRUCTION"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "The headings contained in this Agreement are for reference purposes only and shall not in any way affect the meaning or interpretation of this Agreement. Whenever the words “include,” “includes” or “including” are used in this Agreement, they will be deemed to be followed by the words “without limitation.”"
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.15. EXPORT CONTROL"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Customer may not use or otherwise export or re-export the Slate Platform except as authorized by United States law and the laws of the jurisdiction(s) in which the Slate Platform was obtained. Customer represents and warrants that Customer is not (a) located in any country that is subject to a U.S. Government embargo, or that has been designated by the U.S. Government as a “terrorist sponsoring” country, or (b) listed on any U.S. Government list of prohibited or restricted parties including the Treasury Department’s list of Specially Designated Nationals or the U.S. Department of Commerce Denied Person’s List or Entity List. Customer also agrees that Customer will not use the Slate Platform for any purposes prohibited by United States law."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.16. MODIFICATION"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate may amend this Agreement from time to time for any reason or no reason. Except with respect to changes applicable to new functionality, which shall apply immediately, amendments shall be effective upon five (5) days’ notice to Customer. Posting the amended Agreement at ",
+        {
+          "href": "/",
+          "children": [
+            "https://www.slateteams.com/"
+          ]
+        },
+        " (or successor URL) will constitute written notice to Customer, with the notice period starting as of the posting date. If Customer does not agree to the revised Agreement, then Customer may stop using the Slate Platform and Services, Customer’s continued use of the Slate Platform and Services after such notice of such change will constitute Customer’s consent to such changes. Customer may contact Slate to access a prior version of this Agreement."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.17. ENTIRE AGREEMENT"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This Agreement, the exhibits and appendices hereto, including any related Order Documents, and the applicable policies expressly incorporated herein constitute and contain the entire agreement and final understanding between the Parties concerning the Services and all other subject matters addressed herein or pertaining thereto. The Slate Acceptable Use Policy at ",
+        {
+          "href": "/acceptable-use-policy",
+          "children": [
+            "https://slateteams.com/acceptable-use-policy"
+          ]
+        },
+        ", Slate’s Privacy Policy at ",
+        {
+          "href": "/privacy",
+          "children": [
+            "https://slateteams.com/privacy"
+          ]
+        },
+        ", and, to the extent applicable to Slate’s processing of personal data on Customer’s behalf, Slate’s Data Processing Addendum at ",
+        {
+          "href": "/dpa",
+          "children": [
+            "https://slateteams.com/dpa"
+          ]
+        },
+        ", are incorporated into this Agreement by reference. Customer is responsible for providing notices and obtaining consents required by applicable law with respect to personal information contained in Customer Data, and Slate may use subprocessors and third party service providers as described in its Privacy Policy, Data Processing Addendum or applicable subprocessor list. This Agreement supersedes and replaces all prior negotiations and all prior or contemporaneous representations, promises or agreements, proposed or otherwise between the Parties, whether written or oral, concerning the Services, and all other subject matters addressed herein or pertaining thereto."
+      ]
+    },
+    {
+      "type": "h3",
+      "children": [
+        "13.18. WAIVER."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "No waiver of any term, provision or condition of this Agreement or any Order Document, whether by conduct or otherwise in any one or more instances shall be deemed to be or construed as a further or continuing waiver of any such term, provision or condition, or of any other term, provision or condition of this Agreement."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Appendix A - Epidemic Sound End-User Terms"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "text",
+            "children": [
+              "Any use of Epidemic Sound’s music pieces and/or sound effects made available in the Application (the “",
+              {
+                "text": "Licensed Works",
+                "bold": true
+              },
+              "”) by you as the end-user of the Application (“",
+              {
+                "text": "End-User",
+                "bold": true
+              },
+              "”) is subject to these End-User License Terms. If you have a subscription or otherwise have been granted a license directly from Epidemic Sound, such subscription or license might grant you additional rights."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "Subject to the limitations and restrictions set forth below, you as the End-User are hereby granted a non-exclusive, non-transferable, and non-sublicensable license for your own use, including use by you on behalf of your employer, organization or clients:"
+            ]
+          },
+          {
+            "type": "ol",
+            "items": [
+              [
+                {
+                  "type": "text",
+                  "children": [
+                    "to make copies (including the synchronization right) of the Licensed Works for the purposes of including them, in whole or part, with your video productions created within the Application (“",
+                    {
+                      "text": "End-User Productions",
+                      "bold": true
+                    },
+                    "”) during such time as such Licensed Works are available within the Application; and"
+                  ]
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "children": [
+                    "to make any End-User Productions created in the Application containing any Licensed Works available worldwide within the Application and all online media, including websites, apps, and social media and video sharing platforms, but excluding commercial streaming and/or download services (e.g. OTT, AVOD, FVOD, SVOD and vMVPD services). End-User Productions so made available in compliance with these terms, may remain published in perpetuity. Completed End-User Productions may be delivered to, and used by, your employer, organization or clients within the media described above, without a separate Epidemic Sound subscription."
+                  ]
+                }
+              ]
+            ],
+            "marker": "a"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "You may only use the Licensed Works under and subject to the rights and licenses granted under or in accordance with this Agreement, for the purposes of creating End-User Productions. All rights not expressly granted hereunder are reserved. In particular and without limiting the generality of the foregoing, you are not entitled to:"
+            ]
+          },
+          {
+            "type": "ol",
+            "items": [
+              [
+                {
+                  "type": "text",
+                  "children": [
+                    "use any Licensed Work in (i) TV shows, (ii) feature films or documentaries, (iii) radio productions or similar, (iv) vignettes/theme songs, or (v) corporate identification material (meaning sound-logos);"
+                  ]
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "children": [
+                    "use the Licensed Works in connection with any material or otherwise in a manner or context that is defamatory, illegal or inciteful of an illegal act; racist; derogatory or discriminating against any person based on for example race, nationality, religion, ethnic identity, gender, gender identity or sexual orientation; that constitutes encouragement of violence or use of weapons; or that is pornographic. The Customer Productions shall comply with any applicable laws and regulations. Moreover, the Customer may not use the Licensed Works in connection with political content, such as the promotion, advertisement or endorsement of any party, candidate or elected official; and “adult videos” and promotion of adult entertainment venues, escort services, or the like;"
+                  ]
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "children": [
+                    "make available, or in any other way exploit any Licensed Work:"
+                  ]
+                },
+                {
+                  "type": "ol",
+                  "items": [
+                    [
+                      {
+                        "type": "text",
+                        "children": [
+                          "for the purpose of making the Licensed Works (in whole or in part) available on a stand-alone basis, meaning that the Licensed Work(s) must not comprise the primary value of an End-User Production (e.g. a single still image combined with a compilation of complete music pieces);"
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "type": "text",
+                        "children": [
+                          "in a way that allows third parties to download and/or otherwise access or use the Licensed Works on a stand-alone basis (e.g. in digital templates or other applications enabling end users to synchronize or otherwise combine the Licensed Works with other content) or in any way that enables users to create or order on-demand products (e.g., in electronic greeting cards or ringtones);"
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "type": "text",
+                        "children": [
+                          "in any way that involves ",
+                          {
+                            "text": "(i)",
+                            "bold": true
+                          },
+                          " uploading the Licensed Works to any music recognition system; ",
+                          {
+                            "text": "(ii)",
+                            "bold": true
+                          },
+                          " performing on the Licensed Works any form of text and/or data mining (TDM); or ",
+                          {
+                            "text": "(iii)",
+                            "bold": true
+                          },
+                          " the development of any software program, including, but not limited to, training a machine learning or artificial intelligence (AI) system or in connection with any other application of machine learning analysis or similar technologies; or"
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "type": "text",
+                        "children": [
+                          "in any way to ",
+                          {
+                            "text": "(i)",
+                            "bold": true
+                          },
+                          " repackage the Licensed Works or upload/use them (in whole or in part) as audio samples, sound libraries, sound effects, or music beds for any purpose; or ",
+                          {
+                            "text": "(ii)",
+                            "bold": true
+                          },
+                          " distribute or otherwise exploit the Licensed Works as your property."
+                        ]
+                      }
+                    ]
+                  ],
+                  "marker": "i"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "children": [
+                    "incorporate any End-User Production containing any Licensed Works in a software application or video game."
+                  ]
+                }
+              ]
+            ],
+            "marker": "a"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "You may be able to clear your End-User Productions in accordance with the instructions provided from time to time, ensuring that you are able to monetize the End-User Productions on platforms allowing this. Epidemic Sound reserves the right to fully monetize unlicensed use of the Licensed Works on YouTube and/or other platforms. Epidemic Sound further reserves the right to demonetize any End-Productions containing Licensed Works that are not correctly cleared. Epidemic Sound will have no responsibility, and will not reimburse you, for any demonetization of End-User Productions by Epidemic Sound for any period prior to such End-User Productions having been correctly cleared for monetization. Please note that in relation to certain platforms, Epidemic Sound may use systems to correctly identify use of, or claim ownership of, the Licensed Works in content, including your End-User Productions, uploaded to such platforms, e.g. to ensure correct attribution, but such identification does not affect your right to monetize your End-User Productions on such platforms."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "All rights and licenses granted hereunder are non-exclusive, non-transferable, non-assignable and non-sublicensable (except as otherwise expressly set forth herein)."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "children": [
+              "When making End-User Productions available to the public you must provide credits - to the extent reasonably possible, in relation to uses where it is standard practice to do so or if credits are provided for other music or content providers - in a form substantially similar in form and substance to the following: \"Artist's Name / Title of Music Pieces / courtesy of Epidemic Sound”. The above credit will, if possible, be displayed as a hyperlink to www.epidemicsound.com."
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

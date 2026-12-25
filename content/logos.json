@@ -1,0 +1,315 @@
+{
+  "new-york-knicks": {
+    "name": "New York Knicks",
+    "industry": "Sports",
+    "image": "1792614665-knicks.webp"
+  },
+  "mlb": {
+    "name": "MLB",
+    "industry": "Sports",
+    "image": "1792614666-mlb.webp"
+  },
+  "amazon": {
+    "name": "Amazon",
+    "industry": "Consumer Brands",
+    "image": "1792614666-amazon.webp"
+  },
+  "chime": {
+    "name": "Chime",
+    "industry": "Finance",
+    "image": "1788212039-chime.svg"
+  },
+  "dallas-cowboys": {
+    "name": "Dallas Cowboys",
+    "industry": "Sports",
+    "image": "1792614667-dallas-cowboys.webp"
+  },
+  "golden-state-warriors": {
+    "name": "Golden State Warriors",
+    "industry": "Sports",
+    "image": "1792614666-golden-state.webp"
+  },
+  "kroger": {
+    "name": "Kroger",
+    "industry": "Consumer Brands",
+    "image": "1792614666-kroger.webp"
+  },
+  "mls": {
+    "name": "MLS",
+    "industry": "Sports",
+    "image": "1792614666-mls.webp"
+  },
+  "usaa": {
+    "name": "USAA",
+    "industry": "Finance",
+    "image": "1792614666-usaa.webp"
+  },
+  "western-digital": {
+    "name": "Western Digital",
+    "industry": "Technology",
+    "image": "1792614666-western-digital.webp"
+  },
+  "arsenal": {
+    "name": "Arsenal",
+    "industry": "Sports",
+    "image": "1792614666-arsenal.webp"
+  },
+  "nascar": {
+    "name": "NASCAR",
+    "industry": "Sports",
+    "image": "1792614666-nascar.webp"
+  },
+  "fanatics": {
+    "name": "Fanatics",
+    "industry": "Consumer Brands",
+    "image": "1792614665-fanatics.webp"
+  },
+  "wilson": {
+    "name": "Wilson",
+    "industry": "Consumer Brands",
+    "image": "1792614666-wilson.webp"
+  },
+  "university-of-michigan": {
+    "name": "University of Michigan",
+    "industry": "Education",
+    "image": "1792614667-university-michigan.webp"
+  },
+  "morningstar": {
+    "name": "Morningstar",
+    "industry": "Finance",
+    "image": "1792614667-morningstar.webp"
+  },
+  "the-athletic": {
+    "name": "The Athletic",
+    "industry": "Media",
+    "image": "1792614666-athletic.webp"
+  },
+  "nbc-sports": {
+    "name": "NBC Sports",
+    "industry": "Media",
+    "image": "1792614666-nbc.webp"
+  },
+  "ea": {
+    "name": "EA",
+    "industry": "Media",
+    "image": "1792615038-ea.webp"
+  },
+  "burton": {
+    "name": "Burton",
+    "industry": "Consumer Brands",
+    "image": "1788212039-burton.svg"
+  },
+  "sinclair-inc": {
+    "name": "Sinclair Inc.",
+    "industry": "Media",
+    "image": "1792614666-sinclair.webp"
+  },
+  "coreweave": {
+    "name": "CoreWeave",
+    "industry": "Technology",
+    "image": "1792614665-coreweave.webp"
+  },
+  "atlassian": {
+    "name": "Atlassian",
+    "industry": "Technology",
+    "image": "1792614666-atlassian.webp"
+  },
+  "sphere-entertainment": {
+    "name": "Sphere Entertainment",
+    "industry": "Media",
+    "image": "1792614666-sphere-entertainment.webp"
+  },
+  "st-louis-cardinals": {
+    "name": "St. Louis Cardinals",
+    "image": "1792109009-logo-st-louis-cardinals.svg"
+  },
+  "vanity-fair": {
+    "name": "Vanity Fair",
+    "industry": "Media",
+    "image": "1792615801-vanity-fair.webp"
+  },
+  "los-angeles-kings": {
+    "name": "Los Angeles Kings",
+    "image": "1792109015-logo-los-angeles-kings.svg"
+  },
+  "cleveland-cavaliers": {
+    "name": "Cleveland Cavaliers",
+    "image": "1792109030-logo-cleveland-cavaliers.svg"
+  },
+  "vail-resorts": {
+    "name": "Vail Resorts",
+    "image": "1792156057-logo-vail-resorts.svg"
+  },
+  "chicago-white-sox": {
+    "name": "Chicago White Sox",
+    "image": "1792109033-logo-chicago-white-sox.svg"
+  },
+  "jd-sports": {
+    "name": "JD Sports",
+    "image": "1792156071-logo-jd-sports.svg"
+  },
+  "arizona-state-university": {
+    "name": "Arizona State University",
+    "image": "1792156078-logo-arizona-state-university.svg"
+  },
+  "university-of-miami": {
+    "name": "University of Miami",
+    "image": "1792156106-logo-university-of-miami.svg"
+  },
+  "university-of-cincinnati": {
+    "name": "University of Cincinnati",
+    "image": "1792156081-logo-university-of-cincinnati.svg"
+  },
+  "tcu": {
+    "name": "TCU",
+    "image": "1792156111-logo-tcu.svg"
+  },
+  "dartmouth-college": {
+    "name": "Dartmouth College",
+    "image": "1792156116-logo-dartmouth-college.svg"
+  },
+  "florida-state-university": {
+    "name": "Florida State University",
+    "image": "1792156119-logo-florida-state-university.svg"
+  },
+  "university-of-tennessee": {
+    "name": "University of Tennessee",
+    "image": "1792156127-logo-university-of-tennessee.svg"
+  },
+  "university-of-wisconsin": {
+    "name": "University of Wisconsin",
+    "image": "1792156140-logo-university-of-wisconsin.svg"
+  },
+  "kansas-state-university": {
+    "name": "Kansas State University",
+    "image": "1792156144-logo-kansas-state-university.svg"
+  },
+  "indiana-university": {
+    "name": "Indiana University",
+    "image": "1792156150-logo-indiana-university.svg"
+  },
+  "university-of-florida": {
+    "name": "University of Florida",
+    "image": "1792156156-logo-university-of-florida.svg"
+  },
+  "university-of-alabama": {
+    "name": "University of Alabama",
+    "image": "1792156162-logo-university-of-alabama.svg"
+  },
+  "michigan-state-university": {
+    "name": "Michigan State University",
+    "image": "1792156169-logo-michigan-state-university.svg"
+  },
+  "stanford-university": {
+    "name": "Stanford University",
+    "image": "1792156174-logo-stanford-university.svg"
+  },
+  "wnba": {
+    "name": "WNBA",
+    "industry": "Sports",
+    "image": "1793400456-logo-wnba.svg"
+  },
+  "indycar": {
+    "name": "INDYCAR",
+    "industry": "Sports",
+    "image": "1793400393-logo-indycar.svg"
+  },
+  "ufc": {
+    "name": "UFC",
+    "industry": "Sports",
+    "image": "1793400441-logo-ufc.svg"
+  },
+  "pwhl": {
+    "name": "PWHL",
+    "industry": "Sports",
+    "image": "1793400400-logo-pwhl.svg"
+  },
+  "tottenham-hotspur": {
+    "name": "Tottenham Hotspur",
+    "industry": "Sports",
+    "image": "1793400388-logo-tottenham-hotspur.svg"
+  },
+  "boston-bruins": {
+    "name": "Boston Bruins",
+    "industry": "Sports",
+    "image": "1793400371-logo-boston-bruins.svg"
+  },
+  "miami-dolphins": {
+    "name": "Miami Dolphins",
+    "industry": "Sports",
+    "image": "1793400352-logo-miami-dolphins.svg"
+  },
+  "buffalo-bills": {
+    "name": "Buffalo Bills",
+    "industry": "Sports",
+    "image": "1793400437-logo-buffalo-bills.svg"
+  },
+  "new-york-jets": {
+    "name": "New York Jets",
+    "industry": "Sports",
+    "image": "1793400450-logo-new-york-jets.svg"
+  },
+  "kansas-city-royals": {
+    "name": "Kansas City Royals",
+    "image": "1793037638-kc.webp"
+  },
+  "vegas-golden-knights": {
+    "name": "Vegas Golden Knights",
+    "industry": "Sports",
+    "image": "1793400396-logo-vegas-golden-knights.svg"
+  },
+  "houston-rockets": {
+    "name": "Houston Rockets",
+    "industry": "Sports",
+    "image": "1793400364-logo-houston-rockets.svg"
+  },
+  "minnesota-timberwolves": {
+    "name": "Minnesota Timberwolves",
+    "industry": "Sports",
+    "image": "1793400377-logo-minnesota-timberwolves.svg"
+  },
+  "atlanta-hawks": {
+    "name": "Atlanta Hawks",
+    "industry": "Sports",
+    "image": "1793400381-logo-atlanta-hawks.svg"
+  },
+  "milwaukee-bucks": {
+    "name": "Milwaukee Bucks",
+    "industry": "Sports",
+    "image": "1793400421-logo-milwaukee-bucks.svg"
+  },
+  "oklahoma-city-thunder": {
+    "name": "Oklahoma City Thunder",
+    "industry": "Sports",
+    "image": "1793400425-logo-oklahoma-city-thunder.svg"
+  },
+  "utah-jazz": {
+    "name": "Utah Jazz",
+    "industry": "Sports",
+    "image": "1793400430-logo-utah-jazz.svg"
+  },
+  "indiana-pacers": {
+    "name": "Indiana Pacers",
+    "industry": "Sports",
+    "image": "1793400444-logo-indiana-pacers.svg"
+  },
+  "golden-state-valkyries": {
+    "name": "Golden State Valkyries",
+    "image": "1792109021-logo-golden-state-valkyries.svg"
+  },
+  "columbus-crew": {
+    "name": "Columbus Crew",
+    "industry": "Sports",
+    "image": "1793400358-logo-columbus-crew.svg"
+  },
+  "sporting-kansas-city": {
+    "name": "Sporting Kansas City",
+    "industry": "Sports",
+    "image": "1793400459-logo-sporting-kansas-city.svg"
+  },
+  "churchill-downs": {
+    "name": "Churchill Downs",
+    "industry": "Sports",
+    "image": "1793400361-logo-churchill-downs.svg"
+  }
+}

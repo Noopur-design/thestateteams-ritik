@@ -1,0 +1,301 @@
+{
+  "title": "What's new in Slate: January Updates",
+  "intro": "See what’s new in Slate this January, from more reliable media handling to a redesigned Brand Hub and faster editing tools for social teams.",
+  "category": "product-updates",
+  "publishedAt": "2026-02-01T07:00:00-05:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791894993-b0vrgvk7ozyxd3nm8aqqybf7xm.webp",
+    "alt": "Slate product update header reading “What we shipped in January,” shown over a dark green background with a rocket illustration, alongside a product interface screenshot highlighting the Overlays feature with a circular image being edited and resized."
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "In January, we shipped a set of updates focused on making Slate more reliable, more organized, and easier to work in day to day for social media teams."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "If you missed them, here’s a quick rundown."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Online Media"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895001-bdgyq2vkniu7wtl1nqaitwjhlg.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "Slate now supports ",
+        {
+          "text": "Online Media",
+          "bold": true
+        },
+        ", which means anything you upload is available locally and automatically backed up to the cloud."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can keep editing when your connection drops, and your files will sync as soon as you’re back online. No re-uploads, or wondering which version is saved."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "You’ll see clear status icons that show whether a file is uploading or fully synced, so you always know where things stand."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This is especially useful for teams who:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "work across locations or devices"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "edit on the go"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "don’t want to risk losing progress mid-edit"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Your media stays accessible, and your work stays intact."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Brand Hub redesign"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895010-gibg1zta5vgwfdy0wq14fma5wei.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "As asset libraries grow, managing brand content can quickly become messy."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We redesigned ",
+        {
+          "text": "Brand Hub",
+          "bold": true
+        },
+        " to give teams more space and clearer organization as their asset needs expand."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "What’s new:",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "A Brand Hub overview page that shows all asset categories and collections, plus how many assets live in each"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Dedicated pages for each asset type, so everything isn’t crowded into one view"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Collections now have their own pages, making it easier to organize at scale"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895020-oava8lq9zvjprz6qmjsxcqpxu.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can also:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "pin frequently used assets for quick access"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "search across all assets"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "filter by type or status"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "sort by name, date created, or last modified"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "take bulk actions like download, delete, or move"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "For admins and brand managers, this means less manual cleanup. For social teams, it means faster access to the right assets without digging."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Circle Crop"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791895030-68lehtkrwocg7a0kk8sjynebcps.webp"
+    },
+    {
+      "type": "p",
+      "children": [
+        "You can now ",
+        {
+          "text": "crop images into a perfect circle directly in Slate",
+          "bold": true
+        },
+        "."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "This makes it easier to create:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "profile photos"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Logos"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Avatars"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "badges and circular design elements"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "No exporting to another tool. No need for workarounds. Just crop and keep moving."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "These updates are about reducing friction in the everyday work of social teams — keeping files reliable, assets organized, and workflows fast."
+      ]
+    }
+  ]
+}

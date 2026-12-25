@@ -1,0 +1,148 @@
+{
+  "title": "How to Customize Reposted Tweets and Threads in Instagram Stories",
+  "intro": "Check out our article on how you can use Slate to customize reposted tweets in Instagram Stories to make your content fit your brand.",
+  "category": "tips",
+  "publishedAt": "2022-04-29T08:00:00-04:00",
+  "author": "slate-team",
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "https://youtu.be/z48XCfDKhAs"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Adding tweets and threads to your Instagram Story is a great way to repurpose content, whether it's sourced from your own channels or UGC. Unfortunately, the default & muted backgrounds in Instagram won't really let your content shine, or make it look on brand."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "There's a quick and easy way to add custom backgrounds to these stories in Instagram. Not only will this introduce more brand consistency, but it make your shared content much more engaging to followers. This can not only be used for tweets that are reposted, but even Instagram posts & stories that are reposted too (check out that ",
+        {
+          "href": "/help-center/how-to-use-slate-filters-as-backgrounds-when-adding-posts-to-ig-stories/",
+          "children": [
+            "How To guide here"
+          ]
+        },
+        ")."
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791898206-ujutlxwuknjm3hlwvsvzlsqw4.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Here’s how to do it:"
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "On the tweet in Twitter, or the thread in Threads, tap the Share icon and then 'Instagram Stories'."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Once you are in the Instagram Stories editor, then open your Slate app."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "In Slate, find the background you’d like to use in the backgrounds drawer*"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Once you see the background in the backgrounds drawer, ",
+              {
+                "text": "long press",
+                "bold": true
+              },
+              "(tap and hold the background in the drawer for 2 seconds) in order to copy the background to your phone's clipboard."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Now switch back to your Instagram app and go to the Text Editor."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Simply long press to pull up the \"Paste\" option, and with Paste, your custom background will drop into Instagram."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Resize the background so that it fills the entirety of the frame"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Tap the reposted content through the empty cutout in your background to pull it through"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Add any #hashtags or @handles you want to include & share to your story"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        {
+          "text": "IMPORTANT NOTE: When adding a background to your Slate app you'll want to design it with it two custom background formats that have built in empty space. We have a simple Photoshop template that makes this instant, feel free to email",
+          "italic": true
+        },
+        {
+          "href": "mailto:support@slateteams.com",
+          "children": [
+            {
+              "text": "support@slateteams.com",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "text": "if you would like access!",
+          "italic": true
+        }
+      ]
+    }
+  ]
+}

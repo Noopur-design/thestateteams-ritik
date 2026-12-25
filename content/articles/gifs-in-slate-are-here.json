@@ -1,0 +1,143 @@
+{
+  "title": "GIFs in Slate are Here!",
+  "intro": "You can now upload your branded GIFs into Slate! Learn more about this feature and how to use GIFs to take your content to the next level.",
+  "category": "product-updates",
+  "publishedAt": "2020-09-30T08:00:00-04:00",
+  "author": "slate-team",
+  "body": [
+    {
+      "type": "h2",
+      "children": [
+        "GIFs Have officially Arrived!"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "We're excited to announce that starting today (Sept. 30, 2020) you can upload and use GIFs in your Slate app!"
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791899218-1mmfmebggi6zw6ihn76paszv1s.webp"
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Getting Started"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Using GIFs in Slate is simple. All you need to do is head to your ",
+        {
+          "href": "http://www.app.slateteams.com/",
+          "children": [
+            "Slate Brand Dashboard,"
+          ]
+        },
+        " drag and drop your GIFs or GIF stickers into your Graphics drawer, publish your changes, make sure your iOS app is up to date and open it up to start using your GIFs!",
+        {
+          "text": "Pro Tip",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": ": Make sure your .gif files are under ",
+          "italic": true
+        },
+        {
+          "text": "10mb",
+          "italic": true,
+          "bold": true
+        },
+        {
+          "text": " in order to upload them to your Slate Brand Dashboard.",
+          "italic": true
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Why use GIFs in Slate?"
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Why use Slate when you have a GIPHY account? Here are just a few great reasons why."
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Not all your GIFs are meant for the public to have access to:",
+                "bold": true
+              },
+              " Slate GIFs will be accessible only by your internal team for your brand's content, not on the internet in a public library."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "You shouldn't have to wait to use your GIFs:",
+                "bold": true
+              },
+              "You can quickly and easily add and remove your GIFs from Slate at any time; no third-party approval process."
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Use your GIFs for content on any platform:",
+                "bold": true
+              },
+              "It's your content, do what you want with it! Post with your GIFs to any platform not just Facebook and Instagram!"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Blurry GIF stickers make you sad:",
+                "bold": true
+              },
+              "You can Scale your GIFs up in Slate without losing quality. No more blurry GIF stickers!"
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "GIFs are super fun!",
+                "bold": true
+              },
+              " ... need we say more?"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "image": "1791899235-4u7peospvfq6ixbsyybowyvbdm.webp"
+    }
+  ]
+}

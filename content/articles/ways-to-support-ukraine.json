@@ -1,0 +1,103 @@
+{
+  "title": "Ways to Support Ukraine",
+  "intro": "At Slate, we're proud to be a company that's not only innovative, but also cares about our teammates. One of the huge benefits of being a fully remote company",
+  "category": "company",
+  "publishedAt": "2022-02-24T07:00:00-05:00",
+  "author": "slate-team",
+  "image": {
+    "file": "1791898557-f5vssuu9ovw0p3fqviif5qwj4.webp"
+  },
+  "body": [
+    {
+      "type": "p",
+      "children": [
+        "At Slate, we're proud to be a company that's not only innovative, but also cares about our teammates. One of the huge benefits of being a fully remote company is that we get to work with amazing people from all over the world. Many of our Slate teammates are in areas affected by the invasion of Ukraine. Thankfully, all are currently safe."
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "Though our colleagues in Ukraine are going through a time of great uncertainty, we’ve been inspired by their resolve in the light of this terrible situation. As one of our Ukrainian team members said to us earlier today, \"We have the whole world on our side, that is why we will win this.\""
+      ]
+    },
+    {
+      "type": "p",
+      "children": [
+        "As a company, and a collection of individuals with a set of shared values, we fully #StandWithUkraine and pledge our support."
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "In collaboration with our Ukrainian team members, we've compiled a list of resources to stay informed and, if you’re able and willing, organizations to donate to here:"
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "p",
+            "children": [
+              "Donate: ",
+              {
+                "href": "https://ukrainewar.carrd.co/",
+                "children": [
+                  "https://ukrainewar.carrd.co/"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Info: ",
+              {
+                "href": "https://www.npr.org/series/1082539802/russia-ukraine-invasion-explained",
+                "children": [
+                  "https://www.npr.org/series/1082539802/russia-ukraine-invasion-explained"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Info: ",
+              {
+                "href": "https://kyivindependent.com/",
+                "children": [
+                  "https://kyivindependent.com/"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "p",
+            "children": [
+              "Info: ",
+              {
+                "href": "https://www.nytimes.com/2022/02/24/world/europe/why-russia-attacked-ukraine.html",
+                "children": [
+                  "https://www.nytimes.com/2022/02/24/world/europe/why-russia-attacked-ukraine.html"
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "children": [
+        "Thank you for your support!"
+      ]
+    }
+  ]
+}

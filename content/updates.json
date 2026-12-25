@@ -1,0 +1,2770 @@
+[
+  {
+    "slug": "rio",
+    "title": "Meet Rio, Slate's AI video editor",
+    "description": "Drop in your raw footage and describe the edit in plain language. Rio cuts dead air and filler, reframes to vertical with your subject in frame, captions in your brand style, and turns long recordings...",
+    "date": "November 10, 2026",
+    "tags": [
+      "AI Tools",
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1793324992-01-rio-thumbnail.webp",
+      "alt": "Rio editing real footage on a timeline inside Slate"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Drop in your raw footage and describe the edit in plain language. Rio cuts dead air and filler, reframes to vertical with your subject in frame, captions in your brand style, and turns long recordings into short clips. Every cut lands on a real timeline in Slate's editor, so you can adjust, undo, or finish by hand. Learn more about Rio ",
+          {
+            "href": "/rio",
+            "children": [
+              "here"
+            ]
+          },
+          "."
+        ]
+      }
+    ],
+    "button": {
+      "label": "Learn More",
+      "href": "/rio"
+    }
+  },
+  {
+    "slug": "layouts-on-web",
+    "title": "Layouts on Web",
+    "description": "Layouts are now in the web editor. Drop your photos and clips into a layout to bring multiple pieces of media into a single frame, then keep editing on the timeline.",
+    "date": "November 10, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1794344285-chatgpt-image-nov-10-2026-12_57_53-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Layouts are now in the web editor. Drop your photos and clips into a layout to bring multiple pieces of media into a single frame, then keep editing on the timeline."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ios-app-redesign",
+    "title": "iOS App Redesign",
+    "description": "We took the iOS app you know and love, and rebuilt it from the ground up around a new multi-track timeline, new layers panel, and updated features across the app. Your speed to feed is about to be eve...",
+    "date": "October 28, 2026",
+    "tags": [
+      "iOS"
+    ],
+    "image": {
+      "file": "1793907875-ios-redesign.webp",
+      "alt": "Redesigned Slate iOS app"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "We took the iOS app you know and love, and rebuilt it from the ground up around a new multi-track timeline, new layers panel, and updated features across the app. Your speed to feed is about to be even ",
+          {
+            "text": "faster",
+            "italic": true
+          },
+          ". Additional details and training videos can be found ",
+          {
+            "href": "https://ios-refresh.slateteams.com/",
+            "children": [
+              "here"
+            ]
+          },
+          "."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "external-review-links",
+    "title": "External review links",
+    "description": "Share a project with anyone by link. Reviewers open it in the browser with no Slate account, enter their name and email, and comment and react. Their notes appear in the project with an External label...",
+    "date": "October 20, 2026",
+    "tags": [
+      "Collaboration"
+    ],
+    "image": {
+      "file": "1791778652-02-collaboration-external-review-links.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Share a project with anyone by link. Reviewers open it in the browser with no Slate account, enter their name and email, and comment and react. Their notes appear in the project with an External label."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "media-hub-exports-and-shared-media",
+    "title": "Media Hub: Exports and Shared Media",
+    "description": "Content Hub is now Exports inside Media Hub, and a new Shared Media section collects media from every shared project so the whole team can reuse it without re-uploading. Rolling out to all accounts th...",
+    "date": "October 19, 2026",
+    "tags": [
+      "Media Hub"
+    ],
+    "image": {
+      "file": "1792615593-screenshot-2026-10-21-at-1-45-05-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Content Hub is now Exports inside Media Hub, and a new Shared Media section collects media from every shared project so the whole team can reuse it without re-uploading. Rolling out to all accounts through October 27."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "transitions-between-clips",
+    "title": "Transitions between clips",
+    "description": "Add transitions right on the timeline: Cross Fade, Wipe, Push, Zoom, Blur, and more. Set the direction and duration and preview it on your own footage.",
+    "date": "October 10, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894378-arvnu6gsuupfouyb4fwgtbhkze.webp",
+      "alt": "Transitions between clips"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Add transitions right on the timeline: Cross Fade, Wipe, Push, Zoom, Blur, and more. Set the direction and duration and preview it on your own footage."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "stock-audio-over-a-million-licensed-tracks-and-sound-effects",
+    "title": "Stock audio: over a million licensed tracks and sound effects",
+    "description": "Preview, trim, and drop tracks from a library of over a million songs and sound effects directly onto the timeline. Every track is licensed for social and digital channels.",
+    "date": "October 9, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1792616624-screenshot-2026-10-21-at-2-02-54-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Preview, trim, and drop tracks from a library of over a million songs and sound effects directly onto the timeline. Every track is licensed for social and digital channels."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ai-tools-in-the-right-panel-plus-separate-background",
+    "title": "AI Separate Background",
+    "description": "Smart Edits, Image Relighting, and a dedicated AI tab now live in the right panel. Separate Background splits an image into subject and background layers so text can sit behind the subject.",
+    "date": "September 30, 2026",
+    "tags": [
+      "AI Tools",
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1792616477-separate-background.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Smart Edits, Image Relighting, and a dedicated AI tab now live in the right panel. Separate Background splits an image into subject and background layers so text can sit behind the subject."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "slate-ai-image-tools",
+    "title": "Slate AI Image Tools",
+    "description": "Remove backgrounds or logos, add Light Rays, change the time of day with Sunlight, or light a shot with Studio Light presets, all inside the Web Creation Studio.",
+    "date": "September 10, 2026",
+    "tags": [
+      "AI Tools"
+    ],
+    "image": {
+      "file": "1791498953-screenshot-2026-10-08-at-3-31-05-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Remove backgrounds or logos, add Light Rays, change the time of day with Sunlight, or light a shot with Studio Light presets, all inside the Web Creation Studio."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "flexible-layer-ordering",
+    "title": "Flexible layer ordering",
+    "description": "Put any layer in front of or behind any other, including text behind your media. Lock finished layers, hide the ones you’re not using, and reorder intros and outros.",
+    "date": "September 8, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894341-gfzex0orb0njhnpg1ygntqdhpfe.webp",
+      "alt": "Flexible layer ordering"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Put any layer in front of or behind any other, including text behind your media. Lock finished layers, hide the ones you’re not using, and reorder intros and outros."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "default-project-visibility",
+    "title": "Default project visibility",
+    "description": "Choose whether new projects start Private or Shared for everyone on your account. Set it once in Company Settings.",
+    "date": "September 4, 2026",
+    "tags": [
+      "Account & Admin"
+    ],
+    "image": {
+      "file": "1791894358-ma1ikei3uwi4mumkqwbwpepkw.webp",
+      "alt": "Default project visibility"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Choose whether new projects start Private or Shared for everyone on your account. Set it once in Company Settings."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "right-panel-for-media-and-asset-settings",
+    "title": "Right panel for media and asset settings",
+    "description": "Settings for the clip or asset you’re working on now sit in one right-hand panel, next to where you’re looking.",
+    "date": "August 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1792616199-screenshot-2026-10-21-at-1-56-30-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Settings for the clip or asset you’re working on now sit in one right-hand panel, next to where you’re looking."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "color-tone-and-effects-adjustments",
+    "title": "Color, tone, and effects adjustments",
+    "description": "Tune your footage inside Slate. Push color and tone and add effects without exporting to another tool first.",
+    "date": "August 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1789570803-kqarkdvfgerne0jglkihm8rhmb8.webp",
+      "alt": "Color, tone, and effects adjustments"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Tune your footage inside Slate. Push color and tone and add effects without exporting to another tool first."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "caption-highlight-animation",
+    "title": "Caption highlight animation",
+    "description": "Captions light up word by word as they’re spoken. The karaoke-style emphasis people stop scrolling for, without animating anything by hand.",
+    "date": "August 31, 2026",
+    "tags": [
+      "Captions"
+    ],
+    "image": {
+      "file": "1792616046-screenshot-2026-10-21-at-1-53-50-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Captions light up word by word as they’re spoken. The karaoke-style emphasis people stop scrolling for, without animating anything by hand."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "audio-fade-in-fade-out-and-volume-boost",
+    "title": "Audio fade in, fade out, and volume boost",
+    "description": "Fade audio in and out on a clip and lift quiet recordings without leaving the editor.",
+    "date": "August 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1789570866-zm63pv7vwcbkva7qt7amcsgalru.webp",
+      "alt": "Audio fade in, fade out, and volume boost"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Fade audio in and out on a clip and lift quiet recordings without leaving the editor."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "share-a-project-with-specific-people",
+    "title": "Share a project with specific people",
+    "description": "Share a project with specific teammates instead of your whole account. They see it in their own projects list; everyone else can’t access it. Shortcuts projects can be shared the same way.",
+    "date": "August 31, 2026",
+    "tags": [
+      "Collaboration"
+    ],
+    "image": {
+      "file": "1789570904-gpxe9ow9z79iycbkuiksqiybmc.webp",
+      "alt": "Share a project with specific people"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Share a project with specific teammates instead of your whole account. They see it in their own projects list; everyone else can’t access it. Shortcuts projects can be shared the same way."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kanban-board-view",
+    "title": "Kanban board view",
+    "description": "See projects as cards on a board instead of a list, and drag work between columns to track what’s in progress and what’s done.",
+    "date": "August 31, 2026",
+    "tags": [
+      "Collaboration"
+    ],
+    "image": {
+      "file": "1791894515-pgrg9vwj1ik2z0ozdlyzphycmcq.webp",
+      "alt": "Kanban board view"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "See projects as cards on a board instead of a list, and drag work between columns to track what’s in progress and what’s done."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "media-hub",
+    "title": "Media Hub",
+    "description": "Manage your entire media library from one home. Upload, organize into folders, preview, and drop assets straight into the Web Creation Studio or the iOS app.",
+    "date": "July 31, 2026",
+    "tags": [
+      "Media Hub"
+    ],
+    "image": {
+      "file": "1791752874-01-media-hub-shared-team-library.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Manage your entire media library from one home. Upload, organize into folders, preview, and drop assets straight into the Web Creation Studio or the iOS app."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "google-fonts-in-brand-hub",
+    "title": "Google Fonts in Brand Hub",
+    "description": "The full Google Fonts catalog is available as a font source, so brand kits and projects can use the exact typefaces your team already works in.",
+    "date": "July 31, 2026",
+    "tags": [
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791894569-kjbhfxg6vk13qrkixkhlvebgq.webp",
+      "alt": "Google Fonts in Brand Hub"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "The full Google Fonts catalog is available as a font source, so brand kits and projects can use the exact typefaces your team already works in."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "redesigned-editor-with-dark-mode-and-timeline-lane-controls",
+    "title": "Redesigned editor with dark mode and timeline lane controls",
+    "description": "A refreshed web editor with optional dark mode, plus lane locking, hiding, and muting on the timeline and copy and paste directly on the canvas.",
+    "date": "July 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894581-temom2kpv0nqvndqpmwiqgwrgyw.webp",
+      "alt": "Redesigned editor with dark mode and timeline lane controls"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "A refreshed web editor with optional dark mode, plus lane locking, hiding, and muting on the timeline and copy and paste directly on the canvas."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "detach-captions-from-their-lane",
+    "title": "Detach captions from their lane",
+    "description": "Captions no longer have to live on their default lane. Pull them off and position them anywhere on the timeline.",
+    "date": "July 31, 2026",
+    "tags": [
+      "Captions"
+    ],
+    "image": {
+      "file": "1791894605-erwn2btlxzl1qcwd6n3fvm9rm.webp",
+      "alt": "Detach captions from their lane"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Captions no longer have to live on their default lane. Pull them off and position them anywhere on the timeline."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "drag-and-drop-onto-the-timeline-with-automatic-graphic-resizing",
+    "title": "Drag and drop onto the timeline, with automatic graphic resizing",
+    "description": "Drag files straight onto the timeline at the scrubber position. Graphics at any resolution are scaled to a compatible size on upload.",
+    "date": "July 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894617-sj8qbibwaywiyckrf4hvdtlvpk.webp",
+      "alt": "Drag and drop onto the timeline, with automatic graphic resizing"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Drag files straight onto the timeline at the scrubber position. Graphics at any resolution are scaled to a compatible size on upload."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "video-speed-control-on-the-web-timeline",
+    "title": "Video speed control on the web timeline",
+    "description": "Change the playback speed of any clip right on the timeline: slow a moment down for emphasis or speed through filler to keep a video tight.",
+    "date": "June 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1792616437-screenshot-2026-10-21-at-2-00-15-pm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Change the playback speed of any clip right on the timeline: slow a moment down for emphasis or speed through filler to keep a video tight."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "comments-on-projects",
+    "title": "Comments on projects",
+    "description": "Comment directly on a project in the web editor, pinned to the canvas or to a moment on the timeline. Feedback lives with the work instead of in a chat.",
+    "date": "June 30, 2026",
+    "tags": [
+      "Collaboration"
+    ],
+    "image": {
+      "file": "1791893481-dcy4hh11xe4ooh8fmo3jndjjg.webp",
+      "alt": "Comments on projects"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Comment directly on a project in the web editor, pinned to the canvas or to a moment on the timeline. Feedback lives with the work instead of in a chat."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "animations-on-the-web-canvas",
+    "title": "Animations on the web canvas",
+    "description": "Animate text and media in and out instead of having everything appear at once. Titles slide in, logos fade up, no rebuilding in another tool.",
+    "date": "June 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Animate text and media in and out instead of having everything appear at once. Titles slide in, logos fade up, no rebuilding in another tool."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "audio-waveforms-on-the-timeline",
+    "title": "Audio waveforms on the timeline",
+    "description": "Video clips now show their audio waveform on the timeline, so the beat or the start of a sentence is visible at a glance.",
+    "date": "June 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Video clips now show their audio waveform on the timeline, so the beat or the start of a sentence is visible at a glance."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "flip-media",
+    "title": "Flip media",
+    "description": "Flip any photo or video horizontally or vertically in a single click.",
+    "date": "June 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791893495-m9eflgep1w6lbdplxwfgsc7l2c.webp",
+      "alt": "Flip media"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Flip any photo or video horizontally or vertically in a single click."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "export-a-frame-from-the-timeline",
+    "title": "Export a frame from the timeline",
+    "description": "Export any single frame of a video straight to an image for a thumbnail, a cover, or a quick graphic.",
+    "date": "June 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Export any single frame of a video straight to an image for a thumbnail, a cover, or a quick graphic."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "text-outline-and-drop-shadow-on-templates",
+    "title": "Text outline and drop shadow on templates",
+    "description": "Add outline borders and drop shadows to text inside templates, on web and iOS. The fix for text that gets lost against a busy background.",
+    "date": "May 31, 2026",
+    "tags": [
+      "Brand Hub",
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Add outline borders and drop shadows to text inside templates, on web and iOS. The fix for text that gets lost against a busy background."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "video-thumbnail-hover-preview",
+    "title": "Video thumbnail hover preview",
+    "description": "Hover over any video thumbnail in your project library or Brand Hub to scrub a preview instantly, without opening the asset.",
+    "date": "May 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894682-qpco0hiptnkcoj1lnuzazdhgl6o.webp",
+      "alt": "Video thumbnail hover preview"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Hover over any video thumbnail in your project library or Brand Hub to scrub a preview instantly, without opening the asset."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "paste-media-from-your-clipboard-duplicate-with-option-drag",
+    "title": "Paste media from your clipboard, duplicate with Option-drag",
+    "description": "Copy an asset from anywhere on your computer and paste it straight onto the canvas. Hold Option (Mac) or Alt (Windows) while dragging to duplicate an asset in place.",
+    "date": "May 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Copy an asset from anywhere on your computer and paste it straight onto the canvas. Hold Option (Mac) or Alt (Windows) while dragging to duplicate an asset in place."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "redesigned-media-picker-on-ios",
+    "title": "Redesigned media picker on iOS",
+    "description": "The iOS media picker was rebuilt with a cleaner interface, smoother navigation, and noticeably better performance.",
+    "date": "May 31, 2026",
+    "tags": [
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "The iOS media picker was rebuilt with a cleaner interface, smoother navigation, and noticeably better performance."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lut-color-grading-filters",
+    "title": "LUT color grading filters",
+    "description": "Apply ready-to-use cinematic LUT filters to images and video on web and iOS, or upload your own, for a consistent look without external editing.",
+    "date": "May 31, 2026",
+    "tags": [
+      "Web Editor",
+      "iOS"
+    ],
+    "image": {
+      "file": "1791894700-axazhxamihikgactk2upd4iug.webp",
+      "alt": "LUT color grading filters"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Apply ready-to-use cinematic LUT filters to images and video on web and iOS, or upload your own, for a consistent look without external editing."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "stack-multiple-overlays",
+    "title": "Stack multiple overlays",
+    "description": "Stack several overlays on the canvas at once for layered, visually complex content.",
+    "date": "May 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894709-8fv1gam5ubyowkimhrxk2sg86ns.webp",
+      "alt": "Stack multiple overlays"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Stack several overlays on the canvas at once for layered, visually complex content."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shared-projects-now-for-everyone",
+    "title": "Shared Projects, now for everyone",
+    "description": "Share a project with your team and work on the same content together. No exporting, no re-uploading, no version confusion. Set a project as shared or private and anyone on your account can pick it up.",
+    "date": "April 30, 2026",
+    "tags": [
+      "Collaboration"
+    ],
+    "image": {
+      "file": "1791894756-h5byn3tfkz5wx80edrhy6w40gqk.webp",
+      "alt": "Shared Projects, now for everyone"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Share a project with your team and work on the same content together. No exporting, no re-uploading, no version confusion. Set a project as shared or private and anyone on your account can pick it up."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "export-resolution-control",
+    "title": "Export resolution control",
+    "description": "Choose your output resolution before exporting from the web editor.",
+    "date": "April 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894776-odsxlzkfzmeryxynm0gkvnrlvk.webp",
+      "alt": "Export resolution control"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Choose your output resolution before exporting from the web editor."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "opacity-control",
+    "title": "Opacity control",
+    "description": "Adjust the transparency of any image or graphic directly on the canvas.",
+    "date": "April 30, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791894794-krbhryqnaojeq5lhanigoua.webp",
+      "alt": "Opacity control"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Adjust the transparency of any image or graphic directly on the canvas."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "search-across-all-your-assets-from-the-editor",
+    "title": "Search across all your assets from the editor",
+    "description": "Need a logo, a font, or a clip you uploaded last week? Search every asset directly from the editor instead of scrolling folders or switching tabs.",
+    "date": "March 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791893445-qyvzbkzqfln5ccnu49yxc4g6hkq.webp",
+      "alt": "Search across all your assets from the editor"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Need a logo, a font, or a clip you uploaded last week? Search every asset directly from the editor instead of scrolling folders or switching tabs."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "background-removal-on-the-web-canvas",
+    "title": "Background removal on the web canvas",
+    "description": "Remove the background from an image directly on the web canvas. No Photoshop, no external tool, no round trip.",
+    "date": "March 31, 2026",
+    "tags": [
+      "AI Tools",
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791893449-vqipgxsrxz0qbzowzawy9m4xiiu.webp",
+      "alt": "Background removal on the web canvas"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Remove the background from an image directly on the web canvas. No Photoshop, no external tool, no round trip."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "redesigned-content-hub",
+    "title": "Redesigned Content Hub",
+    "description": "Content Hub got a refresh that makes it faster to find and manage what your team has created, especially when you’re scanning dozens of assets for the right one.",
+    "date": "March 31, 2026",
+    "tags": [
+      "Media Hub"
+    ],
+    "image": {
+      "file": "1791893457-omcj97fxs3mglysixlll30amzvc.webp",
+      "alt": "Redesigned Content Hub"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Content Hub got a refresh that makes it faster to find and manage what your team has created, especially when you’re scanning dozens of assets for the right one."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "drop-shadow",
+    "title": "Drop shadow",
+    "description": "Add depth to text and graphics with a drop shadow control on the web canvas.",
+    "date": "March 31, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791893465-4afgai8szvpgfrjvym1ktahao.webp",
+      "alt": "Drop shadow"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Add depth to text and graphics with a drop shadow control on the web canvas."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "scoreplay-integration-on-ios",
+    "title": "ScorePlay integration on iOS",
+    "description": "Teams on ScorePlay can now pull from their ScorePlay media library directly inside the Slate iOS app.",
+    "date": "March 31, 2026",
+    "tags": [
+      "iOS"
+    ],
+    "image": {
+      "file": "1791893473-9yjchjrzrwcvk8ef79zw1rnse.webp",
+      "alt": "ScorePlay integration on iOS"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Teams on ScorePlay can now pull from their ScorePlay media library directly inside the Slate iOS app."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "transitions-ios",
+    "title": "Add smooth transitions between clips on iOS",
+    "description": "More flow. Create polished, professional videos faster with transitions built right into the iOS timeline. 17+ transition types  — Cross Fade, Wipe, Push, Zoom, Blur, and more Tap and go or tweak:  us...",
+    "date": "February 26, 2026",
+    "tags": [
+      "iOS"
+    ],
+    "video": {
+      "id": "jTQiDxRIsodP8AlfazrE7154QMbkW5u8",
+      "poster": "/images/video-jTQiDxRIsodP8Alf-049469.jpg",
+      "width": 2048,
+      "height": 1536
+    },
+    "body": [
+      {
+        "type": "h2",
+        "children": [
+          "More flow."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Create polished, professional videos faster with transitions built right into the iOS timeline."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "17+ transition types",
+                  "bold": true
+                },
+                " — Cross Fade, Wipe, Push, Zoom, Blur, and more"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Tap and go or tweak:",
+                  "bold": true
+                },
+                " use Slate defaults on the fly or dial in the direction variants and timing"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "See it live:",
+                  "bold": true
+                },
+                " Every change previews live so you see exactly how it looks before committing."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Instant consistency:",
+                  "bold": true
+                },
+                " spend a few minutes crafting a transition and instantly apply it across your timeline."
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "clip-speed",
+    "title": "Control the pace of your video with clip speed",
+    "description": "Speed up or slow down any clip with real-time visual feedback Now you can adjust the playback speed of any video clip directly in the iOS editor. Choose from 1x, 2x, 4x, or 8x speeds to create time-la...",
+    "date": "February 24, 2026",
+    "tags": [
+      "iOS"
+    ],
+    "video": {
+      "id": "tGBePdIlHZZa4002g6Nr8B02thk9028zUu2",
+      "poster": "/images/video-tGBePdIlHZZa4002-468f92.jpg",
+      "width": 2048,
+      "height": 1536
+    },
+    "body": [
+      {
+        "type": "h2",
+        "children": [
+          "Speed up or slow down any clip with real-time visual feedback"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Now you can adjust the playback speed of any video clip directly in the iOS editor. Choose from 1x, 2x, 4x, or 8x speeds to create time-lapses, or simply tighten up your edit."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Live clip preview:",
+                  "bold": true
+                },
+                " the editor displays both original and estimated duration"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Watch your timeline adapt:",
+                  "bold": true
+                },
+                " clips visually shrink or expand as speed changes take effect"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Just works:",
+                  "bold": true
+                },
+                " adjacent transition durations adjust automatically when clips get shorter"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Change your mind anytime:",
+                  "bold": true
+                },
+                " speed adjustments are fully reversible."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Clip speed is available on all plans in the iOS app."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "collections-pages",
+    "title": "Introducing Collection Pages",
+    "description": "Collections now have their own dedicated pages in Brand Hub — one place to see and manage everything in your collections. Everything in one place:  See all your assets together with a navigation in th...",
+    "date": "February 20, 2026",
+    "tags": [
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791906319-i0ax7fwdblfo0wr790fgwfmmo.webp",
+      "alt": "Collections Pages in Brand Hub showing dedicated collection management view"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Collections now have their own dedicated pages in Brand Hub — one place to see and manage everything in your collections."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Everything in one place:",
+                  "bold": true
+                },
+                " See all your assets together with a navigation in the sidebar"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Add and edit in place:",
+                  "bold": true
+                },
+                " Add new assets to your collection, rename and toggle visibility"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Download as zip:",
+                  "bold": true
+                },
+                " Export an entire collection as a single archive, organised by asset type"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Search within a collection:",
+                  "bold": true
+                },
+                " For larger collections you can find assets fast"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "View modes:",
+                  "bold": true
+                },
+                " Switch between grid and list views"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "To get started simply click on any collection from the Brand Hub."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "animations",
+    "title": "Bring stickers, text, and graphics to life with enter and exit animations on iOS",
+    "description": "Add motion to your content on iOS. Apply intro and outro animations to stickers, text, captions, and unlocked template assets — with live preview as you browse. Enter and exit effects:  Choose separat...",
+    "date": "February 20, 2026",
+    "tags": [
+      "iOS"
+    ],
+    "video": {
+      "id": "WwOUU8l201Kvuga9pa82bjMmS2giGoT02m",
+      "poster": "/images/video-WwOUU8l201Kvuga9-ce1b06.jpg",
+      "width": 2048,
+      "height": 1536
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Add motion to your content on iOS. Apply intro and outro animations to stickers, text, captions, and unlocked template assets — with live preview as you browse."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Enter and exit effects:",
+                  "bold": true
+                },
+                " Choose separate animations for when an asset appears and disappears, with multiple preset options."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Speed and direction control:",
+                  "bold": true
+                },
+                " Fine-tune how fast and which way each animation moves across the frame."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Reverse exit animation:",
+                  "bold": true
+                },
+                " Automatically mirror your enter effect for symmetrical, polished transitions."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Works with templates:",
+                  "bold": true
+                },
+                " Animate any unlocked text or graphic in your templates for custom motion effects."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Tap any supported asset, hit the animation icon, and start previewing."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "captions-can-now-be-translated-to-the-most-popular-languages",
+    "title": "Translate captions into 30+ languages",
+    "description": "Reach global audiences with your video content. Translating captions can be done in Slate's Web Editor with a few clicks and no external tools needed. Supported Languages Bulgarian, Czech, Danish, Ger...",
+    "date": "February 11, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Reach global audiences with your video content. Translating captions can be done in Slate's Web Editor with a few clicks and no external tools needed."
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Supported Languages"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Bulgarian, Czech, Danish, German, Greek, English, Spanish, Estonian, Finnish, French, Hungarian, Indonesian, Italian, Japanese, Korean, Lithuanian, Latvian, Norwegian, Dutch, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Swedish, Turkish, Ukrainian, Chinese"
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "How to Use"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Generate or add captions to your video"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Open the captions drawer"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Select your target language from the \"Translate to\" dropdown"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Captions are automatically translated"
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "media-outline",
+    "title": "Put a border on it with the new Outline Tool",
+    "description": "Does what it says on the can: All your brand colors Slider to adjust outline width Outlines from 1 pixel up to a hefty 32 pixels thick",
+    "date": "January 22, 2026",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906339-eispxl7r0ookez1fj9ukkdqbhm.webp",
+      "alt": "Media Outline tool showing border options"
+    },
+    "body": [
+      {
+        "type": "h2",
+        "children": [
+          "Does what it says on the can:"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "All your brand colors"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Slider to adjust outline width"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Outlines from 1 pixel up to a hefty 32 pixels thick"
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "core-editing-tools-added-to-ios",
+    "title": "Core editing tools added to iOS",
+    "description": "This update brings several of Slate’s most-used editing tools to the iOS app, making it easier to make quick adjustments without switching between apps. In-Line Text Editing You can now edit font, siz...",
+    "date": "December 10, 2025",
+    "tags": [
+      "iOS"
+    ],
+    "image": {
+      "file": "1791906173-fpwiysniwccqcynzq2jss7fnhl0.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "This update brings several of Slate’s most-used editing tools to the iOS app, making it easier to make quick adjustments without switching between apps."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "In-Line Text Editing",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "You can now edit font, size, and color directly on the canvas.",
+                {
+                  "br": true
+                },
+                "This allows for quick text fixes and hierarchy adjustments without reopening menus."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "Circle Crop",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "A circle crop option is now available for images and videos.",
+                {
+                  "br": true
+                },
+                "Useful for profile photos, stickers, and modern layout styles."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "Media Sticker Effects",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Apply rounded corners, outlines, and drop shadows to media.",
+                {
+                  "br": true
+                },
+                "These effects automatically use your brand colors for consistency."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "One-Tap Duplicate",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Duplicate any element with a single tap.",
+                {
+                  "br": true
+                },
+                "Helps maintain spacing and structure when creating multi-callout designs or carousels."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "These updates bring core desktop editing capabilities to mobile, helping you stay on-brand and make fast adjustments even when you’re away from your laptop."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "typography",
+    "title": "Save and Reuse Text Styles",
+    "description": "We’re excited to roll out  Text Presets , a powerful new feature designed to make text styling faster, easier, and more consistent across all your projects. What’s New Save Text Styles:  Store your fo...",
+    "date": "November 15, 2025",
+    "tags": [
+      "iOS",
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791895303-mpsu0kpoxkyx3amfomnubuhzkkk.webp",
+      "alt": "nterface panel showing a list of text presets in various neon green styles, including outlined text, bold boxed text, and italic script, under a header labeled “Text Presets.”"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "We’re excited to roll out ",
+          {
+            "href": "/resources/a-faster-way-to-keep-your-text-styles-consistent",
+            "children": [
+              {
+                "text": "Text Presets",
+                "bold": true
+              }
+            ]
+          },
+          ", a powerful new feature designed to make text styling faster, easier, and more consistent across all your projects."
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "What’s New"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Save Text Styles:",
+                  "bold": true
+                },
+                " Store your fonts, colors, shadows, and outlines as reusable presets."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Apply with One Click:",
+                  "bold": true
+                },
+                " Drop your saved styles onto any text element instantly."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Stay Consistent:",
+                  "bold": true
+                },
+                " Swap between campaign or brand looks without manually restyling."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Still Flexible:",
+                  "bold": true
+                },
+                " Edit any part of a preset on the fly without changing the saved version."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Improved Color Controls:",
+                  "bold": true
+                },
+                " Use brand colors, custom HEX codes, and adjust opacity more precisely."
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "combine-moments",
+    "title": "Combine Moments",
+    "description": "Combine Moments  allows you the ability to select multiple Moments from a video and merge them into a single clip — perfect for highlight reels, key takeaways, or those “best of” recaps your team love...",
+    "date": "October 30, 2025",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906181-evbaneco4uc96gdww4d6gq6rsty.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "Combine Moments",
+            "bold": true
+          },
+          " allows you the ability to select multiple Moments from a video and merge them into a single clip — perfect for highlight reels, key takeaways, or those “best of” recaps your team loves to share."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "Here’s why you’ll love it:",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Pick and combine Moments by topic, speaker, or theme — no manual editing required."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Create a more dynamic, continuous story from the best parts of your video."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Works seamlessly with the ability to ",
+                {
+                  "href": "/whats-new/adjustable-moments",
+                  "children": [
+                    {
+                      "text": "adjust moments",
+                      "bold": true
+                    }
+                  ]
+                },
+                ", so you can tighten clips before you even open the editor."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "Quick notes:",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "You’ll need at least two Moments to combine."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Clip generation usually takes about 2 minutes."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "If you’re exporting in multiple ratios, each ratio will get its own combined version."
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "adjustable-moments",
+    "title": "Adjustable Moments",
+    "description": "AI highlights are great, but they don’t always get it perfect. Now you can fine-tune the length of any clip with simple drag handles or quick taps—extend the laugh, cut the pause, and preview changes...",
+    "date": "September 15, 2025",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906190-uyzln5ay1rs8botapc8l95n7xrw.webp",
+      "alt": "Slate editor interface showing transcript view with adjustable moments, including draggable green handles to trim or extend a video clip."
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "AI highlights are great, but they don’t always get it perfect. Now you can fine-tune the length of any clip with simple drag handles or quick taps—extend the laugh, cut the pause, and preview changes instantly for smoother pacing."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Need to tweak again? No problem! Edits are reversible anytime. And with smart re-generation of titles, descriptions, and tags based on your updated transcript, your clips stay consistent and on-brand without extra work."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "transcript-exports-turn-your-video-into-a-campaign",
+    "title": "Transcript Exports: turn your video into a campaign",
+    "description": "A new Update to Shortcuts just dropped. With a click you can now export your entire video transcript in multiple LLM friendly formats, making it easier than ever to turn your video content into posts...",
+    "date": "September 4, 2025",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906199-7mhgvk47d6quyy63kuq5v76ji8.webp",
+      "alt": "Screenshot of a man with glasses and headphones speaking into a microphone, overlaid with green icons labeled “.TXT” and “.SRT,” representing transcript and subtitle file exports."
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "A new Update to Shortcuts just dropped. With a click you can now export your entire video transcript in multiple LLM friendly formats, making it easier than ever to turn your video content into posts and articles"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "Transcript Export Options",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Full Transcripts: Download complete video transcripts in .txt format"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Subtitle Files: Export subtitles in .srt format for global reach"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Quick Copy: Copy transcripts to clipboard for immediate use"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Copy transcripts unlocks new ways to use your existing long-form video content."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Repurpose video content into blogs and social posts"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Make content accessible to wider audiences"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Share key moments with your team, fast"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "No more juggling multiple tools or waiting for transcription services. Everything you need lives in Slate, right where you create."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "web-editor-updates",
+    "title": "Meet the redesigned timeline for effortless editing",
+    "description": "This Summer we’ve zeroed in on overhauling the editing experience on Web, with a number of “little big” changes to shave every second out of your edit session New Look Timeline toolbar surfaces contex...",
+    "date": "September 3, 2025",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906228-uurqx7j7ofiaoa9vtn6bh3hc78.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          {
+            "text": "This Summer we’ve zeroed in on overhauling the editing experience on Web, with a number of “little big” changes to shave every second out of your edit session",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "New Look"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Timeline toolbar surfaces contextual actions based on the clips you’ve selected, even if they’re different combinations of clip types."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Multi-Select Magic"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Select, edit, copy, and paste multiple clips across your timeline"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Lasso selection: drag to select multiple clips"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Hold down the \"shift\" key and click the first and last clip to select everything between"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Hold \"command\" key while clicking to add specific clips to your selection"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Bulk editing additions like copying and pasting will cut down edits times to single digits"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Timeline Upgrades"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Split clips without selecting them first. Use one hand to drag the the playhead and hit ",
+                {
+                  "text": "s",
+                  "code": true
+                },
+                " to cut everything – perfect for first passes and rough cuts"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Clip-snapping with visual guides makes precise alignment a snap."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "We’ve Improved timeline ",
+                {
+                  "text": "and",
+                  "italic": true
+                },
+                " canvas zooming performance"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Bring Your Own Audio"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "You can now use your own audio files in Slate in conjunction with audio files published from the Brand Hub"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Audio uploaded from your computer lives in the Uploads drawer – renamed from media Drawer"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Mind your Gaps"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Insert clips between existing content without disrupting your flow"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Click on gaps between clips to remove them or remove all gaps in a lane with a single click"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Trimming a clip respects the relative spacing of clips that follow it; meaning you can dial in the first frame, without any impact to your other clips positioning in the timeline."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Zoomable Captions"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "By default, captions now appear as a single unit making it easier to apply styling to all captions."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "To edit the timing and styling for specific captions, zoom in your timeline. The captions will break up into phrases."
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "even-safer-safezones",
+    "title": "Even Safer Safezones",
+    "description": "Continuing with our tradition of updating and expanding our Safe Zones we've shipped New LinkedIn varieties and have our Instagram and TikTok formats too. Stay safe out there.",
+    "date": "July 28, 2025",
+    "tags": [
+      "iOS",
+      "Android",
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906207-plvdtyyrypvmdex6rcgz3grmstm.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Continuing with our tradition of updating and expanding our Safe Zones we've shipped New LinkedIn varieties and have our Instagram and TikTok formats too. Stay safe out there."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "3by4-insta-ratio",
+    "title": "3:4 Aspect Ratio fully supported",
+    "description": "Last month Instagram rolled out support for 3:4 aspect ratio content in feed. For some time already you've been able to export content in the new format on Web and Mobile and now we're proud to announ...",
+    "date": "July 20, 2025",
+    "tags": [
+      "iOS",
+      "Android",
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791906237-vbxrbniyvkp61kcqovkxiyqllaq.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Last month Instagram rolled out support for 3:4 aspect ratio content in feed. For some time already you've been able to export content in the new format on Web and Mobile and now we're proud to announce that Slate fully supports 3:4 aspect ratio brand assets too:"
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Assets supporting 3:4 Aspect Ratio"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "Overlays"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Templates"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Intro's & outro's"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "Backgrounds"
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "the-all-new-crop-tool",
+    "title": "New Crop Tool",
+    "description": "We rebuilt our cropping tool on web from the ground up. We've replaced the windowed crop with an on canvas alternative so you can stay in-flow, and see exactly how your crop will look in context of th...",
+    "date": "June 29, 2025",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906220-gtumws4mu81j17n5gzdgrjqfya.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "We rebuilt our cropping tool on web from the ground up. We've replaced the windowed crop with an on canvas alternative so you can stay in-flow, and see exactly how your crop will look in context of the layout. We still offer all the handy preset crop aspect ratios wrapped up in a more intuitive experience that we know you're going to love."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "text-styles",
+    "title": "With text styles, every word says more.",
+    "description": "Text is the backbone of social content. It guides, it persuades, it connects. Now you can do more with text in Slate on mobile. Highlights:  Box and inline effects to make your message pop Shadows:  C...",
+    "date": "May 29, 2025",
+    "tags": [
+      "iOS"
+    ],
+    "image": {
+      "file": "1791906250-qhh2avbdkt0wddtv0n0ykd87jic.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Text is the backbone of social content. It guides, it persuades, it connects. Now you can do more with text in Slate on mobile."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Highlights:",
+                  "bold": true
+                },
+                " Box and inline effects to make your message pop"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Shadows:",
+                  "bold": true
+                },
+                " Choose from drop shadow, glow, or retro effects"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Outline:",
+                  "bold": true
+                },
+                " Add definition with adjustable borders"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Color opacity:",
+                  "bold": true
+                },
+                " Fine-tune transparency for subtle branded touches"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Case switching:",
+                  "bold": true
+                },
+                " Toggle between upper and lowercase instantly"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                {
+                  "text": "Letter spacing:",
+                  "bold": true
+                },
+                " Adjust tracking for improved readability"
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "meet-the-video-scrubber",
+    "title": "Meet the Video Scrubber",
+    "description": "We've added a Scrubber to the Canvas edit view, so you can seek through your video, and check your layouts without opening the timeline.",
+    "date": "May 29, 2025",
+    "tags": [
+      "iOS"
+    ],
+    "image": {
+      "file": "1791906245-pzpyfujdongz2ovdozrijhuqs30.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "We've added a Scrubber to the Canvas edit view, so you can seek through your video, and check your layouts without opening the timeline."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "undo-finally",
+    "title": "Undo. Finally on iOS",
+    "description": "Update to the latest version, do something silly. Then undo it. This is the future we were promised.",
+    "date": "April 23, 2025",
+    "tags": [
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Update to the latest version, do something silly. Then undo it. This is the future we were promised."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "remove-the-background-from-your-images-and-stickers-with-a-single-tap-in-slate",
+    "title": "Remove the background from your images and stickers with a single tap in Slate",
+    "description": "Now on Android – one tap Background Removal for Graphics and Images. Easily eliminate the backgrounds from your photos or graphics, leaving only the main subject.",
+    "date": "April 9, 2025",
+    "tags": [
+      "Android"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Now on Android – one tap Background Removal for Graphics and Images. Easily eliminate the backgrounds from your photos or graphics, leaving only the main subject."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "improved-video-editing-with-timeline-on-android",
+    "title": "Improved video editing with Timeline on Android",
+    "description": "With timeline you can arrange the timing and sequencing of video clips, text and other layers. In this first version we've focussed on arrangement and sequencing so you can start creating more engagin...",
+    "date": "March 24, 2025",
+    "tags": [
+      "Android"
+    ],
+    "image": {
+      "file": "1791906268-tllaxywj8bhskxd3hdp4barh4g.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "With timeline you can arrange the timing and sequencing of video clips, text and other layers. In this first version we've focussed on arrangement and sequencing so you can start creating more engaging social video. We're just getting started so watch the forthcoming releases for improvements."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "updated-safezone-guides-for-instagram",
+    "title": "Updated safezone guides for Instagram",
+    "description": "Instagram has shifted from its iconic 1:1 square grid (1080 x 1080 px) to a taller 3:4 format for grid previews. As a result you may have noticed your content looking unflatteringly cropped in the gri...",
+    "date": "February 19, 2025",
+    "tags": [
+      "iOS"
+    ],
+    "image": {
+      "file": "1791906277-12mh7jdo0jvlulzb45jivtvzv4.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Instagram has shifted from its iconic 1:1 square grid (1080 x 1080 px) to a taller 3:4 format for grid previews. As a result you may have noticed your content looking unflatteringly cropped in the grid view. To ensure your captions and watermarks dont get the cut we've updated our Safezones to include more comprehensive grid lines."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "intros-outros-now-support-all-popular-social-aspect-ratios",
+    "title": "Intros & Outros now support all popular social aspect ratios",
+    "description": "You can upload and publish Intro and Outro sequences in more aspect ratios: 9:16 Vertical 1:1 Square 16:9 Landscape 4:5 Portrait",
+    "date": "February 19, 2025",
+    "tags": [
+      "iOS",
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "You can upload and publish Intro and Outro sequences in more aspect ratios:"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "p",
+              "children": [
+                "9:16 Vertical"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "1:1 Square"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "16:9 Landscape"
+              ]
+            }
+          ],
+          [
+            {
+              "type": "p",
+              "children": [
+                "4:5 Portrait"
+              ]
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "turn-long-videos-into-a-social-ready-clips",
+    "title": "Turn long videos into a social-ready clips",
+    "description": "Transform your long-form videos into stunning social media shorts effortlessly with Slate’s Shortcuts feature. This AI-powered tool highlights the best moments, delivering polished, ready-to-share cli...",
+    "date": "December 14, 2024",
+    "tags": [
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791906260-omcdvmlmy0mixlo4sgpxf0424.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Transform your long-form videos into stunning social media shorts effortlessly with Slate’s Shortcuts feature. This AI-powered tool highlights the best moments, delivering polished, ready-to-share clips that dazzle your audience."
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Creator Control at Its Finest:"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Enjoy full editability with no flattened clips or burned-in captions - perfect for crafting a unique brand story."
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Smart Moment Detection:"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Easily surface key highlights using moments, tags, or timestamps, ensuring your content shines."
+        ]
+      },
+      {
+        "type": "h3",
+        "children": [
+          "Smart Edit"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Removes pauses, repeats, and irrelevant content for a focused clip, while Basic Edit simply trims the start and end without cutting anything inside."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "captions-presets-web",
+    "title": "Caption Updates and Presets",
+    "description": "With Presets you can use consistent styling across all your video captions. Once you've dialed in a look you like, hit save and the caption Preset will be available for your future projects. We've als...",
+    "date": "September 19, 2024",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "With Presets you can use consistent styling across all your video captions. Once you've dialed in a look you like, hit save and the caption Preset will be available for your future projects."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "We've also introduced two new formatting improvements. Remove the punctuation in your captions with one click, for easier reading. You can also now keep captions visible during long periods of silence between phrases."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "fonts-replacement-for-templates",
+    "title": "Replace fonts in your PSD Templates",
+    "description": "This quality of life update goes out to all our Template users who have struggled with missing fonts, incompatable fonts – or just wanted to use a font specifically for a Slate Template. Those days ar...",
+    "date": "September 16, 2024",
+    "tags": [
+      "Brand Hub"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "This quality of life update goes out to all our Template users who have struggled with missing fonts, incompatable fonts – or just wanted to use a font specifically for a Slate Template. Those days are over, because you can now replace fonts in your upladed PSD Templates."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "template-updates-mobile",
+    "title": "Templates on Mobile Just Got Real",
+    "description": "Templates make editing visuall complex content on the go a breeze. And now it just got, uh, brezier with several important updates. Swappable Layers: PSD templates with swappable layers make it easy t...",
+    "date": "September 16, 2024",
+    "tags": [
+      "iOS",
+      "Brand Hub"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Templates make editing visuall complex content on the go a breeze. And now it just got, uh, brezier with several important updates."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Swappable Layers: PSD templates with swappable layers make it easy to make dynamic edits to your templates by swapping out logos, graphics or any visual with a tap. Unlocked Layers: Template layers can be unlocked making it possible to move and resize layers in templates."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "undo-web",
+    "title": "Undo comes to Web",
+    "description": "You're probably thinking ",
+    "date": "August 27, 2024",
+    "tags": [
+      "Web Editor"
+    ],
+    "image": {
+      "file": "1791906287-qle16jqdlhmtfjutvy0mdmhfze.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "You're probably thinking \"C'mon Slate, undo is *barely* a feature.\" But you'd be suprised just how convincing we can be through the use of graphics and clever word-play."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Discover the magic that is Undo™"
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "When you make a mistake or change your mind about a design decision, hit Ctrl+Z / Cmd+Z and revert to your previous edit. That's right, unlike life and fashion in the 80's, in Slate no mistake is irreversible; no error of judgement, irredemable."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Just Ctrl+Z to go back in time and fix any mistake. Just one step back? No. Five? You're lowballing. Undo in Slate is Limitless, theoretically speaking."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Now to the not so good news. There are many hundreds of potentially undoable things in Slate, so if you may notice something is not, uh, \"undoing\" – let us know and we'll be sure to add it."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "intros-outros-first-launch-on-wcs",
+    "title": "Intros & Outros comes to Web",
+    "description": "Finally you can leverage the title and logo video sequences that your video teams have created in Slate. With Intros and Outros you can maintain consistency across your video Social content. Use Intro...",
+    "date": "August 16, 2024",
+    "tags": [
+      "iOS",
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791906295-may8evqfev2drwpov7x05boks.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Finally you can leverage the title and logo video sequences that your video teams have created in Slate. With Intros and Outros you can maintain consistency across your video Social content."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Use Intro's as title screens and Outro's for animated logos, credits or calls-to-action. Many of our customers have been looking forward to putting Intro's and Outro's to use for Content Sponsorships – to ensure partnership content is always to spec and to brief."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Like all assets in Slate Intro's and Outro's can be managed from Brandhub, assigned to Collections and used for content creation on both iOS and Web."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cropping-on-web",
+    "title": "Cropping now available in Slate's Web Editor",
+    "description": "Cropping is a critical tool for content creation – and we're happy to say that it's finally available to all Creators on the Web. With our first iteration you're able to crop video and images using a...",
+    "date": "August 15, 2024",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Cropping is a critical tool for content creation – and we're happy to say that it's finally available to all Creators on the Web. With our first iteration you're able to crop video and images using a variety of popular aspect ratios, with more options like custom manual cropping coming soon."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "images-now-can-be-added-to-timeline-on-ios",
+    "title": "Add Images to Timeline on iOS",
+    "description": "Timeline on iOS continues to get better with support for images. Now creators can include images and video to their posts, or create video content using only images. Images added to the timeline behav...",
+    "date": "August 10, 2024",
+    "tags": [
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Timeline on iOS continues to get better with support for images. Now creators can include images and video to their posts, or create video content using only images."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "Images added to the timeline behave like video clips. You can change the duration of the image clip and use it in conjucntion with other Slate asset types like filters, sound and backgrounds"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "publish-and-schedule-content-in-sprou",
+    "title": "Publish and schedule content in Sprout",
+    "description": "The Sprout Social integration marks a significant milestone as our very first Publishing integration. Sprout Premium customers can publish or schedule content directly from the Slate Web Editor to Spr...",
+    "date": "July 22, 2024",
+    "tags": [
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791906301-9ksa0mm2kqqvk9wudedcdmz37q.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "The Sprout Social integration marks a significant milestone as our very first Publishing integration. Sprout Premium customers can publish or schedule content directly from the Slate Web Editor to Sprout Social. Brand andministrators can also publish any content created across their team from the Content Hub. Support for publishing directly from iOS will be coming soon"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "safe-zones-now-on-wcs",
+    "title": "Safe Zones now on Web",
+    "description": "Safe Zones is an innovative feature that provides users with the ability to preview their content in advance, ensuring that it appears exactly as intended when shared on various social platforms. This...",
+    "date": "July 12, 2024",
+    "tags": [
+      "Web Editor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Safe Zones is an innovative feature that provides users with the ability to preview their content in advance, ensuring that it appears exactly as intended when shared on various social platforms. This feature helps users to make necessary adjustments beforehand, thereby enhancing the overall quality and effectiveness of their posts. By offering a glimpse of the final look, Safe Zones empowers users to create more engaging and visually appealing content, tailored to fit the unique specifications and aesthetics of each social platform."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "captions-in-timeline-appears-on-ios",
+    "title": "Edit Captions in Timeline",
+    "description": "With Caption support in timeline, fine tuning your captions to picture is faster and more intuitive. In the timeline, captions now appear as a series clips, just like video, making it possible to dial...",
+    "date": "July 4, 2024",
+    "tags": [
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "With Caption support in timeline, fine tuning your captions to picture is faster and more intuitive. In the timeline, captions now appear as a series clips, just like video, making it possible to dial in the timings of ever word."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "swappable-assets-lands-at-wcs",
+    "title": "Templates on Mobile Just Got Real",
+    "description": "For teams relying on imported PSD templates to drive their Slate content creation experience, your workflow has just gotten a massive speed boost. With Swappable layers, your templates can now cater f...",
+    "date": "July 3, 2024",
+    "tags": [
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "image": {
+      "file": "1791906310-k4yp13mid3mdflggf3hzk609ne.webp"
+    },
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "For teams relying on imported PSD templates to drive their Slate content creation experience, your workflow has just gotten a massive speed boost. With Swappable layers, your templates can now cater for multiple scenarios, states or styles in a single file."
+        ]
+      },
+      {
+        "type": "p",
+        "children": [
+          "When importing templates admins, can now set layers or groups of layers (folders) as swappable and specify which layers can be swapped. We've also greatly improved the template uploading experience for admins with more controls over layer-level editng permissions."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "denoise-is-now-on-on-ios",
+    "title": "Denoise is now on iOS",
+    "description": "Removing the background noise allows users to eliminate unnecessary sounds and noises that might otherwise interfere with their listening experience. By utilizing advanced noise reduction technology,...",
+    "date": "June 7, 2024",
+    "tags": [
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Removing the background noise allows users to eliminate unnecessary sounds and noises that might otherwise interfere with their listening experience. By utilizing advanced noise reduction technology, users are able to fine-tune and adjust the level of noise reduction to ensure that the audio remains clear and maintains a natural sound quality. This customization ensures that users can enjoy their audio content without any distracting background disturbances."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "content-hub-comes-to-ios",
+    "title": "Content Hub comes to iOS",
+    "description": "Share your content to Content Hub from the iOS app, allowing you to share not only with social media platforms but also with your account team members. This ensures that your valuable content reaches...",
+    "date": "May 15, 2024",
+    "tags": [
+      "iOS"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Share your content to Content Hub from the iOS app, allowing you to share not only with social media platforms but also with your account team members. This ensures that your valuable content reaches a wider audience, including those within your professional network and social circles."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "an-always-on-archive-of-your-work",
+    "title": "An always on automated archive of your work",
+    "description": "Allows all Slate users to view and access content that has been generated not only by themselves but also by other Slate users within their account. This feature ensures that users can collaboratively...",
+    "date": "May 3, 2024",
+    "tags": [
+      "Web Editor",
+      "Brand Hub"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "children": [
+          "Allows all Slate users to view and access content that has been generated not only by themselves but also by other Slate users within their account. This feature ensures that users can collaboratively engage with and benefit from a wider range of information and resources created within the Slate platform."
+        ]
+      }
+    ]
+  }
+]

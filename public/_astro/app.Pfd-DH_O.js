@@ -1,1 +1,0 @@
-import{l as e}from"./Layout.astro_astro_type_script_index_0_lang.DGp4tl99.js";e.bindAstroTransitions(),e.bindHashScrolling();
