@@ -1,5 +1,5 @@
-import { AudioLines, CalendarClock, Captions, Crop, Film, ListChecks, MessageSquareText, ScanSearch } from "lucide-react";
-import type { Icon } from "@/lib/page-content";
+import { AudioLines, CalendarClock, Captions, Crop, ListChecks, MessageSquareText, ScanSearch, Scissors } from "lucide-react";
+import type { IconItem } from "@/components/ui/IconList";
 import { whatsappLink } from "./links";
 import { site } from "./site";
 
@@ -81,15 +81,15 @@ export const planLink = (clips: number, modeIndex: number) => {
 export const customPlanLink = whatsappLink(`Hi ${site.name}, I need more than ${clipTiers.at(-1)} clips a month.`) || "/get-in-touch?plan=custom";
 
 /** What every plan includes, whichever delivery speed and volume. */
-export const included: { icon: Icon; title: string }[] = [
-  { icon: ScanSearch, title: "Moment selection" },
-  { icon: Film, title: "Full edit" },
-  { icon: Captions, title: "Animated captions" },
-  { icon: Crop, title: "9:16 reframing" },
-  { icon: AudioLines, title: "Audio cleanup" },
-  { icon: ListChecks, title: "Quality checks" },
-  { icon: MessageSquareText, title: "One revision round" },
-  { icon: CalendarClock, title: "Scheduled batches" },
+export const included: IconItem[] = [
+  { icon: ScanSearch, title: "Moment selection", text: "Our team goes through your recording and picks the best parts." },
+  { icon: Scissors, title: "Clean cuts", text: "Every clip starts and ends at the right second." },
+  { icon: Captions, title: "Animated captions", text: "People can follow along with the sound off." },
+  { icon: Crop, title: "Vertical framing", text: "The speaker or the action stays in the picture." },
+  { icon: AudioLines, title: "Audio cleanup", text: "Voices are easier to understand on a phone." },
+  { icon: ListChecks, title: "Quality checks", text: "We look at every clip again before you get it." },
+  { icon: MessageSquareText, title: "One revision round", text: "Collect your changes for a batch, and we make them in one go." },
+  { icon: CalendarClock, title: "Scheduled batches", text: "Your clips arrive on a schedule that we agree on." },
 ];
 
 export const extrasNote = "Custom motion graphics, complex animation, extensive B-roll, urgent requests and extra revisions may be priced separately.";

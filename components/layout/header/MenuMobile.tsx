@@ -6,7 +6,7 @@ import { useState, type CSSProperties, type MouseEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Link } from "@/components/ui/Link";
-import { getStarted, viewPricing } from "@/content/links";
+import { getStarted } from "@/content/links";
 import { useAnimatedDetails } from "@/hooks/useAnimatedDetails";
 import { useTwoFrames } from "@/hooks/useTwoFrames";
 import type { MenuItem, MenuLink, MenuTile } from "./navigation";
@@ -41,12 +41,10 @@ export function MenuMobile({ items, isOpen, onClose }: { items: MenuItem[]; isOp
                 </li>
               ))}
             </ul>
-            <div className="c-menu-mobile_cta grid gap-2 xs:grid-cols-2">
-              <Button href={getStarted.href} size="lg" fullWidth className="sm:hidden">
+            {/* From tablets on, this button stands in the header */}
+            <div className="c-menu-mobile_cta sm:hidden">
+              <Button href={getStarted.href} size="lg" fullWidth>
                 <span>{getStarted.label}</span>
-              </Button>
-              <Button href={viewPricing.href} variant="grey" size="lg" fullWidth className="before:bg-neutral-300!">
-                <span>{viewPricing.label}</span>
               </Button>
             </div>
           </nav>

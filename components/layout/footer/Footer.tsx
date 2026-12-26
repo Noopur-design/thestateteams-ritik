@@ -70,8 +70,13 @@ export const Footer = () => (
           </div>
         ))}
       </nav>
-      <div className="text-sm mt-fluid-sm flex flex-wrap items-center gap-x-6 border-t border-white/15 py-2 font-normal text-ink-200">
-        <p className="py-2.5 sm:mr-auto">
+      {/* Our name over the full width. The size is measured in hundredths of that width. */}
+      <div className="@container mt-fluid-lg" aria-hidden="true">
+        <p className="-ml-[0.66cqi] text-[20.2cqi] leading-none font-bold tracking-[-0.055em] whitespace-nowrap text-accent select-none">{site.name}</p>
+      </div>
+      {/* Below 1000 px the WhatsApp button floats over the right end of this row, so everything stays on the left */}
+      <div className="text-sm mt-fluid-md flex flex-wrap items-center gap-x-6 border-t border-white/15 py-2 pr-14 font-normal text-ink-200 max-xs:gap-x-3.5 md:pr-0">
+        <p className="py-2.5 md:mr-auto">
           © {new Date().getFullYear()} {site.name}
         </p>
         <Link href="/privacy" className={`py-3 ${hover}`}>
@@ -91,8 +96,5 @@ export const Footer = () => (
         ))}
       </div>
     </div>
-    <p className="-mb-[11vw] text-center text-[19vw] leading-[0.95] font-bold tracking-[-0.055em] text-white/7 select-none" aria-hidden="true">
-      {site.name}
-    </p>
   </footer>
 );
