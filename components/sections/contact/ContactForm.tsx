@@ -5,11 +5,11 @@ import { Suspense } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
 import { whatsappLink } from "@/content/links";
+import { categories } from "@/content/portfolio";
 import { clipTiers, customTier, deliveryModes } from "@/content/pricing";
-import { services } from "@/content/services";
 import { site } from "@/content/site";
 
-const contentTypes = [...services.map(({ name }) => name), "A mix, or something else"];
+const contentTypes = [...categories.map(({ name }) => name), "A mix, or something else"];
 const volumes = [...clipTiers.map((clips) => ({ id: String(clips), label: `${clips} clips` })), { id: "custom", label: `${customTier.clips} clips` }];
 const speeds = deliveryModes.map(({ id, name, days }) => ({ id: id as string, label: `${name}, ${days} days` }));
 
@@ -52,7 +52,7 @@ export const ContactForm = () => (
         <PlanFromAddress />
       </Suspense>
     </div>
-    <TextArea label="Anything else?" name="message" rows={3} placeholder="Links to your channel, a style you like, a deadline" />
+    <TextArea label="Anything else?" name="message" rows={3} placeholder="Links to your channel, clips you like, a deadline" />
   </Form>
 );
 

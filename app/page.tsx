@@ -1,3 +1,4 @@
+import { StructuredData } from "@/components/layout/StructuredData";
 import { EditingStyles } from "@/components/sections/EditingStyles";
 import { Hero } from "@/components/sections/home/Hero";
 import { Process } from "@/components/sections/home/Process";
@@ -9,16 +10,20 @@ import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel
 import { withCaption } from "@/components/ui/withCaption";
 import { testimonials } from "@/content/clients";
 import { faq } from "@/content/faq";
+import { clipTiers, rupees, tierOf } from "@/content/pricing";
 import { pageMetadata } from "@/lib/metadata";
+import { website } from "@/lib/structured-data";
 
 export const metadata = pageMetadata(
-  "ClipBomber: Short-Form Video Clipping Agency",
-  "A video clipping agency. We find the best moments in your podcasts, interviews and streams, and cut them into vertical clips.",
+  "/",
+  "Video Clipping Service in India",
+  `We find the best moments in your podcasts, interviews and streams and cut them into vertical clips. Plans start at ${clipTiers[0]} clips a month, at ${rupees(tierOf(0, clipTiers[0]).pricePerClip)} each.`,
 );
 
 export default function HomePage() {
   return (
     <main>
+      <StructuredData facts={[website]} />
       <Hero />
       <ServiceTiles />
       <Process />

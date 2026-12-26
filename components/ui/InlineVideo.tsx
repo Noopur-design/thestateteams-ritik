@@ -75,8 +75,8 @@ export function InlineVideo({ video, playMode = "auto", objectFit = "cover", lay
           src={video.poster}
           width={video.width}
           height={video.height}
-          alt=""
-          aria-hidden="true"
+          alt={video.alt ?? ""}
+          aria-hidden={video.alt ? undefined : true}
           loading={playMode === "manual" ? "eager" : "lazy"}
           decoding="async"
           className={clsx(

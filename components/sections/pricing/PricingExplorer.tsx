@@ -1,18 +1,27 @@
 "use client";
 
 import clsx from "clsx";
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ActionPanel } from "@/components/ui/ActionPanel";
 import { Button } from "@/components/ui/Button";
 import { SegmentedControls } from "@/components/ui/SegmentedControls";
 import { getStarted } from "@/content/links";
-import { clipTiers, customTier, deliveryModes, monthlyTotal, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
+import { clipTiers, customTier, deliveryModes, monthlyTotal, planDetails, planFacts, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 
 const MOST_CLIPS = Math.max(...clipTiers);
 
+type Props = {
+  /** The title, next to the switch */
+  children: ReactNode;
+  /** Who each plan suits and what comes with it, for the pricing page */
+  hasDetails?: boolean;
+};
+
 /** The plans, with a switch between the two delivery speeds */
-export const PricingExplorer = ({ children }: { /** The title, next to the switch */ children: ReactNode }) => {
+export const PricingExplorer = ({ children, hasDetails }: Props) => {
   const [mode, setMode] = useState(0);
   return (
     <>
@@ -35,7 +44,7 @@ export const PricingExplorer = ({ children }: { /** The title, next to the switc
       </header>
       <ul className="grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {clipTiers.map((clips) => (
-          <PlanCard key={clips} clips={clips} mode={mode} />
+          <PlanCard key={clips} clips={clips} mode={mode} hasDetails={hasDetails} />
         ))}
       </ul>
       <CustomPlan />
@@ -43,7 +52,7 @@ export const PricingExplorer = ({ children }: { /** The title, next to the switc
   );
 };
 
-function PlanCard({ clips, mode }: { clips: number; mode: number }) {
+function PlanCard({ clips, mode, hasDetails }: { clips: (typeof clipTiers)[number]; mode: number; hasDetails?: boolean }) {
   const total = useRef<HTMLSpanElement>(null);
   const previous = useRef(mode);
   const tier = tierOf(mode, clips);
@@ -80,7 +89,7 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
       {/* On phones the volume goes to the right of the price, which makes the card lower */}
       <div className="flex flex-col gap-fluid-sm max-sm:flex-row-reverse max-sm:items-center max-sm:justify-between">
         <Volume clips={clips} />
-        <div className="min-w-0">
+        <div className="min-w-0 max-sm:mr-auto">
           <h3 className="text-lg leading-none font-medium">{clips} clips a month</h3>
           <p className="mt-fluid-xs text-[clamp(2.25rem,20cqi,3.75rem)] leading-none font-bold tracking-[-0.03em] max-sm:text-[2.25rem]">
             <span ref={total}>{rupees(monthlyTotal(tier))}</span>
@@ -88,6 +97,7 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
           <p className="heading-sm mt-fluid-xs leading-none font-semibold">{rupees(tier.pricePerClip)} per clip</p>
         </div>
       </div>
+      {hasDetails && <PlanDetails clips={clips} mode={mode} />}
       <Button
         href={planLink(clips, deliveryModes[mode])}
         variant={isFeatured ? "accent" : "ink"}
@@ -101,9 +111,26 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
   );
 }
 
+const PlanDetails = ({ clips, mode }: { clips: (typeof clipTiers)[number]; mode: number }) => (
+  <div className="flex grow flex-col">
+    <p className="text-lg leading-tight font-medium text-pretty">{planDetails[clips].bestFor}</p>
+    <p className="text-md mt-1.5 pb-fluid-xs leading-tight font-normal opacity-75">{planDetails[clips].pace}</p>
+    {/* At the bottom, so that the lines of all cards are level */}
+    <ul className="mt-auto grid list-none gap-2 border-t border-current/15 p-0 pt-fluid-xs">
+      {planFacts(deliveryModes[mode]).map((fact) => (
+        <li key={fact} className="text-md flex gap-2 leading-snug font-normal">
+          <Check className={clsx("mt-px size-[1.15em] shrink-0", clips === recommendedClips ? "text-accent" : "text-accent-deep")} strokeWidth={2.25} aria-hidden="true" />
+          {fact}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 /** The volume: every filled clip stands for 100 clips a month */
 const Volume = ({ clips }: { clips: number }) => (
-  <div className="flex shrink-0 gap-1.5" aria-hidden="true">
+  // The narrowest phones have no room for it next to the price
+  <div className="flex shrink-0 gap-1.5 max-[374px]:hidden" aria-hidden="true">
     {Array.from({ length: MOST_CLIPS / 100 }, (_, i) => (
       <span key={i} className={clsx("aspect-9/16 h-9 rounded-[5px]", i < clips / 100 ? "bg-accent" : "bg-current/12")} />
     ))}
@@ -111,12 +138,7 @@ const Volume = ({ clips }: { clips: number }) => (
 );
 
 const CustomPlan = () => (
-  <div className="mt-gutter flex flex-wrap items-center justify-between gap-x-fluid-lg gap-y-4 rounded-lg bg-white px-[clamp(1.25rem,1.9vw,2.25rem)] py-fluid-sm max-sm:mt-3">
-    <p className="heading-xs text-pretty text-ink-300">
-      <strong className="font-semibold text-ink-500">{customTier.title}</strong> {customTier.text}
-    </p>
-    <Button href={planLink("custom")} variant="grey" className="max-sm:w-full">
-      {getStarted.label}
-    </Button>
-  </div>
+  <ActionPanel href={planLink("custom")} label={getStarted.label}>
+    <strong className="font-semibold text-ink-500">{customTier.title}</strong> {customTier.text}
+  </ActionPanel>
 );

@@ -17,10 +17,11 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 
 | What | Where |
 |---|---|
-| Email address, social profiles, address of the site | `content/site.ts` |
+| Email address, office address and social profiles. Until then the footer and the contact page show the `examples` | `content/site.ts` |
 | Client logos and quotes | `content/clients.ts` |
 | Privacy policy and terms (both are drafts) | `content/legal.ts` |
-| Allowing search engines | `isSearchable` in `content/site.ts` |
+| The domain: connect it in the settings of Vercel, then write the exact address that visitors end up on, with or without www | `ADDRESS` in `content/site.ts` |
+| Allowing search engines, as the last step. This also fills `/sitemap.xml` | `isSearchable` in `content/site.ts` |
 
 ## Replacing a clip
 
@@ -28,9 +29,18 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 2. Save both in `public/assets/clips` under a new name.
 3. Change the name in `content/media.ts`. Do not reuse an old name: browsers and the hosting may keep showing the old picture for weeks.
 
+## Adding a clip to the portfolio
+
+1. Make a vertical MP4 (H.264, 540 × 960) with sound, under 1.5 MB, and a JPG of its first frame.
+2. Save both in `public/assets/portfolio` under the same name.
+3. Add a line with its category to `content/portfolio.ts`. The button for that category appears by itself.
+
+`/portfolio?category=podcasts` opens the page with a category already chosen, which is handy in a chat with a client.
+
 | Folder in `public/assets` | Used for |
 |---|---|
-| `clips` | Every clip on the site, always shown whole in a card of the same shape. They are cut from finished work of Loopsoop and RareFrames, except `night-race` and `recording-to-clips`, which were made for this site |
+| `clips` | The silent clips on all pages except the portfolio, always shown whole in a card of the same shape. They are cut from finished work of Loopsoop and RareFrames, except `night-race` and `recording-to-clips`, which were made for this site |
+| `portfolio` | The clips on `/portfolio`, with sound. Also cut from finished work of Loopsoop and RareFrames |
 | `brand` | Logo, icons and share picture |
 
 ## Where things are
@@ -41,7 +51,8 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | WhatsApp number behind every "Discuss Your Project" button, and the phone number | `contact` in `content/site.ts` |
 | Services | `content/services.ts` |
 | The four steps and the editing styles | `content/process.ts` |
-| Questions and answers | `content/faq.ts`, and per service in `content/services.ts` |
+| Portfolio and its categories | `content/portfolio.ts` |
+| Questions and answers | `content/faq.ts`, `content/pricing.ts`, and per service in `content/services.ts` |
 | Top menu, footer | `components/layout/header/navigation.tsx`, `components/layout/footer/Footer.tsx` |
 | Home page sections and their order | `app/page.tsx`, with the sections in `components/sections/home` |
 | Other pages | `app/<address>/page.tsx` |
@@ -49,6 +60,8 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | Colors, fonts, spacing | `styles/theme.css` |
 | The word with a color behind it in a title | Put it between *stars* in the text |
 | Buttons and other building blocks | `components/ui` |
+| Titles and descriptions in search results | `pageMetadata` at the top of each `app/<address>/page.tsx`, and `searchTitle` in `content/services.ts` |
+| Facts for search engines | `lib/structured-data.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Forwarding of old addresses | `next.config.ts` |
 
 ## The contact form

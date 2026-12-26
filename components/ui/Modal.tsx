@@ -52,6 +52,8 @@ export function Modal({ label, trigger, className, children, onClose, ref }: Mod
     isClosing.current = true;
     for (const video of videos()) video.pause();
     const finish = () => {
+      // A second Escape closes the window at once. Then there is nothing left to do here.
+      if (!isClosing.current) return;
       box.close();
       openedFrom.current?.focus();
     };
@@ -110,7 +112,7 @@ export function Modal({ label, trigger, className, children, onClose, ref }: Mod
         <div ref={overlay} className="c-modal_overlay" aria-hidden="true" onClick={close} />
         <div className="c-modal_panel">
           <div className="c-modal_close">
-            <IconButton icon={X} label="Close dialog" variant="orange" size="md" onClick={close} />
+            <IconButton icon={X} label="Close dialog" size="md" onClick={close} />
           </div>
           <div ref={content} className="c-modal_content" data-lenis-prevent="">
             {children}

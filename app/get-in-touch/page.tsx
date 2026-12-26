@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import { WhatsAppIcon } from "@/components/icons/social";
 import { ChatPicture } from "@/components/sections/contact/ChatPicture";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
+import { NextSteps } from "@/components/sections/contact/NextSteps";
+import { OfficeDetails } from "@/components/ui/OfficeDetails";
 import { withCaption } from "@/components/ui/withCaption";
 import { Link } from "@/components/ui/Link";
 import { phoneLink, whatsappLink } from "@/content/links";
@@ -11,8 +13,9 @@ import { hasContactDetails, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Discuss Your Project",
-  "Tell us what you record and how many clips you need each month, and we will get back to you with the plan that fits.",
+  "/get-in-touch",
+  `Contact ${site.name} on WhatsApp or by Phone`,
+  `Message ${site.name} on WhatsApp or call ${site.contact.phone}. Tell us what you record and how many clips you need, and we reply with the plan that fits.`,
 );
 
 /** Ways to reach us from content/site.ts. The ones without a value are left out. */
@@ -55,6 +58,7 @@ export default function GetInTouchPage() {
                 ))}
               </ul>
             )}
+            <OfficeDetails className="text-lg font-normal text-ink-300" />
             <div className="min-h-64 flex-1 overflow-hidden rounded-lg max-md:hidden">
               <ChatPicture question="Can the captions use our brand fonts?" answer="Yes. Send them with your first video." />
             </div>
@@ -64,6 +68,7 @@ export default function GetInTouchPage() {
           </div>
         </div>
       </section>
+      <NextSteps />
     </main>
   );
 }

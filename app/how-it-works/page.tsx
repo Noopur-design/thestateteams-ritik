@@ -1,15 +1,19 @@
 import { Ban, Bookmark, FileVideo, Search, Users } from "lucide-react";
 import { PageTop } from "@/components/sections/PageTop";
+import { Questions } from "@/components/sections/Questions";
 import { IconPills } from "@/components/ui/IconPills";
 import { SectionTitle } from "@/components/ui/SectionTitle";
+import { StepList } from "@/components/ui/StepList";
+import { sendingQuestions } from "@/content/faq";
 import { recordingToClips } from "@/content/media";
 import { steps } from "@/content/process";
 import { pageMetadata } from "@/lib/metadata";
 import type { Icon } from "@/lib/page-content";
 
 export const metadata = pageMetadata(
-  "How We Work",
-  "Send ClipBomber a long recording. Our team finds the moments worth posting, cuts them into short vertical clips and delivers them in batches.",
+  "/how-it-works",
+  "How Our Video Clipping Works",
+  "You send a long recording, we find the moments and cut the clips, and you get them in batches. See the four steps and what to send us first.",
 );
 
 const helpful: [Icon, string][] = [
@@ -30,19 +34,13 @@ export default function HowItWorksPage() {
       />
       <section className="container-sm my-section">
         <h2 className="sr-only">The four steps</h2>
-        <ol className="list-none p-0">
-          {steps.map(({ title, full }) => (
-            <li key={title} className="grid gap-x-fluid-xl gap-y-2 border-t border-ink-500/15 py-fluid-md last:border-b md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline">
-              <h3 className="heading-lg text-balance">{title}</h3>
-              <p className="heading-xs max-w-[52ch] text-pretty text-ink-300">{full}</p>
-            </li>
-          ))}
-        </ol>
+        <StepList items={steps.map(({ title, full }) => ({ title, text: full }))} />
       </section>
       <section className="container-sm my-section">
         <SectionTitle>What helps us *start*.</SectionTitle>
         <IconPills items={helpful} />
       </section>
+      <Questions title="Before you *send* it." items={sendingQuestions} />
     </main>
   );
 }

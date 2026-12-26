@@ -44,6 +44,23 @@ export const deliveryModes: DeliveryMode[] = [
 /** The clip volumes offered, in order. The same for both delivery modes. */
 export const clipTiers = [100, 200, 300, 500] as const;
 
+/** Who a volume suits, and what it means in posts: clips divided by 30 days */
+export const planDetails: Record<(typeof clipTiers)[number], { bestFor: string; pace: string }> = {
+  100: { bestFor: "One channel that posts every day", pace: "More than 3 posts a day" },
+  200: { bestFor: "Two channels, or one that posts more often", pace: "More than 6 posts a day" },
+  300: { bestFor: "Three channels or hosts, each posting every day", pace: "10 posts a day" },
+  500: { bestFor: "Media teams and brands with around five channels", pace: "More than 16 posts a day" },
+};
+
+/** What holds for every plan, on the cards of the pricing page */
+export const planFacts = ({ days }: DeliveryMode) => [
+  "Hand-picked moments",
+  `Ready within ${days} days`,
+  "Sent in batches",
+  "One revision round per batch",
+  "Vertical, 1080\u00a0×\u00a01920",
+];
+
 /** The volume we recommend as the balance of price per clip and output. */
 export const recommendedClips = 300;
 
@@ -53,6 +70,9 @@ export const customTier = { clips: "500+", title: "More than 500 clips a month?"
 /** 139500 becomes ₹1,39,500 */
 export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 export const monthlyTotal = ({ clips, pricePerClip }: Tier) => clips * pricePerClip;
+
+/** What a plan saves each month against the price per clip of the smallest plan. The same for both delivery speeds. */
+export const monthlySaving = ({ clips, pricePerClip }: Tier) => (deliveryModes[0].tiers[0].pricePerClip - pricePerClip) * clips;
 
 /** Look up a volume within a delivery mode. */
 export const tierOf = (modeIndex: number, clips: number) => deliveryModes[modeIndex].tiers.find((t) => t.clips === clips)!;
@@ -83,6 +103,10 @@ const [standard, priority] = deliveryModes;
 
 export const pricingQuestions = [
   {
+    question: "Which plan should I choose?",
+    answer: "Count the posts you want in a month. 100 clips cover about 3 posts a day, and 300 cover 10. If you run several channels, add up the clips for all of them.",
+  },
+  {
     question: "What is the difference between Standard and Priority?",
     answer: `Delivery time and price. Standard clips arrive within ${standard.days} days. Priority clips arrive within ${priority.days} days and cost ${rupees(priority.tiers[0].pricePerClip - standard.tiers[0].pricePerClip)} more each. The editing is the same.`,
   },
@@ -95,4 +119,14 @@ export const pricingQuestions = [
     question: "How much footage can I send?",
     answer: "Plans count finished clips, not hours of footage. Tell us roughly how much you record, and we confirm what fits.",
   },
+  {
+    question: "Can you guarantee a number of views?",
+    answer: "No. How a clip performs depends on the platform and its audience, so nobody can promise that.",
+  },
 ];
+
+/** The last question on every service page */
+export const costQuestion = {
+  question: "What does it cost?",
+  answer: `The smallest plan is ${clipTiers[0]} clips a month at ${rupees(standard.tiers[0].pricePerClip)} each, delivered within ${standard.days} days. Larger plans cost less per clip, down to ${rupees(standard.tiers.at(-1)!.pricePerClip)}. The pricing page shows them all.`,
+};

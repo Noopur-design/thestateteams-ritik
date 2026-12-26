@@ -42,6 +42,7 @@ export const navigation: MenuItem[] = [
       ],
     },
   },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/pricing", label: "Pricing" },
   { href: "/get-in-touch", label: "Contact" },

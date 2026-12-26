@@ -12,6 +12,10 @@ export type Service = {
   title: string;
   /** One or two words, for the tiles */
   name: string;
+  /** For the WhatsApp message: "I would like clips from my <recordings>." */
+  recordings: string;
+  /** The title in search results */
+  searchTitle: string;
   /** One line for cards and menus */
   text: string;
   icon: Icon;

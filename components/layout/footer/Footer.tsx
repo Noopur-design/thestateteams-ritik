@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/icons/social";
+import { OfficeDetails } from "@/components/ui/OfficeDetails";
 import { Link } from "@/components/ui/Link";
 import { phoneLink, whatsappLink } from "@/content/links";
 import { services } from "@/content/services";
@@ -12,6 +13,7 @@ const columns: { title: string; links: [label: string, href: string][] }[] = [
     title: "Pages",
     links: [
       ["Services", "/services"],
+      ["Portfolio", "/portfolio"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
       ["Contact", "/get-in-touch"],
@@ -64,6 +66,7 @@ export const Footer = () => (
                   </li>
                 ))}
             </ul>
+            {i === 2 && <OfficeDetails className="text-md mt-2 font-normal text-ink-200" />}
           </div>
         ))}
       </nav>

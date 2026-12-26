@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 // Addresses that people may try or remember, and the pages they lead to
 const moved: [string, string][] = [
   ["/contact", "/get-in-touch"],
+  ["/work", "/portfolio"],
   ["/products/:path*", "/services"],
   ["/solutions/:path*", "/services"],
 ];

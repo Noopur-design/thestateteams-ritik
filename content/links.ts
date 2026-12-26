@@ -11,5 +11,7 @@ export const phoneLink = site.contact.phone && `tel:${site.contact.phone.replace
 
 /** Buttons that come back on many pages. The first one leads to WhatsApp, or to the contact page while there is no number. */
 export const getStarted: LinkData = { href: whatsappLink() || "/get-in-touch", label: "Discuss Your Project" };
+/** The portfolio, with a category from content/portfolio.ts already chosen */
+export const viewPortfolio = (category?: string): LinkData => ({ href: category ? `/portfolio?category=${category}` : "/portfolio", label: "See Portfolio" });
 export const viewPricing: LinkData = { href: "/pricing", label: "See Pricing" };
 export const allServices: LinkData = { href: "/services", label: "All Services" };

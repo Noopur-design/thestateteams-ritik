@@ -67,7 +67,8 @@ export class InlineVideoController extends Behaviour {
         isInView = value;
         update();
       },
-      { className: "" },
+      // A strip at the edge of the screen is not worth a download
+      { className: "", rootMargin: "-10% 0px" },
     );
     this.stopWatching = () => {
       stopListening();

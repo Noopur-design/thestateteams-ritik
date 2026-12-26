@@ -13,6 +13,8 @@ export type ImageData = {
 export type VideoData = ({ src: string; id?: undefined } | { id: string; src?: undefined }) & {
   /** Still picture shown until the video plays, best its first frame */
   poster?: string;
+  /** What it shows. Only where the clip is the content, not next to a text that says the same. */
+  alt?: string;
   width: number;
   height: number;
 };

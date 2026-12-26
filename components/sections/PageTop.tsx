@@ -2,26 +2,28 @@ import clsx from "clsx";
 import { Button } from "@/components/ui/Button";
 import { ClipCard } from "@/components/ui/ClipCard";
 import { withCaption } from "@/components/ui/withCaption";
-import { getStarted, viewPricing } from "@/content/links";
+import { getStarted, viewPricing, whatsappLink } from "@/content/links";
 import type { VideoData } from "@/lib/types";
 
 type Props = {
   /** One word can be marked with *stars* */
   title: string;
   text: string;
+  /** The WhatsApp message that the first button starts with, so that we know what it is about */
+  message?: string;
   /** On the right, or below the text on phones */
   video?: VideoData;
 };
 
 /** The top of every page below the home page */
-export const PageTop = ({ title, text, video }: Props) => (
+export const PageTop = ({ title, text, message, video }: Props) => (
   <section className="container-sm pt-safe-header">
     <div className={clsx("grid items-center gap-x-fluid-2xl gap-y-fluid-lg", video && "sm:grid-cols-[minmax(0,1fr)_auto]")}>
       <div className="flex flex-col items-start gap-fluid-sm">
         <h1 className="heading-display text-balance">{withCaption(title)}</h1>
         <p className="heading-xs max-w-[40ch] text-pretty text-ink-300">{text}</p>
         <div className="mt-1 flex flex-wrap gap-2.5">
-          <Button href={getStarted.href} className="enter-pop motion-safe:delay-200">
+          <Button href={(message && whatsappLink(message)) || getStarted.href} className="enter-pop motion-safe:delay-200">
             {getStarted.label}
           </Button>
           <Button href={viewPricing.href} variant="white" className="enter-pop motion-safe:delay-300">

@@ -5,8 +5,8 @@ import { pageMetadata } from "@/lib/metadata";
 
 const formatDate = (day: string) => new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
-export const legalMetadata = ({ title, description, isDraft }: LegalText) => ({
-  ...pageMetadata(title, description),
+export const legalMetadata = (path: string, { title, description, isDraft }: LegalText) => ({
+  ...pageMetadata(path, title, description),
   ...(isDraft && { robots: { index: false } }),
 });
 
@@ -25,7 +25,7 @@ export const LegalPage = ({ page: { title, updated, isDraft, body } }: { page: L
           {isDraft && (
             <p className="text-md mb-fluid-md flex items-start gap-3 rounded-md bg-neutral-500 p-fluid-sm leading-[135%] text-pretty text-ink-500">
               <Info className="mt-px size-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              This page is a draft. The parts in [square brackets] still have to be filled in before the site goes live.
+              This page is a draft. The final text will be published before the site officially opens.
             </p>
           )}
           <RichText blocks={body} />

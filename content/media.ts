@@ -1,7 +1,7 @@
 import type { VideoData } from "@/lib/types";
 
 /**
- * Every clip on the site, in one place. Folder: public/assets/clips
+ * The silent clips on all pages, in one place. Folder: public/assets/clips. The portfolio has its own list, content/portfolio.ts.
  *
  * They are cut from finished work of our own agencies, Loopsoop and RareFrames. The game in "night-race"
  * and "recording-to-clips", which shows what clipping is, were made for this site.

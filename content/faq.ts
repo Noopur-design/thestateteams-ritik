@@ -1,12 +1,16 @@
 /** The questions on the home page */
 export const faq = [
   {
+    question: "What is video clipping?",
+    answer: "You give us a long recording. We find the parts worth posting and cut each one out as a short vertical video, so one recording becomes many posts.",
+  },
+  {
     question: "How do we start?",
     answer: "Tell us what you record and how many clips you want each month. We agree on the style and the schedule with you, then you send the first recording.",
   },
   {
     question: "Which videos can you clip?",
-    answer: "Podcasts, talking-head videos, interviews, gaming, lessons, business content and livestream recordings. If yours is something else, ask us.",
+    answer: "Podcasts, talking-head videos, interviews, gaming, lessons, business content, livestream recordings and property videos. If yours is something else, ask us.",
   },
   {
     question: "Can I choose the editing style?",
@@ -19,5 +23,29 @@ export const faq = [
   {
     question: "Are revisions included?",
     answer: "One round per batch. Collect your feedback and send it in one go. Further revisions may be priced separately.",
+  },
+  {
+    question: "Do you post the clips for us?",
+    answer: "No. You get the video files and post them on your own channels, or pass them to your own editor. You pay for each clip and not for its views.",
+  },
+];
+
+/** The questions on /how-it-works */
+export const sendingQuestions = [
+  {
+    question: "How do I send a long recording?",
+    answer: "Message us first and tell us how long it is, so we can agree on the best way to send it. We need the original file, because a copy from a messaging app has lost quality.",
+  },
+  {
+    question: "Can you clip a video that is already published?",
+    answer: "Yes, as long as you own it or have permission to use it. That includes the music and the people in it.",
+  },
+  {
+    question: "Who picks the moments?",
+    answer: "Our team does. We may use software to search a long recording, but people decide which moments become clips. If you remember a good part, or want something left out, tell us when you send it.",
+  },
+  {
+    question: "What if my recording is confidential?",
+    answer: "Tell us before you send it, so we can agree on how it is shared.",
   },
 ];

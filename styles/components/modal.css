@@ -157,6 +157,29 @@
     transform: none;
   }
 
+  /* A window that holds one clip: as large as the screen allows, in the shape of the clip */
+  .c-modal.is-clip .c-modal_panel {
+    width: auto;
+    max-width: none;
+    background: var(--color-ink-500);
+  }
+
+  .c-modal.is-clip .c-modal_panel:before,
+  .c-modal.is-clip .c-modal_panel:after {
+    display: none;
+  }
+
+  .c-modal.is-clip .c-modal_content {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .c-modal.is-clip video {
+    width: auto;
+    height: min(100dvh - 2 * var(--unit-md), (100vw - 2 * var(--unit-md)) * 16 / 9);
+    aspect-ratio: 9 / 16;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .c-modal_overlay,
     .c-modal_panel,

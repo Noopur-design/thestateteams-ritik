@@ -4,8 +4,9 @@ import { ServiceCards } from "@/components/sections/ServiceCards";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Video Clipping Services",
-  "Short-form clipping for podcasts, talking-head videos, interviews, gaming, educational content, business and SaaS videos, and livestream recordings.",
+  "/services",
+  "Video Clipping Services in India",
+  "We clip podcasts, talking-head videos, interviews, gaming, lessons, business videos and livestreams into vertical videos for Reels and Shorts.",
 );
 
 export default function ServicesPage() {
