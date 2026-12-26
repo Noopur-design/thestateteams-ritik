@@ -22,6 +22,8 @@ export type Business = {
   signatory: string;
   invoicePrefix: string;
   quotePrefix: string;
+  /** The financial year that the two counters below belong to, "2026-27". They start again in April. */
+  countersOf?: string;
   nextInvoice: number;
   nextQuote: number;
   /** Percent */
@@ -89,6 +91,8 @@ export type Paper = {
   payments: Payment[];
   notes: string;
   terms: string;
+  /** Our own details on the day it was sent, so that later changes in the settings do not alter it */
+  business?: Business;
   /** The quotation that an invoice was made from */
   quoteId?: string;
   createdAt: string;
@@ -101,7 +105,7 @@ export type Role = "owner" | "editor" | "accounts" | "viewer";
 export type TeamMember = { id: string; name: string; email: string; role: Role; isActive: boolean; isExample?: boolean };
 
 export type LogEntry = { id: string; at: string; by: string; text: string };
-export type Version = { id: string; at: string; by: string; note: string; changes: Partial<SiteDoc> };
+export type Version = { id: string; at: string; by: string; note: string; changes: Partial<SiteDoc>; /** Only a switch was turned */ isSwitch?: boolean };
 
 /** Everything the panel keeps */
 export type Workspace = {

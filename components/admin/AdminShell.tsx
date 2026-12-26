@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { Eye, LogOut, Menu, X } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LogoMark } from "@/components/icons/LogoMark";
 import type { Role } from "@/lib/admin/types";
 import { AdminProvider, useAdmin } from "./AdminProvider";
@@ -55,6 +55,9 @@ function Frame({ children }: { children: ReactNode }) {
     setOpen(false);
   }
   const current = linkFor(pathname);
+  // On low screens the menu scrolls, and the current screen may be further down
+  const menu = useRef<HTMLElement>(null);
+  useEffect(() => menu.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" }), [current?.href, isOpen]);
   const isAllowed = !current || canOpen(me.role, current.area);
 
   // The papers print without the panel around them
@@ -82,7 +85,7 @@ function Frame({ children }: { children: ReactNode }) {
             <X className="size-4.5" aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Panel" className="grid min-h-0 grow content-start gap-5 overflow-y-auto px-3 pb-6">
+        <nav aria-label="Panel" ref={menu} className="grid min-h-0 grow content-start gap-4 overflow-y-auto px-3 pb-6">
           {groups.map(({ title, links }) => {
             const allowed = links.filter(({ area }) => canOpen(me.role, area));
             if (!allowed.length) return null;
@@ -95,7 +98,7 @@ function Frame({ children }: { children: ReactNode }) {
                       <NextLink
                         href={href}
                         aria-current={current?.href === href ? "page" : undefined}
-                        className="flex min-h-10 items-center gap-3 rounded-[12px] px-3 text-[0.9375rem] leading-none font-medium text-white/85 transition-colors hover:bg-white/8 aria-[current]:bg-accent aria-[current]:text-ink-500"
+                        className="flex min-h-10 items-center gap-3 rounded-[12px] md:min-h-9 px-3 text-[0.9375rem] leading-none font-medium text-white/85 transition-colors hover:bg-white/8 aria-[current]:bg-accent aria-[current]:text-ink-500"
                       >
                         <Icon className="size-4.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                         {label}
@@ -162,7 +165,13 @@ function Frame({ children }: { children: ReactNode }) {
                 </Btn>
               )}
               <Btn size="sm" tone="accent" disabled={!unpublished.length} onClick={() => publish()}>
-                {unpublished.length ? "Publish changes" : "All published"}
+                {unpublished.length ? (
+                  <>
+                    Publish<span className="-ml-1 max-sm:hidden">changes</span>
+                  </>
+                ) : (
+                  "All published"
+                )}
               </Btn>
             </>
           )}

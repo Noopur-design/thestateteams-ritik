@@ -16,6 +16,8 @@ export type Service = {
   /** One line for cards and menus */
   text: string;
   icon: IconName;
+  /** The id of the portfolio category that shows this kind of video */
+  category: string;
   /** For search results */
   description: string;
   headline: string;

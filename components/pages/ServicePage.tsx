@@ -25,7 +25,7 @@ export function ServicePage({ slug }: { slug: string }) {
     return <PageTop title="This page has *moved*." text="We do not offer this at the moment. Tell us what you record, and we find a way." />;
 
   const { name, recordings, headline, intro, sources, questions } = service;
-  const portfolio = viewPortfolio(categories.find((category) => category.name === name)?.id);
+  const portfolio = viewPortfolio(categories.some(({ id }) => id === service.category) ? service.category : undefined);
   return (
     <main>
       <PageTop title={headline} text={intro} message={`Hi ${siteName}, I would like clips from my ${recordings}.`} video={video} />

@@ -31,8 +31,8 @@ export function PricingExplorer({ children, hasDetails }: Props) {
     <>
       <header className="mb-fluid-lg">{children}</header>
       <ul className={clsx("grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3", columns[plans.length] ?? "sm:grid-cols-2 lg:grid-cols-3")}>
-        {plans.map((plan) => (
-          <PlanCard key={plan.clips} plan={plan} hasDetails={hasDetails} />
+        {plans.map((plan, i) => (
+          <PlanCard key={i} plan={plan} hasDetails={hasDetails} />
         ))}
       </ul>
       {customTitle && (

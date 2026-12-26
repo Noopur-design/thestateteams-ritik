@@ -26,8 +26,8 @@ export function RateTable() {
             <th scope="col" className="w-[24%] pb-4 font-medium max-sm:hidden">
               Clips a month
             </th>
-            {plans.map(({ clips }) => (
-              <th key={clips} scope="col" className="pb-4 font-medium">
+            {plans.map(({ clips }, i) => (
+              <th key={i} scope="col" className="pb-4 font-medium">
                 {clips}
               </th>
             ))}
@@ -39,8 +39,8 @@ export function RateTable() {
               <th scope="row" className={rowTitle}>
                 <span className="heading-sm block leading-tight font-semibold">{name}</span>
               </th>
-              {plans.map((plan) => (
-                <td key={plan.clips} className={cell}>
+              {plans.map((plan, column) => (
+                <td key={column} className={cell}>
                   <span className={amount}>{rupees(monthlyTotal(plan, i as Speed))}</span>
                   <span className={small}>{rupees(plan.prices[i])} each</span>
                   <span className="text-sm mt-0.5 block font-normal text-ink-300">in {plan.days[i]} days</span>
@@ -53,8 +53,8 @@ export function RateTable() {
               <span className="heading-sm block leading-tight font-semibold max-sm:inline">You save</span>{" "}
               <span className="text-md text-ink-300">against the {plans[0].clips}-clip price</span>
             </th>
-            {plans.map((plan) => (
-              <td key={plan.clips} className={cell}>
+            {plans.map((plan, column) => (
+              <td key={column} className={cell}>
                 {monthlySaving(pricing, plan) ? (
                   <>
                     <span className={`${amount} text-accent-deep`}>{rupees(monthlySaving(pricing, plan))}</span>

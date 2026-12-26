@@ -6,6 +6,7 @@ import { defaults, withChanges } from "@/lib/cms/defaults";
 import { linksOf } from "@/lib/cms/links";
 import { videoAt } from "@/lib/cms/places";
 import type { SiteDoc } from "@/lib/cms/types";
+import { titleOf } from "@/lib/cms/texts";
 import { toVideo } from "@/lib/cms/video";
 import { motionPaused } from "@/lib/motion";
 import type { VideoData } from "@/lib/types";
@@ -81,14 +82,18 @@ export function SiteProvider({ saved, children }: Props) {
 
   const site = useMemo(() => withChanges(saved, demo?.changes), [saved, demo]);
 
+  // Ends the pause again only if it came from here, and not from the pause button of the visitor
+  const { hasMotion } = site.switches;
   useEffect(() => {
-    if (!site.switches.hasMotion) motionPaused.set(true);
-  }, [site.switches.hasMotion]);
+    if (hasMotion || motionPaused.get()) return;
+    motionPaused.set(true);
+    return () => motionPaused.set(false);
+  }, [hasMotion]);
 
   // Search results and link previews get their titles from the server. In the demo, at least the tab follows.
   useEffect(() => {
     const title = demo && site.seo[pathname]?.title;
-    if (title) document.title = title.includes(site.name) ? title : `${title} | ${site.name}`;
+    if (title) document.title = titleOf(title, site.name);
   }, [demo, site, pathname]);
 
   return (

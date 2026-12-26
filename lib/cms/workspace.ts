@@ -8,6 +8,7 @@ import type { Workspace } from "@/lib/admin/types";
 const NAME = "clipbomber-demo";
 const FLAG = `${NAME}-is-on`;
 const PREVIEW = `${NAME}-preview`;
+const RESCUE = `${NAME}-rescue`;
 
 let opened: Promise<IDBDatabase> | undefined;
 
@@ -51,10 +52,24 @@ export function showsDraft() {
   return sessionStorage.getItem(PREVIEW) === "yes" && window.self !== window.top;
 }
 
-export const readWorkspace = () => run<Workspace | undefined>("data", "readonly", (store) => store.get("workspace"));
+/** The latest state, if the tab was closed before the database had finished with it */
+export async function readWorkspace() {
+  const rescued = localStorage.getItem(RESCUE);
+  if (!rescued) return run<Workspace | undefined>("data", "readonly", (store) => store.get("workspace"));
+  const workspace = JSON.parse(rescued) as Workspace;
+  await writeWorkspace(workspace);
+  return workspace;
+}
 export async function writeWorkspace(workspace: Workspace) {
   await run("data", "readwrite", (store) => store.put(workspace, "workspace"));
+  localStorage.removeItem(RESCUE);
   channel?.postMessage("changed");
+}
+/** The one way to keep something while a tab closes. Without room for it, the last moment is lost. */
+export function rescueWorkspace(workspace: Workspace) {
+  try {
+    localStorage.setItem(RESCUE, JSON.stringify(workspace));
+  } catch {}
 }
 
 /** Calls back when another tab, or the panel around a preview, has changed something */
@@ -94,6 +109,7 @@ export function fileUrl(address: string) {
 
 /** Forgets everything: data, files and the preview */
 export async function clearWorkspace() {
+  localStorage.removeItem(RESCUE);
   await run("data", "readwrite", (store) => store.clear());
   await run("files", "readwrite", (store) => store.clear());
   urls.clear();

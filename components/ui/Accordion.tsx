@@ -14,7 +14,7 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
   return (
     <ul className="flex list-none flex-col gap-2 p-0">
       {items.map((item, i) => (
-        <li key={item.question}>
+        <li key={i}>
           <Item {...item} isOpen={open === i} onToggle={() => setOpen(open === i ? null : i)} />
         </li>
       ))}
@@ -53,9 +53,7 @@ function Item({ question, answer, isOpen, onToggle }: AccordionItem & { isOpen: 
         </span>
       </summary>
       <div ref={content}>
-        <div className="text-lg max-w-[60ch] px-5 pt-1 pb-5 font-normal text-pretty text-ink-300 md:px-6 md:pb-6">
-          {answer}
-        </div>
+        <div className="text-lg max-w-[60ch] px-5 pt-1 pb-5 font-normal text-pretty text-ink-300 md:px-6 md:pb-6">{answer}</div>
       </div>
     </details>
   );

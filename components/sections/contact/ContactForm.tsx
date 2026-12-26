@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
 import { useLinks, useSite } from "@/components/cms/SiteProvider";
@@ -14,6 +14,13 @@ const speedsFor = ({ plans, speeds }: Pricing, plan?: string | null) => {
   const days = plans.find(({ clips }) => String(clips) === plan)?.days;
   return speeds.map((name, i) => ({ id: String(i), label: days ? `${days[i]} days, ${name}` : i ? `${name}, ready sooner` : name }));
 };
+
+/** In the browser of the demo account, a sent form also appears in the enquiries of the admin panel. Nobody else downloads this. */
+function keepInDemo({ target }: FormEvent) {
+  if (!(target instanceof HTMLFormElement) || !target.checkValidity() || !localStorage.getItem("clipbomber-demo-is-on")) return;
+  const values = Object.fromEntries([...new FormData(target)].map(([key, value]) => [key, String(value).trim()]));
+  void import("@/lib/admin/add-lead").then(({ addLead }) => addLead(values));
+}
 
 /** The form to start working with us. With a WhatsApp number it opens a chat, without one it is sent to /api/forms. */
 export function ContactForm() {
@@ -36,28 +43,30 @@ export function ContactForm() {
     );
 
   return (
-    <Form
-      name="contact"
-      {...(hasChat
-        ? { toChat, submitLabel: "Continue on WhatsApp", successMessage: "Your message is ready in WhatsApp. Press send there, and we reply in the chat." }
-        : { successMessage: "Thanks. We received your message and will get back to you." })}
-    >
-      <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2">
-        <TextField label="Name" name="name" autoComplete="name" placeholder="Jane Smith" required />
-        {/* In a chat we already have a way to reply */}
-        {!hasChat && (
-          <>
-            <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
-            <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
-          </>
-        )}
-        <SelectField label="What do you record?" name="contentType" options={[...categories.map((category) => category.name), "A mix, or something else"]} />
-        <Suspense fallback={<PlanFields />}>
-          <PlanFromAddress />
-        </Suspense>
-      </div>
-      <TextArea label="Anything else?" name="message" rows={3} placeholder="Links to your channel, clips you like, a deadline" />
-    </Form>
+    <div className="contents" onSubmit={keepInDemo}>
+      <Form
+        name="contact"
+        {...(hasChat
+          ? { toChat, submitLabel: "Continue on WhatsApp", successMessage: "Your message is ready in WhatsApp. Press send there, and we reply in the chat." }
+          : { successMessage: "Thanks. We received your message and will get back to you." })}
+      >
+        <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2">
+          <TextField label="Name" name="name" autoComplete="name" placeholder="Jane Smith" required />
+          {/* In a chat we already have a way to reply */}
+          {!hasChat && (
+            <>
+              <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
+              <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
+            </>
+          )}
+          <SelectField label="What do you record?" name="contentType" options={[...categories.map((category) => category.name), "A mix, or something else"]} />
+          <Suspense fallback={<PlanFields />}>
+            <PlanFromAddress />
+          </Suspense>
+        </div>
+        <TextArea label="Anything else?" name="message" rows={3} placeholder="Links to your channel, clips you like, a deadline" />
+      </Form>
+    </div>
   );
 }
 

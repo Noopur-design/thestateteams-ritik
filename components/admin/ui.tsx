@@ -366,6 +366,8 @@ export function Sheet({
         event.preventDefault();
         onClose();
       }}
+      // Browsers close a window by themselves when Escape is pressed again and again
+      onClose={() => isOpen && onClose()}
       onClick={(event) => event.target === event.currentTarget && onClose()}
       className={clsx(
         "m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] overflow-hidden rounded-[24px] bg-white p-0 text-ink-500 backdrop:bg-ink-500/70",
@@ -405,8 +407,9 @@ export const Stat = ({ label, value, hint, href }: { label: string; value: React
   );
 };
 
-/** "27 Dec 2026", from an ISO date or time */
-export const day = (date: string | undefined) => (date ? new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+/** "27 Dec 2026", from a date or a time. A plain date is meant in the time zone of the device. */
+export const day = (date: string | undefined) =>
+  date ? new Date(date.length === 10 ? `${date}T00:00` : date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
 /** "27 Dec, 14:05" */
 export const moment = (time: string) =>
   new Date(time).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });

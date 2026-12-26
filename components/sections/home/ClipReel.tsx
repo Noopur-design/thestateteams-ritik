@@ -10,9 +10,10 @@ import type { VideoData } from "@/lib/types";
 
 /** Clips in an arc that keeps moving. Each leads to a page, at first to its service. */
 export function ClipReel() {
-  const { reel } = useSite();
+  const { reel, services } = useSite();
+  const isGone = (href: string) => services.some(({ slug, isHidden }) => isHidden && href === `/services/${slug}`);
   const video = useVideo();
-  const clips = reel.map((item) => ({ ...item, video: video(item.mediaId) }));
+  const clips = reel.map((item) => ({ ...item, href: isGone(item.href) ? "/services" : item.href, video: video(item.mediaId) }));
   // The behaviour measures the clips once, so another row needs another behaviour
   return clips.length ? <Arc key={clips.map(({ id, mediaId }) => id + mediaId).join()} clips={clips} /> : null;
 }

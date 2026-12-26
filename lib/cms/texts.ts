@@ -97,3 +97,10 @@ export const textFields: TextField[] = [
   field("all", "Buttons", "button.services", "To all services", "button", "All Services"),
   field("all", "Buttons", "button.question", "Next to the questions", "button", "Ask us something else"),
 ];
+
+const TITLE_LIMIT = 60;
+/** The title of a page with the site name behind it, unless it is already there or makes the title too long for search results */
+export const titleOf = (title: string, siteName: string) => {
+  const full = `${title} | ${siteName}`;
+  return title.includes(siteName) || full.length > TITLE_LIMIT ? title : full;
+};

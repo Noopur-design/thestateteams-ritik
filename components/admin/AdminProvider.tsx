@@ -2,15 +2,21 @@
 
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { firstWorkspace } from "@/lib/admin/first-workspace";
-import type { LogEntry, Office, Role, TeamMember, Workspace } from "@/lib/admin/types";
+import type { LogEntry, Office, Role, TeamMember, Version, Workspace } from "@/lib/admin/types";
 import { withChanges } from "@/lib/cms/defaults";
 import type { SiteDoc } from "@/lib/cms/types";
-import { clearWorkspace, onWorkspaceChange, readWorkspace, setDemoOn, writeWorkspace } from "@/lib/cms/workspace";
+import { clearWorkspace, onWorkspaceChange, readWorkspace, rescueWorkspace, setDemoOn, writeWorkspace } from "@/lib/cms/workspace";
 import { Btn, newId, Sheet, TextInput } from "./ui";
 
 const MOST_LOGS = 300;
 const MOST_VERSIONS = 30;
-const SAVE_DELAY = 250;
+
+/** Turning a switch is a version too, but it does not push out the ones with real work in them */
+const withoutOldest = (versions: Version[]) => {
+  if (versions.length <= MOST_VERSIONS) return versions;
+  const oldest = versions.findLast(({ isSwitch }, i) => isSwitch && i > 0) ?? versions[versions.length - 1];
+  return versions.filter((version) => version !== oldest);
+};
 
 type Next<T> = T | ((now: T) => T);
 const resolve = <T,>(next: Next<T>, now: T) => (typeof next === "function" ? (next as (now: T) => T)(now) : next);
@@ -31,8 +37,6 @@ type Admin = {
   publish: (note?: string, parts?: (keyof SiteDoc)[]) => void;
   discard: () => void;
   versions: Workspace["versions"];
-  /** Puts an older version into the draft */
-  restore: (id: string) => void;
   office: Office;
   changeOffice: <K extends keyof Office>(key: K, next: Next<Office[K]>, note: string) => void;
   team: TeamMember[];
@@ -57,15 +61,20 @@ export const useAdmin = () => use(AdminContext)!;
 export function AdminProvider({ role, onLogout, children }: { role: Role; onLogout: () => void; children: ReactNode }) {
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [message, setMessage] = useState<{ text: string; tone: "good" | "bad"; id: number } | null>(null);
+  const toastBox = useRef<HTMLDivElement>(null);
   const [question, setQuestion] = useState<(Question & { answer: (yes: boolean) => void }) | null>(null);
   const [typed, setTyped] = useState("");
   const isUnsaved = useRef(false);
+  const isSaving = useRef(false);
   const latest = useRef<Workspace | null>(null);
   const me = useMemo(() => ({ name: "Demo account", role }), [role]);
 
   const toast = useCallback((text: string, tone: "good" | "bad" = "good") => setMessage({ text, tone, id: Date.now() }), []);
   useEffect(() => {
     if (!message) return;
+    // Opened again for every message, so that it lies above a window that was opened since
+    toastBox.current?.hidePopover?.();
+    toastBox.current?.showPopover?.();
     const timer = window.setTimeout(() => setMessage(null), message.tone === "bad" ? 7000 : 3500);
     return () => window.clearTimeout(timer);
   }, [message]);
@@ -90,21 +99,29 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
     };
   }, [toast]);
 
-  // Saves a moment after the last change, and at once when the tab goes away
+  /** Saves the latest state, one write at a time */
+  const save = useCallback(async () => {
+    if (isSaving.current) return;
+    isSaving.current = true;
+    while (isUnsaved.current && latest.current) {
+      const state = latest.current;
+      try {
+        await writeWorkspace(state);
+      } catch {
+        toast("That could not be saved. The storage of this browser may be full.", "bad");
+        break;
+      }
+      if (latest.current === state) isUnsaved.current = false;
+    }
+    isSaving.current = false;
+  }, [toast]);
   useEffect(() => {
-    if (!workspace || !isUnsaved.current) return;
-    const save = () => {
-      if (!isUnsaved.current || !latest.current) return;
-      isUnsaved.current = false;
-      writeWorkspace(latest.current).catch(() => toast("That could not be saved. The storage of this browser may be full.", "bad"));
+    const rescue = () => {
+      if (isUnsaved.current && latest.current) rescueWorkspace(latest.current);
     };
-    const timer = window.setTimeout(save, SAVE_DELAY);
-    window.addEventListener("pagehide", save);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("pagehide", save);
-    };
-  }, [workspace, toast]);
+    window.addEventListener("pagehide", rescue);
+    return () => window.removeEventListener("pagehide", rescue);
+  }, []);
 
   const update = useCallback(
     (note: string, next: (now: Workspace) => Partial<Workspace>) => {
@@ -119,8 +136,9 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
       latest.current = changed;
       isUnsaved.current = true;
       setWorkspace(changed);
+      void save();
     },
-    [me, role, toast],
+    [me, role, save, toast],
   );
 
   const site = useMemo(() => withChanges(workspace?.draft), [workspace?.draft]);
@@ -129,29 +147,37 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
     const { draft, live } = workspace;
     const keys = [...new Set([...Object.keys(draft), ...Object.keys(live)])] as (keyof SiteDoc)[];
     const [before, after] = [withChanges(live), withChanges(draft)];
-    return keys.filter((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
+    // The order of the library is no change
+    const compare = (doc: SiteDoc, key: keyof SiteDoc) => JSON.stringify(key === "media" ? doc.media.toSorted((a, b) => (a.id < b.id ? -1 : 1)) : doc[key]);
+    return keys.filter((key) => compare(before, key) !== compare(after, key));
   }, [workspace]);
 
   if (!workspace) return <p className="p-10 text-center text-[0.9375rem] text-ink-300">Opening the panel …</p>;
 
   const admin: Admin = {
     site,
-    change: (key, next, note) => update(note, (now) => ({ draft: { ...now.draft, [key]: resolve(next, withChanges(now.draft)[key]) } })),
+    change: (key, next, note) =>
+      update(note, (now) => {
+        const draft = { ...now.draft, [key]: resolve(next, withChanges(now.draft)[key]) };
+        if (key !== "media") return { draft };
+        // What was uploaded belongs to the library at once. Discarding other changes must not throw it away.
+        const known = withChanges(now.live).media;
+        const added = draft.media!.filter(({ id }) => !known.some((item) => item.id === id));
+        return { draft, live: added.length ? { ...now.live, media: [...added, ...known] } : now.live };
+      }),
     unpublished,
     publish: (note = "", parts) => {
       update(note ? `Published: ${note}` : "Published the changes", (now) => {
         const live = parts ? { ...now.live, ...Object.fromEntries(parts.map((key) => [key, withChanges(now.draft)[key]])) } : now.draft;
         return {
           live,
-          versions: [{ id: newId(), at: new Date().toISOString(), by: me.name, note, changes: live }, ...now.versions].slice(0, MOST_VERSIONS),
+          versions: withoutOldest([{ id: newId(), at: new Date().toISOString(), by: me.name, note, changes: live, isSwitch: !!parts }, ...now.versions]),
         };
       });
       if (role !== "viewer") toast("Published. In the demo, only this browser shows it.");
     },
     discard: () => update("Discarded the changes that were not published", (now) => ({ draft: now.live })),
     versions: workspace.versions,
-    restore: (id) =>
-      update("Put an older version back into the draft", (now) => ({ draft: now.versions.find((version) => version.id === id)?.changes ?? now.draft })),
     office: workspace.office,
     changeOffice: (key, next, note) => update(note, (now) => ({ office: { ...now.office, [key]: resolve(next, now.office[key]) } })),
     team: workspace.team,
@@ -202,7 +228,12 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
         <p className="text-[0.9375rem] leading-normal text-pretty text-ink-300">{question?.text}</p>
         {question?.word && <TextInput className="mt-4" label={`Type "${question.word}" to go on`} value={typed} onChange={setTyped} autoComplete="off" />}
       </Sheet>
-      <div role="status" className="pointer-events-none fixed inset-x-0 bottom-5 z-80 flex justify-center px-4">
+      <div
+        ref={toastBox}
+        popover="manual"
+        role="status"
+        className="pointer-events-none fixed inset-x-0 top-auto bottom-5 m-0 w-full max-w-none justify-center overflow-visible border-0 bg-transparent px-4 open:flex print:hidden"
+      >
         {message && (
           <p
             key={message.id}
