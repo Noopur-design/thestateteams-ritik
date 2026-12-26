@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
-import type { ImageData, VideoData } from "./types";
+import type { VideoData } from "./types";
 
 export type Icon = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 export type LinkData = { href: string; label: string };
@@ -15,12 +15,8 @@ export type Service = {
   /** One line for cards and menus */
   text: string;
   icon: Icon;
-  /** A finished vertical clip, and two more moments of it */
-  media: { sample: VideoData; stills: ImageData[] };
-  /** How they are arranged on its card and page, see components/sections/ServicePicture.tsx */
-  layout: "fan" | "pair" | "peek";
-  /** Behind them */
-  color: string;
+  /** A finished vertical clip */
+  media: VideoData;
   /** For search results */
   description: string;
   headline: string;

@@ -3,16 +3,13 @@
 import clsx from "clsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
-import { Media } from "@/components/ui/Media";
 import { SegmentedControls } from "@/components/ui/SegmentedControls";
 import { getStarted } from "@/content/links";
-import { planPictures } from "@/content/media";
 import { clipTiers, customTier, deliveryModes, monthlyTotal, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 
-/** Each picture on a card stands for this many clips a month */
-const CLIPS_PER_PICTURE = 100;
+const MOST_CLIPS = Math.max(...clipTiers);
 
 /** The plans, with a switch between the two delivery speeds */
 export const PricingExplorer = ({ children }: { /** The title, next to the switch */ children: ReactNode }) => {
@@ -80,9 +77,9 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
           Recommended
         </span>
       )}
-      {/* On phones the pictures go to the right of the price, which halves the height of the card */}
+      {/* On phones the volume goes to the right of the price, which makes the card lower */}
       <div className="flex flex-col gap-fluid-sm max-sm:flex-row-reverse max-sm:items-center max-sm:justify-between">
-        <Pile count={clips / CLIPS_PER_PICTURE} />
+        <Volume clips={clips} />
         <div className="min-w-0">
           <h3 className="text-lg leading-none font-medium">{clips} clips a month</h3>
           <p className="mt-fluid-xs text-[clamp(2.25rem,20cqi,3.75rem)] leading-none font-bold tracking-[-0.03em] max-sm:text-[2.25rem]">
@@ -104,17 +101,11 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
   );
 }
 
-/** The volume as a pile of clips */
-const Pile = ({ count }: { count: number }) => (
-  <div className="flex h-[4.75rem] shrink-0 pl-1 max-sm:h-16 max-sm:pr-1" aria-hidden="true">
-    {planPictures.slice(0, count).map((image, i) => (
-      <div
-        key={image.src}
-        className="aspect-9/16 h-full shrink-0 overflow-hidden rounded-[7px] shadow-[0_4px_14px_rgba(6,25,26,0.25)] not-first:-ml-6 max-sm:not-first:-ml-5"
-        style={{ rotate: `${(i % 2 ? 1 : -1) * 4}deg` }}
-      >
-        <Media image={image} sizes="60px" className="size-full" />
-      </div>
+/** The volume: every filled clip stands for 100 clips a month */
+const Volume = ({ clips }: { clips: number }) => (
+  <div className="flex shrink-0 gap-1.5" aria-hidden="true">
+    {Array.from({ length: MOST_CLIPS / 100 }, (_, i) => (
+      <span key={i} className={clsx("aspect-9/16 h-9 rounded-[5px]", i < clips / 100 ? "bg-accent" : "bg-current/12")} />
     ))}
   </div>
 );

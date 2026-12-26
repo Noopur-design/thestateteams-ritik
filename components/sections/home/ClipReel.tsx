@@ -20,7 +20,7 @@ export function ClipReel() {
         return (
           <li key={slug} data-reel-item="" className="c-clip-reel_item" style={{ "--place": place, zIndex: clips.length - Math.abs(place) } as CSSProperties}>
             <Link href={`/services/${slug}`} aria-label={title} draggable={false}>
-              <InlineVideo video={media.sample} />
+              <InlineVideo video={media} />
             </Link>
           </li>
         );

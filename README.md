@@ -25,12 +25,12 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 ## Replacing a clip
 
 1. Make a silent, vertical MP4 (H.264, 540 × 960) of 4 to 8 seconds, under 600 KB, and a JPG of its first frame.
-2. Save both in `public/assets/clips` under a new name, with two stills called `still-<name>-1.webp` and `still-<name>-2.webp`.
+2. Save both in `public/assets/clips` under a new name.
 3. Change the name in `content/media.ts`. Do not reuse an old name: browsers and the hosting may keep showing the old picture for weeks.
 
 | Folder in `public/assets` | Used for |
 |---|---|
-| `clips` | Every clip and still on the site. They are cut from finished work of Loopsoop and RareFrames, except the game in `night-race`, which was made for this site |
+| `clips` | Every clip on the site, always shown whole in a card of the same shape. They are cut from finished work of Loopsoop and RareFrames, except the game in `night-race`, which was made for this site |
 | `brand` | Logo, icons and share picture |
 
 ## Where things are
@@ -40,7 +40,7 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | Plans, prices and what is included | `content/pricing.ts` (the monthly totals are worked out from the price per clip) |
 | WhatsApp number behind every "Discuss Your Project" button, and the phone number | `contact` in `content/site.ts` |
 | Services | `content/services.ts` |
-| The four steps and the editing styles | `content/process.ts`, with the pictures of the steps in `components/sections/process/scenes.tsx` |
+| The four steps and the editing styles | `content/process.ts` |
 | Questions and answers | `content/faq.ts`, and per service in `content/services.ts` |
 | Top menu, footer | `components/layout/header/navigation.tsx`, `components/layout/footer/Footer.tsx` |
 | Home page sections and their order | `app/page.tsx`, with the sections in `components/sections/home` |

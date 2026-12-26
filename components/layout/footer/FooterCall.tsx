@@ -1,14 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { LogoMark } from "@/components/icons/LogoMark";
 import { Button } from "@/components/ui/Button";
-import { InlineVideo } from "@/components/ui/InlineVideo";
 import { withCaption } from "@/components/ui/withCaption";
 import { getStarted, viewPricing } from "@/content/links";
-import { serviceMedia } from "@/content/media";
 import { site } from "@/content/site";
-
-const samples = [serviceMedia.interview.sample, serviceMedia.podcast.sample, serviceMedia.business.sample];
 
 /** The last call to action. The contact page does not need it, and the pricing page does not link to itself. */
 export function FooterCall() {
@@ -30,17 +27,7 @@ export function FooterCall() {
           )}
         </div>
       </div>
-      <div className="flex max-sm:hidden" aria-hidden="true">
-        {samples.map((video, i) => (
-          <div
-            key={video.src}
-            className="aspect-9/16 w-[9vw] max-w-44 overflow-hidden rounded-md shadow-[0_18px_50px_rgba(6,25,26,0.45)] not-first:-ml-[1.6vw]"
-            style={{ rotate: `${(i - 1) * 6}deg`, translate: `0 ${i === 1 ? 0 : 7}%`, zIndex: i === 1 ? 1 : 0 }}
-          >
-            <InlineVideo video={video} />
-          </div>
-        ))}
-      </div>
+      <LogoMark className="w-[clamp(11rem,21vw,24rem)] text-accent max-sm:hidden" />
     </div>
   );
 }

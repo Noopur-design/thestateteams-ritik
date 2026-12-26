@@ -188,6 +188,11 @@
     display: grid;
   }
 
+  /* The picture keeps the shape of a clip, 9:16, and is as high as the seven links next to it */
+  .c-menu-desktop_dropdown.is-active.has-featured-image {
+    grid-template-columns: minmax(0, 1fr) 17.75rem;
+  }
+
   .c-menu-desktop_dropdown.is-active.has-grouped-columns {
     display: block;
   }
@@ -381,7 +386,7 @@
   }
 
   .c-menu-desktop_dropdown-image {
-    aspect-ratio: 6/5;
+    aspect-ratio: 9/16;
     opacity: 0;
     transition-property: opacity;
     transition-duration: var(--transition-duration-fast);

@@ -6,11 +6,9 @@ import { Included } from "@/components/sections/pricing/Included";
 import { PricingExplorer } from "@/components/sections/pricing/PricingExplorer";
 import { Questions } from "@/components/sections/Questions";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
-import { Media } from "@/components/ui/Media";
 import { withCaption } from "@/components/ui/withCaption";
 import { testimonials } from "@/content/clients";
 import { faq } from "@/content/faq";
-import { podcastMoments } from "@/content/media";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -36,11 +34,7 @@ export default function HomePage() {
           <TestimonialsCarousel items={testimonials} header={<h2 className="heading-title">{withCaption("What clients *say*.")}</h2>} />
         </div>
       )}
-      <Questions title="Questions and *answers*." items={faq}>
-        <div className="ml-3 h-60 w-fit -rotate-6 overflow-hidden rounded-md shadow-[0_14px_40px_rgba(6,25,26,0.22)]">
-          <Media image={podcastMoments[2]} sizes="200px" className="aspect-4/5 h-full" />
-        </div>
-      </Questions>
+      <Questions title="Questions and *answers*." items={faq} />
     </main>
   );
 }

@@ -31,12 +31,12 @@ export const navigation: MenuItem[] = [
     dropdown: {
       groups: [
         {
-          links: services.map(({ slug, name, text, icon: Icon, media: { sample } }) => ({
+          links: services.map(({ slug, name, text, icon: Icon, media }) => ({
             href: `/services/${slug}`,
             label: name,
             description: text,
             icon: <Icon className="z-2 size-[1.4875rem]" strokeWidth={1.75} aria-hidden="true" />,
-            image: { src: sample.poster ?? "", alt: "", width: sample.width, height: sample.height },
+            image: { src: media.poster ?? "", alt: "", width: media.width, height: media.height },
           })),
         },
       ],

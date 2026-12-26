@@ -1,8 +1,7 @@
 import { PageTop } from "@/components/sections/PageTop";
 import { Questions } from "@/components/sections/Questions";
-import { ServicePicture } from "@/components/sections/ServicePicture";
+import { ClipCard } from "@/components/ui/ClipCard";
 import { IconPills } from "@/components/ui/IconPills";
-import { InlineVideo } from "@/components/ui/InlineVideo";
 import { Link } from "@/components/ui/Link";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { findService, services } from "@/content/services";
@@ -21,15 +20,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ServicePage({ params }: Props) {
   const service = findService((await params).slug);
-  const { slug, headline, intro, sources, questions } = service;
+  const { slug, headline, intro, media, sources, questions } = service;
 
   return (
     <main>
-      <PageTop title={headline} text={intro}>
-        <div className="aspect-4/3 overflow-hidden rounded-lg">
-          <ServicePicture {...service} />
-        </div>
-      </PageTop>
+      <PageTop title={headline} text={intro} video={media} />
       <Points {...service} />
       <section className="container-sm my-section">
         <SectionTitle>What you can *send* us.</SectionTitle>
@@ -65,12 +60,7 @@ const OtherServices = ({ current }: { current: string }) => (
         .map(({ slug, name, media }) => (
           <li key={slug}>
             <Link href={`/services/${slug}`} className="group/card block">
-              <div className="aspect-9/16 overflow-hidden rounded-md">
-                <InlineVideo
-                  video={media.sample}
-                  className="motion-safe:transition-transform motion-safe:duration-(--transition-duration) md:[@media(hover:hover)]:group-hover/card:scale-104"
-                />
-              </div>
+              <ClipCard video={media} className="max-md:rounded-[14px]! md:rounded-[20px]!" />
               <h3 className="text-lg mt-2.5 leading-tight">{name}</h3>
             </Link>
           </li>
