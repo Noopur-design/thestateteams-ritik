@@ -16,7 +16,7 @@ export const Hero = () => (
         of clips.
       </h1>
       <p className="heading-xs enter-fade max-w-[46ch] text-balance text-ink-300">
-        An editing agency that finds the best moments in your recordings and cuts them into Reels, Shorts and TikToks.
+        A clipping agency that finds the best moments in your recordings and cuts them into Reels, Shorts and TikToks.
       </p>
       <div className="mt-1 flex flex-wrap justify-center gap-2.5">
         <Button href={getStarted.href} className="enter-pop motion-safe:delay-200">

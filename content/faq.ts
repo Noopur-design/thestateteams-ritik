@@ -1,4 +1,4 @@
-/** The questions on the home page and on /how-it-works */
+/** The questions on the home page */
 export const faq = [
   {
     question: "How do we start?",

@@ -12,8 +12,8 @@ import { faq } from "@/content/faq";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "ClipBomber: Short-Form Video Editing Agency",
-  "A short-form video editing agency. We find the best moments in your podcasts, interviews and streams, and cut them into vertical clips.",
+  "ClipBomber: Short-Form Video Clipping Agency",
+  "A video clipping agency. We find the best moments in your podcasts, interviews and streams, and cut them into vertical clips.",
 );
 
 export default function HomePage() {

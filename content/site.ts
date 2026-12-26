@@ -6,7 +6,7 @@
 export const site = {
   name: "ClipBomber",
   /** For the footer, search results and link previews */
-  description: "A short-form video editing agency for creators, brands and media teams.",
+  description: "A video clipping agency for creators, brands and media teams.",
 
   /** TODO: the address of the live site, e.g. "https://www.example.com". Link previews need it to find their picture. */
   url: "",
@@ -17,7 +17,7 @@ export const site = {
   icon: "/assets/brand/icon.svg",
   touchIcon: "/assets/brand/icon-180.png",
   /** 1200 × 630, shown when somebody shares a link to the site */
-  sharePicture: { url: "/assets/brand/share.jpg", width: 1200, height: 630 },
+  sharePicture: { url: "/assets/brand/share-picture.jpg", width: 1200, height: 630 },
 
   contact: {
     /** TODO: the email address for enquiries */

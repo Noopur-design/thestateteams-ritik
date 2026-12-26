@@ -1,30 +1,33 @@
-import { Film, Palette, Scissors, Smartphone, SpellCheck, SwatchBook } from "lucide-react";
+import { Ban, Bookmark, FileVideo, Search, Users } from "lucide-react";
 import { PageTop } from "@/components/sections/PageTop";
 import { IconPills } from "@/components/ui/IconPills";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { serviceMedia } from "@/content/media";
+import { recordingToClips } from "@/content/media";
 import { steps } from "@/content/process";
 import { pageMetadata } from "@/lib/metadata";
 import type { Icon } from "@/lib/page-content";
 
 export const metadata = pageMetadata(
   "How We Work",
-  "How we turn a long recording into short-form clips: you tell us what you need, we pick the moments, edit every clip and deliver them in scheduled batches.",
+  "Send ClipBomber a long recording. Our team finds the moments worth posting, cuts them into short vertical clips and delivers them in batches.",
 );
 
 const helpful: [Icon, string][] = [
-  [Film, "Original files"],
-  [Smartphone, "Your platforms"],
-  [SwatchBook, "A style you like"],
-  [Palette, "Fonts, colors, logo"],
-  [SpellCheck, "Names to spell right"],
-  [Scissors, "Lines to leave out"],
+  [FileVideo, "Original video files"],
+  [Search, "Topics to look for"],
+  [Bookmark, "Moments you remember"],
+  [Ban, "Parts to leave out"],
+  [Users, "Who watches your videos"],
 ];
 
 export default function HowItWorksPage() {
   return (
     <main>
-      <PageTop title="You record it and we do the *editing*." text="One recording goes in, and a batch of finished vertical clips comes back." video={serviceMedia.podcast} />
+      <PageTop
+        title="You record it and we *clip* it."
+        text="We find the best moments in your long videos and cut each one out as a short vertical clip."
+        video={recordingToClips}
+      />
       <section className="container-sm my-section">
         <h2 className="sr-only">The four steps</h2>
         <ol className="list-none p-0">

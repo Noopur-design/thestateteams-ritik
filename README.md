@@ -30,7 +30,7 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 
 | Folder in `public/assets` | Used for |
 |---|---|
-| `clips` | Every clip on the site, always shown whole in a card of the same shape. They are cut from finished work of Loopsoop and RareFrames, except the game in `night-race`, which was made for this site |
+| `clips` | Every clip on the site, always shown whole in a card of the same shape. They are cut from finished work of Loopsoop and RareFrames, except `night-race` and `recording-to-clips`, which were made for this site |
 | `brand` | Logo, icons and share picture |
 
 ## Where things are

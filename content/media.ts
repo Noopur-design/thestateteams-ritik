@@ -3,7 +3,8 @@ import type { VideoData } from "@/lib/types";
 /**
  * Every clip on the site, in one place. Folder: public/assets/clips
  *
- * They are cut from finished work of our own agencies, Loopsoop and RareFrames. The game in "night-race" was made for this site.
+ * They are cut from finished work of our own agencies, Loopsoop and RareFrames. The game in "night-race"
+ * and "recording-to-clips", which shows what clipping is, were made for this site.
  * To show something else, add your files under a new name and change the name below. Under an old name,
  * browsers and the hosting may keep showing the old picture for weeks.
  *
@@ -22,6 +23,9 @@ export const serviceMedia = {
   business: clip("business"),
   livestream: clip("event"),
 };
+
+/** On /how-it-works: a frame finds two moments in a wide recording, and each becomes a clip */
+export const recordingToClips = clip("recording-to-clips");
 
 /** Next to the four steps on the home page */
 export const walkthrough = clip("walkthrough");

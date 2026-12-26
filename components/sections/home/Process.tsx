@@ -10,7 +10,7 @@ export const Process = () => (
     <div className="grid items-center gap-x-fluid-2xl sm:grid-cols-[auto_minmax(0,1fr)]">
       <ClipCard video={walkthrough} className="w-[34vw] max-sm:hidden md:w-[25vw] 2xl:w-[22vw]" />
       <div>
-        <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Send the footage, we handle the *rest*.")}</h2>
+        <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Send the footage, we *clip* it.")}</h2>
         <ol className="mt-fluid-md list-none p-0">
           {steps.map(({ title, text }) => (
             <li key={title} className="border-t border-ink-500/15 py-[clamp(0.875rem,1.5vw,1.5rem)]">
