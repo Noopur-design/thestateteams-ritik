@@ -23,13 +23,14 @@
   /* Colours */
   --color-black: #000;
   --color-white: #fff;
-  --color-forest-200: #a5b3b4;
-  --color-forest-300: #627778;
-  --color-forest-500: #0d2e30;
-  --color-fern: #0a6630;
+  /* Rebrand: "forest" is now the deep-navy ink of the CB logo; "slate" is the coral accent. */
+  --color-forest-200: #a6a6cf;
+  --color-forest-300: #5f5f8c;
+  --color-forest-500: #211b59;
+  --color-fern: #c2385f;
   --color-neutral-300: #f5f5f4;
   --color-neutral-500: #e6e6e3;
-  --color-slate: #00b72b;
+  --color-slate: #fe547d;
   --color-maroon: #6a2511;
   --color-violet: #532876;
   --color-navy: #0c324f;
