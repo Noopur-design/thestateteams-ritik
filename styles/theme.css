@@ -23,13 +23,14 @@
   /* Colours */
   --color-black: #000;
   --color-white: #fff;
-  --color-forest-200: #a5b3b4;
-  --color-forest-300: #627778;
-  --color-forest-500: #0d2e30;
-  --color-fern: #0a6630;
+  /* Rebrand: "forest" is now the deep-navy ink of the CB logo; "slate" is the coral accent. */
+  --color-forest-200: #a6a6cf;
+  --color-forest-300: #5f5f8c;
+  --color-forest-500: #211b59;
+  --color-fern: #c2385f;
   --color-neutral-300: #f5f5f4;
   --color-neutral-500: #e6e6e3;
-  --color-slate: #00b72b;
+  --color-slate: #fe547d;
   --color-maroon: #6a2511;
   --color-violet: #532876;
   --color-navy: #0c324f;
@@ -48,6 +49,18 @@
   --color-grey-350: #e4e6e5;
   --color-grey-400: #a5afbc;
   --color-grey-600: #94a3b8;
+
+  /* ClipBomber brand, sampled from the CB logo */
+  --color-cyan: #83d4de;
+  --color-coral: #fe547d;
+  --color-ink: #211b59;
+  --color-butter: #feda68;
+  --color-butter-soft: #fde3a0;
+  /* Supporting palette */
+  --color-electric: #2a6cf6;
+  --color-lime: #b4e80a;
+  --color-mint: #6fe3c2;
+  --color-soft-coral: #ff8e8e;
 
   /* Type sizes, which scale with the screen */
   --text-fluid-heading-3xl: clamp(3.75rem, 1.8064rem + 7.9739vw, 11.375rem);

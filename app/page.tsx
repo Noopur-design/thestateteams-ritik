@@ -11,11 +11,12 @@ import { Island } from "@/components/sections/home/Island";
 import { MediaHub } from "@/components/sections/home/MediaHub";
 import { OneHome } from "@/components/sections/home/OneHome";
 import { ScrollBars } from "@/components/sections/home/ScrollBars";
+import { Showreel } from "@/components/sections/home/Showreel";
 import { Values } from "@/components/sections/home/Values";
 import { VideoDragger } from "@/components/sections/home/VideoDragger";
 import { VideoSplitter } from "@/components/sections/home/VideoSplitter";
 import { Included } from "@/components/sections/pricing/Included";
-import { PlanGrid } from "@/components/sections/pricing/PlanGrid";
+import { PricingExplorer } from "@/components/sections/pricing/PricingExplorer";
 import { Questions } from "@/components/sections/Questions";
 import { ServicesCarousel } from "@/components/sections/ServicesCarousel";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
@@ -37,6 +38,7 @@ export default function HomePage() {
     <main>
       <Island />
       <HeroCarousel />
+      <Showreel />
       <Intro />
       <FromTo />
       <div className={sectionSpace}>
@@ -85,7 +87,7 @@ export default function HomePage() {
             <h2 className="text-pretty">Simple monthly plans, priced per clip.</h2>
           </CarouselHeader>
         </header>
-        <PlanGrid />
+        <PricingExplorer />
       </section>
       <Included />
 

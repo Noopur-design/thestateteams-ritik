@@ -14,10 +14,10 @@ export const site = {
   /** TODO: set this to true once the real content is in place. Until then search engines are asked to stay away. */
   isSearchable: false,
 
-  /** TODO: replace the files in public/assets/brand/ with the final logo. Change the size here if its shape is different. */
-  logo: { src: "/assets/brand/logo.svg", width: 199, height: 42 },
-  icon: "/assets/brand/icon.svg",
-  touchIcon: "/assets/brand/apple-icon.png",
+  /** The CB mark. The header adds the "ClipBomber" wordmark next to it. */
+  logo: { src: "/assets/brand/cb-mark.png", width: 900, height: 801 },
+  icon: "/assets/brand/cb-icon-512.png",
+  touchIcon: "/assets/brand/cb-icon-512.png",
   /** 1200 × 630, shown when somebody shares a link to the site */
   sharePicture: { url: "/assets/brand/share.jpg", width: 1200, height: 630 },
 
