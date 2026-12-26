@@ -5,7 +5,7 @@ import { BrandHub } from "@/components/sections/home/BrandHub";
 import { Collaborate } from "@/components/sections/home/Collaborate";
 import { FormatCrop } from "@/components/sections/home/FormatCrop";
 import { FromTo } from "@/components/sections/home/FromTo";
-import { HeroCarousel } from "@/components/sections/home/HeroCarousel";
+import { HeroShowreel } from "@/components/sections/home/HeroShowreel";
 import { Intro } from "@/components/sections/home/Intro";
 import { Island } from "@/components/sections/home/Island";
 import { MediaHub } from "@/components/sections/home/MediaHub";
@@ -36,7 +36,7 @@ export default function HomePage() {
   return (
     <main>
       <Island />
-      <HeroCarousel />
+      <HeroShowreel />
       <Intro />
       <FromTo />
       <div className={sectionSpace}>
