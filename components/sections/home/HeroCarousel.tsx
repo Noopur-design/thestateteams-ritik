@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SplitLines } from "@/components/ui/SplitLines";
-import { getStarted } from "@/content/links";
+import { allServices, getStarted } from "@/content/links";
 import { HeroSlider } from "./hero/HeroSlider";
 import { CaptionsScene, GamingScene, PromptScene, StyleScene } from "./hero/scenes";
 import { stories } from "./hero/stories";
@@ -16,7 +16,9 @@ export const HeroCarousel = () => (
           AI-Powered Short-Form Content Production
         </Badge>
         <SplitLines>
-          <h1 className="heading-2xl max-w-[18ch] text-balance">Turn Long Videos Into Hundreds of Short-Form Clips.</h1>
+          <h1 className="heading-2xl max-w-[15ch] text-balance">
+            Turn Long Videos Into <span className="text-slate">More Content.</span>
+          </h1>
         </SplitLines>
       </div>
       <div className="flex flex-col items-start gap-5">
@@ -28,8 +30,8 @@ export const HeroCarousel = () => (
           <Button href={getStarted.href} className="enter-pop motion-safe:delay-200">
             {getStarted.label}
           </Button>
-          <Button href="/pricing" variant="white" className="enter-pop motion-safe:delay-300">
-            Explore Pricing
+          <Button href={allServices.href} variant="white" className="enter-pop motion-safe:delay-300">
+            Explore Our Services
           </Button>
         </div>
       </div>
