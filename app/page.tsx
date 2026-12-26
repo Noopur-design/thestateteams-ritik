@@ -15,7 +15,7 @@ import { Values } from "@/components/sections/home/Values";
 import { VideoDragger } from "@/components/sections/home/VideoDragger";
 import { VideoSplitter } from "@/components/sections/home/VideoSplitter";
 import { Included } from "@/components/sections/pricing/Included";
-import { PlanGrid } from "@/components/sections/pricing/PlanGrid";
+import { PricingExplorer } from "@/components/sections/pricing/PricingExplorer";
 import { Questions } from "@/components/sections/Questions";
 import { ServicesCarousel } from "@/components/sections/ServicesCarousel";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
@@ -26,8 +26,8 @@ import { allServices } from "@/content/links";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "ClipBomber: Short-Form Video Clipping at Scale",
-  "AI-powered video clipping for creators, brands and agencies. Turn podcasts, interviews, livestreams and other long videos into short-form clips at scale.",
+  "ClipBomber: Short-Form Video Editing Agency",
+  "A short-form video editing agency for creators, brands and agencies. We turn long videos into vertical clips — clip selection, editing, captions and delivery handled by our team.",
 );
 
 const sectionSpace = "my-fluid-4xl md:my-fluid-5xl";
@@ -85,7 +85,7 @@ export default function HomePage() {
             <h2 className="text-pretty">Simple monthly plans, priced per clip.</h2>
           </CarouselHeader>
         </header>
-        <PlanGrid />
+        <PricingExplorer />
       </section>
       <Included />
 

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
-import { getStarted, viewPricing } from "@/content/links";
+import { getStarted } from "@/content/links";
 import { site } from "@/content/site";
 import { useStore } from "@/hooks/useStore";
 import { pageChange } from "@/lib/page-change";
@@ -119,9 +119,6 @@ export function Header({ items }: { items: MenuItem[] }) {
                   onMouseEnter={() => expand()}
                   onClick={(event) => expand({ focus: event.detail === 0 })}
                 />
-                <Link href={viewPricing.href} className="text-lg c-header_login z-2">
-                  <span>{viewPricing.label}</span>
-                </Link>
               </div>
               <Button href={getStarted.href} className="c-header_cta z-10 max-sm:hidden">
                 <span>{getStarted.label}</span>

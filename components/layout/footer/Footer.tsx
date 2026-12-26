@@ -3,7 +3,7 @@ import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/icons/soc
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
 import { contactTeam, getStarted } from "@/content/links";
-import { customPlan, plans } from "@/content/pricing";
+import { clipTiers, customTier } from "@/content/pricing";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { getImage } from "@/lib/images";
@@ -25,7 +25,11 @@ const columns: { title: string; href: string; links: [label: string, href: strin
     ],
   },
   { title: "Services", href: "/services", links: services.map(({ slug, title }) => [title, `/services/${slug}`]) },
-  { title: "Pricing", href: "/pricing", links: [...plans, customPlan].map(({ id, name, clips }) => [`${name}: ${clips} clips`, `/pricing#${id}`]) },
+  {
+    title: "Pricing",
+    href: "/pricing",
+    links: [...clipTiers.map((clips) => [`${clips} clips`, "/pricing"] as [string, string]), [`${customTier.clips} clips`, "/pricing"] as [string, string]],
+  },
   {
     title: "Contact",
     href: "/get-in-touch",

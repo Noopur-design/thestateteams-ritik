@@ -1,17 +1,19 @@
 import { ComparePlans } from "@/components/sections/pricing/ComparePlans";
-import { PlanGrid } from "@/components/sections/pricing/PlanGrid";
+import { Included } from "@/components/sections/pricing/Included";
+import { PricingExplorer } from "@/components/sections/pricing/PricingExplorer";
 import { Questions } from "@/components/sections/Questions";
 import { Button } from "@/components/ui/Button";
 import { CursorWord } from "@/components/ui/CursorWord";
 import { contactTeam, getStarted } from "@/content/links";
-import { plans, pricePerMonth, pricingQuestions } from "@/content/pricing";
+import { monthlyTotal, pricingQuestions, rupees, tierOf } from "@/content/pricing";
 import { pageMetadata } from "@/lib/metadata";
 
-const [smallest, largest] = [plans[0], plans[plans.length - 1]];
+const standardLow = tierOf(0, 100);
+const standardHigh = tierOf(0, 500);
 
 export const metadata = pageMetadata(
-  "Pricing: Monthly Video Clipping Plans",
-  `Monthly plans from ${smallest.clips} clips at ${pricePerMonth(smallest)} to ${largest.clips} clips at ${pricePerMonth(largest)}, and custom plans for agencies. Editing, captions and quality checks included.`,
+  "Pricing: Short-Form Video Clipping Plans",
+  `Plans from 100 clips at ${rupees(monthlyTotal(standardLow))} to 500 clips at ${rupees(monthlyTotal(standardHigh))} a month, with Standard 30-day and faster Priority 15-day delivery. Editing, captions and quality checks included.`,
 );
 
 export default function PricingPage() {
@@ -20,10 +22,13 @@ export default function PricingPage() {
       <Hero />
       <section className="container-sm mt-fluid-2xl">
         <h2 className="sr-only">Plans</h2>
-        <PlanGrid entrance />
+        <PricingExplorer />
       </section>
       <div className="mt-fluid-3xl">
         <ComparePlans />
+      </div>
+      <div className="mt-fluid-3xl">
+        <Included />
       </div>
       <Questions title="Pricing questions" items={pricingQuestions} />
     </main>
@@ -37,7 +42,7 @@ const Hero = () => (
     </div>
     <CursorWord playOnVisible className="heading-2xl enter-fade mt-fluid-sm block max-w-[20ch] text-pretty text-forest-500">
       <p>
-        <strong>Plan by volume.</strong> The more clips you need each month, the less each one costs.
+        <strong>Pay per clip.</strong> Pick your volume, then choose how fast you want it.
       </p>
     </CursorWord>
     <div className="mt-fluid-sm flex flex-wrap items-center gap-2.5">

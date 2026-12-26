@@ -1,6 +1,6 @@
-import { plans } from "./pricing";
+import { clipTiers } from "./pricing";
 
-const quantities = plans.map(({ clips }) => clips);
+const quantities = [...clipTiers];
 
 /** Frequently asked questions, on the home page and on /how-it-works */
 export const faq = [
@@ -45,6 +45,6 @@ export const faq = [
   },
   {
     question: "Do you offer custom agency or enterprise plans?",
-    answer: `Yes. The Enterprise plan covers ${quantities.at(-1)} clips a month for agencies, podcast networks and high-volume publishers. If you need more, or a different setup, contact our team about a custom plan.`,
+    answer: `Yes. Plans go up to ${quantities.at(-1)} clips a month; above that, or for a bespoke setup, we put together a custom plan for agencies, podcast networks and high-volume publishers.`,
   },
 ];

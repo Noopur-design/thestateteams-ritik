@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { Form } from "@/components/ui/form/Form";
 import { PersonFields, SelectField, TextArea } from "@/components/ui/form/fields";
-import { customPlan, plans } from "@/content/pricing";
+import { clipTiers, customTier } from "@/content/pricing";
 
 const contentTypes = [
   "Podcasts",
@@ -17,7 +17,7 @@ const contentTypes = [
   "A mix, or something else",
 ];
 
-const volumes = [...plans, customPlan].map(({ id, name, clips }) => ({ id, label: `${clips} clips (${name})` }));
+const volumes = [...clipTiers.map((clips) => ({ id: String(clips), label: `${clips} clips` })), { id: "custom", label: `${customTier.clips} clips` }];
 
 /** The form to start working with us */
 export const ContactForm = () => (

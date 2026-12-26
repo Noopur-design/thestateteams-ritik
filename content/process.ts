@@ -4,31 +4,31 @@ import { styleMedia, workflowMedia } from "./media";
 export const steps = [
   {
     label: "Step 01",
-    title: "Upload Your Content",
-    text: "Send us your long-form videos, podcasts, interviews or livestream recordings.",
+    title: "Tell Us What You Need",
+    text: "Share your footage, the editing style you want and roughly how many clips you need.",
     details:
       "Tell us which platforms you publish on, which editing style you like, and which topics or lines to avoid. Fonts, colors and a logo help us match your brand from the first batch.",
     image: workflowMedia.upload,
   },
   {
     label: "Step 02",
-    title: "AI-Powered Analysis",
-    text: "Our workflow analyzes transcripts and identifies potentially valuable moments.",
+    title: "We Find the Moments",
+    text: "Our team reviews your footage and picks the moments worth clipping, using AI as an internal aid.",
     details:
-      "Clear answers, strong opinions, useful tips, good stories. AI makes a long recording quick to search, and the moments that make sense on their own go on to editing.",
+      "Clear answers, strong opinions, useful tips, good stories. AI helps our editors search a long recording quickly; our team decides which moments make sense on their own and take them to editing.",
     image: workflowMedia.analysis,
   },
   {
     label: "Step 03",
-    title: "Clip Production",
-    text: "Selected moments are transformed into vertical short-form videos with captions, reframing and editing.",
+    title: "We Handle Production",
+    text: "Our editors take care of clip selection, editing, captions, reframing and formatting.",
     details: "Every clip gets a clean start and finish, animated captions, 9:16 framing that follows the speaker, and standard audio enhancement.",
     image: workflowMedia.formats,
   },
   {
     label: "Step 04",
-    title: "Quality Check & Delivery",
-    text: "Clips go through technical checks and appropriate quality review before delivery.",
+    title: "We Deliver Your Clips",
+    text: "After our quality checks, the finished clips arrive in scheduled batches.",
     details: "Finished clips arrive in scheduled batches, in one place. Send your feedback on a batch in one go: one consolidated revision round is included.",
     image: workflowMedia.delivery,
   },
