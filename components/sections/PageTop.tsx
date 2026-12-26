@@ -16,7 +16,7 @@ type Props = {
 /** The top of every page below the home page */
 export const PageTop = ({ title, color, text, children }: Props) => (
   <section className="container-sm pt-safe-header">
-    <div className="grid items-center gap-x-fluid-xl gap-y-fluid-lg md:grid-cols-2">
+    <div className="grid items-center gap-x-fluid-lg gap-y-fluid-lg sm:grid-cols-2">
       <div className="flex flex-col items-start gap-fluid-sm">
         <h1 className="heading-display text-balance">{withCaption(title, color)}</h1>
         <p className="heading-xs max-w-[40ch] text-pretty text-forest-300">{text}</p>

@@ -10,19 +10,14 @@
   --gap: 3.5vw;
   --drop: 2.4vw;
   --turn: 3.5deg;
-  --spread: 0;
+  /* Nearly spread out from the start on phones, so the clips off screen are not loaded */
+  --spread: 0.85;
   position: relative;
   height: calc(var(--card) * 16 / 9 + 6vw);
-  overflow: clip;
-  overflow-clip-margin: 2rem;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   transition: --spread 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
-}
-
-.is-anim-ready .c-clip-reel {
-  --spread: 1;
 }
 
 .c-clip-reel.is-dragging {
@@ -58,6 +53,7 @@
 
 @media (width >= 700px) {
   .c-clip-reel {
+    --spread: 0;
     --card: 25vw;
     --gap: 2vw;
     --drop: 1.4vw;
@@ -76,6 +72,10 @@
   .c-clip-reel_item a {
     border-radius: var(--radius-lg);
   }
+}
+
+.is-anim-ready .c-clip-reel {
+  --spread: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

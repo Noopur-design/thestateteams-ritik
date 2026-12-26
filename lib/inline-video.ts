@@ -1,5 +1,7 @@
 import { Behaviour } from "./behaviour";
+import { prefersReducedMotion } from "./device";
 import { observeInView } from "./in-view";
+import { motionPaused } from "./motion";
 
 /** A plain <video>, or a <mux-video>, which has one inside */
 type MuxVideo = HTMLVideoElement & { nativeEl?: HTMLVideoElement };
@@ -54,7 +56,23 @@ export class InlineVideoController extends Behaviour {
       if (this.wantsToPlay) this.play();
       return;
     }
-    this.stopWatching = observeInView(this.el, (isInView) => (isInView && !this.isCovered ? this.play() : this.pause()), { className: "is-playing" });
+    // The still picture stays for visitors who prefer reduced motion
+    if (prefersReducedMotion()) return;
+    let isInView = false;
+    const update = () => (isInView && !this.isCovered && !motionPaused.get() ? this.play() : this.pause());
+    const stopListening = motionPaused.listen(update);
+    const stopObserving = observeInView(
+      this.el,
+      (value) => {
+        isInView = value;
+        update();
+      },
+      { className: "" },
+    );
+    this.stopWatching = () => {
+      stopListening();
+      stopObserving();
+    };
   }
 
   /** Cards that lie underneath another card in a stack do not need to play */

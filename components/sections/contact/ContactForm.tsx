@@ -4,11 +4,12 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { Form } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
-import { clipTiers, customTier } from "@/content/pricing";
+import { clipTiers, customTier, deliveryModes } from "@/content/pricing";
+import { services } from "@/content/services";
 
-const contentTypes = ["Podcasts", "Talking-head videos", "Interviews", "Gaming", "Lessons and courses", "Business videos", "Livestreams", "A mix, or something else"];
-
+const contentTypes = [...services.map(({ name }) => name), "A mix, or something else"];
 const volumes = [...clipTiers.map((clips) => ({ id: String(clips), label: `${clips} clips` })), { id: "custom", label: `${customTier.clips} clips` }];
+const speeds = deliveryModes.map(({ id, name, days }) => ({ id: id as string, label: `${name}, ${days} days` }));
 
 /** The form to start working with us */
 export const ContactForm = () => (
@@ -16,27 +17,37 @@ export const ContactForm = () => (
     <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2">
       <TextField label="Name" name="name" autoComplete="name" placeholder="Jane Smith" required />
       <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
-    </div>
-    <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
-    <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2">
+      <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
       <SelectField label="What do you record?" name="contentType" options={contentTypes} />
-      <Suspense fallback={<VolumeField />}>
-        <VolumeFromAddress />
+      <Suspense fallback={<PlanFields />}>
+        <PlanFromAddress />
       </Suspense>
     </div>
     <TextArea label="Anything else?" name="message" rows={3} placeholder="Links to your channel, a style you like, a deadline" />
   </Form>
 );
 
-const VolumeField = ({ plan }: { plan?: string | null }) => (
-  <SelectField
-    key={plan}
-    label="Clips a month"
-    name="clipsPerMonth"
-    options={[...volumes.map(({ label }) => label), "Not sure yet"]}
-    defaultValue={volumes.find(({ id }) => id === plan)?.label}
-  />
+const PlanFields = ({ plan, delivery }: { plan?: string | null; delivery?: string | null }) => (
+  <>
+    <SelectField
+      key={`plan-${plan}`}
+      label="Clips a month"
+      name="clipsPerMonth"
+      options={[...volumes.map(({ label }) => label), "Not sure yet"]}
+      defaultValue={volumes.find(({ id }) => id === plan)?.label}
+    />
+    <SelectField
+      key={`delivery-${delivery}`}
+      label="Delivery"
+      name="delivery"
+      options={[...speeds.map(({ label }) => label), "Not sure yet"]}
+      defaultValue={speeds.find(({ id }) => id === delivery)?.label}
+    />
+  </>
 );
 
-/** The buttons of the plans lead here with ?plan=100, ?plan=custom and so on */
-const VolumeFromAddress = () => <VolumeField plan={useSearchParams().get("plan")} />;
+/** The buttons of the plans lead here with both choices, e.g. ?plan=300&delivery=priority */
+const PlanFromAddress = () => {
+  const params = useSearchParams();
+  return <PlanFields plan={params.get("plan")} delivery={params.get("delivery")} />;
+};

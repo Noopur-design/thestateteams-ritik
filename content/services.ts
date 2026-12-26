@@ -35,7 +35,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { Service } from "@/lib/page-content";
-import { serviceMedia } from "./media";
+import { portfolioMedia, serviceMedia } from "./media";
 
 /** Titles mark one word with *stars*: it gets a colored background, like the spoken word in a caption. */
 export const services: Service[] = [
@@ -46,16 +46,17 @@ export const services: Service[] = [
     text: "Full episodes, cut into clips that stand on their own.",
     icon: Podcast,
     media: serviceMedia.podcast,
+    picture: { layout: "fan", stills: [portfolioMedia[7], portfolioMedia[11]] },
     color: "var(--color-fern)",
     isDark: true,
     description: "Turn full podcast episodes into vertical short-form clips with captions, reframing and clean sound, delivered in scheduled batches.",
-    headline: "Turn every episode into *clips*.",
+    headline: "Turn every podcast into *clips*.",
     intro: "We find the stories, opinions and answers worth sharing, and edit each one into a vertical video.",
     points: [
       ["Makes sense alone", "Enough context for people who never heard the show."],
       ["The right speaker in frame", "Wide shots and split screens follow whoever is talking."],
       ["Names spelled your way", "One caption style, with the terms your show uses."],
-      ["Balanced voices", "Host and guest are equally easy to hear on a phone."],
+      ["Balanced voices", "We balance host and guest, so both are easy to follow."],
     ],
     sources: [
       [Mic, "Studio episodes"],
@@ -78,10 +79,11 @@ export const services: Service[] = [
     text: "Long talks and vlogs, cut into one idea per clip.",
     icon: Video,
     media: serviceMedia.talkingHead,
+    picture: { layout: "peek", stills: [portfolioMedia[5]] },
     color: "var(--color-lavender)",
     description: "Turn long talking-head videos into focused short-form clips with tighter pacing, captions and vertical framing.",
     headline: "Give every idea its own *clip*.",
-    intro: "We split long videos into single ideas, trim the pauses and keep the way you talk.",
+    intro: "We split long talking-head videos into single ideas, trim the pauses and keep the way you talk.",
     points: [
       ["Still sounds like you", "Restarts and detours go. Your tone and jokes stay."],
       ["Your face stays in frame", "Smart reframing, with a zoom when a new thought starts."],
@@ -98,7 +100,7 @@ export const services: Service[] = [
     ],
     questions: [
       ["Can you remove mistakes and long pauses?", "Yes, as long as the sentence still sounds natural."],
-      ["I film on my phone. Is that good enough?", "Usually, yes. Clear sound matters most. Send the original file, not a copy from a messaging app."],
+      ["I film on my phone. Is that good enough?", "In most cases, as long as the sound is clear. Send the original file, not a copy from a messaging app."],
       ["Can you use my fonts and colors?", "Yes. Send them when we start, and we use them in every batch."],
     ],
   },
@@ -109,15 +111,16 @@ export const services: Service[] = [
     text: "The strongest answers, each in a clip of its own.",
     icon: MessagesSquare,
     media: serviceMedia.interview,
+    picture: { layout: "pair", stills: [portfolioMedia[4]] },
     color: "var(--color-gold)",
     description: "Turn long interviews into clear question-and-answer clips with captions and vertical layouts for two or more speakers.",
     headline: "Good answers deserve their own *video*.",
-    intro: "We find the question, the answer and the place where it ends, and shape them into one clear clip.",
+    intro: "From every interview we take the question and its best answer, and shape them into one clear clip.",
     points: [
       ["The answer and the reaction", "Stacked layouts keep both people on screen."],
       ["The question, when it helps", "Added as a short title if it was not on camera."],
-      ["Names and roles", "Every speaker introduced in the style of your brand."],
-      ["True to what was said", "Shorter never means something different."],
+      ["Names and roles", "We can introduce every speaker in your brand’s style."],
+      ["True to what was said", "We check that the short version still says what they meant."],
     ],
     sources: [
       [Camera, "Studio interviews"],
@@ -140,11 +143,12 @@ export const services: Service[] = [
     text: "Big plays, funny fails and your reaction to them.",
     icon: Gamepad2,
     media: serviceMedia.gaming,
+    picture: { layout: "wide", stills: [portfolioMedia[10]] },
     color: "var(--color-violet)",
     isDark: true,
     description: "Turn long gaming sessions into vertical highlight clips that show the gameplay and the reaction, with energetic editing and captions.",
     headline: "The play and the *reaction* in one clip.",
-    intro: "Long sessions, cut down to the moments worth watching, with the game and your face on screen.",
+    intro: "Long gaming sessions, cut down to the moments worth watching, with the game and your face on screen.",
     points: [
       ["Game and facecam", "Framed separately, so neither gets lost in the crop."],
       ["Edited with energy", "Punch-ins and captions that keep up with the game."],
@@ -172,6 +176,7 @@ export const services: Service[] = [
     text: "Courses and lectures, split into clear short lessons.",
     icon: GraduationCap,
     media: serviceMedia.educational,
+    picture: { layout: "fan", stills: [portfolioMedia[1], portfolioMedia[13]] },
     color: "var(--color-orange)",
     description: "Turn courses, lectures and tutorials into short vertical explanations with readable visuals and accurate captions.",
     headline: "Cut one lesson into many short *answers*.",
@@ -203,6 +208,7 @@ export const services: Service[] = [
     text: "Demos, webinars and founder videos your team can use.",
     icon: BriefcaseBusiness,
     media: serviceMedia.business,
+    picture: { layout: "pair", stills: [portfolioMedia[13]] },
     color: "var(--color-aqua)",
     description: "Turn webinars, product demos and founder videos into short vertical clips your marketing and sales teams can use.",
     headline: "Show the *product*, not the whole meeting.",
@@ -234,10 +240,11 @@ export const services: Service[] = [
     text: "Hours of live video, reduced to what people missed.",
     icon: Radio,
     media: serviceMedia.livestream,
+    picture: { layout: "peek", stills: [portfolioMedia[14]] },
     color: "var(--color-bolt)",
     description: "Turn hours of livestream recordings into short vertical highlight clips with captions, reframing and cleaner sound.",
     headline: "For everyone who *missed* it live.",
-    intro: "We go through the recording, keep the highlights and leave out the slow minutes.",
+    intro: "We go through your livestream, keep the highlights and leave out the slow minutes.",
     points: [
       ["Straight to the moment", "Just enough build-up, then the reaction plays out."],
       ["Chat, when it matters", "Shown next to you when it is part of the joke."],

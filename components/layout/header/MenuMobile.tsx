@@ -100,7 +100,7 @@ function Section({ item, isOpen, instant, onToggle }: { item: MenuItem; isOpen: 
         )}
         {item.viewAll && (
           <div className="c-menu-mobile_view-all">
-            <Button href={item.href} variant="slate" size="sm">
+            <Button href={item.href} variant="slate">
               <span>{item.viewAll}</span>
             </Button>
           </div>

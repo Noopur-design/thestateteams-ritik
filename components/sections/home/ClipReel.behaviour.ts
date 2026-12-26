@@ -2,6 +2,7 @@ import { Behaviour } from "@/lib/behaviour";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 import { observeInView } from "@/lib/in-view";
+import { motionPaused } from "@/lib/motion";
 
 /** All distances are in clips: 1 is the width of a clip and the gap next to it */
 const DRIFT = 0.17;
@@ -54,8 +55,9 @@ export default class ClipReelBehaviour extends Behaviour {
 
   private tick = (_time: number, delta: number) => {
     if (this.isDragging) return;
+    if (motionPaused.get() && !this.press) this.speed = 0;
     const seconds = Math.min(delta, 50) / 1000;
-    const rest = this.isHeld || prefersReducedMotion() ? 0 : DRIFT;
+    const rest = this.isHeld || motionPaused.get() || prefersReducedMotion() ? 0 : DRIFT;
     this.speed += (rest - this.speed) * Math.min(1, seconds * FRICTION);
     if (Math.abs(this.speed) < 0.001) return;
     this.offset += this.speed * seconds;

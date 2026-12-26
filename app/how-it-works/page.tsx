@@ -2,11 +2,10 @@ import clsx from "clsx";
 import { Film, Palette, Scissors, Smartphone, SpellCheck, SwatchBook } from "lucide-react";
 import { PageTop } from "@/components/sections/PageTop";
 import { ProcessScene } from "@/components/sections/process/scenes";
-import { Questions } from "@/components/sections/Questions";
 import { IconPills } from "@/components/ui/IconPills";
 import { InlineVideo } from "@/components/ui/InlineVideo";
+import { Media } from "@/components/ui/Media";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { faq } from "@/content/faq";
 import { homeMedia, serviceMedia } from "@/content/media";
 import { steps } from "@/content/process";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,14 +25,14 @@ const helpful: [Icon, string][] = [
   [Scissors, "Lines to leave out"],
 ];
 
-const batch = [serviceMedia.interview.sample, serviceMedia.podcast.sample, serviceMedia.livestream.sample, serviceMedia.educational.sample];
+const batch = [serviceMedia.interview.sample, serviceMedia.podcast.sample, serviceMedia.livestream.sample, serviceMedia.talkingHead.sample];
 
 /** A long recording, and the clips that come out of it */
 const OneToMany = () => (
   <div className="pb-[15%]" aria-hidden="true">
     <div className="relative aspect-3/2 rounded-lg">
       <div className="size-full overflow-hidden rounded-lg">
-        <InlineVideo video={homeMedia.splitter} />
+        <Media image={homeMedia.reframe} loading="eager" sizes="(min-width: 1000px) 45vw, 90vw" className="size-full" />
       </div>
       <div className="absolute inset-x-[5%] -bottom-[27%] flex items-end gap-[3%]">
         {batch.map((video, i) => (
@@ -57,26 +56,25 @@ export default function HowItWorksPage() {
       </PageTop>
       <section className="container-sm my-section">
         <h2 className="sr-only">The four steps</h2>
-        <ol className="flex list-none flex-col gap-fluid-xl p-0">
-          {steps.map(({ scene, title, text, details }, i) => (
-            <li key={scene} className="grid items-center gap-x-fluid-xl gap-y-fluid-sm sm:grid-cols-2">
-              <div className={clsx("aspect-6/5 overflow-hidden rounded-lg", i % 2 && "sm:order-2")}>
+        <ol className="grid list-none gap-x-gutter gap-y-fluid-lg p-0 sm:grid-cols-2">
+          {steps.map(({ scene, title, full }) => (
+            // On phones a small picture next to the text, from tablets on a large one above it
+            <li key={scene} className="max-sm:grid max-sm:grid-cols-[2fr_3fr] max-sm:items-center max-sm:gap-x-4">
+              <div className="aspect-square overflow-hidden rounded-lg max-sm:rounded-[20px] sm:aspect-3/2">
                 <ProcessScene name={scene} />
               </div>
-              <div className="flex flex-col gap-3">
-                <h3 className="heading-title max-w-[12ch] text-balance">{title}</h3>
-                <p className="heading-xs max-w-[36ch] text-pretty">{text}</p>
-                <p className="text-lg max-w-[42ch] font-normal text-pretty text-forest-300">{details}</p>
+              <div>
+                <h3 className="heading-md mt-4 leading-tight max-sm:mt-0 max-sm:text-[1.375rem]">{title}</h3>
+                <p className="text-lg mt-1.5 max-w-[48ch] font-normal text-pretty text-forest-300 max-sm:text-[1rem]">{full}</p>
               </div>
             </li>
           ))}
         </ol>
       </section>
       <section className="container-sm my-section">
-        <SectionTitle color="gold">Send these *along*.</SectionTitle>
+        <SectionTitle color="gold">What helps us *start*.</SectionTitle>
         <IconPills items={helpful} />
       </section>
-      <Questions title="Before you *ask*." color="aqua" items={faq} />
     </main>
   );
 }

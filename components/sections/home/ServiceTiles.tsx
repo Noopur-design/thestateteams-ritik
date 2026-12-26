@@ -45,7 +45,7 @@ const Tile = ({ slug, name, media, color, isDark }: Service) => (
     style={{ backgroundColor: color }}
   >
     <h3 className="p-[clamp(0.875rem,8cqi,1.75rem)] text-[clamp(1.125rem,9cqi,2rem)] leading-none font-semibold tracking-[-0.02em]">{name}</h3>
-    <div className="absolute inset-x-[17%] top-[23%] aspect-9/16 overflow-hidden rounded-t-md shadow-[0_18px_50px_rgba(6,25,26,0.28)] motion-safe:transition-[translate,scale] motion-safe:duration-(--transition-duration) motion-safe:ease-bounce md:rounded-t-[20px] md:[@media(hover:hover)]:group-hover/tile:-translate-y-[4%] md:[@media(hover:hover)]:group-hover/tile:scale-104">
+    <div className="absolute inset-x-[21%] bottom-0 origin-bottom aspect-9/16 overflow-hidden rounded-t-md shadow-[0_18px_50px_rgba(6,25,26,0.28)] motion-safe:transition-[scale] motion-safe:duration-(--transition-duration) motion-safe:ease-bounce md:rounded-t-[20px] md:[@media(hover:hover)]:group-hover/tile:scale-104">
       <InlineVideo video={media.sample} />
     </div>
   </Link>

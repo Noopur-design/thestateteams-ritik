@@ -15,8 +15,10 @@ export type Service = {
   /** One line for cards and menus */
   text: string;
   icon: Icon;
-  /** hero: top of its page. cover: cards and menu. sample: a finished vertical clip. */
-  media: { hero: VideoData; cover: ImageData; sample: VideoData };
+  /** A finished vertical clip */
+  media: { sample: VideoData };
+  /** How the clip and one or two stills are arranged on its card and page, see components/sections/ServicePicture.tsx */
+  picture: { layout: "fan" | "pair" | "peek" | "wide"; stills: ImageData[] };
   /** Behind the sample clip */
   color: string;
   /** Whether text on that color has to be white */
@@ -31,9 +33,3 @@ export type Service = {
   sources: [Icon, string][];
   questions: [question: string, answer: string][];
 };
-
-/** The items before and after this one. The last is followed by the first. */
-export function neighboursOf<T extends { slug: string }>(items: T[], slug: string) {
-  const index = items.findIndex((item) => item.slug === slug);
-  return { prev: items.at(index - 1)!, next: items[(index + 1) % items.length] };
-}

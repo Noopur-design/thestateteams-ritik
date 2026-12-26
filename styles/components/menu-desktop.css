@@ -131,6 +131,13 @@
     line-height: 1 !important;
   }
 
+  /* Room between the menu and the button on small laptops */
+  @media (width>=1200px) and (width<1330px) {
+    .c-menu-desktop_link {
+      padding-inline: calc(var(--spacing, 0.25rem) * 3.25);
+    }
+  }
+
   .c-menu-desktop_panel {
     z-index: 1;
     pointer-events: none;

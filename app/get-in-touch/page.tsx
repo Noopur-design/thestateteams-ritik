@@ -3,7 +3,7 @@ import { Mail, Phone } from "lucide-react";
 import type { CSSProperties } from "react";
 import { WhatsAppIcon } from "@/components/icons/social";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
-import { ProcessScene } from "@/components/sections/process/scenes";
+import { ChatScene } from "@/components/sections/process/scenes";
 import { withCaption } from "@/components/ui/withCaption";
 import { Link } from "@/components/ui/Link";
 import { phoneLink, whatsappLink } from "@/content/links";
@@ -56,7 +56,7 @@ export default function GetInTouchPage() {
               </ul>
             )}
             <div className="min-h-64 flex-1 overflow-hidden rounded-lg max-md:hidden">
-              <ProcessScene name="chat" />
+              <ChatScene question="Can the captions use our brand fonts?" answer="Yes. Send them with your first video." />
             </div>
           </div>
           <div className="enter-fade-up motion-safe:delay-[var(--enter-delay)]" style={{ "--enter-delay": "0.15s" } as CSSProperties}>

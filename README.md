@@ -18,7 +18,8 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | What | Where |
 |---|---|
 | Logo, icon and share picture | `public/assets/brand` |
-| Email address, phone number, social profiles, address of the site | `content/site.ts` |
+| WhatsApp number: turns every "Discuss Your Project" button into a chat and adds the floating button | `whatsapp` in `content/site.ts` |
+| Phone number, email address, social profiles, address of the site | `content/site.ts` |
 | Clips and pictures (all of them are drawn placeholders) | `public/assets`, listed in `content/media.ts` |
 | Client logos and quotes | `content/clients.ts` |
 | Privacy policy and terms (both are drafts) | `content/legal.ts` |
@@ -34,14 +35,13 @@ If you prefer another file name, change it in `content/media.ts`. Clips are sile
 
 | Folder in `public/assets` | Used for |
 |---|---|
-| `hero` | The four slides at the top of the home page |
-| `home` | The other animated sections of the home page |
-| `services` | Cover, top clip and sample clip of each service |
+| `services` | The vertical clip of each service (`podcast-clipping.mp4` and so on): the moving row and the tiles on the home page, the service pages, the menu and the footer |
 | `styles` | The samples of the Clean, Dynamic and Story styles |
-| `portfolio` | The wall of clips on the home page |
-| `workflow` | Pictures of how the work is done |
-| `style-kit` | The pictures in the yellow Brand Kit section |
+| `portfolio` | The small pictures on the plan cards, next to the clips on service pages, and in the pictures of the four steps |
+| `home` | `phone.webp` and `reframe.webp`, in the pictures of the four steps |
 | `brand` | Logo, icons and share picture |
+
+The other files in these folders, and the folders `hero`, `workflow` and `style-kit`, belong to sections that are no longer shown.
 
 ## Where things are
 
@@ -49,13 +49,14 @@ If you prefer another file name, change it in `content/media.ts`. Clips are sile
 |---|---|
 | Plans, prices and what is included | `content/pricing.ts` (the monthly totals are worked out from the price per clip) |
 | Services | `content/services.ts` |
-| The four steps and the editing styles | `content/process.ts` |
+| The four steps and the editing styles | `content/process.ts`, with the pictures of the steps in `components/sections/process/scenes.tsx` |
 | Questions and answers | `content/faq.ts`, and per service in `content/services.ts` |
 | Top menu, footer | `components/layout/header/navigation.tsx`, `components/layout/footer/Footer.tsx` |
 | Home page sections and their order | `app/page.tsx`, with the sections in `components/sections/home` |
 | Other pages | `app/<address>/page.tsx` |
 | Colors, fonts, spacing | `styles/theme.css` |
-| Buttons, cards, carousels, pop-ups | `components/ui` |
+| The word with a color behind it in a title | Put it between *stars* in the text |
+| Buttons and other building blocks | `components/ui` |
 | Forwarding of old addresses | `next.config.ts` |
 
 ## The contact form
@@ -71,5 +72,4 @@ Without it, visitors see that the form cannot receive messages yet.
 ## Good to know
 
 - **Animations** sit next to the component they belong to, in a file ending in `.behaviour.ts`. They load only when needed and stop for visitors who prefer reduced motion.
-- **Animated drawings** are Rive files in `public/rive/scenes`. Some of them contain text, which can be changed in the Rive editor.
-- **`archive/`** holds pages, texts and pictures of the website this design comes from. Nothing in it is part of the site, so it can be deleted.
+- **`archive/`** holds pages, texts and pictures of the website this design comes from, and in `clipbomber-old-sections` the sections of earlier versions of this site. Nothing in it is part of the site, so it can be deleted.

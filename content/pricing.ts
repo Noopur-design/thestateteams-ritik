@@ -48,7 +48,7 @@ export const clipTiers = [100, 200, 300, 500] as const;
 export const recommendedClips = 300;
 
 /** The open-ended plan for the highest volumes. */
-export const customTier = { clips: "500+", text: "For agencies and media teams that need more, or a setup of their own." };
+export const customTier = { clips: "500+", title: "More than 500 clips a month?", text: "We put together a plan for agencies and media teams." };
 
 /** 139500 becomes ₹1,39,500 */
 export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
@@ -57,17 +57,13 @@ export const monthlyTotal = ({ clips, pricePerClip }: Tier) => clips * pricePerC
 /** Look up a volume within a delivery mode. */
 export const tierOf = (modeIndex: number, clips: number) => deliveryModes[modeIndex].tiers.find((t) => t.clips === clips)!;
 
-/** How much less a clip costs than in the smallest plan, in whole percent (rounded down) */
-export const savingOf = (modeIndex: number, clips: number) =>
-  Math.floor((1 - tierOf(modeIndex, clips).pricePerClip / deliveryModes[modeIndex].tiers[0].pricePerClip) * 100);
-
-/** The plan buttons: a WhatsApp chat that names the plan, or the contact form with the volume already chosen, e.g. /get-in-touch?plan=200 */
+/** The plan buttons: a WhatsApp chat that names the plan, or the contact form with both choices made, e.g. /get-in-touch?plan=200&delivery=priority */
 export const planLink = (plan: number | "custom", mode?: DeliveryMode) =>
   whatsappLink(
     plan === "custom"
       ? `Hi ${site.name}, I need more than ${clipTiers.at(-1)} clips a month.`
       : `Hi ${site.name}, I am interested in ${plan} clips a month${mode ? ` with ${mode.name} delivery` : ""}.`,
-  ) || `/get-in-touch?plan=${plan}`;
+  ) || `/get-in-touch?plan=${plan}${mode ? `&delivery=${mode.id}` : ""}`;
 
 /** What every plan includes, whichever delivery speed and volume. */
 export const included: { icon: Icon; title: string }[] = [
@@ -83,10 +79,12 @@ export const included: { icon: Icon; title: string }[] = [
 
 export const extrasNote = "Custom motion graphics, complex animation, extensive B-roll, urgent requests and extra revisions may be priced separately.";
 
+const [standard, priority] = deliveryModes;
+
 export const pricingQuestions = [
   {
     question: "What is the difference between Standard and Priority?",
-    answer: "Only the delivery time. Standard clips arrive within 30 days, Priority clips within 15 days. The editing is the same.",
+    answer: `Delivery time and price. Standard clips arrive within ${standard.days} days. Priority clips arrive within ${priority.days} days and cost ${rupees(priority.tiers[0].pricePerClip - standard.tiers[0].pricePerClip)} more each. The editing is the same.`,
   },
   {
     question: "How is the monthly price worked out?",

@@ -5,7 +5,6 @@
  */
 export const site = {
   name: "ClipBomber",
-  tagline: "One video. Multiple moments. More content.",
   /** For the footer, search results and link previews */
   description: "A short-form video editing agency for creators, brands and media teams.",
 
@@ -15,9 +14,9 @@ export const site = {
   isSearchable: false,
 
   /** The CB mark. The header adds the "ClipBomber" wordmark next to it. */
-  logo: { src: "/assets/brand/cb-mark.png", width: 900, height: 801 },
-  icon: "/assets/brand/cb-icon-512.png",
-  touchIcon: "/assets/brand/cb-icon-512.png",
+  logo: { src: "/assets/brand/cb-mark.webp", width: 128, height: 114 },
+  icon: "/assets/brand/cb-icon-64.png",
+  touchIcon: "/assets/brand/cb-icon-180.png",
   /** 1200 × 630, shown when somebody shares a link to the site */
   sharePicture: { url: "/assets/brand/share.jpg", width: 1200, height: 630 },
 

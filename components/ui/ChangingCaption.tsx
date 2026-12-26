@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 import { observeInView } from "@/lib/in-view";
+import { motionPaused } from "@/lib/motion";
 import { captionColors, type CaptionColor } from "./caption-colors";
 
 const SECONDS_PER_WORD = 2.4;
@@ -24,7 +25,7 @@ export function ChangingCaption({ words, colors }: { words: string[]; colors: Ca
     let timeline: gsap.core.Timeline | undefined;
 
     const next = () => {
-      if (!isInView || document.hidden) return;
+      if (!isInView || document.hidden || motionPaused.get()) return;
       index = (index + 1) % words.length;
       const clip = wordEl.parentElement!;
       const before = clip.offsetWidth;

@@ -12,7 +12,7 @@ export type AccordionItem = { question: string; answer: ReactNode };
 export function Accordion({ items }: { items: AccordionItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <ul className="flex list-none flex-col gap-2.5 p-0">
+    <ul className="flex list-none flex-col gap-2 p-0">
       {items.map((item, i) => (
         <li key={item.question}>
           <Item {...item} isOpen={open === i} onToggle={() => setOpen(open === i ? null : i)} />
@@ -40,7 +40,7 @@ function Item({ question, answer, isOpen, onToggle }: AccordionItem & { isOpen: 
     >
       <summary
         onClick={onClick}
-        className="flex cursor-pointer list-none items-center justify-between gap-fluid-sm pr-7.5 max-md:p-unit-md md:p-fluid-sm [&::-webkit-details-marker]:hidden"
+        className="flex cursor-pointer list-none items-center justify-between gap-fluid-sm px-5 py-3 md:px-6 [&::-webkit-details-marker]:hidden"
       >
         <span className="heading-xs font-medium text-pretty text-forest-500">{question}</span>
         <span className="shrink-0" aria-hidden="true">
@@ -53,7 +53,7 @@ function Item({ question, answer, isOpen, onToggle }: AccordionItem & { isOpen: 
         </span>
       </summary>
       <div ref={content}>
-        <div className="text-lg py-fluid-xs text-pretty text-forest-300 max-md:px-unit-md max-md:pb-unit-md md:px-fluid-sm md:pb-fluid-md">
+        <div className="text-lg max-w-[60ch] px-5 pt-1 pb-5 font-normal text-pretty text-forest-300 md:px-6 md:pb-6">
           {answer}
         </div>
       </div>
