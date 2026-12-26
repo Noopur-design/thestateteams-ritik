@@ -1,11 +1,14 @@
+"use client";
+
+import { useLinks, useSite } from "@/components/cms/SiteProvider";
 import { WhatsAppIcon } from "@/components/icons/social";
 import { Link } from "@/components/ui/Link";
-import { whatsappLink } from "@/content/links";
 
-/** The round button in the corner of every page. It appears once content/site.ts has a WhatsApp number. */
-export const WhatsAppButton = () => {
-  const href = whatsappLink();
-  if (!href) return null;
+/** The round button in the corner of every page. It needs a WhatsApp number, and can be switched off in the admin panel. */
+export function WhatsAppButton() {
+  const { switches } = useSite();
+  const href = useLinks().whatsappLink();
+  if (!href || !switches.hasWhatsAppButton) return null;
   return (
     <Link
       href={href}
@@ -15,4 +18,4 @@ export const WhatsAppButton = () => {
       <WhatsAppIcon className="size-7 md:size-8" aria-hidden="true" />
     </Link>
   );
-};
+}

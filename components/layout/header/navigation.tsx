@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import { allServices } from "@/content/links";
-import { services } from "@/content/services";
-import type { ImageData } from "@/lib/types";
+import { NamedIcon } from "@/components/ui/NamedIcon";
+import { linksOf } from "@/lib/cms/links";
+import { videoAt } from "@/lib/cms/places";
+import type { SiteDoc } from "@/lib/cms/types";
+import { toVideo } from "@/lib/cms/video";
 
 export type MenuLink = {
   href: string;
@@ -9,7 +11,8 @@ export type MenuLink = {
   icon: ReactNode;
   description?: string;
   badge?: string;
-  image?: ImageData;
+  /** The address of a picture that stands next to the links */
+  image?: string;
 };
 export type MenuTile = { href: string; label: string; description: string; color?: string };
 export type MenuItem = {
@@ -21,29 +24,39 @@ export type MenuItem = {
   viewAll?: string;
 };
 
+const pictureOf = ({ media, places }: SiteDoc, place: string) => {
+  const item = media.find(({ id }) => id === videoAt(places, place));
+  return item && toVideo(item).poster;
+};
+
 /** Everything in the top menu */
-export const navigation: MenuItem[] = [
-  { href: "/", label: "Home" },
-  {
-    href: allServices.href,
-    label: "Services",
-    viewAll: allServices.label,
-    dropdown: {
-      groups: [
-        {
-          links: services.map(({ slug, name, text, icon: Icon, media }) => ({
-            href: `/services/${slug}`,
-            label: name,
-            description: text,
-            icon: <Icon className="z-2 size-[1.4875rem]" strokeWidth={1.75} aria-hidden="true" />,
-            image: { src: media.poster ?? "", alt: "", width: media.width, height: media.height },
-          })),
-        },
-      ],
+export const navigationOf = (site: SiteDoc): MenuItem[] => {
+  const { allServices } = linksOf(site);
+  return [
+    { href: "/", label: "Home" },
+    {
+      href: allServices.href,
+      label: "Services",
+      viewAll: allServices.label,
+      dropdown: {
+        groups: [
+          {
+            links: site.services
+              .filter(({ isHidden }) => !isHidden)
+              .map(({ slug, name, text, icon }) => ({
+                href: `/services/${slug}`,
+                label: name,
+                description: text,
+                icon: <NamedIcon name={icon} className="z-2 size-[1.4875rem]" />,
+                image: pictureOf(site, `menu.${slug}`),
+              })),
+          },
+        ],
+      },
     },
-  },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/get-in-touch", label: "Contact" },
-];
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/how-it-works", label: "How It Works" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/get-in-touch", label: "Contact" },
+  ];
+};

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/icons/LogoMark";
-import { site } from "@/content/site";
+import { useSite } from "@/components/cms/SiteProvider";
 import { device } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 import { DISMISSED, isPreloaderSkipped, REVEAL } from "@/lib/page-entrance";
@@ -15,6 +15,7 @@ const LONGEST = 3000;
  * It plays once in every browser tab. The script in app/layout.tsx skips it after that, and reduced motion skips it too.
  */
 export function Preloader() {
+  const { name } = useSite();
   const root = useRef<HTMLDivElement>(null);
   const [isDone, setDone] = useState(false);
 
@@ -63,7 +64,7 @@ export function Preloader() {
       <div className="c-preloader_panel">
         <LogoMark className="c-preloader_mark" />
         <p className="c-preloader_name">
-          <span>{site.name}</span>
+          <span>{name}</span>
         </p>
       </div>
     </div>

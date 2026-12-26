@@ -3,10 +3,10 @@
 import clsx from "clsx";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { useState, type CSSProperties, type MouseEvent } from "react";
+import { useLinks } from "@/components/cms/SiteProvider";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Link } from "@/components/ui/Link";
-import { getStarted } from "@/content/links";
 import { useAnimatedDetails } from "@/hooks/useAnimatedDetails";
 import { useTwoFrames } from "@/hooks/useTwoFrames";
 import type { MenuItem, MenuLink, MenuTile } from "./navigation";
@@ -16,6 +16,7 @@ const linkProps = (href: string) => (href.startsWith("/") ? { href } : { href, t
 
 /** The full-screen menu for small screens */
 export function MenuMobile({ items, isOpen, onClose }: { items: MenuItem[]; isOpen: boolean; onClose: () => void }) {
+  const { getStarted } = useLinks();
   const [expanded, setExpanded] = useState<number | null>(null);
   const [wasOpen, setWasOpen] = useState(isOpen);
   if (wasOpen !== isOpen) {

@@ -2,11 +2,10 @@
 
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useLinks, useSite } from "@/components/cms/SiteProvider";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
-import { getStarted } from "@/content/links";
-import { site } from "@/content/site";
 import { useStore } from "@/hooks/useStore";
 import { pageChange } from "@/lib/page-change";
 import { headerShown } from "@/lib/page-entrance";
@@ -14,7 +13,7 @@ import { Logo } from "./Logo";
 import { MenuDesktop } from "./MenuDesktop";
 import { MenuMobile } from "./MenuMobile";
 import { MenuToggle } from "./MenuToggle";
-import type { MenuItem } from "./navigation";
+import { navigationOf, type MenuItem } from "./navigation";
 import { useHeaderMode } from "./useHeaderMode";
 import { useOverPrimarySection } from "./useOverPrimarySection";
 
@@ -28,7 +27,10 @@ const findCurrent = (items: MenuItem[], pathname: string) =>
   });
 
 /** The fixed bar at the top of every page */
-export function Header({ items }: { items: MenuItem[] }) {
+export function Header() {
+  const site = useSite();
+  const { getStarted } = useLinks();
+  const items = useMemo(() => navigationOf(site), [site]);
   const root = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const change = useStore(pageChange, null);

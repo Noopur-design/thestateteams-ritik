@@ -64,7 +64,7 @@ function BlockView({ block }: { block: Block }) {
             <blockquote className="heading-md my-0! text-pretty text-ink-500 in-data-callout-white:text-white">
               <q className="not-italic">{block.quote}</q>
             </blockquote>
-            <AuthorTile name={block.name} role={block.role} photo={block.photo && getImage(block.photo.file, block.photo)} className="p-0!" />
+            <AuthorTile name={block.name} role={block.role} photo={block.photo && getImage(block.photo.file, block.photo).src} className="p-0!" />
           </aside>
         </Figure>
       );

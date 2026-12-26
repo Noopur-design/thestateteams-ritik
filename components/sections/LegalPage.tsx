@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 const formatDate = (day: string) => new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
 export const legalMetadata = (path: string, { title, description, isDraft }: LegalText) => ({
-  ...pageMetadata(path, title, description),
+  ...pageMetadata(path, { title, description }),
   ...(isDraft && { robots: { index: false } }),
 });
 

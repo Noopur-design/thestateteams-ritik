@@ -1,6 +1,7 @@
-import { deliveryModes, monthlyTotal } from "@/content/pricing";
+import { pricing } from "@/content/pricing";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { monthlyTotal, type Speed } from "./cms/pricing";
 import type { Service } from "./page-content";
 
 /**
@@ -50,11 +51,11 @@ export const plans = () => ({
   url: absolute("/pricing"),
   areaServed: "IN",
   provider: provider(),
-  offers: deliveryModes.flatMap(({ name, tiers }) =>
-    tiers.map((tier) => ({
+  offers: pricing.speeds.flatMap((name, i) =>
+    pricing.plans.map((plan) => ({
       "@type": "Offer",
-      name: `${tier.clips} clips a month, ${name} delivery within ${tier.days} days`,
-      priceSpecification: { "@type": "UnitPriceSpecification", price: monthlyTotal(tier), priceCurrency: "INR", unitText: "month" },
+      name: `${plan.clips} clips a month, ${name} delivery within ${plan.days[i]} days`,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: monthlyTotal(plan, i as Speed), priceCurrency: "INR", unitText: "month" },
     })),
   ),
 });

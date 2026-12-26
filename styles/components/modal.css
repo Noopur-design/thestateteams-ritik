@@ -174,10 +174,10 @@
     overflow: hidden;
   }
 
-  .c-modal.is-clip video {
+  .c-clip-player {
     width: auto;
-    height: min(100dvh - 2 * var(--unit-md), (100vw - 2 * var(--unit-md)) * 16 / 9);
-    aspect-ratio: 9 / 16;
+    max-width: calc(100vw - 2 * var(--unit-md));
+    height: min(100dvh - 2 * var(--unit-md), (100vw - 2 * var(--unit-md)) / var(--clip-ratio));
   }
 
   @media (prefers-reduced-motion: reduce) {

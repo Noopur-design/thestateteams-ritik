@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Link } from "@/components/ui/Link";
-import { Media } from "@/components/ui/Media";
+import { Poster } from "@/components/ui/Poster";
 import { useTwoFrames } from "@/hooks/useTwoFrames";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
@@ -306,7 +306,7 @@ function ImageStack({ links, shown }: { links: MenuLink[]; shown: number | null 
 
   return links.map((link, i) => (
     <div key={link.href} ref={(element) => void (layers.current[i] = element)} className="c-menu-desktop_dropdown-image-layer">
-      {link.image && <Media image={link.image} sizes="300px" className="size-full" />}
+      <Poster src={link.image} className="size-full object-cover" />
     </div>
   ));
 }
@@ -314,7 +314,10 @@ function ImageStack({ links, shown }: { links: MenuLink[]; shown: number | null 
 function Tile({ href, label, description, color, index }: MenuTile & { index: number }) {
   const isExternal = !href.startsWith("/");
   return (
-    <li className={clsx("c-menu-desktop_spotlight-tile", color ? "is-light-text" : "is-wide")} style={stagger(index, color ? { "--tile-accent": color } : undefined)}>
+    <li
+      className={clsx("c-menu-desktop_spotlight-tile", color ? "is-light-text" : "is-wide")}
+      style={stagger(index, color ? { "--tile-accent": color } : undefined)}
+    >
       <Link {...linkProps(href)} className="c-menu-desktop_spotlight-tile-link" aria-label={label} />
       <div className="c-menu-desktop_spotlight-tile-header">
         <span className="c-menu-desktop_spotlight-tile-title">{label}</span>

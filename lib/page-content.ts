@@ -1,8 +1,5 @@
-import type { LucideIcon } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
-import type { VideoData } from "./types";
+import type { IconName } from "./icons";
 
-export type Icon = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 export type LinkData = { href: string; label: string };
 
 /** A service: its card on the home page and /services, and its own page. The services are in content/services.ts. */
@@ -18,9 +15,7 @@ export type Service = {
   searchTitle: string;
   /** One line for cards and menus */
   text: string;
-  icon: Icon;
-  /** A finished vertical clip */
-  media: VideoData;
+  icon: IconName;
   /** For search results */
   description: string;
   headline: string;
@@ -28,6 +23,8 @@ export type Service = {
   /** What we take care of: a title and one line */
   points: [title: string, text: string][];
   /** The kinds of recordings that fit */
-  sources: [Icon, string][];
+  sources: [icon: IconName, label: string][];
   questions: [question: string, answer: string][];
+  /** Left out of the site, together with its page */
+  isHidden?: boolean;
 };

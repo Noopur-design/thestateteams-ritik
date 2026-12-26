@@ -2,8 +2,10 @@
 
 import clsx from "clsx";
 import { useEffect, useRef } from "react";
+import { useFileUrl } from "@/hooks/useFileUrl";
 import { InlineVideoController } from "@/lib/inline-video";
 import type { VideoData } from "@/lib/types";
+import { YouTubeLoop } from "./YouTubeLoop";
 
 type InlineVideoProps = {
   video: VideoData;
@@ -15,8 +17,17 @@ type InlineVideoProps = {
   className?: string;
 };
 
-/** A silent looping video, with a still picture until it is ready */
-export function InlineVideo({ video, playMode = "auto", objectFit = "cover", layout = "fill", className }: InlineVideoProps) {
+/** A silent looping video, with a still picture until it is ready: a file, a YouTube video, or one from Mux */
+export function InlineVideo(props: InlineVideoProps) {
+  const { video, ...rest } = props;
+  const src = useFileUrl(video.src);
+  const poster = useFileUrl(video.poster);
+  if (video.youtube) return <YouTubeLoop {...props} />;
+  // The player reads its video once, so another video needs another player
+  return <Player key={src ?? video.id ?? ""} {...rest} video={{ ...video, src, poster } as VideoData} />;
+}
+
+function Player({ video, playMode = "auto", objectFit = "cover", layout = "fill", className }: InlineVideoProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,20 +64,22 @@ export function InlineVideo({ video, playMode = "auto", objectFit = "cover", lay
           className={clsx(videoClass, objectFit === "cover" ? "object-cover" : "object-contain")}
         />
       ) : (
-        <mux-video
-          playback-id={video.id}
-          muted={true}
-          loop={true}
-          playsinline=""
-          disablepictureinpicture=""
-          disableremoteplayback=""
-          default-hidden-captions=""
-          disable-cookies=""
-          disable-tracking=""
-          preload="none"
-          suppressHydrationWarning
-          className={clsx(videoClass, objectFit === "cover" ? "[--media-object-fit:cover]" : "[--media-object-fit:contain]")}
-        />
+        video.id && (
+          <mux-video
+            playback-id={video.id}
+            muted={true}
+            loop={true}
+            playsinline=""
+            disablepictureinpicture=""
+            disableremoteplayback=""
+            default-hidden-captions=""
+            disable-cookies=""
+            disable-tracking=""
+            preload="none"
+            suppressHydrationWarning
+            className={clsx(videoClass, objectFit === "cover" ? "[--media-object-fit:cover]" : "[--media-object-fit:contain]")}
+          />
+        )
       )}
       {video.poster && (
         // Already the right size, and replaced by the video a moment later

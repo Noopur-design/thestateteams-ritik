@@ -1,5 +1,5 @@
 import type { Block, Inline } from "@/lib/rich-text";
-import { extrasNote, included } from "./pricing";
+import { included, pricing } from "./pricing";
 import { site } from "./site";
 
 export type LegalText = {
@@ -63,7 +63,9 @@ export const privacy: LegalText = {
     h2("AI and other tools"),
     p("Our workflow uses software, including AI tools, to transcribe recordings and to find possible moments for clips."),
     h2("Cookies"),
-    p("Some cookies are needed to make this site work. For others, you decide. You can change your choice at any time under “Cookies”, at the bottom of every page."),
+    p(
+      "Some cookies are needed to make this site work. For others, you decide. You can change your choice at any time under “Cookies”, at the bottom of every page.",
+    ),
     h2("Your rights"),
     p("You can ask us which personal data we hold about you, and ask us to correct or delete it."),
     h2("Contact"),
@@ -103,13 +105,15 @@ export const terms: LegalText = {
     h2("What is included"),
     p("Every plan includes:"),
     ul(...included.map(({ title }) => title)),
-    p(extrasNote),
+    p(pricing.extrasNote),
     h2("Your recordings"),
     p("You confirm that you own the recordings you send us, or have permission to use them. That includes the music, the images and the people in them."),
     h2("Prices"),
     p("Prices are per month and in Indian rupees, as shown on the pricing page."),
     h2("Delivery and revisions"),
-    p("Clips are delivered in scheduled batches, within the delivery time you choose for your plan. The pricing page shows both times. One revision round is included for each batch."),
+    p(
+      "Clips are delivered in scheduled batches, within the delivery time you choose for your plan. The pricing page shows both times. One revision round is included for each batch.",
+    ),
     h2("Results"),
     p("We cannot promise a number of views, followers or sales. How a video performs depends on the platform and its audience."),
     h2("Contact"),

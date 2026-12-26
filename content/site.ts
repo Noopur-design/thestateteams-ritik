@@ -56,8 +56,5 @@ export const site = {
   },
 };
 
-/** Whether visitors can write or call us directly */
-export const hasContactDetails = Boolean(site.contact.email || site.contact.phone || site.contact.whatsapp);
-
 /** Search engines get a list of our pages only once they are allowed in and the address of the site is known */
 export const isListed = site.isSearchable && !!site.url;

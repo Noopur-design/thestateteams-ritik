@@ -9,23 +9,18 @@ export type ImageData = {
   animated?: boolean;
 };
 
-/** A video clip: a file from public/ (`src`), or a video hosted on Mux (`id`, its playback id) */
-export type VideoData = ({ src: string; id?: undefined } | { id: string; src?: undefined }) & {
+/** A video clip: a file (`src`), a video on YouTube (`youtube`, its id), or one hosted on Mux (`id`, its playback id) */
+export type VideoData = (
+  | { src: string; id?: undefined; youtube?: undefined }
+  | { id: string; src?: undefined; youtube?: undefined }
+  | { youtube: string; src?: undefined; id?: undefined }
+) & {
   /** Still picture shown until the video plays, best its first frame */
   poster?: string;
   /** What it shows. Only where the clip is the content, not next to a text that says the same. */
   alt?: string;
   width: number;
   height: number;
-};
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  /** Job title and company */
-  role: string;
-  photo?: ImageData;
-  logo?: ImageData;
 };
 
 export type ProductCard = {

@@ -3,16 +3,27 @@
 import { Play } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { useLinks, useSite, useText, useVideo } from "@/components/cms/SiteProvider";
 import { ActionPanel } from "@/components/ui/ActionPanel";
 import { ClipCard } from "@/components/ui/ClipCard";
 import { IconButton } from "@/components/ui/IconButton";
 import { Modal, type ModalHandle } from "@/components/ui/Modal";
-import { getStarted, whatsappLink } from "@/content/links";
-import { portfolio, usedCategories, type PortfolioClip } from "@/content/portfolio";
-import { site } from "@/content/site";
 import { motionPaused } from "@/lib/motion";
+import type { VideoData } from "@/lib/types";
+import { ClipPlayer } from "./ClipPlayer";
 
-const buttons = [{ id: "", name: "All" }, ...usedCategories];
+type PortfolioClip = { id: string; category: string; video: VideoData };
+
+/** The clips that are shown, and the categories that have one, so that no button leads to an empty page */
+function usePortfolio() {
+  const site = useSite();
+  const video = useVideo();
+  const clips = site.portfolio.flatMap<PortfolioClip>(({ id, category, mediaId, isHidden }) => {
+    const found = isHidden ? null : video(mediaId);
+    return found ? [{ id, category, video: found }] : [];
+  });
+  return { clips, categories: site.categories.filter(({ id }) => clips.some(({ category }) => category === id)) };
+}
 
 /** All clips, with a button for every category. The chosen one is in the address: /portfolio?category=podcasts */
 export const Portfolio = () => (
@@ -24,14 +35,19 @@ export const Portfolio = () => (
 
 function ClipsFromAddress() {
   const category = useSearchParams().get("category");
-  return <Clips selected={usedCategories.some(({ id }) => id === category) ? category! : ""} />;
+  const { categories } = usePortfolio();
+  return <Clips selected={categories.some(({ id }) => id === category) ? category! : ""} />;
 }
 
 function Clips({ selected }: { selected: string }) {
   const modal = useRef<ModalHandle>(null);
   const [playing, setPlaying] = useState<PortfolioClip | null>(null);
-  const category = usedCategories.find(({ id }) => id === selected);
-  const count = portfolio.filter((clip) => !category || clip.category === selected).length;
+  const { name } = useSite();
+  const { clips, categories } = usePortfolio();
+  const { getStarted, whatsappLink } = useLinks();
+  const text = useText();
+  const category = categories.find(({ id }) => id === selected);
+  const count = clips.filter((clip) => !category || clip.category === selected).length;
 
   // The other clips rest while one plays
   useEffect(() => {
@@ -52,7 +68,7 @@ function Clips({ selected }: { selected: string }) {
   return (
     <>
       <div role="group" aria-label="Choose a category" className="mb-fluid-md flex flex-wrap gap-2 md:gap-2.5">
-        {buttons.map(({ id, name }) => (
+        {[{ id: "", name: "All" }, ...categories].map(({ id, name }) => (
           <button
             key={id}
             type="button"
@@ -68,31 +84,40 @@ function Clips({ selected }: { selected: string }) {
         {count === 1 ? "Showing 1 clip" : `Showing ${count} clips`}
       </p>
       <ul className="grid list-none grid-cols-2 gap-gutter p-0 max-sm:gap-3 sm:grid-cols-4">
-        {portfolio.map((clip) => (
-          <li key={clip.video.src} hidden={!!category && clip.category !== selected}>
-            <button type="button" aria-label={`Play: ${clip.video.alt}`} onClick={(event) => play(clip, event.currentTarget)} className="group/card block w-full cursor-pointer text-left">
+        {clips.map((clip) => (
+          <li key={clip.id} hidden={!!category && clip.category !== selected}>
+            <button
+              type="button"
+              aria-label={`Play: ${clip.video.alt ?? "clip"}`}
+              onClick={(event) => play(clip, event.currentTarget)}
+              className="group/card block w-full cursor-pointer text-left"
+            >
               <ClipCard video={clip.video}>
                 {!category && (
                   <span className="text-lg absolute top-3 left-3 rounded-full bg-white px-3.5 py-2 leading-none font-semibold text-ink-500 max-sm:text-[0.9375rem] md:top-4 md:left-4 md:px-4 md:py-2.5">
-                    {usedCategories.find(({ id }) => id === clip.category)?.name}
+                    {categories.find(({ id }) => id === clip.category)?.name}
                   </span>
                 )}
-                <IconButton decorative icon={Play} variant="white" className="absolute! right-3 bottom-3 md:right-4 md:bottom-4" iconClassName="size-[70%] translate-x-px" />
+                <IconButton
+                  decorative
+                  icon={Play}
+                  variant="white"
+                  className="absolute! right-3 bottom-3 md:right-4 md:bottom-4"
+                  iconClassName="size-[70%] translate-x-px"
+                />
               </ClipCard>
             </button>
           </li>
         ))}
       </ul>
       <ActionPanel
-        href={whatsappLink(`Hi ${site.name}, I saw your portfolio. I would like clips from my ${category?.recordings ?? "videos"}.`) || getStarted.href}
+        href={whatsappLink(`Hi ${name}, I saw your portfolio. I would like clips from my ${category?.recordings ?? "videos"}.`) || getStarted.href}
         label={getStarted.label}
       >
-        <strong className="font-semibold text-ink-500">Do you record something similar?</strong> Tell us what it is and how many clips you need.
+        <strong className="font-semibold text-ink-500">{text("portfolio.call.title")}</strong> {text("portfolio.call.text")}
       </ActionPanel>
       <Modal ref={modal} label={playing?.video.alt ?? "Clip"} trigger={null} className="is-clip" onClose={() => setPlaying(null)}>
-        {playing && (
-          <video key={playing.video.src} src={playing.video.src} poster={playing.video.poster} width={playing.video.width} height={playing.video.height} controls autoPlay loop playsInline className="block bg-ink-500" />
-        )}
+        {playing && <ClipPlayer key={playing.id} video={playing.video} />}
       </Modal>
     </>
   );
