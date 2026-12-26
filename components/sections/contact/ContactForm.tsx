@@ -2,22 +2,51 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { Form } from "@/components/ui/form/Form";
+import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
+import { whatsappLink } from "@/content/links";
 import { clipTiers, customTier, deliveryModes } from "@/content/pricing";
 import { services } from "@/content/services";
+import { site } from "@/content/site";
 
 const contentTypes = [...services.map(({ name }) => name), "A mix, or something else"];
 const volumes = [...clipTiers.map((clips) => ({ id: String(clips), label: `${clips} clips` })), { id: "custom", label: `${customTier.clips} clips` }];
 const speeds = deliveryModes.map(({ id, name, days }) => ({ id: id as string, label: `${name}, ${days} days` }));
 
+/** With a WhatsApp number in content/site.ts the form opens a chat. Without one it is sent to /api/forms. */
+const hasChat = !!whatsappLink();
+
+/** The answers as a WhatsApp message. Questions that were skipped are left out. */
+const toChat = ({ name, contentType, clipsPerMonth, delivery, message }: FormValues) =>
+  whatsappLink(
+    [
+      `Hi ${site.name}, I am ${name}.`,
+      contentType && `I record: ${contentType}`,
+      clipsPerMonth && `Clips a month: ${clipsPerMonth}`,
+      delivery && `Delivery: ${delivery}`,
+      message && `\n${message}`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  );
+
 /** The form to start working with us */
 export const ContactForm = () => (
-  <Form name="contact" successMessage="Thanks. We received your message and will get back to you.">
+  <Form
+    name="contact"
+    {...(hasChat
+      ? { toChat, submitLabel: "Continue on WhatsApp", successMessage: "Your message is ready in WhatsApp. Press send there, and we reply in the chat." }
+      : { successMessage: "Thanks. We received your message and will get back to you." })}
+  >
     <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2">
       <TextField label="Name" name="name" autoComplete="name" placeholder="Jane Smith" required />
-      <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
-      <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
+      {/* In a chat we already have a way to reply */}
+      {!hasChat && (
+        <>
+          <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
+          <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
+        </>
+      )}
       <SelectField label="What do you record?" name="contentType" options={contentTypes} />
       <Suspense fallback={<PlanFields />}>
         <PlanFromAddress />

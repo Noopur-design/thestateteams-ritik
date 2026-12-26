@@ -5,7 +5,7 @@ import { createContext, use, useEffect, useRef, useState, type FormEvent, type R
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
 
-type FormValues = Record<string, string>;
+export type FormValues = Record<string, string>;
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type Result = { ok: true } | { ok: false; error: string; field?: string };
 
@@ -15,6 +15,9 @@ type FormProps = {
   /** Fields from ./fields */
   children: ReactNode;
   successMessage: string;
+  submitLabel?: string;
+  /** Makes a link to a chat with the answers already typed. With it, the form opens that chat instead of sending anything to the server. */
+  toChat?: (values: FormValues) => string;
 };
 
 const GENERAL_ERROR = "Something went wrong. Please try again.";
@@ -25,12 +28,14 @@ const ErrorsContext = createContext<FormValues>({});
 /** The error of one field, if it has any */
 export const useFieldError = (name: string): string | undefined => use(ErrorsContext)[name];
 
-/** A form that checks its fields, sends them to /api/forms and shows how that went */
-export function Form({ name, children, successMessage }: FormProps) {
+/** A form that checks its fields, sends them to /api/forms or opens a chat with them, and shows how that went */
+export function Form({ name, children, successMessage, submitLabel = "Send Message", toChat }: FormProps) {
   const [errors, setErrors] = useState<FormValues>({});
   const [formError, setFormError] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [isSentLabelShown, setSentLabelShown] = useState(false);
+  /** The chat that was opened, for visitors whose browser did not show it */
+  const [chatLink, setChatLink] = useState("");
   /** Stays the same when somebody tries again, so the server can recognise a repeat */
   const submissionId = useRef<string>(undefined);
 
@@ -58,8 +63,17 @@ export function Form({ name, children, successMessage }: FormProps) {
     showErrors(form, invalid);
     if (Object.keys(invalid).length) return;
 
-    setStatus("sending");
     const values = readValues(form);
+    if (toChat) {
+      // Right away: browsers only allow a new tab as a direct result of the click. The answers stay in the form.
+      const link = toChat(values);
+      setChatLink(link);
+      setStatus("success");
+      openInNewTab(link);
+      return;
+    }
+
+    setStatus("sending");
     submissionId.current ??= crypto.randomUUID();
     const result = await send({ form: name, submissionId: submissionId.current, pagePath: location.pathname, fields: values });
 
@@ -92,19 +106,27 @@ export function Form({ name, children, successMessage }: FormProps) {
         {formError}
       </Message>
       <div>
-        <SubmitButton state={status === "sending" ? "sending" : isSentLabelShown ? "sent" : "idle"} />
+        <SubmitButton label={submitLabel} state={status === "sending" ? "sending" : isSentLabelShown ? "sent" : "idle"} />
       </div>
       <Message role="status" isShown={status === "success"}>
         {successMessage}
+        {chatLink && (
+          <>
+            {" "}
+            <Link href={chatLink} className="underline">
+              Open it again
+            </Link>
+          </>
+        )}
       </Message>
     </form>
   );
 }
 
-function SubmitButton({ state }: { state: "idle" | "sending" | "sent" }) {
+function SubmitButton({ label, state }: { label: string; state: "idle" | "sending" | "sent" }) {
   return (
     <Button type="submit" disabled={state === "sending"} className="disabled:pointer-events-none">
-      <span className={state === "idle" ? undefined : "invisible"}>Send Message</span>
+      <span className={state === "idle" ? undefined : "invisible"}>{label}</span>
       {state !== "idle" && (
         <span className="absolute inset-0 flex items-center justify-center gap-2">
           {state === "sending" ? (
@@ -140,6 +162,13 @@ function Message({ role, isShown, children }: { role: "alert" | "status"; isShow
       <p>{children}</p>
     </div>
   );
+}
+
+/** Some browsers inside apps do not open tabs. There the link replaces the page. */
+function openInNewTab(link: string) {
+  const tab = window.open(link, "_blank");
+  if (tab) tab.opener = null;
+  else window.location.assign(link);
 }
 
 const getControls = (form: HTMLFormElement) =>

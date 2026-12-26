@@ -22,7 +22,6 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | Clips and pictures (all of them are drawn placeholders) | `public/assets`, listed in `content/media.ts` |
 | Client logos and quotes | `content/clients.ts` |
 | Privacy policy and terms (both are drafts) | `content/legal.ts` |
-| Where the contact form should be sent | `FORM_ENDPOINT`, see below |
 | Allowing search engines | `isSearchable` in `content/site.ts` |
 
 ## Replacing a placeholder
@@ -61,13 +60,15 @@ The other files in these folders, and the folders `hero`, `workflow` and `style-
 
 ## The contact form
 
-The form checks its fields and passes them on as JSON to the address in `FORM_ENDPOINT`, for example the address of a form service or an automation tool. Put it in a file called `.env.local`, and in the settings of your hosting:
+The form checks its fields and opens a WhatsApp chat with the answers already typed. The visitor presses send there, so nothing is stored on the site.
+
+If you take the WhatsApp number out of `content/site.ts`, the form asks for an email address as well and passes the answers on as JSON to the address in `FORM_ENDPOINT`, for example the address of a form service or an automation tool. Put it in a file called `.env.local`, and in the settings of your hosting:
 
 ```
 FORM_ENDPOINT=https://…
 ```
 
-Without it, visitors see that the form cannot receive messages yet.
+Without a number and without that address, visitors see that the form cannot receive messages yet.
 
 ## Good to know
 
