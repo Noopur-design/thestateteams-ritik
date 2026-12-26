@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
 import { whatsappLink } from "@/content/links";
@@ -9,9 +9,15 @@ import { categories } from "@/content/portfolio";
 import { clipTiers, customTier, deliveryModes } from "@/content/pricing";
 import { site } from "@/content/site";
 
+const NOT_SURE = "Not sure yet";
 const contentTypes = [...categories.map(({ name }) => name), "A mix, or something else"];
 const volumes = [...clipTiers.map((clips) => ({ id: String(clips), label: `${clips} clips` })), { id: "custom", label: `${customTier.clips} clips` }];
-const speeds = deliveryModes.map(({ id, name, days }) => ({ id: id as string, label: `${name}, ${days} days` }));
+/** Every volume has its own delivery times. Without one, only the names of the speeds are left to choose from. */
+const speedsFor = (plan?: string | null) =>
+  deliveryModes.map(({ id, name, tiers }) => {
+    const tier = tiers.find(({ clips }) => String(clips) === plan);
+    return { id: id as string, label: tier ? `${tier.days} days, ${name}` : id === "priority" ? `${name}, ready sooner` : name };
+  });
 
 /** With a WhatsApp number in content/site.ts the form opens a chat. Without one it is sent to /api/forms. */
 const hasChat = !!whatsappLink();
@@ -56,27 +62,35 @@ export const ContactForm = () => (
   </Form>
 );
 
-const PlanFields = ({ plan, delivery }: { plan?: string | null; delivery?: string | null }) => (
-  <>
-    <SelectField
-      key={`plan-${plan}`}
-      label="Clips a month"
-      name="clipsPerMonth"
-      options={[...volumes.map(({ label }) => label), "Not sure yet"]}
-      defaultValue={volumes.find(({ id }) => id === plan)?.label}
-    />
-    <SelectField
-      key={`delivery-${delivery}`}
-      label="Delivery"
-      name="delivery"
-      options={[...speeds.map(({ label }) => label), "Not sure yet"]}
-      defaultValue={speeds.find(({ id }) => id === delivery)?.label}
-    />
-  </>
-);
+/** The number of clips and the delivery time, which depends on it */
+function PlanFields({ plan: firstPlan, delivery: firstDelivery }: { plan?: string | null; delivery?: string | null }) {
+  const [plan, setPlan] = useState(firstPlan);
+  const [delivery, setDelivery] = useState(firstDelivery);
+  const speeds = speedsFor(plan);
+  return (
+    <>
+      <SelectField
+        label="Clips a month"
+        name="clipsPerMonth"
+        options={[...volumes.map(({ label }) => label), NOT_SURE]}
+        defaultValue={volumes.find(({ id }) => id === firstPlan)?.label}
+        onChange={(chosen) => setPlan(volumes.find(({ label }) => label === chosen)?.id)}
+      />
+      <SelectField
+        // Starts again with the times of the new number of clips, and keeps the speed that was chosen
+        key={plan}
+        label="Delivery"
+        name="delivery"
+        options={[...speeds.map(({ label }) => label), NOT_SURE]}
+        defaultValue={delivery === NOT_SURE ? NOT_SURE : speeds.find(({ id }) => id === delivery)?.label}
+        onChange={(chosen) => setDelivery(speeds.find(({ label }) => label === chosen)?.id ?? chosen)}
+      />
+    </>
+  );
+}
 
 /** The buttons of the plans lead here with both choices, e.g. ?plan=300&delivery=priority */
 const PlanFromAddress = () => {
   const params = useSearchParams();
-  return <PlanFields plan={params.get("plan")} delivery={params.get("delivery")} />;
+  return <PlanFields key={params.toString()} plan={params.get("plan")} delivery={params.get("delivery")} />;
 };

@@ -8,14 +8,13 @@ import { clipTiers, deliveryModes, monthlyTotal, pricingQuestions, rupees, tierO
 import { pageMetadata } from "@/lib/metadata";
 import { plans } from "@/lib/structured-data";
 
-const [standard, priority] = deliveryModes;
-const cheapest = standard.tiers.at(-1)!;
+const cheapest = deliveryModes[0].tiers.at(-1)!;
 const smallest = clipTiers[0];
 
 export const metadata = pageMetadata(
   "/pricing",
   `Video Clipping Prices: ${rupees(cheapest.pricePerClip)} to ${rupees(tierOf(1, smallest).pricePerClip)} per Clip`,
-  `Monthly plans for ${smallest} to ${cheapest.clips} clips. Standard delivery within ${standard.days} days from ${rupees(monthlyTotal(tierOf(0, smallest)))} a month, or Priority delivery within ${priority.days} days from ${rupees(monthlyTotal(tierOf(1, smallest)))}.`,
+  `Monthly plans for ${smallest} to ${cheapest.clips} clips. ${smallest} clips cost ${rupees(monthlyTotal(tierOf(0, smallest)))} within ${tierOf(0, smallest).days} days, or ${rupees(monthlyTotal(tierOf(1, smallest)))} within ${tierOf(1, smallest).days}. The more you order, the less each one costs.`,
 );
 
 export default function PricingPage() {

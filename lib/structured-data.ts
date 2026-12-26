@@ -50,10 +50,10 @@ export const plans = () => ({
   url: absolute("/pricing"),
   areaServed: "IN",
   provider: provider(),
-  offers: deliveryModes.flatMap(({ name, days, tiers }) =>
+  offers: deliveryModes.flatMap(({ name, tiers }) =>
     tiers.map((tier) => ({
       "@type": "Offer",
-      name: `${tier.clips} clips a month, ${name} delivery within ${days} days`,
+      name: `${tier.clips} clips a month, ${name} delivery within ${tier.days} days`,
       priceSpecification: { "@type": "UnitPriceSpecification", price: monthlyTotal(tier), priceCurrency: "INR", unitText: "month" },
     })),
   ),

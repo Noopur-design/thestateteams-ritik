@@ -58,7 +58,14 @@ export function TextArea({ label, name, required, rows = 6, ...props }: FieldPro
 }
 
 /** A list to choose one option from. Starts with nothing chosen, unless there is a `defaultValue`. */
-export function SelectField({ label, name, required, options, defaultValue = "" }: FieldProps & { options: string[]; defaultValue?: string }) {
+export function SelectField({
+  label,
+  name,
+  required,
+  options,
+  defaultValue = "",
+  onChange,
+}: FieldProps & { options: string[]; defaultValue?: string; onChange?: (option: string) => void }) {
   const { aria, ...error } = useField(name);
   return (
     <Field label={label} required={required} {...error}>
@@ -67,6 +74,7 @@ export function SelectField({ label, name, required, options, defaultValue = "" 
           name={name}
           required={required}
           defaultValue={defaultValue}
+          onChange={(event) => onChange?.(event.target.value)}
           aria-label={label}
           className={clsx(box, "min-h-16 appearance-none pr-14")}
           {...aria}

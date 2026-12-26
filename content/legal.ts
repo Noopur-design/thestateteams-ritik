@@ -1,5 +1,5 @@
 import type { Block, Inline } from "@/lib/rich-text";
-import { deliveryModes, extrasNote, included } from "./pricing";
+import { extrasNote, included } from "./pricing";
 import { site } from "./site";
 
 export type LegalText = {
@@ -109,7 +109,7 @@ export const terms: LegalText = {
     h2("Prices"),
     p("Prices are per month and in Indian rupees, as shown on the pricing page."),
     h2("Delivery and revisions"),
-    p(`Clips are delivered in scheduled batches, ${deliveryModes.map(({ name, days }) => `within ${days} days with ${name} delivery`).join(" or ")}. One revision round is included for each batch.`),
+    p("Clips are delivered in scheduled batches, within the delivery time you choose for your plan. The pricing page shows both times. One revision round is included for each batch."),
     h2("Results"),
     p("We cannot promise a number of views, followers or sales. How a video performs depends on the platform and its audience."),
     h2("Contact"),

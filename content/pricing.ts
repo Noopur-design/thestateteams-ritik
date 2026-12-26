@@ -3,40 +3,37 @@ import type { Icon } from "@/lib/page-content";
 import { whatsappLink } from "./links";
 import { site } from "./site";
 
-/** One clip volume at a given price per clip. The monthly total is always clips × pricePerClip. */
-export type Tier = { clips: number; pricePerClip: number };
-
-/** A delivery speed, each with its own price per clip at every volume. */
-export type DeliveryMode = {
-  id: "standard" | "priority";
-  name: string;
-  /** Turnaround in days */
+/** One clip volume at a given delivery speed. The monthly total is always clips × pricePerClip. */
+export type Tier = {
+  clips: number;
+  /** The clips are ready within this many days */
   days: number;
-  tiers: Tier[];
+  pricePerClip: number;
 };
 
-/** The two delivery options. Standard is slower and cheaper; Priority is faster and costs more per clip. */
+/** A delivery speed, with its own time and price at every volume */
+export type DeliveryMode = { id: "standard" | "priority"; name: string; tiers: Tier[] };
+
+/** The two delivery options. Standard is slower and cheaper; Priority is faster and costs more per clip. More clips take longer. */
 export const deliveryModes: DeliveryMode[] = [
   {
     id: "standard",
     name: "Standard",
-    days: 30,
     tiers: [
-      { clips: 100, pricePerClip: 349 },
-      { clips: 200, pricePerClip: 329 },
-      { clips: 300, pricePerClip: 309 },
-      { clips: 500, pricePerClip: 279 },
+      { clips: 100, days: 10, pricePerClip: 349 },
+      { clips: 200, days: 15, pricePerClip: 329 },
+      { clips: 300, days: 25, pricePerClip: 309 },
+      { clips: 500, days: 30, pricePerClip: 279 },
     ],
   },
   {
     id: "priority",
     name: "Priority",
-    days: 15,
     tiers: [
-      { clips: 100, pricePerClip: 449 },
-      { clips: 200, pricePerClip: 429 },
-      { clips: 300, pricePerClip: 409 },
-      { clips: 500, pricePerClip: 379 },
+      { clips: 100, days: 7, pricePerClip: 449 },
+      { clips: 200, days: 10, pricePerClip: 429 },
+      { clips: 300, days: 18, pricePerClip: 409 },
+      { clips: 500, days: 21, pricePerClip: 379 },
     ],
   },
 ];
@@ -53,19 +50,13 @@ export const planDetails: Record<(typeof clipTiers)[number], { bestFor: string; 
 };
 
 /** What holds for every plan, on the cards of the pricing page */
-export const planFacts = ({ days }: DeliveryMode) => [
-  "Hand-picked moments",
-  `Ready within ${days} days`,
-  "Sent in batches",
-  "One revision round per batch",
-  "Vertical, 1080\u00a0×\u00a01920",
-];
+export const planFacts = ["Hand-picked moments", "Sent in batches", "One revision round per batch", "Vertical, 1080\u00a0×\u00a01920"];
 
 /** The volume we recommend as the balance of price per clip and output. */
 export const recommendedClips = 300;
 
 /** The open-ended plan for the highest volumes. */
-export const customTier = { clips: "500+", title: "More than 500 clips a month?", text: "We put together a plan for agencies and media teams." };
+export const customTier = { clips: "500+", title: "More than 500 clips a month?", text: "We agree on the price and the delivery time with you." };
 
 /** 139500 becomes ₹1,39,500 */
 export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
@@ -77,13 +68,17 @@ export const monthlySaving = ({ clips, pricePerClip }: Tier) => (deliveryModes[0
 /** Look up a volume within a delivery mode. */
 export const tierOf = (modeIndex: number, clips: number) => deliveryModes[modeIndex].tiers.find((t) => t.clips === clips)!;
 
-/** The plan buttons: a WhatsApp chat that names the plan, or the contact form with both choices made, e.g. /get-in-touch?plan=200&delivery=priority */
-export const planLink = (plan: number | "custom", mode?: DeliveryMode) =>
-  whatsappLink(
-    plan === "custom"
-      ? `Hi ${site.name}, I need more than ${clipTiers.at(-1)} clips a month.`
-      : `Hi ${site.name}, I am interested in ${plan} clips a month${mode ? ` with ${mode.name} delivery` : ""}.`,
-  ) || `/get-in-touch?plan=${plan}${mode ? `&delivery=${mode.id}` : ""}`;
+/** The plan buttons: a WhatsApp chat that names the plan and the delivery time, or the contact form with both choices made, e.g. /get-in-touch?plan=200&delivery=priority */
+export const planLink = (clips: number, modeIndex: number) => {
+  const { id, name } = deliveryModes[modeIndex];
+  return (
+    whatsappLink(`Hi ${site.name}, I am interested in ${clips} clips a month, delivered within ${tierOf(modeIndex, clips).days} days (${name}).`) ||
+    `/get-in-touch?plan=${clips}&delivery=${id}`
+  );
+};
+
+/** The same for the highest volumes */
+export const customPlanLink = whatsappLink(`Hi ${site.name}, I need more than ${clipTiers.at(-1)} clips a month.`) || "/get-in-touch?plan=custom";
 
 /** What every plan includes, whichever delivery speed and volume. */
 export const included: { icon: Icon; title: string }[] = [
@@ -108,7 +103,7 @@ export const pricingQuestions = [
   },
   {
     question: "What is the difference between Standard and Priority?",
-    answer: `Delivery time and price. Standard clips arrive within ${standard.days} days. Priority clips arrive within ${priority.days} days and cost ${rupees(priority.tiers[0].pricePerClip - standard.tiers[0].pricePerClip)} more each. The editing is the same.`,
+    answer: `Delivery time and price. Priority clips are ready sooner and cost ${rupees(priority.tiers[0].pricePerClip - standard.tiers[0].pricePerClip)} more each. For ${clipTiers[0]} clips that is within ${priority.tiers[0].days} days instead of ${standard.tiers[0].days}, for ${clipTiers.at(-1)} clips within ${priority.tiers.at(-1)!.days} instead of ${standard.tiers.at(-1)!.days}. The clips are the same.`,
   },
   {
     question: "How is the monthly price worked out?",
@@ -128,5 +123,5 @@ export const pricingQuestions = [
 /** The last question on every service page */
 export const costQuestion = {
   question: "What does it cost?",
-  answer: `The smallest plan is ${clipTiers[0]} clips a month at ${rupees(standard.tiers[0].pricePerClip)} each, delivered within ${standard.days} days. Larger plans cost less per clip, down to ${rupees(standard.tiers.at(-1)!.pricePerClip)}. The pricing page shows them all.`,
+  answer: `The smallest plan is ${clipTiers[0]} clips a month at ${rupees(standard.tiers[0].pricePerClip)} each, delivered within ${standard.tiers[0].days} days. Larger plans cost less per clip, down to ${rupees(standard.tiers.at(-1)!.pricePerClip)}. The pricing page shows them all.`,
 };

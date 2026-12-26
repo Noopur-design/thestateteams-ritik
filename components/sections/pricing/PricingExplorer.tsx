@@ -7,58 +7,41 @@ import { ActionPanel } from "@/components/ui/ActionPanel";
 import { Button } from "@/components/ui/Button";
 import { SegmentedControls } from "@/components/ui/SegmentedControls";
 import { getStarted } from "@/content/links";
-import { clipTiers, customTier, deliveryModes, monthlyTotal, planDetails, planFacts, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
+import { clipTiers, customPlanLink, customTier, deliveryModes, monthlyTotal, planDetails, planFacts, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 
 const MOST_CLIPS = Math.max(...clipTiers);
 
+type Clips = (typeof clipTiers)[number];
 type Props = {
-  /** The title, next to the switch */
+  /** The title */
   children: ReactNode;
   /** Who each plan suits and what comes with it, for the pricing page */
   hasDetails?: boolean;
 };
 
-/** The plans, with a switch between the two delivery speeds */
-export const PricingExplorer = ({ children, hasDetails }: Props) => {
-  const [mode, setMode] = useState(0);
-  return (
-    <>
-      <header className="mb-fluid-lg flex flex-wrap items-end justify-between gap-x-fluid-lg gap-y-fluid-sm">
-        {children}
-        <SegmentedControls
-          label="Delivery speed"
-          selected={mode}
-          onSelect={setMode}
-          tabs={deliveryModes.map(({ name, days }) => (
-            <span key={name} className="flex flex-col items-center leading-tight">
-              <span className="text-md-medium">{name}</span>
-              <span className="text-sm font-normal opacity-75">{days} days</span>
-            </span>
-          ))}
-          className="max-sm:w-full"
-          trackClassName="w-full bg-white"
-          tabClassName="grow px-7 text-ink-500 aria-selected:text-white"
-        />
-      </header>
-      <ul className="grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {clipTiers.map((clips) => (
-          <PlanCard key={clips} clips={clips} mode={mode} hasDetails={hasDetails} />
-        ))}
-      </ul>
-      <CustomPlan />
-    </>
-  );
-};
+/** The plans. Each has its own two delivery times to choose from. */
+export const PricingExplorer = ({ children, hasDetails }: Props) => (
+  <>
+    <header className="mb-fluid-lg">{children}</header>
+    <ul className="grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {clipTiers.map((clips) => (
+        <PlanCard key={clips} clips={clips} hasDetails={hasDetails} />
+      ))}
+    </ul>
+    <CustomPlan />
+  </>
+);
 
-function PlanCard({ clips, mode, hasDetails }: { clips: (typeof clipTiers)[number]; mode: number; hasDetails?: boolean }) {
+function PlanCard({ clips, hasDetails }: { clips: Clips; hasDetails?: boolean }) {
+  const [mode, setMode] = useState(0);
   const total = useRef<HTMLSpanElement>(null);
   const previous = useRef(mode);
   const tier = tierOf(mode, clips);
   const isFeatured = clips === recommendedClips;
 
-  // The price counts to its new value when the delivery speed changes
+  // The price counts to its new value when the delivery time changes
   useEffect(() => {
     if (previous.current === mode) return;
     const count = { value: monthlyTotal(tierOf(previous.current, clips)) };
@@ -97,13 +80,14 @@ function PlanCard({ clips, mode, hasDetails }: { clips: (typeof clipTiers)[numbe
           <p className="heading-sm mt-fluid-xs leading-none font-semibold">{rupees(tier.pricePerClip)} per clip</p>
         </div>
       </div>
-      {hasDetails && <PlanDetails clips={clips} mode={mode} />}
+      <DeliveryTime clips={clips} mode={mode} onSelect={setMode} />
+      {hasDetails && <PlanDetails clips={clips} />}
       <Button
-        href={planLink(clips, deliveryModes[mode])}
+        href={planLink(clips, mode)}
         variant={isFeatured ? "accent" : "ink"}
         fullWidth
         className="mt-auto px-3!"
-        aria-label={`Discuss ${clips} clips a month with ${deliveryModes[mode].name} delivery`}
+        aria-label={`Discuss ${clips} clips a month, delivered within ${tier.days} days`}
       >
         Discuss {clips} clips
       </Button>
@@ -111,13 +95,38 @@ function PlanCard({ clips, mode, hasDetails }: { clips: (typeof clipTiers)[numbe
   );
 }
 
-const PlanDetails = ({ clips, mode }: { clips: (typeof clipTiers)[number]; mode: number }) => (
+/** The switch between the two delivery times of a plan */
+const DeliveryTime = ({ clips, mode, onSelect }: { clips: Clips; mode: number; onSelect: (mode: number) => void }) => {
+  const isFeatured = clips === recommendedClips;
+  return (
+    <div>
+      <p className="text-md mb-2 leading-none font-normal opacity-75">Delivered within</p>
+      <SegmentedControls
+        label={`Delivery time for ${clips} clips`}
+        selected={mode}
+        onSelect={onSelect}
+        tabs={deliveryModes.map(({ id, name }, i) => (
+          <span key={id} className="flex flex-col items-center gap-1 leading-none">
+            <span className="text-md-medium leading-none font-semibold">{tierOf(i, clips).days} days</span>
+            <span className="text-sm leading-none font-normal opacity-75">{name}</span>
+          </span>
+        ))}
+        className="w-full"
+        trackClassName={clsx("w-full", isFeatured ? "bg-white/12" : "bg-neutral-300")}
+        indicatorClassName={isFeatured ? "bg-white" : "bg-ink-500"}
+        tabClassName={clsx("flex-1 px-2", isFeatured ? "text-white! aria-selected:text-ink-500!" : "aria-selected:text-white!")}
+      />
+    </div>
+  );
+};
+
+const PlanDetails = ({ clips }: { clips: Clips }) => (
   <div className="flex grow flex-col">
     <p className="text-lg leading-tight font-medium text-pretty">{planDetails[clips].bestFor}</p>
     <p className="text-md mt-1.5 pb-fluid-xs leading-tight font-normal opacity-75">{planDetails[clips].pace}</p>
     {/* At the bottom, so that the lines of all cards are level */}
     <ul className="mt-auto grid list-none gap-2 border-t border-current/15 p-0 pt-fluid-xs">
-      {planFacts(deliveryModes[mode]).map((fact) => (
+      {planFacts.map((fact) => (
         <li key={fact} className="text-md flex gap-2 leading-snug font-normal">
           <Check className={clsx("mt-px size-[1.15em] shrink-0", clips === recommendedClips ? "text-accent" : "text-accent-deep")} strokeWidth={2.25} aria-hidden="true" />
           {fact}
@@ -138,7 +147,7 @@ const Volume = ({ clips }: { clips: number }) => (
 );
 
 const CustomPlan = () => (
-  <ActionPanel href={planLink("custom")} label={getStarted.label}>
+  <ActionPanel href={customPlanLink} label={getStarted.label}>
     <strong className="font-semibold text-ink-500">{customTier.title}</strong> {customTier.text}
   </ActionPanel>
 );

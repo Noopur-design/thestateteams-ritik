@@ -19,11 +19,10 @@ export const RateTable = () => (
         </tr>
       </thead>
       <tbody className="max-sm:block">
-        {deliveryModes.map(({ id, name, days, tiers }) => (
+        {deliveryModes.map(({ id, name, tiers }) => (
           <tr key={id} className="border-t border-ink-500/15 max-sm:grid max-sm:grid-cols-4">
             <th scope="row" className="py-fluid-sm pr-4 align-top font-normal max-sm:col-span-4 max-sm:pb-3">
-              <span className="heading-sm block leading-tight font-semibold max-sm:inline">{name}</span>{" "}
-              <span className="text-md text-ink-300">within {days} days</span>
+              <span className="heading-sm block leading-tight font-semibold">{name}</span>
             </th>
             {tiers.map((tier) => (
               <td key={tier.clips} className="py-fluid-sm align-top max-sm:pt-0">
@@ -31,6 +30,7 @@ export const RateTable = () => (
                   {rupees(monthlyTotal(tier))}
                 </span>
                 <span className="text-sm mt-1 block font-normal text-ink-300">{rupees(tier.pricePerClip)} each</span>
+                <span className="text-sm mt-0.5 block font-normal text-ink-300">in {tier.days} days</span>
               </td>
             ))}
           </tr>
