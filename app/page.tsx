@@ -15,7 +15,7 @@ import { Values } from "@/components/sections/home/Values";
 import { VideoDragger } from "@/components/sections/home/VideoDragger";
 import { VideoSplitter } from "@/components/sections/home/VideoSplitter";
 import { Included } from "@/components/sections/pricing/Included";
-import { PlanGrid } from "@/components/sections/pricing/PlanGrid";
+import { PricingExplorer } from "@/components/sections/pricing/PricingExplorer";
 import { Questions } from "@/components/sections/Questions";
 import { ServicesCarousel } from "@/components/sections/ServicesCarousel";
 import { TestimonialsCarousel } from "@/components/sections/TestimonialsCarousel";
@@ -82,10 +82,10 @@ export default function HomePage() {
               </Button>
             }
           >
-            <h2 className="text-pretty">Simple monthly plans, priced per clip.</h2>
+            <h2 className="text-pretty">Simple plans, priced per clip — at the speed you need.</h2>
           </CarouselHeader>
         </header>
-        <PlanGrid />
+        <PricingExplorer />
       </section>
       <Included />
 

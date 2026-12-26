@@ -3,10 +3,9 @@ import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/icons/soc
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
 import { contactTeam, getStarted } from "@/content/links";
-import { customPlan, plans } from "@/content/pricing";
+import { clipTiers, customTier } from "@/content/pricing";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { getImage } from "@/lib/images";
 import { Logo } from "../header/Logo";
 import { CursorMagic } from "./CursorMagic";
 import { FooterTextures } from "./FooterTextures";
@@ -25,7 +24,11 @@ const columns: { title: string; href: string; links: [label: string, href: strin
     ],
   },
   { title: "Services", href: "/services", links: services.map(({ slug, title }) => [title, `/services/${slug}`]) },
-  { title: "Pricing", href: "/pricing", links: [...plans, customPlan].map(({ id, name, clips }) => [`${name}: ${clips} clips`, `/pricing#${id}`]) },
+  {
+    title: "Pricing",
+    href: "/pricing",
+    links: [...clipTiers.map((clips) => [`${clips} clips`, "/pricing"] as [string, string]), [`${customTier.clips} clips`, "/pricing"] as [string, string]],
+  },
   {
     title: "Contact",
     href: "/get-in-touch",
@@ -45,7 +48,6 @@ const social = [
   { name: "LinkedIn", href: site.social.linkedin, Icon: LinkedInIcon },
 ].filter(({ href }) => href);
 
-const textures = ["1787780537-prefooter-texture-2-6d516b.webp", "1787836834-prefooter-texture-2-3aa67e.webp", "1787779991-prefooter-texture-3-7fde12.webp"];
 
 const line = "text-md inline-flex items-center gap-1 text-forest-300 max-md:py-0.5 md:py-1";
 const lineHover = "transition-colors duration-(--transition-duration) ease-in-out hover:text-forest-500";
@@ -81,7 +83,7 @@ export function Footer() {
           </CursorMagic>
         </section>
         <div className="relative">
-          <FooterTextures images={textures.map((name) => getImage(name))} />
+          <FooterTextures />
           <footer className="container-sm relative z-5 py-grid-column">
             <div className="white grid gap-gutter rounded-lg bg-white max-sm:px-unit-md max-sm:py-fluid-lg sm:grid-cols-14 sm:py-fluid-xl">
               <div className="sm:col-start-2 sm:col-end-14">
