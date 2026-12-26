@@ -94,7 +94,7 @@ export function SiteProvider({ saved, children }: Props) {
   return (
     <SiteContext value={site}>
       {site.switches.isOffline ? <OfflinePage /> : children}
-      {demo && !demo.isPreview && <DemoBar isOffline={site.switches.isOffline} />}
+      {demo && !demo.isPreview && Object.keys(demo.changes).length > 0 && <DemoBar isOffline={site.switches.isOffline} />}
     </SiteContext>
   );
 }
