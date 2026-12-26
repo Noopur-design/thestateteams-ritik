@@ -1,81 +1,82 @@
-import { Film, Palette, Scissors, Smartphone, SpellCheck, WandSparkles } from "lucide-react";
-import { EditingStyles } from "@/components/sections/EditingStyles";
-import { MakeItTogether } from "@/components/sections/make-it-together/MakeItTogether";
-import { PageHero } from "@/components/sections/pages/PageHero";
-import { PageSections } from "@/components/sections/pages/PageSections";
+import clsx from "clsx";
+import { Film, Palette, Scissors, Smartphone, SpellCheck, SwatchBook } from "lucide-react";
+import { PageTop } from "@/components/sections/PageTop";
+import { ProcessScene } from "@/components/sections/process/scenes";
+import { Questions } from "@/components/sections/Questions";
+import { IconPills } from "@/components/ui/IconPills";
+import { InlineVideo } from "@/components/ui/InlineVideo";
+import { SectionTitle } from "@/components/ui/SectionTitle";
 import { faq } from "@/content/faq";
-import { getStarted } from "@/content/links";
-import { homeMedia } from "@/content/media";
+import { homeMedia, serviceMedia } from "@/content/media";
 import { steps } from "@/content/process";
 import { pageMetadata } from "@/lib/metadata";
-import type { Section } from "@/lib/page-content";
+import type { Icon } from "@/lib/page-content";
 
 export const metadata = pageMetadata(
-  "How Our Video Clipping Process Works",
-  "How we turn a long recording into short-form clips, in four steps: you upload, we find the moments, produce the clips, then check and deliver them.",
+  "How We Work",
+  "How we turn a long recording into short-form clips: you tell us what you need, we pick the moments, edit every clip and deliver them in scheduled batches.",
 );
 
-const stepSections = steps.map(({ label, title, text, details, image }, i): Section => ({
-  type: "mediaText",
-  eyebrow: label,
-  title,
-  text: [text, details],
-  image,
-  mediaSide: i % 2 ? "left" : "right",
-}));
-
-/** The questions from content/faq.ts that are about the process */
-const topics = [
-  "How does AI-powered clipping work?",
-  "Can I request a specific editing style?",
-  "How does the delivery process work?",
-  "Are revisions included?",
+const helpful: [Icon, string][] = [
+  [Film, "Original files"],
+  [Smartphone, "Your platforms"],
+  [SwatchBook, "A style you like"],
+  [Palette, "Fonts, colors, logo"],
+  [SpellCheck, "Names to spell right"],
+  [Scissors, "Lines to leave out"],
 ];
 
-const more: Section[] = [
-  {
-    type: "abilities",
-    title: "What helps us get it right",
-    items: [
-      { icon: Film, text: "Your recordings, in the best quality you have" },
-      { icon: Smartphone, text: "The platforms you publish on" },
-      { icon: WandSparkles, text: "The editing style you want to start from" },
-      { icon: Palette, text: "Your fonts, colors and logo" },
-      { icon: SpellCheck, text: "Names and terms we should spell right" },
-      { icon: Scissors, text: "Topics or lines to leave out" },
-    ],
-  },
-  { type: "questions", title: "Questions about the process", items: faq.filter(({ question }) => topics.includes(question)) },
-];
+const batch = [serviceMedia.interview.sample, serviceMedia.podcast.sample, serviceMedia.livestream.sample, serviceMedia.educational.sample];
+
+/** A long recording, and the clips that come out of it */
+const OneToMany = () => (
+  <div className="pb-[15%]" aria-hidden="true">
+    <div className="relative aspect-3/2 rounded-lg">
+      <div className="size-full overflow-hidden rounded-lg">
+        <InlineVideo video={homeMedia.splitter} />
+      </div>
+      <div className="absolute inset-x-[5%] -bottom-[27%] flex items-end gap-[3%]">
+        {batch.map((video, i) => (
+          <div
+            key={video.src}
+            className={clsx("aspect-9/16 min-w-0 flex-1 overflow-hidden rounded-md shadow-[0_14px_40px_rgba(6,25,26,0.3)] ring-3 ring-neutral-300", i % 2 && "-translate-y-[9%]")}
+          >
+            <InlineVideo video={video} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
 
 export default function HowItWorksPage() {
   return (
     <main>
-      <PageHero
-        name="How It Works"
-        hero={{
-          title: "One recording in. A batch of clips out.",
-          intro:
-            "You record, and we take it from there. We look for the moments worth sharing, turn them into short videos and check every one before it reaches you.",
-          video: homeMedia.oneVideo,
-        }}
-        ratio="16 / 9"
-      />
-      <PageSections sections={stepSections} />
-      <MakeItTogether
-        text="Your team and ours work on the same batch. Collect everyone’s comments, send them once, and we take care of the rest."
-        button={getStarted}
-        points={[
-          "Technical checks on every clip",
-          "Quality review before delivery",
-          "One consolidated revision round",
-          "Scheduled batch delivery",
-          "One central place for every batch",
-          "One team for the whole workflow",
-        ]}
-      />
-      <EditingStyles />
-      <PageSections sections={more} />
+      <PageTop title="You record it and we do the *editing*." color="green" text="One recording goes in, and a batch of finished vertical clips comes back.">
+        <OneToMany />
+      </PageTop>
+      <section className="container-sm my-section">
+        <h2 className="sr-only">The four steps</h2>
+        <ol className="flex list-none flex-col gap-fluid-xl p-0">
+          {steps.map(({ scene, title, text, details }, i) => (
+            <li key={scene} className="grid items-center gap-x-fluid-xl gap-y-fluid-sm sm:grid-cols-2">
+              <div className={clsx("aspect-6/5 overflow-hidden rounded-lg", i % 2 && "sm:order-2")}>
+                <ProcessScene name={scene} />
+              </div>
+              <div className="flex flex-col gap-3">
+                <h3 className="heading-title max-w-[12ch] text-balance">{title}</h3>
+                <p className="heading-xs max-w-[36ch] text-pretty">{text}</p>
+                <p className="text-lg max-w-[42ch] font-normal text-pretty text-forest-300">{details}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="container-sm my-section">
+        <SectionTitle color="gold">Send these *along*.</SectionTitle>
+        <IconPills items={helpful} />
+      </section>
+      <Questions title="Before you *ask*." color="aqua" items={faq} />
     </main>
   );
 }

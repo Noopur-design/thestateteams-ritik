@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/header/Header";
 import { navigation } from "@/components/layout/header/navigation";
 import { PageTransitions } from "@/components/layout/PageTransitions";
 import { Preloader } from "@/components/layout/Preloader";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <Footer />
         </PageTransitions>
+        <WhatsAppButton />
         <CookieConsent />
       </body>
     </html>

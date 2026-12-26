@@ -1,41 +1,33 @@
-import clsx from "clsx";
 import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/icons/social";
 import { Button } from "@/components/ui/Button";
+import { withCaption } from "@/components/ui/withCaption";
+import { InlineVideo } from "@/components/ui/InlineVideo";
 import { Link } from "@/components/ui/Link";
-import { contactTeam, getStarted } from "@/content/links";
-import { clipTiers, customTier } from "@/content/pricing";
+import { getStarted, phoneLink, viewPricing, whatsappLink } from "@/content/links";
+import { serviceMedia } from "@/content/media";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { Logo } from "../header/Logo";
 
 /** A link without an address is left out */
-const columns: { title: string; href: string; links: [label: string, href: string][] }[] = [
+const columns: { title: string; links: [label: string, href: string][] }[] = [
   {
-    title: "Explore",
-    href: "/",
+    title: "Pages",
     links: [
-      ["Home", "/"],
       ["Services", "/services"],
       ["How It Works", "/how-it-works"],
       ["Pricing", "/pricing"],
       ["Contact", "/get-in-touch"],
     ],
   },
-  { title: "Services", href: "/services", links: services.map(({ slug, title }) => [title, `/services/${slug}`]) },
+  { title: "We clip", links: services.map(({ slug, name }) => [name, `/services/${slug}`]) },
   {
-    title: "Pricing",
-    href: "/pricing",
-    links: [...clipTiers.map((clips) => [`${clips} clips`, "/pricing"] as [string, string]), [`${customTier.clips} clips`, "/pricing"] as [string, string]],
-  },
-  {
-    title: "Contact",
-    href: "/get-in-touch",
+    title: "Talk to us",
     links: [
+      ["WhatsApp", whatsappLink()],
+      [site.contact.phone, phoneLink],
       [site.contact.email, site.contact.email && `mailto:${site.contact.email}`],
-      [site.contact.phone, site.contact.phone && `tel:${site.contact.phone.replace(/[^+\d]/g, "")}`],
-      [getStarted.label, getStarted.href],
-      ["Privacy Policy", "/privacy"],
-      ["Terms & Conditions", "/terms"],
+      // With nothing else to offer, the column still leads somewhere
+      ...(whatsappLink() || phoneLink || site.contact.email ? [] : ([["Send a message", "/get-in-touch"]] as [string, string][])),
     ],
   },
 ];
@@ -46,112 +38,91 @@ const social = [
   { name: "LinkedIn", href: site.social.linkedin, Icon: LinkedInIcon },
 ].filter(({ href }) => href);
 
+const samples = [serviceMedia.interview.sample, serviceMedia.educational.sample, serviceMedia.livestream.sample];
 
-const line = "text-md inline-flex items-center gap-1 text-forest-300 max-md:py-0.5 md:py-1";
-const lineHover = "transition-colors duration-(--transition-duration) ease-in-out hover:text-forest-500";
-const iconBox =
-  "relative isolate inline-flex items-center justify-center w-12 h-12 p-2 no-underline before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:bg-neutral-300 before:rounded-sm";
-const iconBoxHover =
-  "before:origin-center before:transform-gpu before:transition-[transform,scale,background-color] motion-safe:before:duration-[var(--transition-duration)] before:ease-bounce motion-safe:md:[@media(hover:hover)]:hover:before:scale-110 md:[@media(hover:hover)]:hover:before:bg-neutral-500";
+const hover = "transition-colors duration-(--transition-duration-fast) md:[@media(hover:hover)]:hover:text-white";
 
-/** The end of every page: a last call to action and the footer */
+/** The end of every page: a last call to action, all links and our name in large letters */
 export function Footer() {
   return (
-    <div
-      className="reveal-section white relative bg-forest-500"
+    <footer
+      className="relative mt-auto overflow-clip rounded-t-lg bg-forest-500 text-white selection:bg-neutral-300! selection:text-forest-500!"
       data-header-theme="primary"
-      data-scroll=""
-      data-scroll-css-progress=""
-      data-scroll-offset="0,40%"
-      data-scroll-position="start,start"
+      // The previous and next tabs of a service page make room for it
+      data-adjacent-hide-when=""
     >
-      <div className="relative">
-        <section className="white:text-white container-sm relative z-5 flex flex-col items-center gap-fluid-md py-fluid-6xl text-center selection:bg-neutral-300! selection:text-forest-500!">
-          <h2 className="heading-xl max-w-[20ch]">Ready to turn your long videos into more content?</h2>
-          <p className="heading-xs max-w-[44ch]">Tell us what you record and how many clips you need, and our team handles the rest.</p>
-          <div className="flex flex-wrap justify-center gap-2.5">
+      <div className="container-sm grid items-center gap-x-fluid-xl gap-y-fluid-lg pt-fluid-xl pb-fluid-lg md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="flex flex-col items-start gap-fluid-sm">
+          <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Your next video is already *recorded*.", "green")}</h2>
+          <div className="mt-2 flex flex-wrap gap-2.5">
             <Button href={getStarted.href} variant="slate">
-              <span>{getStarted.label}</span>
+              {getStarted.label}
             </Button>
-            <Button href={contactTeam.href} variant="white">
-              <span>{contactTeam.label}</span>
+            <Button href={viewPricing.href} variant="white">
+              {viewPricing.label}
             </Button>
           </div>
-        </section>
-        <div className="relative">
-          <footer className="container-sm relative z-5 py-grid-column">
-            <div className="white grid gap-gutter rounded-lg bg-white max-sm:px-unit-md max-sm:py-fluid-lg sm:grid-cols-14 sm:py-fluid-xl">
-              <div className="sm:col-start-2 sm:col-end-14">
-                <div className="flex flex-col gap-fluid-2xl">
-                  <FooterMenu />
-                  <FooterBar />
-                </div>
-              </div>
+        </div>
+        <div className="flex max-md:hidden" aria-hidden="true">
+          {samples.map((video, i) => (
+            <div
+              key={video.src}
+              className="aspect-9/16 w-[10vw] max-w-48 overflow-hidden rounded-md shadow-[0_18px_50px_rgba(6,25,26,0.45)] not-first:-ml-[2vw]"
+              style={{ rotate: `${(i - 1) * 6}deg`, translate: `0 ${i === 1 ? 0 : 8}%`, zIndex: i === 1 ? 1 : 0 }}
+            >
+              <InlineVideo video={video} />
             </div>
-          </footer>
+          ))}
         </div>
       </div>
-    </div>
+
+      <div className="container-sm">
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-2 gap-x-gutter gap-y-fluid-md border-t border-white/15 pt-fluid-md md:grid-cols-[minmax(0,4fr)_repeat(3,minmax(0,2fr))]"
+        >
+          <p className="heading-xs max-w-[28ch] text-pretty text-forest-200 max-md:col-span-2">{site.description}</p>
+          {columns.map(({ title, links }) => (
+            <div key={title}>
+              <h3 className="text-md-medium mb-3">{title}</h3>
+              <ul className="flex list-none flex-col gap-0.5 p-0">
+                {links
+                  .filter(([, href]) => href)
+                  .map(([label, href]) => (
+                    <li key={label}>
+                      <Link href={href} className={`text-md inline-block py-1 text-forest-200 ${hover}`}>
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <div className="text-sm mt-fluid-md flex flex-wrap items-center gap-x-6 gap-y-2 font-normal text-forest-200">
+          <p className="max-sm:w-full sm:mr-auto">
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          <Link href="/privacy" className={`py-1 ${hover}`}>
+            Privacy
+          </Link>
+          <Link href="/terms" className={`py-1 ${hover}`}>
+            Terms
+          </Link>
+          <button type="button" data-consent-preferences="" className={`cursor-pointer py-1 ${hover}`}>
+            Cookies
+          </button>
+          {social.map(({ name, href, Icon }) => (
+            <Link key={name} href={href} className={hover}>
+              <Icon className="size-7" aria-hidden="true" />
+              <span className="sr-only">{name}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+      <p className="mt-fluid-sm -mb-[4vw] text-center text-[19vw] leading-none font-bold tracking-[-0.055em] text-white/7 select-none" aria-hidden="true">
+        {site.name}
+      </p>
+    </footer>
   );
 }
-
-const FooterMenu = () => (
-  <nav className="grid grid-cols-2 gap-x-gutter gap-y-fluid-xl md:grid-cols-4" aria-label="Footer">
-    {columns.map(({ title, href, links }) => (
-      <div key={title} className="flex flex-col gap-fluid-sm">
-        <h3 id={`footer-${title.toLowerCase()}`} className="text-md-medium">
-          <Link href={href}>
-            <span>{title}</span>
-          </Link>
-        </h3>
-        <ul className="flex flex-col" aria-labelledby={`footer-${title.toLowerCase()}`}>
-          {links
-            .filter(([, to]) => to)
-            .map(([label, to]) => (
-              <li key={label}>
-                <Link href={to} className={clsx(line, lineHover)}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-        </ul>
-      </div>
-    ))}
-  </nav>
-);
-
-const FooterBar = () => (
-  <div className="grid items-end gap-x-gutter max-sm:gap-y-5.5 sm:grid-cols-2 sm:gap-y-fluid-md">
-    <div className="flex flex-col items-start gap-fluid-xs max-md:col-span-2 max-sm:order-1 max-sm:col-span-1 max-sm:mb-fluid-sm">
-      <Link href="/" aria-label={`${site.name} home`}>
-        <Logo />
-      </Link>
-      <p className="text-md max-w-[36ch] text-pretty text-forest-300">{site.description}</p>
-    </div>
-    {social.length > 0 && (
-      <div className="flex gap-x-gutter max-md:col-span-2 max-sm:order-2 max-sm:col-span-1 max-sm:flex-col max-sm:gap-y-5.5 sm:items-end sm:justify-between">
-        <div className="sm:ml-auto">
-          <ul className="flex gap-1.5 sm:flex-col sm:justify-self-end">
-            {social.map(({ name, href, Icon }) => (
-              <li key={name}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className={clsx(iconBox, iconBoxHover)}>
-                  <Icon className="w-full" aria-hidden="true" />
-                  <span className="sr-only">{name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    )}
-    <div className="h-px bg-forest-300/20 max-sm:order-4 sm:col-span-2" />
-    <p className="text-sm font-normal text-forest-500 max-sm:order-5 max-sm:text-center">
-      © {new Date().getFullYear()} {site.name}. All rights reserved
-    </p>
-    <div className="text-sm flex font-normal text-forest-500 max-sm:order-3 sm:items-center sm:justify-end">
-      <button type="button" data-consent-preferences="" className="cursor-pointer">
-        Cookie Settings
-      </button>
-    </div>
-  </div>
-);

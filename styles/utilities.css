@@ -8,6 +8,18 @@
 @custom-variant anim-ready (&:where(.is-anim-ready, .is-anim-ready *));
 
 /* Text styles */
+@utility heading-display {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-display);
+  @apply font-bold leading-[102%] tracking-[-0.035em];
+}
+
+@utility heading-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-fluid-title);
+  @apply font-bold leading-[104%] tracking-[-0.03em];
+}
+
 @utility heading-3xl {
   font-family: var(--font-sans);
   font-size: var(--text-fluid-heading-3xl);

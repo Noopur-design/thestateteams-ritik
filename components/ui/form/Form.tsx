@@ -83,10 +83,10 @@ export function Form({ name, children, successMessage }: FormProps) {
   };
 
   return (
-    <form className="flex flex-col gap-fluid-md" noValidate aria-busy={status === "sending" || undefined} onSubmit={handleSubmit} onChange={handleChange}>
+    <form className="flex flex-col gap-fluid-sm" noValidate aria-busy={status === "sending" || undefined} onSubmit={handleSubmit} onChange={handleChange}>
       <ErrorsContext value={errors}>{children}</ErrorsContext>
-      <p className="text-md mb-fluid-md text-forest-300 [&_a]:text-forest-300 [&_a]:underline">
-        By clicking “Submit” you agree to our <Link href="/terms">Terms & Conditions</Link> and <Link href="/privacy">Privacy Policy</Link>.
+      <p className="text-md text-forest-300 [&_a]:text-forest-300 [&_a]:underline">
+        By sending this you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <Message role="alert" isShown={!!formError}>
         {formError}
@@ -104,7 +104,7 @@ export function Form({ name, children, successMessage }: FormProps) {
 function SubmitButton({ state }: { state: "idle" | "sending" | "sent" }) {
   return (
     <Button type="submit" disabled={state === "sending"} className="disabled:pointer-events-none">
-      <span className={state === "idle" ? undefined : "invisible"}>Submit</span>
+      <span className={state === "idle" ? undefined : "invisible"}>Send Message</span>
       {state !== "idle" && (
         <span className="absolute inset-0 flex items-center justify-center gap-2">
           {state === "sending" ? (

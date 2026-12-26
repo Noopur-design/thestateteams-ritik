@@ -13,7 +13,7 @@ export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & 
 
 const isInternal = (href: string) => href.startsWith("/") && !href.startsWith("//");
 
-/** A link to anywhere: pages of this site fade between each other, #links scroll smoothly, the rest are plain links */
+/** A link to anywhere: pages of this site fade between each other, #links scroll smoothly, other sites open in a new tab */
 export function Link({ href, onClick, ...props }: LinkProps) {
   const navigate = useNavigate();
 
@@ -34,6 +34,7 @@ export function Link({ href, onClick, ...props }: LinkProps) {
   return (
     <a
       href={href}
+      {...(href.startsWith("https://") && { target: "_blank", rel: "noopener" })}
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented || !href.startsWith("#") || href === "#") return;

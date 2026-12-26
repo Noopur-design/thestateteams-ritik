@@ -49,7 +49,9 @@
   --color-grey-400: #a5afbc;
   --color-grey-600: #94a3b8;
 
-  /* Type sizes, which scale with the screen */
+  /* Type sizes, which scale with the screen. display: top of a page. title: every section below it. */
+  --text-fluid-display: clamp(2.625rem, 1.1rem + 5.2vw, 7.5rem);
+  --text-fluid-title: clamp(2rem, 1.35rem + 2.7vw, 4.5rem);
   --text-fluid-heading-3xl: clamp(3.75rem, 1.8064rem + 7.9739vw, 11.375rem);
   --text-fluid-heading-2xl: clamp(1.875rem, 1.0784rem + 3.268vw, 5rem);
   --text-fluid-heading-xl: clamp(1.8125rem, 1.2071rem + 2.4837vw, 4.1875rem);
@@ -67,6 +69,9 @@
   --radius-sm: 10px;
   --radius-md: 15px;
   --radius-lg: 25px;
+
+  /* The space between two sections, the same on every page */
+  --spacing-section: clamp(4.5rem, 3.1rem + 5vw, 8rem);
 
   /* Spacing, which scales with the screen */
   --spacing-unit-sm: var(--unit-sm);

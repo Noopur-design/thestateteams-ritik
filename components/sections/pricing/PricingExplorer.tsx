@@ -1,149 +1,140 @@
 "use client";
 
 import clsx from "clsx";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { Media } from "@/components/ui/Media";
 import { SegmentedControls } from "@/components/ui/SegmentedControls";
-import { contactTeam, getStarted } from "@/content/links";
-import { clipTiers, customTier, deliveryModes, monthlyTotal, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
+import { getStarted } from "@/content/links";
+import { portfolioMedia } from "@/content/media";
+import { clipTiers, customTier, deliveryModes, monthlyTotal, planLink, recommendedClips, rupees, savingOf, tierOf } from "@/content/pricing";
+import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 
-const CLIPS_PER_BLOCK = 10;
-const MAX_BLOCKS = Math.max(...clipTiers) / CLIPS_PER_BLOCK;
+/** Each picture on a card stands for this many clips a month */
+const CLIPS_PER_PICTURE = 100;
+const pictures = [portfolioMedia[9], portfolioMedia[2], portfolioMedia[5], portfolioMedia[14], portfolioMedia[6]];
 
-/** The pricing experience: a Standard / Priority delivery switch with prices that animate as it changes. */
-export const PricingExplorer = () => {
+/** The plans, with a switch between the two delivery speeds */
+export const PricingExplorer = ({ children }: { /** The title, next to the switch */ children: ReactNode }) => {
   const [mode, setMode] = useState(0);
-  const dm = deliveryModes[mode];
   return (
-    <div className="flex flex-col items-center gap-fluid-lg">
-      <div className="flex flex-col items-center gap-fluid-sm text-center">
+    <>
+      <header className="mb-fluid-lg flex flex-wrap items-end justify-between gap-x-fluid-lg gap-y-fluid-sm">
+        {children}
         <SegmentedControls
           label="Delivery speed"
           selected={mode}
           onSelect={setMode}
-          tabs={deliveryModes.map((m) => (
-            <span key={m.id} className="flex items-center gap-2">
-              {m.name}
-              <span className="text-sm rounded-full bg-current/10 px-2 py-0.5 font-medium">{m.days} days</span>
+          tabs={deliveryModes.map(({ name, days }) => (
+            <span key={name} className="flex flex-col items-center leading-tight">
+              <span className="text-md-medium">{name}</span>
+              <span className="text-sm font-normal opacity-75">{days} days</span>
             </span>
           ))}
-          className="w-full max-w-md"
-          trackClassName="w-full bg-neutral-500"
-          indicatorClassName="bg-forest-500"
-          tabClassName="grow px-5 text-forest-500 aria-selected:text-white"
+          className="max-sm:w-full"
+          trackClassName="w-full bg-white"
+          tabClassName="grow px-7 text-forest-500 aria-selected:text-white"
         />
-        <p className="text-md text-forest-300">{dm.tagline} The more clips you order, the less each one costs.</p>
-      </div>
-
-      <ul className="grid w-full list-none grid-cols-1 gap-gutter p-0 sm:grid-cols-2 xl:grid-cols-4">
+      </header>
+      <ul className="grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {clipTiers.map((clips) => (
-          <TierCard key={clips} clips={clips} mode={mode} featured={clips === recommendedClips} />
+          <PlanCard key={clips} clips={clips} mode={mode} />
         ))}
       </ul>
-
-      <CustomCard />
-
-      <p className="text-md text-center text-pretty text-forest-300">Monthly plans for India, in Indian rupees. Prices update with the delivery speed you choose.</p>
-    </div>
+      <CustomPlan />
+    </>
   );
 };
 
-function TierCard({ clips, mode, featured }: { clips: number; mode: number; featured?: boolean }) {
-  const totalRef = useRef<HTMLSpanElement>(null);
-  const perRef = useRef<HTMLSpanElement>(null);
-  const prev = useRef(mode);
-  const dm = deliveryModes[mode];
+function PlanCard({ clips, mode }: { clips: number; mode: number }) {
+  const total = useRef<HTMLSpanElement>(null);
+  const previous = useRef(mode);
   const tier = tierOf(mode, clips);
+  const saving = savingOf(mode, clips);
+  const isFeatured = clips === recommendedClips;
 
+  // The price counts to its new value when the delivery speed changes
   useEffect(() => {
-    const from = tierOf(prev.current, clips);
-    prev.current = mode;
-    const proxy = { total: monthlyTotal(from), per: from.pricePerClip };
-    const anim = gsap.to(proxy, {
-      total: monthlyTotal(tier),
-      per: tier.pricePerClip,
-      duration: 0.45,
+    if (previous.current === mode) return;
+    const count = { value: monthlyTotal(tierOf(previous.current, clips)) };
+    previous.current = mode;
+    const animation = gsap.to(count, {
+      value: monthlyTotal(tierOf(mode, clips)),
+      duration: prefersReducedMotion() ? 0 : 0.45,
       ease: "power2.out",
       onUpdate: () => {
-        if (totalRef.current) totalRef.current.textContent = rupees(Math.round(proxy.total));
-        if (perRef.current) perRef.current.textContent = rupees(Math.round(proxy.per));
+        if (total.current) total.current.textContent = rupees(Math.round(count.value));
       },
     });
-    return () => {
-      anim.kill();
-    };
-  }, [mode, clips, tier]);
+    return () => void animation.progress(1).kill();
+  }, [mode, clips]);
 
   return (
     <li
       className={clsx(
-        "relative flex h-full flex-col gap-fluid-md rounded-lg bg-white p-fluid-md text-forest-500",
-        featured ? "shadow-[0_14px_50px_rgba(13,46,48,0.14)] ring-3 ring-forest-500" : "ring-1 ring-grey-300",
+        "@container relative flex flex-col gap-fluid-sm rounded-lg p-[clamp(1.25rem,1.9vw,2.25rem)]",
+        isFeatured ? "bg-forest-500 text-white selection:bg-neutral-300! selection:text-forest-500!" : "bg-white",
       )}
     >
-      {featured && (
-        <span className="text-sm absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-forest-500 px-3.5 py-1 font-semibold whitespace-nowrap text-white">
-          Recommended
-        </span>
-      )}
-      <div className="flex items-end justify-between gap-2">
-        <h3 className="heading-md font-semibold">{clips} clips</h3>
-        <span
-          className="text-sm rounded-full px-2.5 py-1 font-semibold whitespace-nowrap text-forest-500 transition-colors duration-300"
-          style={{ backgroundColor: dm.accent }}
-        >
-          {dm.days}-day
-        </span>
+      {/* On phones the pictures go to the right of the price, which halves the height of the card */}
+      <div className="flex flex-col gap-fluid-sm max-sm:flex-row-reverse max-sm:justify-between">
+        <div className="flex items-start justify-between max-sm:flex-col max-sm:items-end max-sm:gap-3">
+          <div className="max-sm:order-2">
+            <Pile count={clips / CLIPS_PER_PICTURE} />
+          </div>
+          <div className="flex flex-col items-end gap-1.5 max-sm:flex-row">
+            {isFeatured && <Tag className="bg-gold">Recommended</Tag>}
+            {saving > 0 && <Tag className={isFeatured ? "bg-white/15 text-white!" : "bg-neutral-300"}>Save {saving}%</Tag>}
+          </div>
+        </div>
+        <div>
+          <h3 className="heading-sm leading-none font-semibold">{clips} clips</h3>
+          <p className="mt-fluid-xs text-[clamp(2.125rem,15.5cqi,3.5rem)] leading-none font-bold tracking-[-0.045em] tabular-nums max-sm:text-[2.125rem]">
+            <span ref={total}>{rupees(monthlyTotal(tier))}</span>
+          </p>
+          <p className={clsx("text-md mt-2", isFeatured ? "text-forest-200" : "text-forest-300")}>a month, {rupees(tier.pricePerClip)} per clip</p>
+        </div>
       </div>
-      <Blocks count={clips / CLIPS_PER_BLOCK} accent={dm.accent} />
-      <div className="mt-auto border-t border-grey-300 pt-fluid-sm">
-        <p className="flex flex-wrap items-end gap-x-2">
-          <span ref={totalRef} className="heading-xl tabular-nums">
-            {rupees(monthlyTotal(tier))}
-          </span>
-          <span className="text-md mb-1.5 text-forest-300">per month</span>
-        </p>
-        <p className="text-lg mt-1 text-forest-300">
-          <span ref={perRef} className="tabular-nums">
-            {rupees(tier.pricePerClip)}
-          </span>{" "}
-          per clip
-        </p>
-      </div>
-      <Button href={planLink(clips)} variant="forest" fullWidth aria-label={`${getStarted.label} with ${clips} clips a month`}>
-        <span>{getStarted.label}</span>
+      <Button
+        href={planLink(clips, deliveryModes[mode])}
+        variant={isFeatured ? "slate" : "grey"}
+        fullWidth
+        className="mt-auto"
+        aria-label={`Choose ${clips} clips a month`}
+      >
+        Choose {clips}
       </Button>
     </li>
   );
 }
 
-/** The volume as a pile of small vertical clips, tinted to the delivery mode. */
-const Blocks = ({ count, accent }: { count: number; accent: string }) => (
-  <div className="grid max-w-60 grid-cols-10 gap-1" aria-hidden="true">
-    {Array.from({ length: MAX_BLOCKS }, (_, i) => (
-      <span
-        key={i}
-        className={clsx("aspect-9/16 rounded-[3px] transition-colors duration-300", i < MAX_BLOCKS - count && "invisible max-sm:hidden")}
-        style={{ backgroundColor: accent }}
-      />
+const Tag = ({ className, children }: { className: string; children: ReactNode }) => (
+  <span className={clsx("text-sm rounded-full px-2.5 py-1.5 leading-none font-semibold whitespace-nowrap text-forest-500", className)}>{children}</span>
+);
+
+/** The volume as a pile of clips */
+const Pile = ({ count }: { count: number }) => (
+  <div className="flex h-[4.75rem] pl-1 max-sm:h-14" aria-hidden="true">
+    {pictures.slice(0, count).map((image, i) => (
+      <div
+        key={image.src}
+        className="aspect-9/16 h-full shrink-0 overflow-hidden rounded-[7px] shadow-[0_4px_14px_rgba(6,25,26,0.25)] not-first:-ml-6 max-sm:not-first:-ml-5"
+        style={{ rotate: `${(i % 2 ? 1 : -1) * 4}deg` }}
+      >
+        <Media image={image} sizes="60px" className="size-full" />
+      </div>
     ))}
   </div>
 );
 
-const CustomCard = () => (
-  <article className="dark flex w-full flex-col justify-between gap-fluid-lg rounded-lg bg-forest-500 p-fluid-md text-white selection:bg-neutral-300! selection:text-forest-500! md:flex-row md:items-end">
-    <div className="max-w-[40ch]">
-      <h3 className="heading-md">
-        {customTier.clips} <span className="text-slate">clips</span>
-      </h3>
-      <p className="text-lg mt-fluid-xs text-pretty text-forest-200">{customTier.text}</p>
-    </div>
-    <div className="shrink-0">
-      <p className="heading-md mb-fluid-sm font-semibold">{customTier.label} pricing</p>
-      <Button href={planLink("custom")} variant="slate" className="max-md:w-full">
-        <span>{contactTeam.label}</span>
-      </Button>
-    </div>
-  </article>
+const CustomPlan = () => (
+  <div className="mt-gutter flex flex-wrap items-center justify-between gap-x-fluid-lg gap-y-4 rounded-lg bg-white px-[clamp(1.25rem,1.9vw,2.25rem)] py-fluid-sm max-sm:mt-3">
+    <p className="heading-xs text-pretty text-forest-300">
+      <strong className="font-semibold text-forest-500">{customTier.clips} clips?</strong> {customTier.text}
+    </p>
+    <Button href={planLink("custom")} variant="grey" className="max-sm:w-full">
+      {getStarted.label}
+    </Button>
+  </div>
 );

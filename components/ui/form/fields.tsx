@@ -85,16 +85,3 @@ export function SelectField({ label, name, required, options, defaultValue = "" 
     </Field>
   );
 }
-
-/** Name, company, phone and email: the start of a form */
-export const PersonFields = () => (
-  <>
-    <div className="grid grid-cols-1 gap-fluid-md sm:grid-cols-2">
-      <TextField label="First Name" name="firstName" autoComplete="given-name" placeholder="Jane" required />
-      <TextField label="Last Name" name="lastName" autoComplete="family-name" placeholder="Smith" required />
-      <TextField label="Company or Channel" name="company" autoComplete="organization" placeholder="Optional" />
-      <TextField label="Phone Number" name="phone" type="tel" autoComplete="tel" placeholder="Optional" />
-    </div>
-    <TextField label="Email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" required />
-  </>
-);

@@ -7,7 +7,7 @@ export const site = {
   name: "ClipBomber",
   tagline: "One video. Multiple moments. More content.",
   /** For the footer, search results and link previews */
-  description: "AI-powered short-form content production for creators, brands and agencies.",
+  description: "A short-form video editing agency for creators, brands and media teams.",
 
   /** TODO: the address of the live site, e.g. "https://www.example.com". Link previews need it to find their picture. */
   url: "",
@@ -24,8 +24,13 @@ export const site = {
   contact: {
     /** TODO: the email address for enquiries */
     email: "",
-    /** TODO: the phone or WhatsApp number, written the way visitors should see it */
+    /** TODO: the phone number, written the way visitors should see it */
     phone: "",
+    /**
+     * TODO: the WhatsApp number with the country code, e.g. "+91 98765 43210".
+     * Once it is filled in, every "Discuss Your Project" button opens a WhatsApp chat, and a WhatsApp button floats on every page.
+     */
+    whatsapp: "",
   },
 
   /** TODO: the full addresses of the company's own profiles, e.g. "https://www.instagram.com/…" */
@@ -37,4 +42,4 @@ export const site = {
 };
 
 /** Whether visitors can write or call us directly */
-export const hasContactDetails = Boolean(site.contact.email || site.contact.phone);
+export const hasContactDetails = Boolean(site.contact.email || site.contact.phone || site.contact.whatsapp);

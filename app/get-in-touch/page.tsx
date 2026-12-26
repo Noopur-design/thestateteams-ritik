@@ -1,88 +1,69 @@
 import clsx from "clsx";
 import { Mail, Phone } from "lucide-react";
 import type { CSSProperties } from "react";
+import { WhatsAppIcon } from "@/components/icons/social";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
-import { Button } from "@/components/ui/Button";
-import { SplitLines } from "@/components/ui/SplitLines";
-import { viewPricing } from "@/content/links";
+import { ProcessScene } from "@/components/sections/process/scenes";
+import { withCaption } from "@/components/ui/withCaption";
+import { Link } from "@/components/ui/Link";
+import { phoneLink, whatsappLink } from "@/content/links";
 import { hasContactDetails, site } from "@/content/site";
-import type { Icon } from "@/lib/page-content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Contact Our Team",
-  "Tell us what you record and how many clips you need each month. We will help you find the short-form production plan that fits.",
+  "Discuss Your Project",
+  "Tell us what you record and how many clips you need each month, and we will get back to you with the plan that fits.",
 );
 
-const later = { "--enter-delay": "0.2s" } as CSSProperties;
-const tileButton = "after:bg-white md:[@media(hover:hover)]:hover:after:bg-white";
+/** Ways to reach us from content/site.ts. The ones without a value are left out. */
+const contacts = [
+  { label: "WhatsApp", value: site.contact.whatsapp, href: whatsappLink(), Icon: WhatsAppIcon },
+  { label: "Call", value: site.contact.phone, href: phoneLink, Icon: Phone },
+  { label: "Email", value: site.contact.email, href: site.contact.email && `mailto:${site.contact.email}`, Icon: Mail },
+].filter(({ href }) => href);
 
 export default function GetInTouchPage() {
   return (
     <main>
-      <div className="pt-safe-header">
-        <section id="contact-form" className="container-sm">
-          <div className="grid grid-cols-1 gap-fluid-2xl md:grid-cols-2 md:items-start">
-            <div className="flex flex-col items-start gap-fluid-md">
-              <SplitLines>
-                <h1 className="heading-lg text-forest-500">Get in Touch</h1>
-              </SplitLines>
-              <p className="enter-fade text-lg max-w-[30ch] text-forest-300">
-                Tell us what you record and how many clips you need each month. Someone from our team will reply with the plan that fits.
-              </p>
+      <section className="container-sm mb-section pt-safe-header">
+        <div className="grid gap-x-fluid-2xl gap-y-fluid-lg md:grid-cols-2">
+          <div className="flex flex-col gap-fluid-md">
+            <div className="flex flex-col gap-fluid-sm">
+              <h1 className="heading-display text-balance">{withCaption("Tell us about your *videos*.", "gold")}</h1>
+              <p className="heading-xs max-w-[36ch] text-pretty text-forest-300">We reply with the plan that fits what you record.</p>
             </div>
-            <div className="enter-fade-up flex flex-col gap-fluid-md motion-safe:delay-[var(--enter-delay)]" style={later}>
-              <ContactForm />
+            {hasContactDetails && (
+              <ul id="contact-details" className="grid list-none gap-3 p-0">
+                {contacts.map(({ label, value, href, Icon }, i) => (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      className={clsx(
+                        "flex items-center gap-4 rounded-md p-4 motion-safe:transition-[scale] motion-safe:duration-(--transition-duration-fast) md:[@media(hover:hover)]:hover:scale-101",
+                        i === 0 ? "bg-forest-500 text-white" : "bg-white",
+                      )}
+                    >
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-slate text-forest-500">
+                        <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className={clsx("text-md block", i === 0 ? "text-forest-200" : "text-forest-300")}>{label}</span>
+                        <span className="heading-sm block truncate leading-tight font-semibold">{value}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="min-h-64 flex-1 overflow-hidden rounded-lg max-md:hidden">
+              <ProcessScene name="chat" />
             </div>
           </div>
-        </section>
-      </div>
-      <div className="container-sm mt-fluid-3xl mb-fluid-xl">
-        <div className={clsx("grid grid-cols-1 gap-gutter", hasContactDetails && "md:grid-cols-2")}>
-          {hasContactDetails && (
-            <div className="enter-fade-up">
-              <ContactTile />
-            </div>
-          )}
-          <div className="enter-fade-up motion-safe:delay-[var(--enter-delay)]" style={later}>
-            <PricingTile isWide={!hasContactDetails} />
+          <div className="enter-fade-up motion-safe:delay-[var(--enter-delay)]" style={{ "--enter-delay": "0.15s" } as CSSProperties}>
+            <ContactForm />
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
-
-/** The email address and phone number come from content/site.ts */
-const ContactTile = () => {
-  const { email, phone } = site.contact;
-  return (
-    <article id="contact-details" className="neutral @container flex h-full flex-col justify-between gap-fluid-2xl rounded-lg bg-neutral-500 p-fluid-md">
-      <h2 className="heading-md max-w-[18ch] text-pretty text-forest-500">Prefer to write or call us directly?</h2>
-      <div className="flex flex-wrap gap-fluid-sm @max-lg:flex-col">
-        {email && <ContactButton icon={Mail} value={email} href={`mailto:${email}`} />}
-        {phone && <ContactButton icon={Phone} value={phone} href={`tel:${phone.replace(/[^+\d]/g, "")}`} />}
-      </div>
-    </article>
-  );
-};
-
-/** A button with an address or number */
-const ContactButton = ({ icon: Icon, value, href }: { icon: Icon; value: string; href: string }) => (
-  <Button href={href} variant="white" fullWidth className={`min-w-0 flex-1 ${tileButton}`}>
-    {value}
-    <Icon className="size-[18px] shrink-0" strokeWidth={1.75} aria-hidden="true" />
-  </Button>
-);
-
-/** `isWide`: it has the row to itself, so the button moves next to the title */
-const PricingTile = ({ isWide }: { isWide: boolean }) => (
-  <article
-    className={clsx("flex h-full flex-col justify-between rounded-lg bg-gold p-fluid-md", isWide ? "gap-fluid-md md:flex-row md:items-center" : "gap-fluid-2xl")}
-  >
-    <h2 className={clsx("heading-md text-pretty text-forest-500", !isWide && "max-w-[20ch]")}>Not sure how many clips you need?</h2>
-    <Button href={viewPricing.href} variant="white" fullWidth={!isWide} className={clsx(tileButton, isWide && "max-md:w-full")}>
-      Compare the plans
-    </Button>
-  </article>
-);

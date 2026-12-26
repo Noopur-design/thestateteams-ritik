@@ -1,29 +1,26 @@
-import { Check } from "lucide-react";
-import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { InlineVideo } from "@/components/ui/InlineVideo";
+import { withCaption } from "@/components/ui/withCaption";
 import { editingStyles } from "@/content/process";
 
 /** The three editing styles from content/process.ts, each with a sample clip */
 export const EditingStyles = () => (
-  <FeatureGrid
-    id="editing-styles"
-    title="Three editing styles to start from."
-    ratio="4 / 5"
-    columns={3}
-    features={editingStyles.map(({ name, text, points, video }) => ({
-      title: name,
-      text,
-      media: <InlineVideo video={video} />,
-      footer: (
-        <ul className="flex list-none flex-col gap-2 p-0">
-          {points.map((point) => (
-            <li key={point} className="text-lg flex items-start gap-2.5 text-forest-300">
-              <Check className="mt-0.5 size-5 shrink-0 text-slate" strokeWidth={1.75} aria-hidden="true" />
-              {point}
-            </li>
-          ))}
-        </ul>
-      ),
-    }))}
-  />
+  <section id="editing-styles" className="container-sm my-section">
+    <div className="grid items-center gap-x-fluid-xl gap-y-fluid-lg rounded-lg bg-lavender p-[clamp(1.25rem,4vw,4.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+      <div className="flex flex-col gap-fluid-sm">
+        <h2 className="heading-title text-balance">{withCaption("Three styles to *start* from.", "gold")}</h2>
+        <p className="heading-xs max-w-[30ch] text-pretty">Add your fonts, colors and logo, and the clips look like yours.</p>
+      </div>
+      <ul className="grid list-none grid-cols-3 gap-gutter p-0 max-sm:gap-2.5">
+        {editingStyles.map(({ name, text, video }) => (
+          <li key={name}>
+            <div className="aspect-4/5 overflow-hidden rounded-md">
+              <InlineVideo video={video} />
+            </div>
+            <h3 className="heading-sm mt-3 leading-tight font-semibold">{name}</h3>
+            <p className="text-md mt-1 leading-[1.3] text-pretty max-sm:hidden">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 );

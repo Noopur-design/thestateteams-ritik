@@ -1,18 +1,11 @@
-import { ArrowRightIcon } from "@/components/icons/arrows";
-import { Coverflow } from "@/components/sections/Coverflow";
+import clsx from "clsx";
 import { EditingStyles } from "@/components/sections/EditingStyles";
-import { ListingCard } from "@/components/sections/pages/ListingCard";
-import { ListingHero, Underlined } from "@/components/sections/pages/ListingHero";
-import { ListingStack } from "@/components/sections/pages/ListingStack";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { IconButton } from "@/components/ui/IconButton";
+import { PageTop } from "@/components/sections/PageTop";
+import { InlineVideo } from "@/components/ui/InlineVideo";
 import { Link } from "@/components/ui/Link";
-import { Media } from "@/components/ui/Media";
-import { getStarted, viewPricing } from "@/content/links";
-import { heroMedia, serviceMedia } from "@/content/media";
+import { serviceMedia } from "@/content/media";
 import { services } from "@/content/services";
-import { growWithTitle } from "@/lib/hover";
+import type { Service } from "@/lib/page-content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -20,74 +13,49 @@ export const metadata = pageMetadata(
   "Short-form clipping for podcasts, talking-head videos, interviews, gaming, educational content, business and SaaS videos, and livestream recordings.",
 );
 
+const fan = [serviceMedia.gaming.sample, serviceMedia.podcast.sample, serviceMedia.business.sample];
+
 export default function ServicesPage() {
   return (
     <main>
-      <ListingStack>
-        <ListingHero name="Services">
-          Whatever you record, we <Underlined>clip it</Underlined> for every vertical feed.
-        </ListingHero>
-        {services.map(({ slug, title, text, icon, cover }) => (
-          <ListingCard key={slug} href={`/services/${slug}`} title={title} text={text} icon={icon} image={cover} ratio="6 / 5" />
-        ))}
-      </ListingStack>
-      <SampleClips />
+      <PageTop title="One team for every kind of *footage*." color="orange" text="Pick what you record. We know how to cut it for a vertical screen.">
+        <div className="flex justify-center py-[2%]" aria-hidden="true">
+          {fan.map((video, i) => (
+            <div
+              key={video.src}
+              className="aspect-9/16 w-[34%] max-w-64 overflow-hidden rounded-lg shadow-[0_18px_50px_rgba(6,25,26,0.22)] not-first:-ml-[6%]"
+              style={{ rotate: `${(i - 1) * 7}deg`, translate: `0 ${i === 1 ? 0 : 7}%`, zIndex: i === 1 ? 1 : 0 }}
+            >
+              <InlineVideo video={video} />
+            </div>
+          ))}
+        </div>
+      </PageTop>
+      <section className="container-sm my-section">
+        <h2 className="sr-only">All services</h2>
+        <ul className="grid list-none grid-cols-1 gap-x-gutter gap-y-fluid-lg p-0 sm:grid-cols-6">
+          {services.map((service, i) => (
+            // Two wide ones, three smaller ones, two wide ones
+            <li key={service.slug} className={clsx(i > 1 && i < 5 ? "sm:col-span-2" : "sm:col-span-3")}>
+              <ServiceCard {...service} ratio={i > 1 && i < 5 ? "sm:aspect-6/5" : "sm:aspect-4/3"} />
+            </li>
+          ))}
+        </ul>
+      </section>
       <EditingStyles />
-      <Process />
     </main>
   );
 }
 
-/** The first frame of every sample clip in content/media.ts */
-const stills = Object.values(serviceMedia).map(({ sample: { poster = "", width, height } }) => ({ src: poster, alt: "", width, height }));
-
-const SampleClips = () => (
-  <section className="container-sm my-fluid-4xl md:my-fluid-6xl">
-    <div className="grid grid-cols-1 gap-x-gutter gap-y-fluid-2xl md:grid-cols-12">
-      <div className="max-md:pl-[50%] max-sm:pl-0 md:col-span-6 md:col-start-7 md:row-start-1">
-        <Coverflow images={stills} background="var(--color-lavender)" direction={-1} />
-      </div>
-      <div className="flex flex-col items-start gap-fluid-sm md:col-span-5 md:col-start-1 md:row-start-1">
-        {/* Moves the text down to about a quarter of the height of the pictures */}
-        <div className="h-[calc(28%-var(--spacing-fluid-sm))] shrink-0 max-md:hidden" aria-hidden="true" />
-        <h2 className="heading-xl max-w-[16ch] text-pretty text-forest-500">Clips that look at home in the feed.</h2>
-        <p className="heading-xs max-w-[34ch] text-pretty text-forest-300">
-          Vertical, captioned and framed around the person who is talking. Drag the wheel to look around.
-        </p>
-        <Button href={getStarted.href}>
-          <span>{getStarted.label}</span>
-        </Button>
-      </div>
+const ServiceCard = ({ slug, title, text, media, color, ratio }: Service & { ratio: string }) => (
+  <Link href={`/services/${slug}`} className="group/card block">
+    <div className={clsx("aspect-6/5 overflow-hidden rounded-lg", ratio)} style={{ backgroundColor: color }}>
+      <InlineVideo
+        video={media.hero}
+        className="motion-safe:transition-transform motion-safe:duration-(--transition-duration-slow) motion-safe:ease-out md:[@media(hover:hover)]:group-hover/card:scale-104"
+      />
     </div>
-  </section>
-);
-
-const Process = () => (
-  <section className="container-sm my-fluid-xl">
-    <div className="grid grid-cols-1 items-center gap-x-gutter gap-y-fluid-2xl overflow-hidden rounded-lg bg-neutral-500 p-container-sm md:grid-cols-2">
-      <div className="flex h-full flex-col items-start justify-between gap-fluid-md">
-        <div aria-hidden="true" />
-        <div className="group/copy flex flex-col items-start gap-fluid-md">
-          <Badge variant="outline" className="text-md-medium">
-            How It Works
-          </Badge>
-          <h2 className="heading-lg max-w-[16ch] text-pretty text-forest-500">
-            <Link href="/how-it-works" tabIndex={-1}>
-              Seven services, one way of working
-            </Link>
-          </h2>
-          <p className="text-md max-w-[34ch] text-forest-300">
-            You send the recording. We find the moments, edit them, check every clip and deliver them in batches. See what happens in each step.
-          </p>
-          <IconButton icon={ArrowRightIcon} label="How It Works" href="/how-it-works" size="md" className={growWithTitle} />
-        </div>
-        <Button href={viewPricing.href} variant="white">
-          <span>{viewPricing.label}</span>
-        </Button>
-      </div>
-      <div className="aspect-540/657 overflow-hidden rounded-md">
-        <Media image={heroMedia.style} sizes="(min-width: 1000px) 45vw, 90vw" className="size-full" />
-      </div>
-    </div>
-  </section>
+    <h3 className="heading-sm mt-4 leading-tight font-semibold">{title}</h3>
+    <p className="text-lg mt-1 font-normal text-pretty text-forest-300">{text}</p>
+  </Link>
 );

@@ -9,7 +9,7 @@ export const buttonBase =
 const variants = {
   forest:
     "text-white before:bg-[var(--button-bg,var(--color-forest-500))] after:bg-[color-mix(in_srgb,var(--button-bg,var(--color-forest-500)),black_15%)]",
-  slate: "text-white before:bg-slate after:bg-[color-mix(in_srgb,var(--color-slate),black_15%)]",
+  slate: "text-forest-500 before:bg-slate after:bg-[color-mix(in_srgb,var(--color-slate),black_15%)]",
   white: "text-black before:bg-white after:bg-[color-mix(in_srgb,var(--color-white),black_10%)]",
   grey: "text-forest-500 before:bg-grey-200 after:bg-neutral-500",
 };
