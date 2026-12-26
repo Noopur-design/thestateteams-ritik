@@ -6,20 +6,19 @@ import { Button } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
 import { SegmentedControls } from "@/components/ui/SegmentedControls";
 import { getStarted } from "@/content/links";
-import { portfolioMedia } from "@/content/media";
+import { planPictures } from "@/content/media";
 import { clipTiers, customTier, deliveryModes, monthlyTotal, planLink, recommendedClips, rupees, tierOf } from "@/content/pricing";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 
 /** Each picture on a card stands for this many clips a month */
 const CLIPS_PER_PICTURE = 100;
-const pictures = [portfolioMedia[9], portfolioMedia[2], portfolioMedia[5], portfolioMedia[14], portfolioMedia[6]];
 
 const colors: Record<number, string> = {
-  100: "bg-aqua",
-  200: "bg-gold",
-  300: "bg-forest-500 text-white",
-  500: "bg-lavender",
+  100: "bg-white",
+  200: "bg-cyan-soft",
+  300: "bg-ink-500 text-white",
+  500: "bg-coral-soft",
 };
 
 /** The plans, with a switch between the two delivery speeds */
@@ -41,7 +40,7 @@ export const PricingExplorer = ({ children }: { /** The title, next to the switc
           ))}
           className="max-sm:w-full"
           trackClassName="w-full bg-white"
-          tabClassName="grow px-7 text-forest-500 aria-selected:text-white"
+          tabClassName="grow px-7 text-ink-500 aria-selected:text-white"
         />
       </header>
       <ul className="grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -81,11 +80,11 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
       className={clsx(
         "@container relative flex flex-col gap-fluid-sm rounded-lg p-[clamp(1.25rem,1.9vw,2.25rem)]",
         colors[clips],
-        isFeatured && "selection:bg-neutral-300! selection:text-forest-500!",
+        isFeatured && "selection:bg-neutral-300! selection:text-ink-500!",
       )}
     >
       {isFeatured && (
-        <span className="text-sm absolute top-0 left-1/2 -translate-1/2 rounded-full bg-slate px-3.5 py-2 leading-none font-semibold whitespace-nowrap text-forest-500">
+        <span className="text-sm absolute top-0 left-1/2 -translate-1/2 rounded-full bg-coral px-3.5 py-2 leading-none font-semibold whitespace-nowrap text-ink-500">
           Recommended
         </span>
       )}
@@ -102,7 +101,7 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
       </div>
       <Button
         href={planLink(clips, deliveryModes[mode])}
-        variant={isFeatured ? "slate" : "forest"}
+        variant={isFeatured ? "coral" : "ink"}
         fullWidth
         className="mt-auto px-3!"
         aria-label={`Discuss ${clips} clips a month with ${deliveryModes[mode].name} delivery`}
@@ -116,7 +115,7 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
 /** The volume as a pile of clips */
 const Pile = ({ count }: { count: number }) => (
   <div className="flex h-[4.75rem] shrink-0 pl-1 max-sm:h-16 max-sm:pr-1" aria-hidden="true">
-    {pictures.slice(0, count).map((image, i) => (
+    {planPictures.slice(0, count).map((image, i) => (
       <div
         key={image.src}
         className="aspect-9/16 h-full shrink-0 overflow-hidden rounded-[7px] shadow-[0_4px_14px_rgba(6,25,26,0.25)] not-first:-ml-6 max-sm:not-first:-ml-5"
@@ -130,8 +129,8 @@ const Pile = ({ count }: { count: number }) => (
 
 const CustomPlan = () => (
   <div className="mt-gutter flex flex-wrap items-center justify-between gap-x-fluid-lg gap-y-4 rounded-lg bg-white px-[clamp(1.25rem,1.9vw,2.25rem)] py-fluid-sm max-sm:mt-3">
-    <p className="heading-xs text-pretty text-forest-300">
-      <strong className="font-semibold text-forest-500">{customTier.title}</strong> {customTier.text}
+    <p className="heading-xs text-pretty text-ink-300">
+      <strong className="font-semibold text-ink-500">{customTier.title}</strong> {customTier.text}
     </p>
     <Button href={planLink("custom")} variant="grey" className="max-sm:w-full">
       {getStarted.label}

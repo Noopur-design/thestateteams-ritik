@@ -34,7 +34,7 @@
   }
 
   .c-modal_overlay {
-    background-color: var(--color-forest-500);
+    background-color: var(--color-ink-500);
     opacity: 0;
     transition: opacity var(--transition-modal-duration) var(--ease);
     position: absolute;

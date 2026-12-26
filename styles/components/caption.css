@@ -21,7 +21,7 @@
 }
 
 .c-caption.is-marked {
-  color: var(--color-forest-500);
+  color: var(--color-ink-500);
 }
 
 .c-caption.is-marked::before {

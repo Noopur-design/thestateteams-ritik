@@ -1,4 +1,4 @@
-/* Design tokens. Tailwind turns each of these into utilities, e.g. --color-slate gives bg-slate and text-slate. */
+/* Design tokens. Tailwind turns each of these into utilities, e.g. --color-coral gives bg-coral and text-coral. */
 @theme {
   --breakpoint-*: initial;
   --color-*: initial;
@@ -20,34 +20,21 @@
   --breakpoint-4xl: 2000px;
   --breakpoint-5xl: 2400px;
 
-  /* Colours */
+  /* Colours, taken from the CB logo: navy for text and dark panels, coral as the accent, cyan next to it */
   --color-black: #000;
   --color-white: #fff;
-  --color-forest-200: #a5b3b4;
-  --color-forest-300: #5a6f70;
-  --color-forest-500: #0d2e30;
-  --color-fern: #0a6630;
-  --color-neutral-300: #f5f5f4;
-  --color-neutral-500: #e6e6e3;
-  --color-slate: #00b72b;
-  --color-maroon: #6a2511;
-  --color-violet: #532876;
-  --color-navy: #0c324f;
-  --color-orange: #fa5d1e;
-  --color-purple: #a3349b;
-  --color-bolt: #2796f1;
-  --color-gold: #f5d451;
-  --color-lavender: #c88afa;
-  --color-aqua: #9de6ec;
-  --color-clay: #f5f0ea;
-  --color-pink: #f9ebfa;
-  --color-ice: #ecf3f4;
-  --color-grey-100: #fafafa;
-  --color-grey-200: #eef0f0;
-  --color-grey-300: #e6e6e6;
-  --color-grey-350: #e4e6e5;
-  --color-grey-400: #a5afbc;
-  --color-grey-600: #94a3b8;
+  --color-ink-200: #b4b2cc;
+  --color-ink-300: #5c5a78;
+  --color-ink-500: #15142f;
+  --color-coral: #ff5480;
+  --color-coral-deep: #c92455;
+  --color-coral-soft: #ffe0e8;
+  --color-cyan: #7fd5e3;
+  --color-cyan-soft: #d9f2f7;
+  --color-neutral-300: #f6f6fa;
+  --color-neutral-500: #e7e7f0;
+  --color-grey-200: #ededf4;
+  --color-grey-350: #e5e5ee;
 
   /* Type sizes, which scale with the screen. display: top of a page. title: every section below it. */
   --text-fluid-display: clamp(2.625rem, 1.1rem + 5.2vw, 7.5rem);

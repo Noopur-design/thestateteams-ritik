@@ -2,9 +2,9 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 
 const variants = {
-  green: "border-[#00B72B] bg-[#00B72B] text-white",
-  outline: "border-forest-300 text-forest-300 dark:border-white dark:text-white",
-  peach: "border-[#FFE6D6] bg-[#FFE6D6]",
+  green: "border-coral bg-coral text-ink-500",
+  outline: "border-ink-300 text-ink-300 dark:border-white dark:text-white",
+  peach: "border-coral-soft bg-coral-soft",
 };
 
 /** A small label, e.g. "New" or the category of an article */

@@ -25,17 +25,17 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <main>
-      <PageTop title={headline} color="gold" text={intro}>
+      <PageTop title={headline} color="coral" text={intro}>
         <div className="aspect-4/3 overflow-hidden rounded-lg">
           <ServicePicture {...service} />
         </div>
       </PageTop>
       <Points {...service} />
       <section className="container-sm my-section">
-        <SectionTitle color="aqua">What you can *send* us.</SectionTitle>
+        <SectionTitle color="cyan">What you can *send* us.</SectionTitle>
         <IconPills items={sources} />
       </section>
-      <Questions title="Questions and *answers*." color="lavender" items={questions.map(([question, answer]) => ({ question, answer }))} />
+      <Questions title="Questions and *answers*." color="coral" items={questions.map(([question, answer]) => ({ question, answer }))} />
       <OtherServices current={slug} />
     </main>
   );
@@ -47,9 +47,9 @@ const Points = ({ points }: Service) => (
     <h2 className="sr-only">What we take care of</h2>
     <ul className="grid list-none gap-x-fluid-md gap-y-fluid-sm p-0 sm:grid-cols-2 lg:grid-cols-4">
       {points.map(([title, text]) => (
-        <li key={title} className="border-t-2 border-forest-500 pt-4">
+        <li key={title} className="border-t-2 border-ink-500 pt-4">
           <h3 className="heading-sm leading-tight font-semibold text-balance">{title}</h3>
-          <p className="text-lg mt-1.5 font-normal text-pretty text-forest-300">{text}</p>
+          <p className="text-lg mt-1.5 font-normal text-pretty text-ink-300">{text}</p>
         </li>
       ))}
     </ul>
@@ -58,7 +58,7 @@ const Points = ({ points }: Service) => (
 
 const OtherServices = ({ current }: { current: string }) => (
   <section className="container-sm my-section">
-    <SectionTitle color="orange">We also *clip* these.</SectionTitle>
+    <SectionTitle color="cyan">We also *clip* these.</SectionTitle>
     <ul className="grid list-none grid-cols-3 gap-x-gutter gap-y-fluid-sm p-0 max-sm:gap-x-3 sm:grid-cols-6">
       {services
         .filter(({ slug }) => slug !== current)

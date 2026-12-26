@@ -8,7 +8,7 @@ import { getStarted, viewPricing } from "@/content/links";
 import { serviceMedia } from "@/content/media";
 import { site } from "@/content/site";
 
-const samples = [serviceMedia.interview.sample, serviceMedia.podcast.sample, serviceMedia.livestream.sample];
+const samples = [serviceMedia.interview.sample, serviceMedia.podcast.sample, serviceMedia.business.sample];
 
 /** The last call to action. The contact page does not need it, and the pricing page does not link to itself. */
 export function FooterCall() {
@@ -17,10 +17,10 @@ export function FooterCall() {
   return (
     <div className="mb-fluid-md grid items-center gap-x-fluid-xl border-b border-white/15 pb-fluid-md sm:grid-cols-[minmax(0,1fr)_auto]">
       <div className="flex flex-col items-start gap-fluid-xs">
-        <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Your next video is already *recorded*.", "green")}</h2>
-        <p className="heading-xs max-w-[34ch] text-pretty text-forest-200 max-sm:hidden">{site.description}</p>
+        <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Your next video is already *recorded*.", "coral")}</h2>
+        <p className="heading-xs max-w-[34ch] text-pretty text-ink-200 max-sm:hidden">{site.description}</p>
         <div className="mt-3 flex flex-wrap gap-2.5">
-          <Button href={getStarted.href} variant="slate">
+          <Button href={getStarted.href} variant="coral">
             {getStarted.label}
           </Button>
           {pathname !== viewPricing.href && (

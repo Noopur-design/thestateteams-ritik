@@ -36,7 +36,7 @@ export function SegmentedControls({
   children,
   className,
   trackClassName = "bg-neutral-500",
-  indicatorClassName = "bg-forest-500",
+  indicatorClassName = "bg-ink-500",
   tabClassName = "grow px-5",
   panelClassName,
   compact,
@@ -126,7 +126,7 @@ export function SegmentedControls({
             onClick={() => select(i)}
             onKeyDown={onKeyDown}
             className={clsx(
-              "c-segmented-tab text-md-medium relative z-1 flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full py-2 text-center text-forest-500 transition-colors duration-200",
+              "c-segmented-tab text-md-medium relative z-1 flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full py-2 text-center text-ink-500 transition-colors duration-200",
               compact && "max-sm:min-h-[34px] max-sm:px-3.5 max-sm:py-1",
               tabClassName,
             )}

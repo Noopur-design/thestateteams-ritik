@@ -18,15 +18,15 @@ gsap.registerPlugin(CustomEase);
 
 /** The nine clips, in the order the playhead reaches them. Light tiles get a dark play mark. */
 const CLIPS = [
-  { color: "var(--color-lavender)", dark: false },
-  { color: "var(--color-bolt)", dark: false },
-  { color: "var(--color-orange)", dark: false },
-  { color: "var(--color-gold)", dark: true },
-  { color: "var(--color-purple)", dark: false },
-  { color: "var(--color-aqua)", dark: true },
-  { color: "var(--color-navy)", dark: false },
-  { color: "var(--color-slate)", dark: false },
-  { color: "var(--color-forest-500)", dark: false },
+  { color: "var(--color-coral)", dark: true },
+  { color: "var(--color-cyan)", dark: true },
+  { color: "var(--color-ink-500)", dark: false },
+  { color: "var(--color-coral)", dark: true },
+  { color: "var(--color-cyan)", dark: true },
+  { color: "var(--color-ink-500)", dark: false },
+  { color: "var(--color-coral)", dark: true },
+  { color: "var(--color-cyan)", dark: true },
+  { color: "var(--color-ink-500)", dark: false },
 ];
 
 /** A fixed set of waveform bar heights, so the server and client render the same thing. */
@@ -34,7 +34,7 @@ const WAVE = Array.from({ length: 38 }, (_, i) => 0.28 + 0.62 * Math.abs(Math.si
 
 const PlayMark = ({ dark }: { dark: boolean }) => (
   <svg className="c-preloader_play" viewBox="0 0 16 18" fill="none" aria-hidden="true">
-    <path d="M14.5 7.3a1.6 1.6 0 0 1 0 2.8L3 16.8A1.6 1.6 0 0 1 .6 15.4V2a1.6 1.6 0 0 1 2.4-1.4Z" fill={dark ? "var(--color-forest-500)" : "#fff"} />
+    <path d="M14.5 7.3a1.6 1.6 0 0 1 0 2.8L3 16.8A1.6 1.6 0 0 1 .6 15.4V2a1.6 1.6 0 0 1 2.4-1.4Z" fill={dark ? "var(--color-ink-500)" : "#fff"} />
   </svg>
 );
 
@@ -166,7 +166,7 @@ export function Preloader() {
                       width={4}
                       height={(h * 44).toFixed(2)}
                       rx={2}
-                      fill={i % 7 === 3 ? "var(--color-slate)" : "#fff"}
+                      fill={i % 7 === 3 ? "var(--color-coral)" : "#fff"}
                       opacity={i % 7 === 3 ? 0.9 : 0.22}
                     />
                   ))}
@@ -176,7 +176,7 @@ export function Preloader() {
                 <span className="c-preloader_head" />
                 <span className="c-preloader_spark">
                   <svg viewBox="-1.2 -1.2 2.4 2.4" fill="none" aria-hidden="true">
-                    <path d="M.78-1.02Q.81-.81 1.02-.78Q.81-.75.78-.54Q.75-.75.54-.78Q.75-.81.78-1.02Z" transform="scale(1.1)" fill="var(--color-slate)" />
+                    <path d="M.78-1.02Q.81-.81 1.02-.78Q.81-.75.78-.54Q.75-.75.54-.78Q.75-.81.78-1.02Z" transform="scale(1.1)" fill="var(--color-coral)" />
                   </svg>
                 </span>
               </div>

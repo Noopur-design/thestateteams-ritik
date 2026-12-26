@@ -19,27 +19,21 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 |---|---|
 | Logo, icon and share picture | `public/assets/brand` |
 | Email address, social profiles, address of the site | `content/site.ts` |
-| Clips and pictures (all of them are drawn placeholders) | `public/assets`, listed in `content/media.ts` |
 | Client logos and quotes | `content/clients.ts` |
 | Privacy policy and terms (both are drafts) | `content/legal.ts` |
 | Allowing search engines | `isSearchable` in `content/site.ts` |
 
-## Replacing a placeholder
+## Replacing a clip
 
-1. Give your picture or clip the same shape as the placeholder. The sizes are in `content/media.ts`.
-2. Save it in the same folder in `public/assets` under the same name. That is all.
+1. Make a silent, vertical MP4 (H.264, 540 × 960) of 4 to 8 seconds, under 600 KB, and a JPG of its first frame.
+2. Save both in `public/assets/clips` under the name of the clip you replace. That is all.
 
-If you prefer another file name, change it in `content/media.ts`. Clips are silent MP4 files that loop, each with a JPG of its first frame next to it.
+If you prefer another file name, change it in `content/media.ts`.
 
 | Folder in `public/assets` | Used for |
 |---|---|
-| `services` | The vertical clip of each service (`podcast-clipping.mp4` and so on): the moving row and the tiles on the home page, the service pages, the menu and the footer |
-| `styles` | The samples of the Clean, Dynamic and Story styles |
-| `portfolio` | The small pictures on the plan cards, next to the clips on service pages, and in the pictures of the four steps |
-| `home` | `phone.webp` and `reframe.webp`, in the pictures of the four steps |
+| `clips` | Every clip and still on the site. They are cut from finished work of Loopsoop and RareFrames |
 | `brand` | Logo, icons and share picture |
-
-The other files in these folders, and the folders `hero`, `workflow` and `style-kit`, belong to sections that are no longer shown.
 
 ## Where things are
 

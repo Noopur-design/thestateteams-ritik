@@ -1,6 +1,6 @@
 @layer components {
   .c-header {
-    --header-action-bg: var(--color-forest-500);
+    --header-action-bg: var(--color-ink-500);
     --header-action-bg-duration: var(--transition-duration);
     --header-action-bg-ease: var(--ease);
     width: 100%;
@@ -15,7 +15,7 @@
   }
 
   .c-header.is-theme-primary:not(.is-expanded) {
-    --header-action-bg: var(--color-slate);
+    --header-action-bg: var(--color-coral);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -320,14 +320,14 @@
   .c-header_overlay {
     z-index: 1;
     pointer-events: none;
-    background-color: #62777880;
+    background-color: #5c5a7880;
     position: fixed;
     inset: 0;
   }
 
   @supports (color: color-mix(in lab, red, red)) {
     .c-header_overlay {
-      background-color: color-mix(in srgb, var(--color-forest-300) 50%, transparent);
+      background-color: color-mix(in srgb, var(--color-ink-300) 50%, transparent);
     }
   }
 
@@ -540,7 +540,7 @@
   }
 
   .c-header.is-compact .c-menu-desktop_list {
-    background-color: var(--header-action-bg, var(--color-forest-500));
+    background-color: var(--header-action-bg, var(--color-ink-500));
     pointer-events: none;
   }
 

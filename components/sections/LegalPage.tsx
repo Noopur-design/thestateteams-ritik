@@ -17,13 +17,13 @@ export const LegalPage = ({ page: { title, updated, isDraft, body } }: { page: L
       <div className="grid gap-gutter md:grid-cols-14">
         <div className="md:col-span-5">
           <h1 className="heading-lg">{title}</h1>
-          <time className="text-md-medium mt-4 block text-forest-300" dateTime={updated}>
+          <time className="text-md-medium mt-4 block text-ink-300" dateTime={updated}>
             Last updated: {formatDate(updated)}
           </time>
         </div>
         <div className="md:col-span-9">
           {isDraft && (
-            <p className="text-md mb-fluid-md flex items-start gap-3 rounded-md bg-neutral-500 p-fluid-sm leading-[135%] text-pretty text-forest-500">
+            <p className="text-md mb-fluid-md flex items-start gap-3 rounded-md bg-neutral-500 p-fluid-sm leading-[135%] text-pretty text-ink-500">
               <Info className="mt-px size-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               This page is a draft. The parts in [square brackets] still have to be filled in before the site goes live.
             </p>

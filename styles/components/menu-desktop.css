@@ -40,7 +40,7 @@
     width: var(--indicator-width, 0px);
     pointer-events: none;
     clip-path: inset(0 round 100px);
-    background: var(--color-forest-500);
+    background: var(--color-ink-500);
     translate: var(--indicator-x, 0px) 0;
     --menu-indicator-scale: 0;
     scale: var(--menu-indicator-scale);
@@ -230,7 +230,7 @@
     font-weight: var(--font-weight-medium, 500);
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     margin: 0;
     font-weight: 500;
   }
@@ -265,7 +265,7 @@
     min-height: calc(var(--spacing, 0.25rem) * 50);
     padding: calc(var(--spacing, 0.25rem) * 5);
     border-radius: var(--radius-md);
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     opacity: 0;
     transition-property: opacity;
     transition-duration: var(--transition-duration-fast);
@@ -350,7 +350,7 @@
   .c-menu-desktop_spotlight-tile-external {
     width: calc(var(--spacing, 0.25rem) * 4);
     height: calc(var(--spacing, 0.25rem) * 4);
-    color: var(--color-forest-300);
+    color: var(--color-ink-300);
     flex-shrink: 0;
     margin-top: 0.35em;
   }
@@ -369,7 +369,7 @@
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
     z-index: 0;
-    color: var(--color-forest-300);
+    color: var(--color-ink-300);
     text-wrap: pretty;
     margin: 0;
     line-height: 1.15;
@@ -458,7 +458,7 @@
   .c-menu-desktop_dropdown-link {
     align-items: center;
     gap: calc(var(--spacing, 0.25rem) * 4);
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     transition: color var(--transition-duration-fast) var(--ease);
     border-radius: var(--radius-md);
     padding: 5px;
@@ -516,7 +516,7 @@
   .c-menu-desktop_dropdown-icon:before {
     content: "";
     z-index: 1;
-    background-color: var(--color-forest-500);
+    background-color: var(--color-ink-500);
     transition-property: transform, opacity;
     transition-duration: var(--transition-duration-fast);
     transition-timing-function: var(--ease-in-out);
@@ -609,7 +609,7 @@
     font-weight: var(--font-weight-medium, 500);
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
-    color: var(--color-forest-300);
+    color: var(--color-ink-300);
   }
 }
 

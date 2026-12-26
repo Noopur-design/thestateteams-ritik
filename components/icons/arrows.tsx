@@ -22,12 +22,12 @@ export const ArrowLeftIcon = (props: IconProps) => (
 
 export const ChevronLeftIcon = (props: IconProps) => (
   <svg width="9" height="14" viewBox="0 0 9 14" fill="none" {...props}>
-    <path d="M7 2L2 7L7 12" strokeWidth="2" strokeLinecap="round" stroke="#0D2E30" />
+    <path d="M7 2L2 7L7 12" strokeWidth="2" strokeLinecap="round" stroke="var(--color-ink-500)" />
   </svg>
 );
 
 export const ChevronRightIcon = (props: IconProps) => (
   <svg width="9" height="14" viewBox="0 0 9 14" fill="none" {...props}>
-    <path d="M2 2L7 7L2 12" strokeWidth="2" strokeLinecap="round" stroke="#0D2E30" />
+    <path d="M2 2L7 7L2 12" strokeWidth="2" strokeLinecap="round" stroke="var(--color-ink-500)" />
   </svg>
 );

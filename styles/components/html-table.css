@@ -17,7 +17,7 @@
 
 .c-html-table_scroll caption {
   text-align: start;
-  color: var(--color-forest-500);
+  color: var(--color-ink-500);
   margin-bottom: 0.75rem;
 }
 
@@ -65,12 +65,12 @@
 
 .c-html-table_scroll th {
   background: var(--color-neutral-300);
-  color: var(--color-forest-500);
+  color: var(--color-ink-500);
   font-weight: 500;
 }
 
 .c-html-table_scroll a {
-  color: var(--color-fern);
+  color: var(--color-coral-deep);
   text-underline-offset: 0.15em;
   text-decoration: underline;
 }

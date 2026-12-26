@@ -99,7 +99,7 @@ export function Form({ name, children, successMessage, submitLabel = "Send Messa
   return (
     <form className="flex flex-col gap-fluid-sm" noValidate aria-busy={status === "sending" || undefined} onSubmit={handleSubmit} onChange={handleChange}>
       <ErrorsContext value={errors}>{children}</ErrorsContext>
-      <p className="text-md text-forest-300 [&_a]:text-forest-300 [&_a]:underline">
+      <p className="text-md text-ink-300 [&_a]:text-ink-300 [&_a]:underline">
         By sending this you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <Message role="alert" isShown={!!formError}>
@@ -155,10 +155,10 @@ function Message({ role, isShown, children }: { role: "alert" | "status"; isShow
       role={role}
       hidden={!isShown}
       className={`text-md flex items-start gap-3 rounded-md px-5 py-4 transition-[opacity,translate] duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none ${
-        isError ? "bg-[color-mix(in_srgb,var(--color-orange),white_88%)] text-maroon" : "bg-[color-mix(in_srgb,var(--color-slate),white_88%)] text-forest-500"
+        isError ? "bg-[color-mix(in_srgb,var(--color-coral),white_88%)] text-coral-deep" : "bg-[color-mix(in_srgb,var(--color-coral),white_88%)] text-ink-500"
       }`}
     >
-      <Icon className={`mt-0.5 size-5 shrink-0 ${isError ? "text-orange" : "text-fern"}`} strokeWidth={1.75} aria-hidden="true" />
+      <Icon className={`mt-0.5 size-5 shrink-0 ${isError ? "text-coral-deep" : "text-coral-deep"}`} strokeWidth={1.75} aria-hidden="true" />
       <p>{children}</p>
     </div>
   );

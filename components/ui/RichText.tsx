@@ -10,7 +10,7 @@ import { VideoPlayer } from "./VideoPlayer";
 
 /** Shows a long text: articles, product updates and legal pages */
 export const RichText = ({ blocks, className }: { blocks: Block[]; className?: string }) => (
-  <div className={clsx("wysiwyg wysiwyg-xl slate-wysiwyg", className)}>
+  <div className={clsx("wysiwyg wysiwyg-xl coral-wysiwyg", className)}>
     <Blocks blocks={blocks} />
   </div>
 );
@@ -61,7 +61,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <Figure>
           <aside className="flex flex-col items-start gap-fluid-md rounded-lg bg-neutral-300 p-fluid-lg in-data-callout-accent:bg-(--accent-color)">
-            <blockquote className="heading-md my-0! text-pretty text-forest-500 in-data-callout-white:text-white">
+            <blockquote className="heading-md my-0! text-pretty text-ink-500 in-data-callout-white:text-white">
               <q className="not-italic">{block.quote}</q>
             </blockquote>
             <AuthorTile name={block.name} role={block.role} photo={block.photo && getImage(block.photo.file, block.photo)} className="p-0!" />
@@ -74,8 +74,8 @@ function BlockView({ block }: { block: Block }) {
           <ul className="@container flex list-none flex-col gap-2.5 p-0">
             {block.items.map(({ label, text }) => (
               <li key={label} className="grid items-baseline gap-2.5 rounded-md bg-neutral-300 p-5 @sm:grid-cols-8 @sm:gap-gutter @sm:py-fluid-sm">
-                <p className="text-lg font-semibold text-forest-500 @sm:col-span-2 @sm:pl-fluid-sm">{label}</p>
-                <p className="text-md-medium text-forest-300 @sm:col-span-6 @sm:pr-fluid-sm">{text}</p>
+                <p className="text-lg font-semibold text-ink-500 @sm:col-span-2 @sm:pl-fluid-sm">{label}</p>
+                <p className="text-md-medium text-ink-300 @sm:col-span-6 @sm:pr-fluid-sm">{text}</p>
               </li>
             ))}
           </ul>
@@ -139,7 +139,7 @@ const listItems = (items: Block[][]) =>
 
 function Table({ rows, hasHeader }: { rows: Inline[][][]; hasHeader?: boolean }) {
   return (
-    <div className="c-html-table text-sm font-normal text-forest-300">
+    <div className="c-html-table text-sm font-normal text-ink-300">
       <div className="c-html-table_scroll">
         <table>
           <tbody>

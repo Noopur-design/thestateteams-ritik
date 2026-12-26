@@ -42,18 +42,18 @@ function Item({ question, answer, isOpen, onToggle }: AccordionItem & { isOpen: 
         onClick={onClick}
         className="flex cursor-pointer list-none items-center justify-between gap-fluid-sm px-5 py-3 md:px-6 [&::-webkit-details-marker]:hidden"
       >
-        <span className="heading-xs font-medium text-pretty text-forest-500">{question}</span>
+        <span className="heading-xs font-medium text-pretty text-ink-500">{question}</span>
         <span className="shrink-0" aria-hidden="true">
           <IconButton
             decorative
             icon={ChevronDown}
             variant="white"
-            className="shrink-0 motion-safe:transition-[color,rotate] motion-safe:duration-(--transition-duration-fast) motion-safe:ease-[var(--ease)] in-[.is-open]:rotate-180 md:[@media(hover:hover)]:group-hover:text-white md:[@media(hover:hover)]:group-hover:after:bg-forest-500 md:[@media(hover:hover)]:group-hover:before:scale-110 md:[@media(hover:hover)]:group-hover:after:scale-110 md:[@media(hover:hover)]:group-hover:after:opacity-100"
+            className="shrink-0 motion-safe:transition-[color,rotate] motion-safe:duration-(--transition-duration-fast) motion-safe:ease-[var(--ease)] in-[.is-open]:rotate-180 md:[@media(hover:hover)]:group-hover:text-white md:[@media(hover:hover)]:group-hover:after:bg-ink-500 md:[@media(hover:hover)]:group-hover:before:scale-110 md:[@media(hover:hover)]:group-hover:after:scale-110 md:[@media(hover:hover)]:group-hover:after:opacity-100"
           />
         </span>
       </summary>
       <div ref={content}>
-        <div className="text-lg max-w-[60ch] px-5 pt-1 pb-5 font-normal text-pretty text-forest-300 md:px-6 md:pb-6">
+        <div className="text-lg max-w-[60ch] px-5 pt-1 pb-5 font-normal text-pretty text-ink-300 md:px-6 md:pb-6">
           {answer}
         </div>
       </div>

@@ -6,7 +6,7 @@ import { ClipReel } from "./ClipReel";
 import { PauseButton } from "./PauseButton";
 
 const words = ["videos", "podcasts", "interviews", "streams", "lessons"];
-const colors: CaptionColor[] = ["gold", "green", "lavender", "orange", "aqua"];
+const colors: CaptionColor[] = ["coral", "cyan"];
 
 /** The top of the home page: what we do in one sentence, and the clips themselves */
 export const Hero = () => (
@@ -17,7 +17,7 @@ export const Hero = () => (
         into hundreds <br className="sm:hidden" />
         of clips.
       </h1>
-      <p className="heading-xs enter-fade max-w-[46ch] text-balance text-forest-300">
+      <p className="heading-xs enter-fade max-w-[46ch] text-balance text-ink-300">
         An editing agency that finds the best moments in your recordings and cuts them into Reels, Shorts and TikToks.
       </p>
       <div className="mt-1 flex flex-wrap justify-center gap-2.5">

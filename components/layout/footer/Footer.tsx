@@ -44,7 +44,7 @@ const places = ["", "max-sm:row-span-2 md:min-w-0", "max-sm:col-start-1 max-sm:r
 /** The end of every page: a last call to action, all links and our name in large letters */
 export const Footer = () => (
   <footer
-    className="relative mt-auto overflow-clip rounded-t-lg bg-forest-500 text-white selection:bg-neutral-300! selection:text-forest-500!"
+    className="relative mt-auto overflow-clip rounded-t-lg bg-ink-500 text-white selection:bg-neutral-300! selection:text-ink-500!"
     data-header-theme="primary"
   >
     <div className="container-sm pt-fluid-xl">
@@ -58,7 +58,7 @@ export const Footer = () => (
                 .filter(([, href]) => href)
                 .map(([label, href]) => (
                   <li key={label} className="break-inside-avoid">
-                    <Link href={href} className={`text-md block py-2 text-forest-200 max-md:py-2.5 ${hover}`}>
+                    <Link href={href} className={`text-md block py-2 text-ink-200 max-md:py-2.5 ${hover}`}>
                       {label}
                     </Link>
                   </li>
@@ -67,7 +67,7 @@ export const Footer = () => (
           </div>
         ))}
       </nav>
-      <div className="text-sm mt-fluid-sm flex flex-wrap items-center gap-x-6 border-t border-white/15 py-2 font-normal text-forest-200">
+      <div className="text-sm mt-fluid-sm flex flex-wrap items-center gap-x-6 border-t border-white/15 py-2 font-normal text-ink-200">
         <p className="py-2.5 sm:mr-auto">
           © {new Date().getFullYear()} {site.name}
         </p>

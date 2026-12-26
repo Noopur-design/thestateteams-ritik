@@ -16,8 +16,8 @@ export function AuthorTile({ name, role, photo, className }: { name: string; rol
         </div>
       )}
       <div className="flex min-w-0 flex-col gap-0.5">
-        <p className="text-md-medium truncate text-forest-500 in-data-callout-white:text-white">{name}</p>
-        {role && <p className="text-sm truncate text-forest-300 in-data-callout-white:text-white">{role}</p>}
+        <p className="text-md-medium truncate text-ink-500 in-data-callout-white:text-white">{name}</p>
+        {role && <p className="text-sm truncate text-ink-300 in-data-callout-white:text-white">{role}</p>}
       </div>
     </div>
   );

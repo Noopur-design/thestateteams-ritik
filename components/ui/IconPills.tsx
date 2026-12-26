@@ -8,7 +8,7 @@ export const IconPills = ({ items }: { items: [Icon, string][] }) => (
         key={text}
         className="flex items-center gap-2 rounded-full bg-white px-4 py-3 text-[length:var(--text-fluid-heading-sm)] leading-none font-medium tracking-[-0.02em] max-sm:text-[0.9375rem] md:gap-3 md:px-[1.1em] md:py-[0.7em]"
       >
-        <Icon className="size-[1.2em] text-fern" strokeWidth={1.75} aria-hidden="true" />
+        <Icon className="size-[1.2em] text-coral-deep" strokeWidth={1.75} aria-hidden="true" />
         {text}
       </li>
     ))}

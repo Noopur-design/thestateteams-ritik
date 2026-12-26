@@ -5,10 +5,10 @@ import { buttonBase } from "./Button";
 import { Link, type LinkProps } from "./Link";
 
 const variants = {
-  forest:
-    "text-[var(--button-rounded-fg,var(--color-white))] before:bg-[var(--button-rounded-bg,var(--color-forest-500))] after:bg-[color-mix(in_srgb,var(--button-rounded-bg,var(--color-forest-500)),black_15%)]",
+  ink:
+    "text-[var(--button-rounded-fg,var(--color-white))] before:bg-[var(--button-rounded-bg,var(--color-ink-500))] after:bg-[color-mix(in_srgb,var(--button-rounded-bg,var(--color-ink-500)),black_15%)]",
   white: "text-black before:bg-white white:before:bg-neutral-300 after:bg-[color-mix(in_srgb,var(--color-white),black_10%)]",
-  orange: "text-white before:bg-orange after:bg-[color-mix(in_srgb,var(--color-orange),black_15%)]",
+  orange: "text-white before:bg-coral after:bg-[color-mix(in_srgb,var(--color-coral),black_15%)]",
 };
 
 const fast = "before:duration-[var(--transition-duration-fast)] after:duration-[var(--transition-duration-fast)]";
@@ -42,7 +42,7 @@ type Props = Style &
   );
 
 /** The round button with an icon. With `href` it is a link. */
-export function IconButton({ icon: Icon, label, variant = "forest", size = "sm", className, iconClassName = "size-[80%]", ...props }: Props) {
+export function IconButton({ icon: Icon, label, variant = "ink", size = "sm", className, iconClassName = "size-[80%]", ...props }: Props) {
   const isStatic = props.decorative || ("disabled" in props && props.disabled);
   const classes = clsx(buttonBase, variants[variant], sizes[size].base, isStatic ? "pointer-events-none" : sizes[size].hover, className);
   const content = (

@@ -13,7 +13,7 @@ export function PauseButton() {
       type="button"
       onClick={() => motionPaused.set(!isPaused)}
       aria-label={isPaused ? "Play clips" : "Pause clips"}
-      className="mx-auto flex size-11 cursor-pointer items-center justify-center rounded-full bg-white text-forest-500 motion-reduce:hidden"
+      className="mx-auto flex size-11 cursor-pointer items-center justify-center rounded-full bg-white text-ink-500 motion-reduce:hidden"
     >
       <Icon className="size-4" fill="currentColor" strokeWidth={0} aria-hidden="true" />
     </button>

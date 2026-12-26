@@ -29,8 +29,8 @@ export default function GetInTouchPage() {
         <div className="grid gap-x-fluid-2xl gap-y-fluid-lg md:grid-cols-2">
           <div className="flex flex-col gap-fluid-md">
             <div className="flex flex-col gap-fluid-sm">
-              <h1 className="heading-display text-balance">{withCaption("Tell us about your *videos*.", "gold")}</h1>
-              <p className="heading-xs max-w-[36ch] text-pretty text-forest-300">We reply with the plan that fits what you record.</p>
+              <h1 className="heading-display text-balance">{withCaption("Tell us about your *videos*.", "coral")}</h1>
+              <p className="heading-xs max-w-[36ch] text-pretty text-ink-300">We reply with the plan that fits what you record.</p>
             </div>
             {hasContactDetails && (
               <ul id="contact-details" className="grid list-none gap-3 p-0">
@@ -40,14 +40,14 @@ export default function GetInTouchPage() {
                       href={href}
                       className={clsx(
                         "flex items-center gap-4 rounded-md p-4 motion-safe:transition-[scale] motion-safe:duration-(--transition-duration-fast) md:[@media(hover:hover)]:hover:scale-101",
-                        i === 0 ? "bg-forest-500 text-white" : "bg-white",
+                        i === 0 ? "bg-ink-500 text-white" : "bg-white",
                       )}
                     >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-slate text-forest-500">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-coral text-ink-500">
                         <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
                       </span>
                       <span className="min-w-0">
-                        <span className={clsx("text-md block", i === 0 ? "text-forest-200" : "text-forest-300")}>{label}</span>
+                        <span className={clsx("text-md block", i === 0 ? "text-ink-200" : "text-ink-300")}>{label}</span>
                         <span className="heading-sm block truncate leading-tight font-semibold">{value}</span>
                       </span>
                     </Link>

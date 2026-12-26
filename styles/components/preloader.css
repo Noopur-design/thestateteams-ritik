@@ -94,7 +94,7 @@
     width: 100%;
     height: clamp(40px, 7vw, 58px);
     border-radius: var(--radius-md);
-    background: var(--color-forest-500);
+    background: var(--color-ink-500);
     overflow: hidden;
     transform-origin: center;
     will-change: transform;
@@ -122,8 +122,8 @@
     left: 0;
     width: 3px;
     border-radius: 2px;
-    background: var(--color-slate);
-    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--color-slate) 55%, transparent);
+    background: var(--color-coral);
+    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--color-coral) 55%, transparent);
     will-change: transform;
     opacity: 0;
   }
@@ -136,7 +136,7 @@
     height: 0;
     border-left: 6px solid transparent;
     border-right: 6px solid transparent;
-    border-top: 9px solid var(--color-slate);
+    border-top: 9px solid var(--color-coral);
     transform: translateX(-50%);
   }
 
@@ -161,7 +161,7 @@
     font-weight: 500;
     font-size: clamp(0.75rem, 1.4vw, 0.9375rem);
     letter-spacing: 0.04em;
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     font-variant-numeric: tabular-nums;
     min-width: 7ch;
     text-align: center;

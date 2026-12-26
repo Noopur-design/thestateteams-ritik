@@ -15,14 +15,12 @@ export type Service = {
   /** One line for cards and menus */
   text: string;
   icon: Icon;
-  /** A finished vertical clip */
-  media: { sample: VideoData };
-  /** How the clip and one or two stills are arranged on its card and page, see components/sections/ServicePicture.tsx */
-  picture: { layout: "fan" | "pair" | "peek" | "wide"; stills: ImageData[] };
-  /** Behind the sample clip */
+  /** A finished vertical clip, and two more moments of it */
+  media: { sample: VideoData; stills: ImageData[] };
+  /** How they are arranged on its card and page, see components/sections/ServicePicture.tsx */
+  layout: "fan" | "pair" | "peek";
+  /** Behind them */
   color: string;
-  /** Whether text on that color has to be white */
-  isDark?: boolean;
   /** For search results */
   description: string;
   headline: string;

@@ -19,7 +19,7 @@ export const PageTop = ({ title, color, text, children }: Props) => (
     <div className="grid items-center gap-x-fluid-lg gap-y-fluid-lg sm:grid-cols-2">
       <div className="flex flex-col items-start gap-fluid-sm">
         <h1 className="heading-display text-balance">{withCaption(title, color)}</h1>
-        <p className="heading-xs max-w-[40ch] text-pretty text-forest-300">{text}</p>
+        <p className="heading-xs max-w-[40ch] text-pretty text-ink-300">{text}</p>
         <div className="mt-1 flex flex-wrap gap-2.5">
           <Button href={getStarted.href} className="enter-pop motion-safe:delay-200">
             {getStarted.label}

@@ -61,14 +61,14 @@
   .c-menu-mobile_overlay {
     z-index: -1;
     pointer-events: none;
-    background-color: #62777880;
+    background-color: #5c5a7880;
     position: fixed;
     inset: 0;
   }
 
   @supports (color: color-mix(in lab, red, red)) {
     .c-menu-mobile_overlay {
-      background-color: color-mix(in srgb, var(--color-forest-300) 50%, transparent);
+      background-color: color-mix(in srgb, var(--color-ink-300) 50%, transparent);
     }
   }
 
@@ -237,7 +237,7 @@
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
     padding: calc(var(--spacing, 0.25rem) * 2) 0 0;
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     margin: 0;
     font-weight: 500;
   }
@@ -258,7 +258,7 @@
     padding: calc(var(--spacing, 0.25rem) * 4);
     border-radius: var(--radius-md);
     background: var(--tile-accent, var(--color-white));
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     flex-direction: column;
     display: flex;
     position: relative;
@@ -304,7 +304,7 @@
   .c-menu-mobile_tile-external {
     width: calc(var(--spacing, 0.25rem) * 4);
     height: calc(var(--spacing, 0.25rem) * 4);
-    color: var(--color-forest-300);
+    color: var(--color-ink-300);
     flex-shrink: 0;
     margin-top: 0.35em;
   }
@@ -323,7 +323,7 @@
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
     z-index: 0;
-    color: var(--color-forest-300);
+    color: var(--color-ink-300);
     margin: 0;
     line-height: 1.15;
     position: relative;
@@ -345,7 +345,7 @@
   .c-menu-mobile_child-link {
     align-items: center;
     gap: calc(var(--spacing, 0.25rem) * 4);
-    color: var(--color-forest-500);
+    color: var(--color-ink-500);
     display: flex;
   }
 

@@ -7,7 +7,7 @@ import { steps } from "@/content/process";
 export const Process = () => (
   <section className="container-sm my-section">
     <SectionTitle
-      color="green"
+      color="coral"
       action={
         <Button href="/how-it-works" variant="white" className="max-sm:hidden">
           How It Works
@@ -23,7 +23,7 @@ export const Process = () => (
             <ProcessScene name={scene} />
           </div>
           <h3 className="heading-sm leading-[1.15] font-semibold text-pretty">{title}</h3>
-          <p className="text-md max-w-[32ch] leading-[1.35] text-pretty text-forest-300 max-sm:text-[0.9375rem]">{text}</p>
+          <p className="text-md max-w-[32ch] leading-[1.35] text-pretty text-ink-300 max-sm:text-[0.9375rem]">{text}</p>
         </li>
       ))}
     </ol>

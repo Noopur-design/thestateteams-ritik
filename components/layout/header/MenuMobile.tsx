@@ -76,7 +76,7 @@ function Section({ item, isOpen, instant, onToggle }: { item: MenuItem; isOpen: 
           <IconButton
             decorative
             icon={ChevronDown}
-            className="[--button-rounded-bg:var(--color-neutral-300)] [--button-rounded-fg:var(--color-forest-500)] in-[.is-open]:[--button-rounded-bg:var(--color-forest-500)] in-[.is-open]:[--button-rounded-fg:var(--color-white)]"
+            className="[--button-rounded-bg:var(--color-neutral-300)] [--button-rounded-fg:var(--color-ink-500)] in-[.is-open]:[--button-rounded-bg:var(--color-ink-500)] in-[.is-open]:[--button-rounded-fg:var(--color-white)]"
           />
         </div>
       </summary>
@@ -100,7 +100,7 @@ function Section({ item, isOpen, instant, onToggle }: { item: MenuItem; isOpen: 
         )}
         {item.viewAll && (
           <div className="c-menu-mobile_view-all">
-            <Button href={item.href} variant="slate">
+            <Button href={item.href} variant="coral">
               <span>{item.viewAll}</span>
             </Button>
           </div>

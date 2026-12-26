@@ -74,11 +74,11 @@ html {
 
 body {
   background: var(--color-neutral-300);
-  color: var(--color-forest-500);
+  color: var(--color-ink-500);
 }
 
 ::selection {
-  background-color: var(--color-forest-500);
+  background-color: var(--color-ink-500);
   color: var(--color-neutral-300);
   text-shadow: none;
 }
