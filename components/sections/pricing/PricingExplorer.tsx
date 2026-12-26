@@ -75,43 +75,46 @@ function TierCard({ clips, mode, featured }: { clips: number; mode: number; feat
     };
   }, [mode, clips, tier]);
 
+  const dark = featured;
   return (
     <li
       className={clsx(
-        "relative flex h-full flex-col gap-fluid-md rounded-lg bg-white p-fluid-md text-forest-500",
-        featured && "shadow-[0_14px_50px_rgba(33,27,89,0.14)] ring-3 ring-forest-500",
+        "relative flex h-full flex-col gap-fluid-md overflow-hidden rounded-lg p-fluid-md pt-[calc(var(--spacing-fluid-md)+6px)]",
+        dark ? "bg-forest-500 text-white shadow-[0_18px_50px_rgba(33,27,89,0.22)]" : "bg-white text-forest-500 ring-1 ring-grey-300",
       )}
     >
+      {/* Colour strip in the delivery-mode accent */}
+      <span className="absolute inset-x-0 top-0 h-1.5 transition-colors duration-300" style={{ backgroundColor: dm.accent }} aria-hidden="true" />
       {featured && (
-        <p className="text-sm absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-forest-500 px-3.5 py-1.5 font-semibold whitespace-nowrap text-white">
+        <span className="text-sm absolute top-4 right-0 rotate-3 rounded-l-full bg-coral px-3 py-1 font-semibold tracking-wide text-white uppercase">
           Recommended
-        </p>
+        </span>
       )}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-end justify-between gap-2">
         <h3 className="heading-md font-semibold">{clips} clips</h3>
         <span
-          className="text-sm rounded-full border-2 border-forest-500 px-2.5 py-1 font-semibold whitespace-nowrap text-forest-500 transition-colors duration-300"
+          className="text-sm rounded-full px-2.5 py-1 font-semibold whitespace-nowrap text-forest-500 transition-colors duration-300"
           style={{ backgroundColor: dm.accent }}
         >
           {dm.days}-day
         </span>
       </div>
       <Blocks count={clips / CLIPS_PER_BLOCK} accent={dm.accent} />
-      <div className="mt-auto border-t border-grey-300 pt-fluid-sm">
+      <div className={clsx("mt-auto border-t pt-fluid-sm", dark ? "border-white/20" : "border-grey-300")}>
         <p className="flex flex-wrap items-end gap-x-2">
           <span ref={totalRef} className="heading-xl tabular-nums">
             {rupees(monthlyTotal(tier))}
           </span>
-          <span className="text-md mb-1.5 text-forest-300">per month</span>
+          <span className={clsx("text-md mb-1.5", dark ? "text-forest-200" : "text-forest-300")}>per month</span>
         </p>
-        <p className="text-lg mt-1 text-forest-300">
+        <p className={clsx("text-lg mt-1", dark ? "text-forest-200" : "text-forest-300")}>
           <span ref={perRef} className="tabular-nums">
             {rupees(tier.pricePerClip)}
           </span>{" "}
           per clip
         </p>
       </div>
-      <Button href={planLink(clips)} fullWidth aria-label={`${getStarted.label} with ${clips} clips a month`}>
+      <Button href={planLink(clips)} variant={dark ? "white" : "forest"} fullWidth aria-label={`${getStarted.label} with ${clips} clips a month`}>
         <span>{getStarted.label}</span>
       </Button>
     </li>
