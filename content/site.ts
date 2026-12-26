@@ -13,10 +13,9 @@ export const site = {
   /** TODO: set this to true once the real content is in place. Until then search engines are asked to stay away. */
   isSearchable: false,
 
-  /** The CB mark. The header adds the "ClipBomber" wordmark next to it. */
-  logo: { src: "/assets/brand/cb-mark.webp", width: 128, height: 114 },
-  icon: "/assets/brand/cb-icon-64.png",
-  touchIcon: "/assets/brand/cb-icon-180.png",
+  /** The mark in a rounded square. The mark itself is drawn in components/icons/LogoMark.tsx. */
+  icon: "/assets/brand/icon.svg",
+  touchIcon: "/assets/brand/icon-180.png",
   /** 1200 × 630, shown when somebody shares a link to the site */
   sharePicture: { url: "/assets/brand/share.jpg", width: 1200, height: 630 },
 

@@ -15,7 +15,7 @@
   }
 
   .c-header.is-theme-primary:not(.is-expanded) {
-    --header-action-bg: var(--color-coral);
+    --header-action-bg: var(--color-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -320,7 +320,7 @@
   .c-header_overlay {
     z-index: 1;
     pointer-events: none;
-    background-color: #5c5a7880;
+    background-color: #566a6b80;
     position: fixed;
     inset: 0;
   }

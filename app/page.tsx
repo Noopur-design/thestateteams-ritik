@@ -27,16 +27,16 @@ export default function HomePage() {
       <EditingStyles />
       <section id="pricing" className="container-sm mt-section">
         <PricingExplorer>
-          <h2 className="heading-title max-w-[17ch] text-balance">{withCaption("The more clips, the *less* each one costs.", "coral")}</h2>
+          <h2 className="heading-title max-w-[17ch] text-balance">{withCaption("The more clips, the *less* each one costs.")}</h2>
         </PricingExplorer>
       </section>
       <Included />
       {testimonials.length > 0 && (
         <div className="container-sm my-section">
-          <TestimonialsCarousel items={testimonials} header={<h2 className="heading-title">{withCaption("What clients *say*.", "cyan")}</h2>} />
+          <TestimonialsCarousel items={testimonials} header={<h2 className="heading-title">{withCaption("What clients *say*.")}</h2>} />
         </div>
       )}
-      <Questions title="Questions and *answers*." color="cyan" items={faq}>
+      <Questions title="Questions and *answers*." items={faq}>
         <div className="ml-3 h-60 w-fit -rotate-6 overflow-hidden rounded-md shadow-[0_14px_40px_rgba(6,25,26,0.22)]">
           <Media image={podcastMoments[2]} sizes="200px" className="aspect-4/5 h-full" />
         </div>

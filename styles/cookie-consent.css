@@ -18,7 +18,7 @@
   --cc-cookie-category-block-bg: var(--color-neutral-300);
   --cc-cookie-category-block-border: var(--color-neutral-500);
   --cc-cookie-category-block-hover-bg: var(--color-grey-200);
-  --cc-toggle-on-bg: var(--color-coral);
+  --cc-toggle-on-bg: var(--color-accent);
   --cc-toggle-off-bg: var(--color-ink-300);
   --cc-link-color: var(--color-ink-500);
   --cc-z-index: 2147480000;

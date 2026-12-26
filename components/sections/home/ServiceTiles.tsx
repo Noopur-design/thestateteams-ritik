@@ -10,7 +10,6 @@ import type { Service } from "@/lib/page-content";
 export const ServiceTiles = () => (
   <section className="container-sm my-section">
     <SectionTitle
-      color="cyan"
       action={
         <Button href={allServices.href} variant="white" className="max-sm:hidden">
           {allServices.label}
@@ -28,7 +27,7 @@ export const ServiceTiles = () => (
       <li>
         <div className="@container flex aspect-3/4 flex-col justify-between gap-4 rounded-lg bg-ink-500 p-[clamp(1rem,8cqi,1.75rem)] text-white">
           <p className="text-[clamp(1.5rem,17cqi,3.5rem)] leading-[1.02] font-bold tracking-[-0.03em]">Got something else?</p>
-          <Button href={getStarted.href} variant="coral" fullWidth>
+          <Button href={getStarted.href} variant="accent" fullWidth>
             Ask us
           </Button>
         </div>

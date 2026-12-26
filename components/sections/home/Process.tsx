@@ -7,7 +7,6 @@ import { steps } from "@/content/process";
 export const Process = () => (
   <section className="container-sm my-section">
     <SectionTitle
-      color="coral"
       action={
         <Button href="/how-it-works" variant="white" className="max-sm:hidden">
           How It Works

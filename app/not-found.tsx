@@ -15,7 +15,7 @@ export default function NotFound() {
           </CursorWord>
           <p className="enter-fade-up heading-xs max-w-[28ch] text-ink-500">The page you&apos;re looking for doesn&apos;t exist, or it may have moved.</p>
           <div>
-            <Button href="/" variant="coral" className="enter-pop delay-300">
+            <Button href="/" variant="accent" className="enter-pop delay-300">
               Back to home
             </Button>
           </div>

@@ -4,7 +4,7 @@ import { clipTiers, deliveryModes, extrasNote, monthlyTotal, rupees } from "@/co
 /** Both delivery speeds next to each other */
 export const RateTable = () => (
   <section className="container-sm my-section">
-    <SectionTitle color="cyan">Compare both *speeds*.</SectionTitle>
+    <SectionTitle>Compare both *speeds*.</SectionTitle>
     <table className="w-full table-fixed border-collapse text-left max-sm:block">
       <thead className="max-sm:block">
         <tr className="text-md text-ink-300 max-sm:grid max-sm:grid-cols-4">

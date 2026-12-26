@@ -19,7 +19,7 @@ const fan = [serviceMedia.gaming.sample, serviceMedia.podcast.sample, serviceMed
 export default function ServicesPage() {
   return (
     <main>
-      <PageTop title="One team for every kind of *footage*." color="coral" text="Pick what you record. We know how to cut it for a vertical screen.">
+      <PageTop title="One team for every kind of *footage*." text="Pick what you record. We know how to cut it for a vertical screen.">
         <div className="flex justify-center py-[2%]" aria-hidden="true">
           {fan.map((video, i) => (
             <div

@@ -7,7 +7,7 @@ export const Included = () => (
     <ul className="grid list-none grid-cols-2 gap-x-gutter gap-y-4 p-0 lg:grid-cols-4">
       {included.map(({ icon: Icon, title }) => (
         <li key={title} className="text-lg flex items-center gap-3">
-          <Icon className="size-6 shrink-0 text-coral-deep" strokeWidth={1.75} aria-hidden="true" />
+          <Icon className="size-6 shrink-0 text-accent-deep" strokeWidth={1.75} aria-hidden="true" />
           {title}
         </li>
       ))}

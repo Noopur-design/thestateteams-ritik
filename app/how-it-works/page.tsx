@@ -28,14 +28,14 @@ const helpful: [Icon, string][] = [
 
 /** Several clips that come out of one recording. The second one plays. */
 const OneToMany = () => (
-  <div className="flex items-center gap-[2.5%] rounded-lg bg-cyan px-[4%] py-[9%]" aria-hidden="true">
+  <div className="flex items-center gap-[2.5%] rounded-lg bg-accent-soft px-[4%] py-[9%]" aria-hidden="true">
     {podcastMoments.map((image, i) => (
       <Fragment key={image.src}>
-        <div className={clsx("aspect-9/16 min-w-0 flex-1 overflow-hidden rounded-md shadow-[0_14px_40px_rgba(21,20,47,0.25)]", i % 2 ? "-translate-y-[4%]" : "translate-y-[4%]")}>
+        <div className={clsx("aspect-9/16 min-w-0 flex-1 overflow-hidden rounded-md shadow-[0_14px_40px_rgba(6,25,26,0.25)]", i % 2 ? "-translate-y-[4%]" : "translate-y-[4%]")}>
           <Media image={image} loading="eager" sizes="(min-width: 700px) 12vw, 25vw" className="size-full" />
         </div>
         {i === 0 && (
-          <div className="aspect-9/16 min-w-0 flex-1 -translate-y-[4%] overflow-hidden rounded-md shadow-[0_14px_40px_rgba(21,20,47,0.25)]">
+          <div className="aspect-9/16 min-w-0 flex-1 -translate-y-[4%] overflow-hidden rounded-md shadow-[0_14px_40px_rgba(6,25,26,0.25)]">
             <InlineVideo video={serviceMedia.podcast.sample} />
           </div>
         )}
@@ -47,7 +47,7 @@ const OneToMany = () => (
 export default function HowItWorksPage() {
   return (
     <main>
-      <PageTop title="You record it and we do the *editing*." color="coral" text="One recording goes in, and a batch of finished vertical clips comes back.">
+      <PageTop title="You record it and we do the *editing*." text="One recording goes in, and a batch of finished vertical clips comes back.">
         <OneToMany />
       </PageTop>
       <section className="container-sm my-section">
@@ -68,7 +68,7 @@ export default function HowItWorksPage() {
         </ol>
       </section>
       <section className="container-sm my-section">
-        <SectionTitle color="cyan">What helps us *start*.</SectionTitle>
+        <SectionTitle>What helps us *start*.</SectionTitle>
         <IconPills items={helpful} />
       </section>
     </main>

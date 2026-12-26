@@ -103,10 +103,10 @@ export async function playEntrance({ after, showHeaderAtOnce = true }: { after?:
     return;
   }
 
-  // Content starts 2.5s into the logo reveal, and the header half a second before it
+  // Content starts while the intro lifts away, 1.7s after it began, and the header a moment before
   const elapsed = (performance.now() - revealedAt) / 1000;
-  const delay = 2.5 - elapsed;
-  window.setTimeout(() => !isStale() && showHeader(), Math.max(0, delay - 0.5) * 1000);
+  const delay = 1.7 - elapsed;
+  window.setTimeout(() => !isStale() && showHeader(), Math.max(0, delay - 0.2) * 1000);
   if (delay > 0) {
     await wait(delay * 1000);
     if (!isStale()) markReady(false);

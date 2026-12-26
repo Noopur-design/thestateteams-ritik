@@ -17,10 +17,10 @@ export function FooterCall() {
   return (
     <div className="mb-fluid-md grid items-center gap-x-fluid-xl border-b border-white/15 pb-fluid-md sm:grid-cols-[minmax(0,1fr)_auto]">
       <div className="flex flex-col items-start gap-fluid-xs">
-        <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Your next video is already *recorded*.", "coral")}</h2>
+        <h2 className="heading-title max-w-[15ch] text-balance">{withCaption("Your next video is already *recorded*.")}</h2>
         <p className="heading-xs max-w-[34ch] text-pretty text-ink-200 max-sm:hidden">{site.description}</p>
         <div className="mt-3 flex flex-wrap gap-2.5">
-          <Button href={getStarted.href} variant="coral">
+          <Button href={getStarted.href} variant="accent">
             {getStarted.label}
           </Button>
           {pathname !== viewPricing.href && (

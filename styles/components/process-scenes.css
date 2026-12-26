@@ -11,20 +11,20 @@
   28% {
     opacity: 1;
     transform: translateY(-5%);
-    box-shadow: 0 0 0 1.4cqi var(--color-coral);
+    box-shadow: 0 0 0 1.4cqi var(--color-accent);
   }
 
   34%,
   94% {
     opacity: 0.45;
     transform: none;
-    box-shadow: 0 0 0 0 var(--color-coral);
+    box-shadow: 0 0 0 0 var(--color-accent);
   }
 
   100% {
     opacity: 1;
     transform: translateY(-5%);
-    box-shadow: 0 0 0 1.4cqi var(--color-coral);
+    box-shadow: 0 0 0 1.4cqi var(--color-accent);
   }
 }
 

@@ -9,7 +9,7 @@ export const buttonBase =
 const variants = {
   ink:
     "text-white before:bg-[var(--button-bg,var(--color-ink-500))] after:bg-[color-mix(in_srgb,var(--button-bg,var(--color-ink-500)),black_15%)]",
-  coral: "text-ink-500 before:bg-coral after:bg-[color-mix(in_srgb,var(--color-coral),black_15%)]",
+  accent: "text-ink-500 before:bg-accent after:bg-[color-mix(in_srgb,var(--color-accent),black_15%)]",
   white: "text-black before:bg-white after:bg-[color-mix(in_srgb,var(--color-white),black_10%)]",
   grey: "text-ink-500 before:bg-grey-200 after:bg-neutral-500",
 };

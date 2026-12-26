@@ -1,11 +1,10 @@
+import { LogoMark } from "@/components/icons/LogoMark";
 import { site } from "@/content/site";
 
-/** The CB mark plus the ClipBomber wordmark. Sized to the header; swap the file in content/site.ts. */
+/** The mark and the name. Sized to the header. */
 export const Logo = () => (
-  <span className="flex items-center gap-2 text-ink-500 lg:gap-2.5">
-    {/* The logo is a raster with soft edges, so next/image is skipped to avoid re-encoding */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={site.logo.src} alt="" width={site.logo.width} height={site.logo.height} className="block w-auto max-lg:h-7.5 lg:h-9.5" />
-    <span className="font-bold leading-none tracking-[-0.02em] max-lg:text-[1.15rem] lg:text-[1.5rem]">ClipBomber</span>
+  <span className="flex items-center gap-2.5 text-ink-500 lg:gap-3">
+    <LogoMark className="block w-auto max-lg:h-6 lg:h-7.5" />
+    <span className="leading-none font-bold tracking-[-0.03em] max-lg:text-[1.2rem] lg:text-[1.5rem]">{site.name}</span>
   </span>
 );

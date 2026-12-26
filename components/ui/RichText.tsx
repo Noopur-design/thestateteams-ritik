@@ -10,7 +10,7 @@ import { VideoPlayer } from "./VideoPlayer";
 
 /** Shows a long text: articles, product updates and legal pages */
 export const RichText = ({ blocks, className }: { blocks: Block[]; className?: string }) => (
-  <div className={clsx("wysiwyg wysiwyg-xl coral-wysiwyg", className)}>
+  <div className={clsx("wysiwyg wysiwyg-xl accent-wysiwyg", className)}>
     <Blocks blocks={blocks} />
   </div>
 );

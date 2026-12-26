@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
 import { observeInView } from "@/lib/in-view";
 import { motionPaused } from "@/lib/motion";
-import { captionColors, type CaptionColor } from "./caption-colors";
 
 const SECONDS_PER_WORD = 2.4;
 
 /** A marked word that changes every few seconds. Screen readers only get the first one. */
-export function ChangingCaption({ words, colors }: { words: string[]; colors: CaptionColor[] }) {
+export function ChangingCaption({ words }: { words: string[] }) {
   const box = useRef<HTMLSpanElement>(null);
   const word = useRef<HTMLSpanElement>(null);
 
@@ -34,7 +33,6 @@ export function ChangingCaption({ words, colors }: { words: string[]; colors: Ca
         .to(wordEl, { yPercent: -105, duration: 0.22, ease: "power2.in" })
         .add(() => {
           wordEl.textContent = words[index];
-          boxEl.style.setProperty("--caption-color", captionColors[colors[index % colors.length]]);
           gsap.set(clip, { clearProps: "width" });
           gsap.from(clip, { width: before, duration: 0.35, ease: "power3.out" });
         })
@@ -48,12 +46,12 @@ export function ChangingCaption({ words, colors }: { words: string[]; colors: Ca
       stopWatching();
       timeline?.kill();
     };
-  }, [words, colors]);
+  }, [words]);
 
   return (
     <>
       <span className="sr-only">{words[0]}</span>
-      <span ref={box} aria-hidden="true" className="c-caption" style={{ "--caption-color": captionColors[colors[0]] } as CSSProperties}>
+      <span ref={box} aria-hidden="true" className="c-caption">
         <span className="c-caption_words">
           <span ref={word} className="c-caption_word">
             {words[0]}

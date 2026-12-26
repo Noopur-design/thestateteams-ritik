@@ -17,7 +17,6 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 
 | What | Where |
 |---|---|
-| Logo, icon and share picture | `public/assets/brand` |
 | Email address, social profiles, address of the site | `content/site.ts` |
 | Client logos and quotes | `content/clients.ts` |
 | Privacy policy and terms (both are drafts) | `content/legal.ts` |
@@ -31,7 +30,7 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 
 | Folder in `public/assets` | Used for |
 |---|---|
-| `clips` | Every clip and still on the site. They are cut from finished work of Loopsoop and RareFrames, except the game in `race`, which was made for this site |
+| `clips` | Every clip and still on the site. They are cut from finished work of Loopsoop and RareFrames, except the game in `night-race`, which was made for this site |
 | `brand` | Logo, icons and share picture |
 
 ## Where things are
@@ -46,6 +45,7 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | Top menu, footer | `components/layout/header/navigation.tsx`, `components/layout/footer/Footer.tsx` |
 | Home page sections and their order | `app/page.tsx`, with the sections in `components/sections/home` |
 | Other pages | `app/<address>/page.tsx` |
+| Logo | `components/icons/LogoMark.tsx`, with the same drawing in `public/assets/brand/mark.svg` and `icon.svg` |
 | Colors, fonts, spacing | `styles/theme.css` |
 | The word with a color behind it in a title | Put it between *stars* in the text |
 | Buttons and other building blocks | `components/ui` |

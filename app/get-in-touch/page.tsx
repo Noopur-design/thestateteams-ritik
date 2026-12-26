@@ -29,7 +29,7 @@ export default function GetInTouchPage() {
         <div className="grid gap-x-fluid-2xl gap-y-fluid-lg md:grid-cols-2">
           <div className="flex flex-col gap-fluid-md">
             <div className="flex flex-col gap-fluid-sm">
-              <h1 className="heading-display text-balance">{withCaption("Tell us about your *videos*.", "coral")}</h1>
+              <h1 className="heading-display text-balance">{withCaption("Tell us about your *videos*.")}</h1>
               <p className="heading-xs max-w-[36ch] text-pretty text-ink-300">We reply with the plan that fits what you record.</p>
             </div>
             {hasContactDetails && (
@@ -43,7 +43,7 @@ export default function GetInTouchPage() {
                         i === 0 ? "bg-ink-500 text-white" : "bg-white",
                       )}
                     >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-coral text-ink-500">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink-500">
                         <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
                       </span>
                       <span className="min-w-0">

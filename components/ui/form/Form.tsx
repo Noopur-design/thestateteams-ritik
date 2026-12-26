@@ -155,10 +155,10 @@ function Message({ role, isShown, children }: { role: "alert" | "status"; isShow
       role={role}
       hidden={!isShown}
       className={`text-md flex items-start gap-3 rounded-md px-5 py-4 transition-[opacity,translate] duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none ${
-        isError ? "bg-[color-mix(in_srgb,var(--color-coral),white_88%)] text-coral-deep" : "bg-[color-mix(in_srgb,var(--color-coral),white_88%)] text-ink-500"
+        isError ? "bg-[color-mix(in_srgb,var(--color-accent),white_88%)] text-accent-deep" : "bg-[color-mix(in_srgb,var(--color-accent),white_88%)] text-ink-500"
       }`}
     >
-      <Icon className={`mt-0.5 size-5 shrink-0 ${isError ? "text-coral-deep" : "text-coral-deep"}`} strokeWidth={1.75} aria-hidden="true" />
+      <Icon className={`mt-0.5 size-5 shrink-0 ${isError ? "text-accent-deep" : "text-accent-deep"}`} strokeWidth={1.75} aria-hidden="true" />
       <p>{children}</p>
     </div>
   );

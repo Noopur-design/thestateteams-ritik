@@ -25,17 +25,17 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <main>
-      <PageTop title={headline} color="coral" text={intro}>
+      <PageTop title={headline} text={intro}>
         <div className="aspect-4/3 overflow-hidden rounded-lg">
           <ServicePicture {...service} />
         </div>
       </PageTop>
       <Points {...service} />
       <section className="container-sm my-section">
-        <SectionTitle color="cyan">What you can *send* us.</SectionTitle>
+        <SectionTitle>What you can *send* us.</SectionTitle>
         <IconPills items={sources} />
       </section>
-      <Questions title="Questions and *answers*." color="coral" items={questions.map(([question, answer]) => ({ question, answer }))} />
+      <Questions title="Questions and *answers*." items={questions.map(([question, answer]) => ({ question, answer }))} />
       <OtherServices current={slug} />
     </main>
   );
@@ -58,7 +58,7 @@ const Points = ({ points }: Service) => (
 
 const OtherServices = ({ current }: { current: string }) => (
   <section className="container-sm my-section">
-    <SectionTitle color="cyan">We also *clip* these.</SectionTitle>
+    <SectionTitle>We also *clip* these.</SectionTitle>
     <ul className="grid list-none grid-cols-3 gap-x-gutter gap-y-fluid-sm p-0 max-sm:gap-x-3 sm:grid-cols-6">
       {services
         .filter(({ slug }) => slug !== current)

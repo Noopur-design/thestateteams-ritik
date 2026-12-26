@@ -281,14 +281,14 @@
 }
 
 /* Long-form text (articles and product updates). Builds on the typography plugin's "wysiwyg" class. */
-@utility coral-wysiwyg {
+@utility accent-wysiwyg {
   /* Both class names, so these win from the plugin's own styles */
   &.wysiwyg {
     --tw-prose-body: var(--color-ink-300);
     --tw-prose-bold: var(--color-ink-500);
     --tw-prose-bullets: var(--color-ink-500);
     --tw-prose-headings: var(--color-ink-500);
-    --tw-prose-links: var(--color-coral-deep);
+    --tw-prose-links: var(--color-accent-deep);
     --tw-prose-quotes: var(--color-ink-500);
     --tw-prose-quote-borders: var(--color-neutral-500);
     @apply max-w-none font-normal;

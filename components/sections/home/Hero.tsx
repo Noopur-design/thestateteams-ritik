@@ -1,19 +1,17 @@
 import { Button } from "@/components/ui/Button";
 import { ChangingCaption } from "@/components/ui/ChangingCaption";
-import type { CaptionColor } from "@/components/ui/caption-colors";
 import { getStarted, viewPricing } from "@/content/links";
 import { ClipReel } from "./ClipReel";
 import { PauseButton } from "./PauseButton";
 
 const words = ["videos", "podcasts", "interviews", "streams", "lessons"];
-const colors: CaptionColor[] = ["coral", "cyan"];
 
 /** The top of the home page: what we do in one sentence, and the clips themselves */
 export const Hero = () => (
   <section className="overflow-x-clip pt-safe-header">
     <div className="container-sm flex flex-col items-center gap-fluid-sm text-center">
       <h1 className="heading-display max-sm:text-[min(9.7vw,3.25rem)]">
-        Turn long <ChangingCaption words={words} colors={colors} /> <br />
+        Turn long <ChangingCaption words={words} /> <br />
         into hundreds <br className="sm:hidden" />
         of clips.
       </h1>

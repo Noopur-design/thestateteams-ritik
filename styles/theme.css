@@ -1,4 +1,4 @@
-/* Design tokens. Tailwind turns each of these into utilities, e.g. --color-coral gives bg-coral and text-coral. */
+/* Design tokens. Tailwind turns each of these into utilities, e.g. --color-accent gives bg-accent and text-accent. */
 @theme {
   --breakpoint-*: initial;
   --color-*: initial;
@@ -20,21 +20,19 @@
   --breakpoint-4xl: 2000px;
   --breakpoint-5xl: 2400px;
 
-  /* Colours, taken from the CB logo: navy for text and dark panels, coral as the accent, cyan next to it */
+  /* Colours: deep green for text and dark panels, one bright green as the only accent, and neutrals */
   --color-black: #000;
   --color-white: #fff;
-  --color-ink-200: #b4b2cc;
-  --color-ink-300: #5c5a78;
-  --color-ink-500: #15142f;
-  --color-coral: #ff5480;
-  --color-coral-deep: #c92455;
-  --color-coral-soft: #ffe0e8;
-  --color-cyan: #7fd5e3;
-  --color-cyan-soft: #d9f2f7;
-  --color-neutral-300: #f6f6fa;
-  --color-neutral-500: #e7e7f0;
-  --color-grey-200: #ededf4;
-  --color-grey-350: #e5e5ee;
+  --color-ink-200: #a5b3b4;
+  --color-ink-300: #566a6b;
+  --color-ink-500: #0d2e30;
+  --color-accent: #4be06a;
+  --color-accent-deep: #0a6b3a;
+  --color-accent-soft: #def5e2;
+  --color-neutral-300: #f5f5f4;
+  --color-neutral-500: #e6e8e4;
+  --color-grey-200: #eceeec;
+  --color-grey-350: #e4e6e4;
 
   /* Type sizes, which scale with the screen. display: top of a page. title: every section below it. */
   --text-fluid-display: clamp(2.625rem, 1.1rem + 5.2vw, 7.5rem);

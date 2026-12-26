@@ -3,7 +3,7 @@ import type { ImageData, VideoData } from "@/lib/types";
 /**
  * Every clip and picture on the site, in one place. Folder: public/assets/clips
  *
- * They are cut from finished work of our own agencies, Loopsoop and RareFrames. The game in "race" was made for this site.
+ * They are cut from finished work of our own agencies, Loopsoop and RareFrames. The game in "night-race" was made for this site.
  * To show something else, add your files under a new name and change the name below. Under an old name,
  * browsers and the hosting may keep showing the old picture for weeks.
  *
@@ -19,10 +19,10 @@ export const serviceMedia = {
   podcast: service("podcast"),
   talkingHead: service("talking-head"),
   interview: service("interview"),
-  gaming: service("race"),
+  gaming: service("night-race"),
   educational: service("lessons"),
   business: service("business"),
-  livestream: service("workshop"),
+  livestream: service("event"),
 };
 
 /** One sample clip for each editing style */
@@ -35,4 +35,4 @@ export const podcastMoments = [still("podcast-3"), still("podcast-1"), still("po
 export const landscapeShot: ImageData = { src: "/assets/clips/session.webp", alt: "", width: 1200, height: 674 };
 
 /** The small pictures on the plan cards: each stands for 100 clips */
-export const planPictures = [still("podcast-2"), still("race-1"), still("business-1"), still("lessons-2"), still("talking-head-2")];
+export const planPictures = [still("podcast-2"), still("night-race-1"), still("business-1"), still("lessons-2"), still("talking-head-2")];

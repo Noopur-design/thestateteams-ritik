@@ -61,7 +61,7 @@
   .c-menu-mobile_overlay {
     z-index: -1;
     pointer-events: none;
-    background-color: #5c5a7880;
+    background-color: #566a6b80;
     position: fixed;
     inset: 0;
   }

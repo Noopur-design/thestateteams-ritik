@@ -17,14 +17,14 @@ export default function PricingPage() {
       <section className="container-sm pt-safe-header">
         <PricingExplorer>
           <div className="flex flex-col gap-fluid-xs">
-            <h1 className="heading-display text-balance">{withCaption("You pay per *clip*.", "coral")}</h1>
+            <h1 className="heading-display text-balance">{withCaption("You pay per *clip*.")}</h1>
             <p className="heading-xs text-pretty text-ink-300">The more you order, the less each one costs.</p>
           </div>
         </PricingExplorer>
       </section>
       <Included />
       <RateTable />
-      <Questions title="Questions about *pricing*." color="cyan" items={pricingQuestions} />
+      <Questions title="Questions about *pricing*." items={pricingQuestions} />
     </main>
   );
 }

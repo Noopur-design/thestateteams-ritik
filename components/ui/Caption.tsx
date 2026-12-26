@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { onceInView } from "@/lib/in-view";
-import { captionColors, type CaptionColor } from "./caption-colors";
 
-/** A word on a colored background, like the spoken word in the captions of a clip. The color wipes in when it is first seen. */
-export function Caption({ color = "coral", children }: { color?: CaptionColor; children: ReactNode }) {
+/** A word on a green background, like the spoken word in the captions of a clip. The color wipes in when it is first seen. */
+export function Caption({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -15,7 +14,7 @@ export function Caption({ color = "coral", children }: { color?: CaptionColor; c
   }, []);
 
   return (
-    <span ref={ref} className="c-caption" style={{ "--caption-color": captionColors[color] } as CSSProperties}>
+    <span ref={ref} className="c-caption">
       {children}
     </span>
   );

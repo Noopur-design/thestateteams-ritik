@@ -70,7 +70,7 @@
 }
 
 .c-html-table_scroll a {
-  color: var(--color-coral-deep);
+  color: var(--color-accent-deep);
   text-underline-offset: 0.15em;
   text-decoration: underline;
 }

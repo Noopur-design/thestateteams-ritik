@@ -14,13 +14,6 @@ import { gsap } from "@/lib/gsap";
 /** Each picture on a card stands for this many clips a month */
 const CLIPS_PER_PICTURE = 100;
 
-const colors: Record<number, string> = {
-  100: "bg-white",
-  200: "bg-cyan-soft",
-  300: "bg-ink-500 text-white",
-  500: "bg-coral-soft",
-};
-
 /** The plans, with a switch between the two delivery speeds */
 export const PricingExplorer = ({ children }: { /** The title, next to the switch */ children: ReactNode }) => {
   const [mode, setMode] = useState(0);
@@ -79,12 +72,11 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
     <li
       className={clsx(
         "@container relative flex flex-col gap-fluid-sm rounded-lg p-[clamp(1.25rem,1.9vw,2.25rem)]",
-        colors[clips],
-        isFeatured && "selection:bg-neutral-300! selection:text-ink-500!",
+        isFeatured ? "bg-ink-500 text-white selection:bg-neutral-300! selection:text-ink-500!" : "bg-white",
       )}
     >
       {isFeatured && (
-        <span className="text-sm absolute top-0 left-1/2 -translate-1/2 rounded-full bg-coral px-3.5 py-2 leading-none font-semibold whitespace-nowrap text-ink-500">
+        <span className="text-sm absolute top-0 left-1/2 -translate-1/2 rounded-full bg-accent px-3.5 py-2 leading-none font-semibold whitespace-nowrap text-ink-500">
           Recommended
         </span>
       )}
@@ -101,7 +93,7 @@ function PlanCard({ clips, mode }: { clips: number; mode: number }) {
       </div>
       <Button
         href={planLink(clips, deliveryModes[mode])}
-        variant={isFeatured ? "coral" : "ink"}
+        variant={isFeatured ? "accent" : "ink"}
         fullWidth
         className="mt-auto px-3!"
         aria-label={`Discuss ${clips} clips a month with ${deliveryModes[mode].name} delivery`}

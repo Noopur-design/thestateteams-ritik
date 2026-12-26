@@ -12,7 +12,7 @@ type Player = HTMLElement & Pick<HTMLVideoElement, "play" | "pause" | "muted" | 
 const hiddenButtons = Object.fromEntries(
   ["captions", "playback-rate", "pip", "seek-backward", "seek-forward", "airplay", "cast", "rendition-menu"].map((name) => [`--${name}-button`, "none"]),
 );
-const accent = { "--media-accent-color": "#ff5480" };
+const accent = { "--media-accent-color": "#4be06a" };
 const noControls = { ...accent, "--controls": "none", "--center-play-button": "none", "--play-button": "none", ...hiddenButtons };
 const controls = { ...accent, "--center-play-button": "none", "--bottom-play-button": "inline-flex", "--play-button": "inline-flex", ...hiddenButtons };
 
@@ -63,7 +63,7 @@ export function VideoPlayer({ video, autoplay = true, className }: { video: Vide
         playback-id={video.id}
         src={video.src}
         poster={video.poster}
-        accent-color="#ff5480"
+        accent-color="#4be06a"
         stream-type="on-demand"
         playsinline=""
         default-hidden-captions=""

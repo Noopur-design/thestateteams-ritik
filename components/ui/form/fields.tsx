@@ -8,7 +8,7 @@ import { useFieldError } from "./Form";
 type FieldProps = { label: string; name: string; required?: boolean };
 
 const box =
-  "text-lg w-full rounded-md bg-white px-6 text-ink-500 placeholder:text-ink-300 outline-none ring-inset transition-shadow duration-200 focus-visible:ring-2 focus-visible:ring-ink-300 aria-invalid:ring-2 aria-invalid:ring-coral-deep";
+  "text-lg w-full rounded-md bg-white px-6 text-ink-500 placeholder:text-ink-300 outline-none ring-inset transition-shadow duration-200 focus-visible:ring-2 focus-visible:ring-ink-300 aria-invalid:ring-2 aria-invalid:ring-accent-deep";
 
 /** What a control needs to look wrong and to have its error read out */
 function useField(name: string) {
@@ -28,7 +28,7 @@ function Field({ label, required, error, errorId, children }: Omit<FieldProps, "
       {error && (
         <span
           id={errorId}
-          className="text-sm flex items-center gap-1.5 text-coral-deep transition-[opacity,translate] duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+          className="text-sm flex items-center gap-1.5 text-accent-deep transition-[opacity,translate] duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
         >
           {error}
         </span>

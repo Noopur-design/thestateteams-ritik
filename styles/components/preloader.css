@@ -1,5 +1,5 @@
 @layer components {
-  /* "First Cut" intro. The panel is the exact page colour, so it lifts away with no flash. */
+  /* The intro, see components/layout/Preloader.tsx */
   .c-preloader {
     z-index: var(--z-index-preloader);
     position: fixed;
@@ -8,7 +8,7 @@
     pointer-events: none;
   }
 
-  /* Repeat visits are skipped before paint, so never flash the overlay again. */
+  /* Repeat visits are skipped before paint */
   html.is-preloader-seen .c-preloader {
     display: none;
   }
@@ -16,156 +16,35 @@
   .c-preloader_panel {
     position: absolute;
     inset: 0;
-    background: var(--color-neutral-300);
-    will-change: transform;
-    overflow: hidden;
-  }
-
-  .c-preloader_stage {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-  }
-
-  .c-preloader_track {
-    position: relative;
-    width: min(860px, 86vw);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(0.75rem, 2.4vw, 1.25rem);
-  }
-
-  /* The clips + bar the playhead cuts through. */
-  .c-preloader_cut {
-    position: relative;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(0.6rem, 2vw, 1rem);
-  }
-
-  .c-preloader_clips {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    align-items: flex-end;
-    gap: clamp(4px, 1.1vw, 11px);
-    width: 100%;
-  }
-
-  .c-preloader_clip {
-    position: relative;
-    flex: 1 1 0;
-    aspect-ratio: 9 / 16;
-    border-radius: clamp(6px, 1.2vw, 12px);
-    background: var(--clip);
-    transform-origin: bottom center;
-    display: grid;
-    place-items: center;
-    box-shadow:
-      6px 7px 0 -1px color-mix(in srgb, var(--clip) 55%, transparent),
-      12px 14px 0 -2px color-mix(in srgb, var(--clip) 28%, transparent);
-    will-change: transform, opacity;
-    /* Start hidden so nothing flashes before the GSAP timeline arms it. */
-    opacity: 0;
-    transform: scaleY(0);
-  }
-
-  .c-preloader_play {
-    width: 34%;
-    height: auto;
-    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.12));
-  }
-
-  .c-preloader_flash {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: #fff;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .c-preloader_bar {
-    position: relative;
-    width: 100%;
-    height: clamp(40px, 7vw, 58px);
-    border-radius: var(--radius-md);
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 1.75rem);
     background: var(--color-ink-500);
+    color: var(--color-white);
+    will-change: transform;
+  }
+
+  .c-preloader_mark {
+    width: clamp(8.5rem, 15vw, 15rem);
+    /* Until the script has put it above the screen */
+    visibility: hidden;
+    will-change: transform;
+  }
+
+  .c-preloader_name {
     overflow: hidden;
-    transform-origin: center;
-    will-change: transform;
-    transform: scaleX(0);
+    padding-bottom: 0.08em;
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  .c-preloader_wave {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .c-preloader_wave rect {
-    transform-origin: center;
-    transform-box: fill-box;
-    transform: scaleY(0);
-  }
-
-  /* The green playhead spans the clips and the bar. */
-  .c-preloader_playhead {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 3px;
-    border-radius: 2px;
-    background: var(--color-coral);
-    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--color-coral) 55%, transparent);
-    will-change: transform;
-    opacity: 0;
-  }
-
-  .c-preloader_head {
-    position: absolute;
-    top: -3px;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 9px solid var(--color-coral);
-    transform: translateX(-50%);
-  }
-
-  .c-preloader_spark {
-    position: absolute;
-    top: clamp(-26px, -3vw, -18px);
-    left: 50%;
-    width: clamp(18px, 2.6vw, 26px);
-    height: clamp(18px, 2.6vw, 26px);
-    transform: translateX(-50%);
-    transform-origin: center;
-  }
-
-  .c-preloader_spark svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .c-preloader_timecode {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    font-size: clamp(0.75rem, 1.4vw, 0.9375rem);
-    letter-spacing: 0.04em;
-    color: var(--color-ink-500);
-    font-variant-numeric: tabular-nums;
-    min-width: 7ch;
-    text-align: center;
-    opacity: 0;
+  .c-preloader_name span {
+    display: block;
+    transform: translateY(110%);
   }
 
   @media (prefers-reduced-motion: reduce) {

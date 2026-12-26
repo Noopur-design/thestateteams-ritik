@@ -8,7 +8,7 @@ const variants = {
   ink:
     "text-[var(--button-rounded-fg,var(--color-white))] before:bg-[var(--button-rounded-bg,var(--color-ink-500))] after:bg-[color-mix(in_srgb,var(--button-rounded-bg,var(--color-ink-500)),black_15%)]",
   white: "text-black before:bg-white white:before:bg-neutral-300 after:bg-[color-mix(in_srgb,var(--color-white),black_10%)]",
-  orange: "text-white before:bg-coral after:bg-[color-mix(in_srgb,var(--color-coral),black_15%)]",
+  orange: "text-white before:bg-accent after:bg-[color-mix(in_srgb,var(--color-accent),black_15%)]",
 };
 
 const fast = "before:duration-[var(--transition-duration-fast)] after:duration-[var(--transition-duration-fast)]";
