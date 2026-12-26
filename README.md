@@ -26,13 +26,12 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 ## Replacing a clip
 
 1. Make a silent, vertical MP4 (H.264, 540 × 960) of 4 to 8 seconds, under 600 KB, and a JPG of its first frame.
-2. Save both in `public/assets/clips` under the name of the clip you replace. That is all.
-
-If you prefer another file name, change it in `content/media.ts`.
+2. Save both in `public/assets/clips` under a new name, with two stills called `still-<name>-1.webp` and `still-<name>-2.webp`.
+3. Change the name in `content/media.ts`. Do not reuse an old name: browsers and the hosting may keep showing the old picture for weeks.
 
 | Folder in `public/assets` | Used for |
 |---|---|
-| `clips` | Every clip and still on the site. They are cut from finished work of Loopsoop and RareFrames |
+| `clips` | Every clip and still on the site. They are cut from finished work of Loopsoop and RareFrames, except the game in `race`, which was made for this site |
 | `brand` | Logo, icons and share picture |
 
 ## Where things are

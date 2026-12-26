@@ -3,8 +3,9 @@ import type { ImageData, VideoData } from "@/lib/types";
 /**
  * Every clip and picture on the site, in one place. Folder: public/assets/clips
  *
- * They are cut from finished work of our own agencies, Loopsoop and RareFrames. To show something else, save your file
- * under the same name, or change the name below:
+ * They are cut from finished work of our own agencies, Loopsoop and RareFrames. The game in "race" was made for this site.
+ * To show something else, add your files under a new name and change the name below. Under an old name,
+ * browsers and the hosting may keep showing the old picture for weeks.
  *
  *   Clips are silent MP4 files (H.264, 540 × 960) of 4 to 8 seconds that loop, with a JPG of their first frame next to them.
  *   Stills are other moments of the same clip. Keep every clip under 600 KB: the home page plays seven of them at once.
@@ -18,10 +19,10 @@ export const serviceMedia = {
   podcast: service("podcast"),
   talkingHead: service("talking-head"),
   interview: service("interview"),
-  gaming: service("gaming"),
+  gaming: service("race"),
   educational: service("lessons"),
   business: service("business"),
-  livestream: service("livestream"),
+  livestream: service("workshop"),
 };
 
 /** One sample clip for each editing style */
@@ -34,4 +35,4 @@ export const podcastMoments = [still("podcast-3"), still("podcast-1"), still("po
 export const landscapeShot: ImageData = { src: "/assets/clips/session.webp", alt: "", width: 1200, height: 674 };
 
 /** The small pictures on the plan cards: each stands for 100 clips */
-export const planPictures = [still("podcast-2"), still("gaming-1"), still("business-1"), still("lessons-2"), still("talking-head-2")];
+export const planPictures = [still("podcast-2"), still("race-1"), still("business-1"), still("lessons-2"), still("talking-head-2")];
