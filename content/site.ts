@@ -23,13 +23,13 @@ export const site = {
   contact: {
     /** TODO: the email address for enquiries */
     email: "",
-    /** TODO: the phone number, written the way visitors should see it */
-    phone: "",
+    /** The phone number, written the way visitors should see it */
+    phone: "+91 83681 19569",
     /**
-     * TODO: the WhatsApp number with the country code, e.g. "+91 98765 43210".
-     * Once it is filled in, every "Discuss Your Project" button opens a WhatsApp chat, and a WhatsApp button floats on every page.
+     * The WhatsApp number, with the country code. Every "Discuss Your Project" button opens a chat with it,
+     * and a WhatsApp button floats on every page. Leave it empty to send visitors to the contact form instead.
      */
-    whatsapp: "",
+    whatsapp: "+91 83681 19569",
   },
 
   /** TODO: the full addresses of the company's own profiles, e.g. "https://www.instagram.com/…" */

@@ -18,8 +18,7 @@ Search for `TODO` in `content/` and `app/api/` to find everything that is still 
 | What | Where |
 |---|---|
 | Logo, icon and share picture | `public/assets/brand` |
-| WhatsApp number: turns every "Discuss Your Project" button into a chat and adds the floating button | `whatsapp` in `content/site.ts` |
-| Phone number, email address, social profiles, address of the site | `content/site.ts` |
+| Email address, social profiles, address of the site | `content/site.ts` |
 | Clips and pictures (all of them are drawn placeholders) | `public/assets`, listed in `content/media.ts` |
 | Client logos and quotes | `content/clients.ts` |
 | Privacy policy and terms (both are drafts) | `content/legal.ts` |
@@ -48,6 +47,7 @@ The other files in these folders, and the folders `hero`, `workflow` and `style-
 | To change | Edit |
 |---|---|
 | Plans, prices and what is included | `content/pricing.ts` (the monthly totals are worked out from the price per clip) |
+| WhatsApp number behind every "Discuss Your Project" button, and the phone number | `contact` in `content/site.ts` |
 | Services | `content/services.ts` |
 | The four steps and the editing styles | `content/process.ts`, with the pictures of the steps in `components/sections/process/scenes.tsx` |
 | Questions and answers | `content/faq.ts`, and per service in `content/services.ts` |

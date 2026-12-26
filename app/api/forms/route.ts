@@ -13,8 +13,9 @@ const fail = (status: number, error: string) => Response.json({ ok: false, error
 
 /** Passes the contact form on to FORM_ENDPOINT as JSON. Nothing is stored here. */
 export async function POST(request: Request) {
-  const { email } = site.contact;
-  if (!ENDPOINT) return fail(503, `Sorry, this form cannot receive messages yet. ${email ? `Please write to ${email} instead.` : "Please try again later."}`);
+  const { email, whatsapp } = site.contact;
+  const instead = whatsapp ? `Please message us on WhatsApp instead: ${whatsapp}.` : email ? `Please write to ${email} instead.` : "Please try again later.";
+  if (!ENDPOINT) return fail(503, `Sorry, this form cannot receive messages yet. ${instead}`);
 
   const text = await request.text();
   if (text.length > MAX_LENGTH) return fail(413, "This message is too long. Please shorten it.");
