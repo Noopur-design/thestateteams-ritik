@@ -5,13 +5,11 @@ import { BrandHub } from "@/components/sections/home/BrandHub";
 import { Collaborate } from "@/components/sections/home/Collaborate";
 import { FormatCrop } from "@/components/sections/home/FormatCrop";
 import { FromTo } from "@/components/sections/home/FromTo";
-import { HeroCarousel } from "@/components/sections/home/HeroCarousel";
+import { HeroAgency } from "@/components/sections/home/HeroAgency";
 import { Intro } from "@/components/sections/home/Intro";
-import { Island } from "@/components/sections/home/Island";
 import { MediaHub } from "@/components/sections/home/MediaHub";
 import { OneHome } from "@/components/sections/home/OneHome";
 import { ScrollBars } from "@/components/sections/home/ScrollBars";
-import { Showreel } from "@/components/sections/home/Showreel";
 import { Values } from "@/components/sections/home/Values";
 import { VideoDragger } from "@/components/sections/home/VideoDragger";
 import { VideoSplitter } from "@/components/sections/home/VideoSplitter";
@@ -36,9 +34,7 @@ const sectionSpace = "my-fluid-4xl md:my-fluid-5xl";
 export default function HomePage() {
   return (
     <main>
-      <Island />
-      <HeroCarousel />
-      <Showreel />
+      <HeroAgency />
       <Intro />
       <FromTo />
       <div className={sectionSpace}>
