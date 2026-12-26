@@ -13,6 +13,9 @@ const hover = "transition-colors duration-(--transition-duration-fast) md:[@medi
 const places = ["", "max-sm:row-span-2 md:min-w-0", "max-sm:col-start-1 max-sm:row-start-2"];
 
 /** The end of every page: a last call to action, all links and our name in large letters */
+/** "ClipBomber" fills the line. A longer name gets smaller, and capitals take more room. */
+const nameSize = (name: string) => Math.min(20.2, 218 / Math.max(1, name.length + 0.4 * (name.match(/\p{Lu}/gu)?.length ?? 0)));
+
 export function Footer() {
   const site = useSite();
   const { phoneLink, whatsappLink } = useLinks();
@@ -75,7 +78,12 @@ export function Footer() {
         </nav>
         {/* Our name over the full width. The size is measured in hundredths of that width. */}
         <div className="@container mt-fluid-lg" aria-hidden="true">
-          <p className="-ml-[0.66cqi] text-[20.2cqi] leading-none font-bold tracking-[-0.055em] whitespace-nowrap text-accent select-none">{site.name}</p>
+          <p
+            style={{ fontSize: `${nameSize(site.name)}cqi` }}
+            className="-ml-[0.66cqi] leading-none font-bold tracking-[-0.055em] whitespace-nowrap text-accent select-none"
+          >
+            {site.name}
+          </p>
         </div>
         {/* Below 1000 px the WhatsApp button floats over the right end of this row, so everything stays on the left */}
         <div className="text-sm mt-fluid-md flex flex-wrap items-center gap-x-6 border-t border-white/15 py-2 pr-14 font-normal text-ink-200 max-xs:gap-x-3.5 md:pr-0">

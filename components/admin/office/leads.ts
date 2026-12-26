@@ -56,8 +56,9 @@ export const clientFromLead = (lead: Lead): Client => ({
 /** The first message to somebody who asked us something */
 export const firstMessage = ({ name, records, clips }: Lead, us: string) =>
   [
-    `Hi${name ? ` ${name}` : ""}, this is ${us}. Thank you for your enquiry${clips ? ` about ${clips} a month` : ""}.`,
-    records && `You record: ${records}.`,
+    `Hi${name ? ` ${name}` : ""}, this is ${us}. Thank you for your enquiry${/\d/.test(clips) ? ` about ${clips} a month` : ""}.`,
+    // Not the answer "A mix, or something else" of the form
+    records && !records.startsWith("A mix") && `You record: ${records}.`,
     "Can you send us a link to one of your videos? Then we can tell you which plan fits.",
   ]
     .filter(Boolean)

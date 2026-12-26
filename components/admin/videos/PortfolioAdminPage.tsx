@@ -41,8 +41,11 @@ function Portfolio() {
     setTarget(category || categories[0].id);
     setDialog(next);
   };
-  const add = (ids: string[]) => {
+  const add = (picked: string[]) => {
     const name = categories.find(({ id }) => id === target)?.name ?? "";
+    // Every video once in each category
+    const ids = picked.filter((id) => !portfolio.some(({ mediaId, category }) => mediaId === id && category === target));
+    if (!ids.length) return toast(`${name} already has ${picked.length === 1 ? "this video" : "these videos"}.`);
     change(
       "portfolio",
       (now) => [...ids.map((mediaId) => ({ id: newId(), mediaId, category: target })), ...now],

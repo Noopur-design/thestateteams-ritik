@@ -74,7 +74,7 @@ function Places() {
       {waiting && (
         <div className="sticky top-18 z-10 max-sm:top-28 flex items-center gap-3.5 rounded-[20px] bg-ink-500 p-3 pr-4 text-white">
           <CardThumb item={waiting} className="w-10" />
-          <p className="min-w-0 grow text-[0.9375rem] leading-snug text-pretty">
+          <p className="min-w-0 grow text-[0.9375rem] leading-snug [overflow-wrap:anywhere] text-pretty">
             Choose a place for <span className="font-semibold">{waiting.title}</span>.
           </p>
           <IconBtn icon={X} label="Stop choosing a place" onClick={() => go({ put: "" })} />

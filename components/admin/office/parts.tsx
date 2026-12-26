@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { canOpen } from "@/components/admin/navigation";
 import { Stat, Tag } from "@/components/admin/ui";
+import type { Paper } from "@/lib/admin/types";
 import { kinds, missingIn, stateNames, stateTones, type Kind, type PaperState } from "./papers";
 
 export const StateTag = ({ state }: { state: PaperState }) => <Tag tone={stateTones[state]}>{stateNames[state]}</Tag>;
@@ -18,13 +19,13 @@ export const Notice = ({ children }: { children: ReactNode }) => (
 );
 
 /** Says which of the business details are still missing on a paper, and where to fill them in */
-export function MissingDetails({ kind }: { kind: Kind }) {
+export function MissingDetails({ paper }: { paper: Paper }) {
   const { office, me } = useAdmin();
-  const missing = missingIn(office.business, kind);
+  const missing = missingIn(office.business, paper);
   if (!missing.length) return null;
   return (
     <Notice>
-      Missing on this {kinds[kind].one}: {missing.join(", and ")}.{" "}
+      Missing on this {kinds[paper.kind].one}: {missing.join(", and ")}.{" "}
       {canOpen(me.role, "system") ? (
         <NextLink href="/admin/settings" className="font-semibold underline">
           Fill it in on the Settings screen

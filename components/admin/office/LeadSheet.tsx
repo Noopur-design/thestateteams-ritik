@@ -98,7 +98,10 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
     changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, ...part } : entry)), note);
 
   const makeClient = () => {
-    changeOffice("clients", (now) => [...now, clientFromLead(lead)], `Made a client from the enquiry of ${firstName}`);
+    const made = clientFromLead(lead);
+    const note = `Made a client from the enquiry of ${firstName}`;
+    changeOffice("clients", (now) => [...now, made], note);
+    changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, clientId: made.id } : entry)), note);
     if (!isViewer) toast(`${lead.name} is now in your clients.`);
   };
   const remove = async () => {

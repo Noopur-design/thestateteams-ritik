@@ -28,12 +28,14 @@ const same = (a: string, b: string) => !!a.trim() && a.trim().toLowerCase() === 
 /** The numbers of the examples are only zeros, and belong to nobody */
 const isRealNumber = (number: string) => /[1-9]/.test(number.slice(2));
 
-/** The client that an enquiry has become, or already was */
-export const clientOfLead = (lead: Lead, clients: Client[]) =>
-  clients.find((client) => {
-    const number = fullNumber(lead.contact);
-    return same(client.name, lead.name) || same(client.email, emailIn(lead.contact)) || (isRealNumber(number) && number === fullNumber(client.phone));
-  });
+/** The client that an enquiry has become, or already was. A name alone is not enough: two people may share it. */
+export const clientOfLead = ({ clientId, contact }: Lead, clients: Client[]) => {
+  const [number, email] = [fullNumber(contact), emailIn(contact)];
+  return (
+    clients.find(({ id }) => id === clientId) ??
+    clients.find((client) => same(client.email, email) || (isRealNumber(number) && number === fullNumber(client.phone)))
+  );
+};
 
 /** Company or name, whichever a list should show first */
 export const titleOf = ({ company, name }: Pick<Client, "company" | "name">) => company || name || "No name";

@@ -44,6 +44,7 @@ function PickerWindow(props: Props) {
   const [chosen, setChosen] = useState<string[]>(current ? [current] : []);
   const [isUploading, setUploading] = useState(false);
   const taken = props.isMultiple ? (props.taken ?? []) : [];
+  const fresh = chosen.filter((id) => !taken.includes(id));
 
   const all = media
     .filter((item) => isVideo(item) && !without.includes(item.id) && (!only || only.includes(item.id)))
@@ -53,7 +54,7 @@ function PickerWindow(props: Props) {
 
   const finish = () => {
     onClose();
-    if (props.isMultiple) props.onPick(chosen);
+    if (props.isMultiple) props.onPick(fresh);
     else props.onPick(chosen[0] ?? null);
   };
   const tap = (id: string) => {
@@ -94,8 +95,8 @@ function PickerWindow(props: Props) {
             <Btn className="max-sm:hidden" onClick={onClose}>
               Cancel
             </Btn>
-            <Btn tone="main" disabled={!chosen.length || (!props.isMultiple && chosen[0] === current)} onClick={finish}>
-              {props.isMultiple ? (chosen.length ? `Add ${count(chosen.length, "video")}` : "Add videos") : "Use this video"}
+            <Btn tone="main" disabled={!(props.isMultiple ? fresh : chosen).length || (!props.isMultiple && chosen[0] === current)} onClick={finish}>
+              {props.isMultiple ? (fresh.length ? `Add ${count(fresh.length, "video")}` : "Add videos") : "Use this video"}
             </Btn>
           </>
         }

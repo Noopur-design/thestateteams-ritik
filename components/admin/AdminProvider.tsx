@@ -2,10 +2,10 @@
 
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { firstWorkspace } from "@/lib/admin/first-workspace";
-import type { LogEntry, Office, Role, TeamMember, Version, Workspace } from "@/lib/admin/types";
+import type { Area, LogEntry, Office, Role, TeamMember, Version, Workspace } from "@/lib/admin/types";
 import { withChanges } from "@/lib/cms/defaults";
 import type { SiteDoc } from "@/lib/cms/types";
-import { clearWorkspace, onWorkspaceChange, readWorkspace, rescueWorkspace, setDemoOn, writeWorkspace } from "@/lib/cms/workspace";
+import { clearWorkspace, isDemoOn, onWorkspaceChange, readWorkspace, rescueWorkspace, setDemoOn, writeWorkspace } from "@/lib/cms/workspace";
 import { Btn, newId, Sheet, TextInput } from "./ui";
 
 const MOST_LOGS = 300;
@@ -60,6 +60,7 @@ export const useAdmin = () => use(AdminContext)!;
 
 export function AdminProvider({ role, onLogout, children }: { role: Role; onLogout: () => void; children: ReactNode }) {
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
+  const [isUnreadable, setUnreadable] = useState(false);
   const [message, setMessage] = useState<{ text: string; tone: "good" | "bad"; id: number } | null>(null);
   const toastBox = useRef<HTMLDivElement>(null);
   const [question, setQuestion] = useState<(Question & { answer: (yes: boolean) => void }) | null>(null);
@@ -82,7 +83,15 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
   useEffect(() => {
     let isGone = false;
     const read = async () => {
-      const found = await readWorkspace().catch(() => undefined);
+      let found: Workspace | undefined;
+      try {
+        // The first try sometimes fails while another tab is closing
+        found = await readWorkspace().catch(() => new Promise((next) => window.setTimeout(next, 500)).then(readWorkspace));
+      } catch {
+        // The work may still be there, so nothing is written over it
+        if (!isGone && !latest.current) setUnreadable(true);
+        return;
+      }
       if (isGone || isUnsaved.current) return;
       const next = found ?? firstWorkspace();
       latest.current = next;
@@ -93,9 +102,13 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
     void read();
     // The panel may be open in two tabs
     const stop = onWorkspaceChange(() => void read());
+    // Somebody may have chosen "show the public site" in another tab. Whoever comes back to the panel wants to see their changes again.
+    const comeBack = () => !isDemoOn() && setDemoOn(true);
+    window.addEventListener("focus", comeBack);
     return () => {
       isGone = true;
       stop();
+      window.removeEventListener("focus", comeBack);
     };
   }, [toast]);
 
@@ -124,12 +137,13 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
   }, []);
 
   const update = useCallback(
-    (note: string, next: (now: Workspace) => Partial<Workspace>) => {
+    (area: Area, note: string, next: (now: Workspace) => Partial<Workspace>) => {
       if (role === "viewer") return toast("This account can look, but not change anything.", "bad");
       const now = latest.current;
       if (!now) return;
+      if (!isDemoOn()) setDemoOn(true);
       const [last, ...older] = now.log;
-      const entry = { id: newId(), at: new Date().toISOString(), by: me.name, text: note };
+      const entry = { id: newId(), at: new Date().toISOString(), by: me.name, text: note, area };
       // Typing in one field is one change, not one for every letter
       const isSame = last?.text === note && last.by === me.name && Date.now() - Date.parse(last.at) < 5 * 60_000;
       const changed = { ...now, ...next(now), log: (isSame ? [{ ...entry, id: last.id }, ...older] : [entry, ...now.log]).slice(0, MOST_LOGS) };
@@ -152,12 +166,24 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
     return keys.filter((key) => compare(before, key) !== compare(after, key));
   }, [workspace]);
 
+  if (isUnreadable)
+    return (
+      <div className="mx-auto grid max-w-md justify-items-center gap-5 px-6 py-24 text-center">
+        <p className="text-[0.9375rem] leading-normal text-pretty text-ink-500">
+          This browser did not open its storage, so the panel cannot show your work. Nothing was deleted. Close other tabs of this site and try again. Private
+          windows often do not allow it at all.
+        </p>
+        <Btn tone="main" onClick={() => location.reload()}>
+          Try again
+        </Btn>
+      </div>
+    );
   if (!workspace) return <p className="p-10 text-center text-[0.9375rem] text-ink-300">Opening the panel …</p>;
 
   const admin: Admin = {
     site,
     change: (key, next, note) =>
-      update(note, (now) => {
+      update("site", note, (now) => {
         const draft = { ...now.draft, [key]: resolve(next, withChanges(now.draft)[key]) };
         if (key !== "media") return { draft };
         // What was uploaded belongs to the library at once. Discarding other changes must not throw it away.
@@ -167,7 +193,7 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
       }),
     unpublished,
     publish: (note = "", parts) => {
-      update(note ? `Published: ${note}` : "Published the changes", (now) => {
+      update("site", note ? `Published: ${note}` : "Published the changes", (now) => {
         const live = parts ? { ...now.live, ...Object.fromEntries(parts.map((key) => [key, withChanges(now.draft)[key]])) } : now.draft;
         return {
           live,
@@ -176,16 +202,16 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
       });
       if (role !== "viewer") toast("Published. In the demo, only this browser shows it.");
     },
-    discard: () => update("Discarded the changes that were not published", (now) => ({ draft: now.live })),
+    discard: () => update("site", "Discarded the changes that were not published", (now) => ({ draft: now.live })),
     versions: workspace.versions,
     office: workspace.office,
-    changeOffice: (key, next, note) => update(note, (now) => ({ office: { ...now.office, [key]: resolve(next, now.office[key]) } })),
+    changeOffice: (key, next, note) => update("office", note, (now) => ({ office: { ...now.office, [key]: resolve(next, now.office[key]) } })),
     team: workspace.team,
-    changeTeam: (next, note) => update(note, (now) => ({ team: resolve(next, now.team) })),
+    changeTeam: (next, note) => update("system", note, (now) => ({ team: resolve(next, now.team) })),
     log: workspace.log,
     me,
     workspace,
-    replaceWorkspace: (next, note) => update(note, () => next),
+    replaceWorkspace: (next, note) => update("system", note, () => next),
     reset: async () => {
       isUnsaved.current = false;
       await clearWorkspace();

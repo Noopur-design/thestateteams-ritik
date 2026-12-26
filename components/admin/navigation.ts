@@ -19,9 +19,9 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { Role } from "@/lib/admin/types";
+import type { Area, Role } from "@/lib/admin/types";
 
-export type Area = "site" | "office" | "system";
+export type { Area };
 export type AdminLink = { href: string; label: string; icon: LucideIcon; area: Area };
 
 export const groups: { title: string; links: AdminLink[] }[] = [

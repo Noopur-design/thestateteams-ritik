@@ -63,7 +63,7 @@ export function UploadsPage() {
   return (
     <Page
       title="Uploads"
-      text="All your videos and pictures. Upload them here once, then use them anywhere on the site."
+      text="Upload a video once, then use it anywhere on the site. Pictures can become the thumbnail of a video."
       actions={
         <Btn tone="main" icon={Upload} disabled={!canEdit} onClick={() => setDialog("upload")}>
           Upload

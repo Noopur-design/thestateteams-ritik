@@ -23,7 +23,13 @@ export async function picturesOf(id: string) {
   const own = (await Promise.all(["oar2", "oar1", "oar3"].map(load))).flat();
   const [first] = own;
   const shape: Shape | undefined = first && (first.height > first.width ? "tall" : "wide");
-  return { shape, urls: (own.length ? own : await load("hqdefault")).map(({ url }) => url) };
+  if (own.length) return { shape, urls: own.map(({ url }) => url) };
+  // The other sizes of the same picture. The last one has black bars around a wide video.
+  for (const name of ["hq720", "mqdefault", "hqdefault"]) {
+    const found = await load(name);
+    if (found.length) return { shape, urls: found.map(({ url }) => url) };
+  }
+  return { shape, urls: [] };
 }
 
 /** A pasted YouTube link: asks YouTube for its title and pictures, and turns it into an entry of the library */

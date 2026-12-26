@@ -84,7 +84,7 @@ export function PaperPrint({ id }: { id: string }) {
       </div>
       <div className="mx-auto grid max-w-[826px] gap-4 p-4 print:block print:max-w-none print:p-0">
         <div className="print:hidden">
-          <MissingDetails kind={paper.kind} />
+          <MissingDetails paper={paper} />
         </div>
         <FitSheet>
           <PaperSheet paper={paper} />

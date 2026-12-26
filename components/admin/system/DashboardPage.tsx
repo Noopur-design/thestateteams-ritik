@@ -175,14 +175,17 @@ function Latest() {
       }
     >
       <ul className="grid list-none divide-y divide-ink-500/10 p-0">
-        {log.slice(0, 6).map(({ id, at, by, text }) => (
-          <li key={id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5 py-2.5 first:pt-0 last:pb-0">
-            <span className="min-w-0 text-[0.9375rem] leading-snug break-words">{text}</span>
-            <span className="text-[0.8125rem] text-ink-300 tabular-nums">
-              {moment(at)}, {by}
-            </span>
-          </li>
-        ))}
+        {log
+          .filter(({ area }) => mayOpen(area ?? "system"))
+          .slice(0, 6)
+          .map(({ id, at, by, text }) => (
+            <li key={id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5 py-2.5 first:pt-0 last:pb-0">
+              <span className="min-w-0 text-[0.9375rem] leading-snug break-words">{text}</span>
+              <span className="text-[0.8125rem] text-ink-300 tabular-nums">
+                {moment(at)}, {by}
+              </span>
+            </li>
+          ))}
       </ul>
     </Panel>
   );

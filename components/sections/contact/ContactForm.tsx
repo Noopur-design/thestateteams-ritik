@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
-import { useLinks, useSite } from "@/components/cms/SiteProvider";
+import { mayBeDemo, useLinks, useSite } from "@/components/cms/SiteProvider";
 import type { Pricing } from "@/lib/cms/types";
 
 const NOT_SURE = "Not sure yet";
@@ -17,7 +17,7 @@ const speedsFor = ({ plans, speeds }: Pricing, plan?: string | null) => {
 
 /** In the browser of the demo account, a sent form also appears in the enquiries of the admin panel. Nobody else downloads this. */
 function keepInDemo({ target }: FormEvent) {
-  if (!(target instanceof HTMLFormElement) || !target.checkValidity() || !localStorage.getItem("clipbomber-demo-is-on")) return;
+  if (!(target instanceof HTMLFormElement) || !target.checkValidity() || !mayBeDemo()) return;
   const values = Object.fromEntries([...new FormData(target)].map(([key, value]) => [key, String(value).trim()]));
   void import("@/lib/admin/add-lead").then(({ addLead }) => addLead(values));
 }

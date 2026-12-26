@@ -57,11 +57,13 @@ function Frame({ children }: { children: ReactNode }) {
   const current = linkFor(pathname);
   // On low screens the menu scrolls, and the current screen may be further down
   const menu = useRef<HTMLElement>(null);
-  useEffect(() => menu.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" }), [current?.href, isOpen]);
+  useEffect(() => {
+    menu.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+  }, [current?.href, isOpen]);
   const isAllowed = !current || canOpen(me.role, current.area);
 
   // The papers print without the panel around them
-  if (pathname.endsWith("/print")) return children;
+  if (isAllowed && pathname.endsWith("/print")) return children;
 
   return (
     <div className="flex min-h-dvh bg-neutral-300 text-ink-500">
@@ -176,13 +178,15 @@ function Frame({ children }: { children: ReactNode }) {
             </>
           )}
         </div>
-        {isAllowed ? (
-          children
-        ) : (
-          <div className="p-6">
-            <Empty icon={LogOut} title="Your account cannot open this" text="Ask the owner for access, or go back to a part of the panel that is yours." />
-          </div>
-        )}
+        <main>
+          {isAllowed ? (
+            children
+          ) : (
+            <div className="p-6">
+              <Empty icon={LogOut} title="Your account cannot open this" text="Ask the owner for access, or go back to a part of the panel that is yours." />
+            </div>
+          )}
+        </main>
       </div>
     </div>
   );

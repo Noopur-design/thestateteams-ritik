@@ -10,7 +10,7 @@ export function youtubeId(address: string): string | null {
 }
 
 /** The picture that YouTube itself makes: tall for a Short, wide for other videos */
-export const youtubePoster = (id: string, isTall: boolean) => `https://i.ytimg.com/vi/${id}/${isTall ? "oar2" : "hqdefault"}.jpg`;
+export const youtubePoster = (id: string, isTall: boolean) => `https://i.ytimg.com/vi/${id}/${isTall ? "oar2" : "mqdefault"}.jpg`;
 
 /** A library item in the form that the players take */
 export function toVideo({ kind, src, poster, width, height, alt }: MediaItem): VideoData {

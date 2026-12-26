@@ -30,7 +30,7 @@ export function ServicePage({ slug }: { slug: string }) {
     <main>
       <PageTop title={headline} text={intro} message={`Hi ${siteName}, I would like clips from my ${recordings}.`} video={video} />
       {isShown("service.points") && <Points {...service} />}
-      {isShown("service.sources") && (
+      {isShown("service.sources") && sources.length > 0 && (
         <section className="container-sm my-section">
           <SectionTitle
             action={

@@ -14,8 +14,9 @@ import { useCanChange } from "./useCanChange";
 /** The library as it was, and everything that was uploaded since. A video whose file was deleted cannot come back. */
 async function mergeMedia(old: MediaItem[], now: MediaItem[]) {
   const files = new Set(await listFiles());
-  const kept = old.filter(({ id, src }) => !now.some((entry) => entry.id === id) && (!isLocal(src) || files.has(src)));
-  return [...now, ...kept];
+  const isThere = (address: string | undefined) => !isLocal(address) || files.has(address);
+  const usable = old.filter(({ src }) => isThere(src)).map((item) => (isThere(item.poster) ? item : { ...item, poster: undefined }));
+  return [...now.map((item) => usable.find(({ id }) => id === item.id) ?? item), ...usable.filter(({ id }) => !now.some((item) => item.id === id))];
 }
 
 /** Every state of the site that was published, with what was new in it */
@@ -31,13 +32,16 @@ export function VersionsTab() {
     if (!canChange()) return;
     const yes = await confirm({
       title: "Put this version into the draft?",
-      text: `${unpublished.length ? "It replaces the changes that are not published yet. " : ""}The website stays as it is until you publish. Your uploads and all switches stay as they are.`,
+      text: `${unpublished.length ? "It replaces the changes that are not published yet. " : ""}The website stays as it is until you publish. What you uploaded since then stays in Uploads, and all switches stay as they are.`,
       action: "Put it back",
       isDangerous: unpublished.length > 0,
     });
     if (!yes) return;
     const media = await mergeMedia(withChanges(changes).media, site.media);
-    replaceWorkspace({ ...workspace, draft: { ...changes, media, switches: site.switches } }, `Put ${name} back into the draft`);
+    replaceWorkspace(
+      { ...workspace, draft: { ...changes, media, switches: site.switches, isSearchable: site.isSearchable } },
+      `Put ${name} back into the draft`,
+    );
     toast("The older version is in your draft. Look at it, then publish it.");
   };
 
@@ -59,7 +63,7 @@ export function VersionsTab() {
                 </div>
               </div>
               {/* Switches are not put back, so a version with nothing else in it is the same as the one before */}
-              {i > 0 && (i === list.length - 1 || changed.some(({ key }) => key !== "switches")) && (
+              {i > 0 && (i === list.length - 1 || changed.some(({ key }) => key !== "switches" && key !== "isSearchable")) && (
                 <Btn icon={Undo2} className="self-start justify-self-start" onClick={() => void putBack(changes, `the version of ${moment(at)}`)}>
                   Put back into the draft
                 </Btn>

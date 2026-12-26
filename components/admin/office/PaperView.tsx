@@ -72,7 +72,7 @@ export function PaperView({ paper, onChange }: { paper: Paper; onChange: () => v
         </>
       }
     >
-      {!isCancelled && <MissingDetails kind={kind} />}
+      {!isCancelled && <MissingDetails paper={paper} />}
       {isInvoice ? <PaymentsPanel paper={paper} /> : <AnswerPanel paper={paper} onAnswer={setStatus} />}
       <Panel
         title={`The ${one}`}

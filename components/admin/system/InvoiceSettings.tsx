@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { NumberInput, Panel, Select, TextArea, TextInput, today } from "@/components/admin/ui";
-import { nextNumber, type Kind } from "@/components/admin/office/papers";
+import { inThisYear, nextNumber, type Kind } from "@/components/admin/office/papers";
 import { states } from "@/lib/admin/money";
 import type { Business } from "@/lib/admin/types";
 import { CheckedInput } from "./CheckedInput";
@@ -16,6 +16,14 @@ export function InvoiceSettings() {
   const { office, changeOffice } = useAdmin();
   const { business } = office;
   const edit = (patch: Partial<Business>) => changeOffice("business", (now) => ({ ...now, ...patch }), "Changed the details for invoices");
+  /** A number that is set by hand counts for this financial year. The other counter starts again if it was from the last one. */
+  const setCounter = (key: "nextInvoice" | "nextQuote") => (value: number) =>
+    changeOffice("business", (now) => ({ ...inThisYear(now), [key]: value }), "Changed the details for invoices");
+  // Tax invoices may have 16 characters in their number, and no others than these
+  const numberProblem =
+    business.gstin && !/^[A-Za-z0-9/-]{1,16}$/.test(nextNumber("invoice", today(), office))
+      ? "With a GSTIN: at most 4 letters, digits, slashes or hyphens."
+      : undefined;
   /** What every field of this form needs */
   const field = <K extends keyof Business>(key: K) => ({ value: business[key], onChange: (value: Business[K]) => edit({ [key]: value }) });
   const code = <K extends "gstin" | "pan" | "ifsc">(key: K) => ({
@@ -89,10 +97,10 @@ export function InvoiceSettings() {
 
       <Panel title="Numbers and dates" text="Each new paper gets the next number by itself.">
         <Fields>
-          <TextInput label="Invoice numbers start with" maxLength={12} {...field("invoicePrefix")} />
-          <NextNumber label="Next invoice" kind="invoice" {...field("nextInvoice")} />
+          <TextInput label="Invoice numbers start with" maxLength={12} error={numberProblem} {...field("invoicePrefix")} />
+          <NextNumber label="Next invoice" kind="invoice" value={inThisYear(business).nextInvoice} onChange={setCounter("nextInvoice")} />
           <TextInput label="Quotation numbers start with" maxLength={12} {...field("quotePrefix")} />
-          <NextNumber label="Next quotation" kind="quote" {...field("nextQuote")} />
+          <NextNumber label="Next quotation" kind="quote" value={inThisYear(business).nextQuote} onChange={setCounter("nextQuote")} />
           <NumberInput label="Days to pay an invoice" {...field("dueDays")} />
           <NumberInput label="Days a quotation is valid" {...field("quoteDays")} />
         </Fields>

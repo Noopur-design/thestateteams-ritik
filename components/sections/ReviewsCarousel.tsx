@@ -12,8 +12,8 @@ export function ReviewsCarousel() {
   const text = useText();
   if (!reviews.length) return null;
   return (
-    <div className="container-sm my-section">
-      <Carousel trackClassName="py-3" header={<h2 className="heading-title">{withCaption(text("home.reviews.title"))}</h2>}>
+    <div className="my-section">
+      <Carousel trackClassName="py-3" header={<h2 className="heading-title col-span-full">{withCaption(text("home.reviews.title"))}</h2>}>
         {reviews.map((review) => (
           <ReviewCard key={review.id} {...review} />
         ))}

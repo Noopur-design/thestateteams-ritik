@@ -65,6 +65,7 @@ export function PaperSheet({ paper }: { paper: Paper }) {
               {stateCode(place) && ` (${stateCode(place)})`}
             </Fact>
           )}
+          {isInvoice && taxes.length > 0 && <Fact label="Reverse charge">No</Fact>}
           {quote && <Fact label="Quotation">{quote.number}</Fact>}
         </dl>
       </div>

@@ -9,7 +9,11 @@ import type { Backup } from "./backup";
 export type Scope = "all" | "site" | "office";
 const scopes: { value: Scope; label: string; warning: string }[] = [
   { value: "all", label: "Everything", warning: "Everything that is in the panel now is replaced, and what is not in the backup is deleted." },
-  { value: "site", label: "Only the website and its uploads", warning: "The website, the draft and the published versions are replaced." },
+  {
+    value: "site",
+    label: "Only the website and its uploads",
+    warning: "The website, the draft and the published versions are replaced. What you uploaded after the backup stays in Uploads.",
+  },
   {
     value: "office",
     label: "Only enquiries, clients, quotations and invoices",

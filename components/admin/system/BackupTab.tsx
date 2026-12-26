@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, Panel, today } from "@/components/admin/ui";
 import type { Workspace } from "@/lib/admin/types";
+import { withChanges } from "@/lib/cms/defaults";
+import type { SiteDoc } from "@/lib/cms/types";
 import { BackupError, packBackup, putFilesBack, readBackup, removeFilesExcept, sizeOfFiles, type Backup } from "./backup";
 import { countExamples, isOwn, numbersWithoutExamples } from "./examples";
 import { RestoreSheet, type Scope } from "./RestoreSheet";
@@ -80,8 +82,14 @@ function SaveBackup() {
 }
 
 /** Replaces everything, or only the website or the office part of it */
+/** The website of the backup, with everything in the library that was uploaded after it */
+const withNewer = (old: Partial<SiteDoc>, now: Partial<SiteDoc>): Partial<SiteDoc> => {
+  const known = withChanges(old).media;
+  const newer = withChanges(now).media.filter(({ id }) => !known.some((item) => item.id === id));
+  return newer.length ? { ...old, media: [...newer, ...known] } : old;
+};
 const mixed = (now: Workspace, { workspace: old }: Backup, scope: Scope): Workspace => {
-  if (scope === "site") return { ...now, draft: old.draft, live: old.live, versions: old.versions };
+  if (scope === "site") return { ...now, draft: withNewer(old.draft, now.draft), live: withNewer(old.live, now.live), versions: old.versions };
   if (scope === "office") return { ...now, office: old.office };
   return old;
 };

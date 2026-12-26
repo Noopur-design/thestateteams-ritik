@@ -88,7 +88,7 @@ export function PortfolioEntries({ category, onCategory, onAdd }: Props) {
                   className="flex min-w-0 grow basis-52 cursor-pointer items-center gap-3.5 text-left disabled:cursor-default"
                 >
                   <CardThumb item={video} className={clsx("w-14", item.isHidden && "opacity-40")} />
-                  <span className="min-w-0">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
                     <span className="block text-[0.9375rem] leading-snug font-semibold text-pretty">{title}</span>
                     <span className="mt-0.5 block text-[0.8125rem] leading-snug text-ink-300">
                       {[video?.kind === "youtube" ? "YouTube" : length(video?.duration), video?.hasSound === false && "without sound"]
@@ -107,9 +107,11 @@ export function PortfolioEntries({ category, onCategory, onAdd }: Props) {
                     <select
                       aria-label={`Category of ${title}`}
                       value={item.category}
-                      onChange={({ target }) =>
-                        update(item.id, { category: target.value }, `Moved "${title}" to ${categoryName(target.value)} in the portfolio`)
-                      }
+                      onChange={({ target: { value: category } }) => {
+                        if (portfolio.some((other) => other.id !== item.id && other.mediaId === item.mediaId && other.category === category))
+                          return toast(`${categoryName(category)} already has this video.`, "bad");
+                        update(item.id, { category }, `Moved "${title}" to ${categoryName(category)} in the portfolio`);
+                      }}
                       className="min-h-10 max-w-44 appearance-auto rounded-full bg-neutral-300 px-3.5 text-[0.9375rem] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ink-500"
                     >
                       {categories.map(({ id, name }) => (

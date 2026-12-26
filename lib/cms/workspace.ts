@@ -57,7 +57,8 @@ export async function readWorkspace() {
   const rescued = localStorage.getItem(RESCUE);
   if (!rescued) return run<Workspace | undefined>("data", "readonly", (store) => store.get("workspace"));
   const workspace = JSON.parse(rescued) as Workspace;
-  await writeWorkspace(workspace);
+  // If that fails, the copy stays until it works
+  await writeWorkspace(workspace).catch(() => {});
   return workspace;
 }
 export async function writeWorkspace(workspace: Workspace) {

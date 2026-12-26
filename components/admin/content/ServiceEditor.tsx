@@ -122,6 +122,7 @@ export function ServiceEditor({ service, onClose }: { service: Service; onClose:
           <ItemList<Service["sources"][number]>
             {...list("sources")}
             noun="recording"
+            emptyText="Without an entry, this section is not on the page."
             title={([, label]) => label}
             lead={([source]) => <IconDot name={source} />}
             create={() => ["Video", "New recording"]}

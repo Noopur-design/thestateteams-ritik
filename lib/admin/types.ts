@@ -64,6 +64,8 @@ export type Lead = {
   /** Where it came from: the form, WhatsApp, a call … */
   source: string;
   notes: string;
+  /** The client that was made from it */
+  clientId?: string;
   /** A day to get back to them, "2026-12-31" */
   followUp?: string;
   createdAt: string;
@@ -104,7 +106,9 @@ export type Office = { business: Business; clients: Client[]; leads: Lead[]; pap
 export type Role = "owner" | "editor" | "accounts" | "viewer";
 export type TeamMember = { id: string; name: string; email: string; role: Role; isActive: boolean; isExample?: boolean };
 
-export type LogEntry = { id: string; at: string; by: string; text: string };
+/** The parts of the panel. Each role may open some of them. */
+export type Area = "site" | "office" | "system";
+export type LogEntry = { id: string; at: string; by: string; text: string; /** What was changed */ area?: Area };
 export type Version = { id: string; at: string; by: string; note: string; changes: Partial<SiteDoc>; /** Only a switch was turned */ isSwitch?: boolean };
 
 /** Everything the panel keeps */

@@ -47,6 +47,15 @@ export const useVideo = () => {
   return (id: string) => findVideo(site, id);
 };
 
+/** Some browsers refuse every question about their storage. Those visitors get the normal site. */
+export const mayBeDemo = () => {
+  try {
+    return !!localStorage.getItem("clipbomber-demo-is-on");
+  } catch {
+    return false;
+  }
+};
+
 type Props = {
   /** Changes from a database, once there is one. They would come from the server and hold for every visitor. */
   saved?: Partial<SiteDoc> | null;
@@ -73,7 +82,7 @@ export function SiteProvider({ saved, children }: Props) {
       stop = onWorkspaceChange(() => void read());
       void read();
     };
-    if (localStorage.getItem("clipbomber-demo-is-on")) void start();
+    if (mayBeDemo()) void start();
     return () => {
       isGone = true;
       stop?.();
@@ -98,8 +107,9 @@ export function SiteProvider({ saved, children }: Props) {
 
   return (
     <SiteContext value={site}>
-      {site.switches.isOffline ? <OfflinePage /> : children}
-      {demo && !demo.isPreview && Object.keys(demo.changes).length > 0 && <DemoBar isOffline={site.switches.isOffline} />}
+      {/* The preview in the panel goes on showing the pages, so that they can be prepared while the site is off */}
+      {site.switches.isOffline && !demo?.isPreview ? <OfflinePage /> : children}
+      {demo && !demo.isPreview && Object.keys(demo.changes).length > 0 && <DemoBar {...site.switches} />}
     </SiteContext>
   );
 }

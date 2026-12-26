@@ -71,7 +71,7 @@ export function PlaceRow({ place, where, put, isMarked, onLook }: Props) {
         >
           <CardThumb item={item} className="w-14" />
         </button>
-        <div className="min-w-0">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
           {where && <p className="mb-0.5 text-[0.8125rem] leading-snug text-ink-300">{where}</p>}
           <p className="text-[0.9375rem] leading-snug font-semibold text-pretty">{label}</p>
           <p className="mt-0.5 text-[0.875rem] leading-snug text-pretty text-ink-300">

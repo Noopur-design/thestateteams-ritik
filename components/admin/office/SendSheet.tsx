@@ -6,7 +6,7 @@ import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, BtnLink, Sheet, TextArea } from "@/components/admin/ui";
 import type { Paper } from "@/lib/admin/types";
 import { chatLink, fullNumber } from "./contact";
-import { kinds, messageFor } from "./papers";
+import { kinds, messageFor, withBusiness } from "./papers";
 
 /** The message for WhatsApp, which can be changed before it opens */
 export function SendSheet({ paper, onClose }: { paper: Paper; onClose: () => void }) {
@@ -20,7 +20,7 @@ export function SendSheet({ paper, onClose }: { paper: Paper; onClose: () => voi
     if (isDraft && me.role !== "viewer")
       changeOffice(
         "papers",
-        (now) => now.map((entry) => (entry.id === paper.id ? { ...entry, status: "sent" } : entry)),
+        (now) => now.map((entry) => (entry.id === paper.id ? withBusiness({ ...entry, status: "sent" }, office.business) : entry)),
         `Sent the ${one} ${paper.number} by WhatsApp`,
       );
     onClose();

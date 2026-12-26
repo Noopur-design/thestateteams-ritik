@@ -3,7 +3,10 @@
 import clsx from "clsx";
 import { Check, ImagePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useAdmin } from "@/components/admin/AdminProvider";
+import { readFile } from "@/lib/cms/workspace";
 import { readPicture, ReadError, toThumbnail } from "./read-file";
+import { CardThumb } from "./Thumb";
 
 /** A picture that is not saved yet */
 export function BlobImage({ blob, alt = "", className }: { blob: Blob; alt?: string; className?: string }) {
@@ -31,6 +34,7 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [own, setOwn] = useState<Blob | null>(() => (value instanceof Blob && !options.includes(value) ? value : null));
   const [error, setError] = useState("");
+  const pictures = useAdmin().site.media.filter(({ kind }) => kind === "image");
   const isWide = ratio > 1;
   // YouTube has three pictures, a video file six moments
   const columns =
@@ -39,7 +43,7 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
   const box = clsx("relative block w-full overflow-hidden rounded-[10px]");
   const style = { aspectRatio: Math.max(0.5, Math.min(1.8, ratio)) };
 
-  const takeOwn = async (file: File | undefined) => {
+  const takeOwn = async (file: Blob | undefined) => {
     if (!file) return;
     setError("");
     try {
@@ -113,6 +117,25 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
       <p className={clsx("text-[0.8125rem] leading-snug", error ? "text-[#b42318]" : "text-ink-300")} role={error ? "alert" : undefined}>
         {error || "It shows until the video plays."}
       </p>
+      {pictures.length > 0 && (
+        <div className="mt-1 grid gap-1.5">
+          <p className="text-[0.8125rem] leading-snug text-ink-300">Or one of the pictures in your uploads:</p>
+          <ul className="flex list-none gap-2 overflow-x-auto p-0 pb-1">
+            {pictures.map((picture) => (
+              <li key={picture.id} className="shrink-0">
+                <button
+                  type="button"
+                  aria-label={`Use the picture ${picture.title}`}
+                  onClick={() => void readFile(picture.src).then(takeOwn)}
+                  className="block cursor-pointer rounded-[10px] outline-offset-2 hover:brightness-90"
+                >
+                  <CardThumb item={picture} className="w-12" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

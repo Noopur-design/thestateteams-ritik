@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import NextLink from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { canOpen } from "@/components/admin/navigation";
 import { Btn, NumberInput, Panel, Select, Tabs, TextInput } from "@/components/admin/ui";
@@ -123,6 +123,18 @@ export function NumberPanel({ paper, onChange, problems, isNew }: PartProps & { 
   const { office } = useAdmin();
   const { kind, date, until, number } = paper;
   const days = kind === "invoice" ? office.business.dueDays : office.business.quoteDays;
+  // While somebody types a date, the field is empty for a moment
+  const lastDate = useRef(date);
+  const changeDate = (next: string) => {
+    const before = date || lastDate.current;
+    lastDate.current = next || before;
+    onChange({
+      date: next,
+      // What was worked out from the old date moves along, what was typed in stays
+      ...(next && until === addDays(before, days) && { until: addDays(next, days) }),
+      ...(next && isNew && number === nextNumber(kind, before, office) && { number: nextNumber(kind, next, office) }),
+    });
+  };
   return (
     <Panel title="Number and dates">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -136,20 +148,7 @@ export function NumberPanel({ paper, onChange, problems, isNew }: PartProps & { 
           value={number}
           onChange={(next) => onChange({ number: next })}
         />
-        <TextInput
-          label="Date"
-          type="date"
-          error={problems.date}
-          value={date}
-          onChange={(next) =>
-            onChange({
-              date: next,
-              // What was worked out from the old date moves along, what was typed in stays
-              ...(next && until === addDays(date, days) && { until: addDays(next, days) }),
-              ...(next && isNew && number === nextNumber(kind, date, office) && { number: nextNumber(kind, next, office) }),
-            })
-          }
-        />
+        <TextInput label="Date" type="date" error={problems.date} value={date} onChange={changeDate} />
         <TextInput
           label={kinds[kind].until}
           type="date"

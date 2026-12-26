@@ -13,7 +13,7 @@ export function SiteBanner() {
   return (
     <aside
       aria-label="Announcement"
-      className="fixed bottom-4 left-4 z-50 flex max-w-[calc(100vw-6.5rem)] items-center gap-3 rounded-[20px] bg-ink-500 py-3 pr-3 pl-5 text-[0.9375rem] leading-snug text-white shadow-[0_8px_30px_rgba(6,25,26,0.3)] sm:max-w-md md:bottom-6 md:left-6"
+      className="fixed bottom-4 left-4 z-50 flex max-w-[calc(100vw-6.5rem)] items-center gap-3 rounded-[20px] bg-ink-500 py-3 pr-3 pl-5 ring-1 ring-white/15 ring-inset text-[0.9375rem] leading-snug text-white shadow-[0_8px_30px_rgba(6,25,26,0.3)] sm:max-w-md md:bottom-6 md:left-6"
     >
       <p>
         {text}{" "}

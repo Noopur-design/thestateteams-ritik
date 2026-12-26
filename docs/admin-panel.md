@@ -26,6 +26,8 @@ Keep the names of the functions, and let them talk to the server:
 | `saveFile`, `deleteFile`, `listFiles` | Work on the storage service, see 3 |
 | `fileUrl`, `readFile`, `restoreFile` | Only needed for `local:` addresses, so for the demo and its backups |
 | `isDemoOn`, `setDemoOn`, `clearWorkspace` | Go, together with `components/cms/DemoBar.tsx`, "Start again" and the sentences that mention the demo |
+| `rescueWorkspace` | Goes. It keeps the last change in `localStorage` while a tab closes, and client data must not stay there |
+| `isLocal` | Stays as long as there are `local:` addresses |
 | `showsDraft` | Stays. The preview needs the draft, and only a logged-in account may get it |
 
 `AdminProvider` sends its notes and versions along with the data. On a server, write the log, the time, the author and the version there: the browser can claim anything.
@@ -34,7 +36,8 @@ A backup from the demo can fill the database. `components/admin/system/backup.ts
 
 ## 2. Published changes for every visitor
 
-- **Pages:** read the published changes on the server in `app/(site)/layout.tsx` and hand them through `SiteChrome` to `saved` of `SiteProvider`. Every component below already reads from there.
+- **Pages:** read the published changes on the server in `app/(site)/layout.tsx` and hand them to `saved` of `SiteChrome`. Every component below already reads from there.
+- **The 404 page** (`app/not-found.tsx`) has a `SiteChrome` of its own. Hand them to that one as well.
 - **What the server writes itself** still comes from `content/`. Use `withChanges(published)` instead in `lib/metadata.ts`, `lib/structured-data.ts`, `app/layout.tsx` (search engines), `app/robots.ts`, `app/sitemap.ts`, `app/(site)/services/[slug]/page.tsx` (which services exist) and `app/api/forms/route.ts`.
 - **`site.url`, icons and the privacy policy and terms** stay in `content/`.
 - **Caching:** keep the pages cached, and refresh them when somebody publishes.
@@ -52,6 +55,7 @@ Put uploads into a storage service and keep only their address in the database. 
 - Replace `components/admin/Login.tsx` and the `SESSION` entry in `components/admin/AdminShell.tsx` with a real login and a session cookie (`HttpOnly`, `Secure`, `SameSite=Lax`).
 - Check the session **and** the role in every route handler and server function under the panel, for reading as well. Take the areas of each role from `components/admin/navigation.ts`.
 - The last active owner cannot be removed or switched off. `TeamPage` checks this, and the server has to check it as well.
+- Check every value before it is stored, not only in the browser: links start with `/`, `https://`, `mailto:` or `tel:`, numbers are numbers, texts have a sensible length, and pictures and videos have the type they claim.
 - Limit login attempts, and put `/api/youtube` behind the login.
 
 ## 5. The kill switch

@@ -33,9 +33,15 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
   const { office, changeOffice, confirm, toast } = useAdmin();
   const router = useRouter();
   const [start, setStart] = useState(first);
-  const [paper, setPaper] = useState(() => unsaved.get(name) ?? start);
+  const [paper, setPaper] = useState(() => {
+    const kept = unsaved.get(name);
+    // Payments and the state are not changed here, but may have changed since
+    return kept && saved ? { ...kept, payments: saved.payments, status: saved.status, business: saved.business } : (kept ?? start);
+  });
   const [isTried, setTried] = useState(false);
   const [isSending, setSending] = useState(false);
+  /** A new paper is in the list, and its own address is about to open */
+  const [isStored, setStored] = useState(false);
   const { kind } = paper;
   const { one, path } = kinds[kind];
   const { business } = office;
@@ -75,14 +81,29 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     const note = `${saved ? "Changed" : "Wrote"} the ${one} ${next.number}`;
     changeOffice(
       "papers",
-      (now) => (saved ? now.map((entry) => (entry.id === next.id ? withBusiness(next, business) : entry)) : [withBusiness(next, business), ...now]),
+      (now) =>
+        // "Save" may be pressed twice before the address of a new paper opens
+        now.some(({ id }) => id === next.id)
+          ? now.map((entry) =>
+              entry.id === next.id ? withBusiness({ ...next, payments: entry.payments, status: entry.status, business: entry.business }, business) : entry,
+            )
+          : [withBusiness(next, business), ...now],
       note,
     );
     if (next.number !== saved?.number) changeOffice("business", (now) => counterAfter(next, now), note);
     if (!saved) {
       // Somebody who came from an enquiry, or was deleted since
-      if (!office.clients.some(({ id }) => id === next.client.id)) changeOffice("clients", (now) => [...now, next.client], note);
-      if (leadId) changeOffice("leads", (now) => now.map((lead) => (lead.id === leadId && isEarly(lead.status) ? { ...lead, status: "quoted" } : lead)), note);
+      if (!office.clients.some(({ id }) => id === next.client.id))
+        changeOffice("clients", (now) => (now.some(({ id }) => id === next.client.id) ? now : [...now, next.client]), note);
+      if (leadId)
+        changeOffice(
+          "leads",
+          (now) =>
+            now.map((lead) =>
+              lead.id === leadId ? { ...lead, clientId: lead.clientId ?? next.client.id, status: isEarly(lead.status) ? "quoted" : lead.status } : lead,
+            ),
+          note,
+        );
       if (next.quoteId)
         changeOffice(
           "papers",
@@ -95,6 +116,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     setPaper(next);
     setTried(false);
     toast(`${kinds[kind].name} saved.`);
+    setStored(true);
     if (!saved) router.replace(`${path}/${next.id}`);
     onDone?.();
     return true;
@@ -104,7 +126,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     if (!save()) return;
     changeOffice(
       "papers",
-      (now) => now.map((entry) => (entry.id === paper.id ? { ...entry, status: "sent" } : entry)),
+      (now) => now.map((entry) => (entry.id === paper.id ? withBusiness({ ...entry, status: "sent" }, business) : entry)),
       `Marked the ${one} ${paper.number} as sent`,
     );
     toast(`Marked as sent.`);
@@ -153,7 +175,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
       }
     >
       {wasSent && <Notice>This {one} has been sent. What you save here will differ from the copy that your client has, so send it again.</Notice>}
-      <MissingDetails kind={kind} />
+      <MissingDetails paper={paper} />
       <div className="grid items-start gap-5 md:grid-cols-2">
         <ClientPanel paper={paper} onChange={change} error={problems.client} isNew={!saved} />
         <NumberPanel paper={paper} onChange={change} problems={problems} isNew={!saved} />
@@ -182,7 +204,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
       {(isChanged || !isDraft) && (
         <SaveBar
           total={totalsOf(paper, business).total}
-          note={isChanged || !saved ? "Not saved yet" : "Nothing changed yet"}
+          note={isChanged || !(saved || isStored) ? "Not saved yet" : "Nothing changed yet"}
           problem={Object.values(problems)[0]}
           onSave={save}
           onDiscard={isChanged ? discard : wasSent ? onDone : undefined}

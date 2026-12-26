@@ -71,7 +71,11 @@ export function Header() {
   const onLogoClick = (event: MouseEvent) => {
     if (pathname !== "/" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    sessionStorage.removeItem("intro-played");
+    try {
+      sessionStorage.removeItem("intro-played");
+    } catch {
+      // Without storage the intro plays anyway
+    }
     window.location.reload();
   };
 

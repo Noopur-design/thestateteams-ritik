@@ -377,7 +377,7 @@ export function Sheet({
       {isOpen && (
         <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col">
           <header className="flex items-center justify-between gap-4 px-5 pt-5 pb-3 sm:px-6">
-            <h2 className="text-[1.25rem] leading-tight font-bold tracking-[-0.02em]">{title}</h2>
+            <h2 className="min-w-0 text-[1.25rem] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">{title}</h2>
             <IconBtn icon={X} label="Close" onClick={onClose} />
           </header>
           <div className="min-h-0 grow overflow-y-auto px-5 pb-5 sm:px-6">{children}</div>
