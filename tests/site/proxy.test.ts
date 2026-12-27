@@ -66,6 +66,34 @@ test("without an answer of the database the site stays on, and nobody waits long
   expect(await isClosed("/")).toBe(false);
 });
 
+test("while the site is off it stays off, also when an answer does not come", async () => {
+  await turn(true);
+  vi.useFakeTimers({ toFake: ["Date"] });
+  expect(await isClosed("/")).toBe(true);
+  vi.setSystemTime(Date.now() + 6_000);
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.spyOn(db, "first").mockRejectedValueOnce(new Error("down"));
+  expect(await isClosed("/")).toBe(true);
+  vi.useRealTimers();
+});
+
+test("on Vercel the answer comes from the cache, and the database can sleep", async () => {
+  vi.stubEnv("VERCEL", "1");
+  forgetSwitch();
+  const first = vi.spyOn(db, "first");
+  const fetched = vi.fn(async (_address: URL) => Response.json({ isOffline: true }));
+  vi.stubGlobal("fetch", fetched);
+  expect(await isClosed("/pricing")).toBe(true);
+  expect(String(fetched.mock.calls[0][0])).toBe("https://clipbomber.test/site-state");
+  expect(first).not.toHaveBeenCalled();
+  vi.unstubAllGlobals();
+});
+
+test("a visitor cannot put a nonce into the cached pages", async () => {
+  const { headers } = await ask("/pricing", { "content-security-policy": "script-src 'nonce-EVIL'" });
+  expect(headers.get("x-middleware-override-headers")).not.toContain("content-security-policy");
+});
+
 test("without a database nothing is asked", async () => {
   await turn(true);
   vi.stubEnv("DATABASE_URL", "");

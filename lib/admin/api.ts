@@ -33,7 +33,8 @@ export async function api<T = undefined>(path: string, { method = "GET", body, k
       method,
       headers: { ...(body !== undefined && { "Content-Type": "application/json" }), ...(key && { "Idempotency-Key": key }) },
       body: text,
-      keepalive: isLast && (text?.length ?? 0) < 60_000,
+      // Browsers refuse more than 64 KB here
+      keepalive: isLast && new Blob([text ?? ""]).size < 60_000,
       signal: AbortSignal.any([AbortSignal.timeout(TIMEOUT), ...(signal ? [signal] : [])]),
       credentials: "same-origin",
       cache: "no-store",

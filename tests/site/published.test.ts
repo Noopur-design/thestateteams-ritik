@@ -57,6 +57,7 @@ test("pages do not carry what they do not show", async () => {
     media: [...defaults.media, video],
     portfolio: [first, { ...second, isHidden: true }],
     reviews: [{ id: "1", quote: "Hidden words", name: "", role: "", isHidden: true }],
+    services: defaults.services.map((service, i) => (i ? service : { ...service, text: "Hidden words", isHidden: true })),
   });
   const parts = (await getPublished())!;
   expect(parts.portfolio).toEqual([first]);

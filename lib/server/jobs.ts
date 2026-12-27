@@ -33,32 +33,31 @@ export async function queue<K extends keyof Jobs>(db: Db, kind: K, payload: Jobs
   await db.run(sql`insert into jobs (kind, payload) values (${kind}, ${JSON.stringify({ data: encrypt(JSON.stringify(payload), "job") })})`);
 }
 
-/** Runs what is waiting. Several servers may do this at once: each job is taken by one of them. */
+type Job = { id: string; kind: keyof Jobs; payload: { data: string }; attempts: number };
+
+/** Runs what is waiting. Several servers may do this at once: each job is taken by one of them, and comes back if that one dies. */
 export async function runJobs(most = 10) {
   let done = 0;
   for (; done < most; done++) {
-    const isEmpty = await pool.transaction(async (db) => {
-      const job = await db.first<{ id: string; kind: keyof Jobs; payload: { data: string }; attempts: number }>(sql`
-        select id, kind, payload, attempts from jobs where status = 'waiting' and run_after <= now()
-        order by run_after limit 1 for update skip locked`);
-      if (!job) return true;
-      try {
-        await handlers[job.kind](JSON.parse(decrypt(job.payload.data, "job")), job.id);
-        // Nothing personal stays behind
-        await db.run(sql`update jobs set status = 'done', payload = '{}', attempts = attempts + 1, last_error = null where id = ${job.id}`);
-      } catch (error) {
-        const attempts = job.attempts + 1;
-        const isDead = attempts >= MOST_ATTEMPTS;
-        // 1, 4, 16 … minutes, and a little chance, so that they do not all come back at once
-        const wait = 60 * 4 ** job.attempts * (0.8 + Math.random() * 0.4);
-        await db.run(sql`
-          update jobs set attempts = ${attempts}, status = ${isDead ? "dead" : "waiting"}, last_error = ${String(error).slice(0, 300)},
-            run_after = now() + make_interval(secs => ${wait}) where id = ${job.id}`);
-        log[isDead ? "error" : "warn"]("A job failed", { job: job.id, kind: job.kind, attempts, error });
-      }
-      return false;
-    });
-    if (isEmpty) break;
+    const job = await pool.first<Job>(sql`
+      update jobs set attempts = attempts + 1, run_after = now() + interval '2 minutes'
+      where id = (select id from jobs where status = 'waiting' and run_after <= now() order by run_after limit 1 for update skip locked)
+      returning id, kind, payload, attempts`);
+    if (!job) break;
+    // No connection to the database is held while another service is asked, because that may take long
+    try {
+      await handlers[job.kind](JSON.parse(decrypt(job.payload.data, "job")), job.id);
+      // Nothing personal stays behind
+      await pool.run(sql`update jobs set status = 'done', payload = '{}', last_error = null where id = ${job.id}`);
+    } catch (error) {
+      const isDead = job.attempts >= MOST_ATTEMPTS;
+      // 1, 4, 16 … minutes, and a little chance, so that they do not all come back at once
+      const wait = 60 * 4 ** (job.attempts - 1) * (0.8 + Math.random() * 0.4);
+      await pool.run(sql`
+        update jobs set status = ${isDead ? "dead" : "waiting"}, last_error = ${String(error).slice(0, 300)}, run_after = now() + make_interval(secs => ${wait})
+        where id = ${job.id}`);
+      log[isDead ? "error" : "warn"]("A job failed", { job: job.id, kind: job.kind, attempts: job.attempts, error });
+    }
   }
   return done;
 }

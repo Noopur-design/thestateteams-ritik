@@ -98,9 +98,12 @@ jobs:
           DATABASE_URL: ${{ env.E2E_DATABASE_URL }}
           APP_SECRET: only-for-tests-0123456789-0123456789
         run: npm run vercel-build
+      - name: Make the role that the app uses, which may do less than the owner of the database
+        run: psql "$E2E_DATABASE_URL" -c "create role clipbomber_app login password 'local-app'"
       - run: npm run test:e2e
         env:
           E2E_BUILT: 1
+          E2E_APP_DATABASE_URL: postgres://clipbomber_app:local-app@localhost:5432/clipbomber_test
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

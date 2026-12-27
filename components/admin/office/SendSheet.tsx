@@ -18,7 +18,7 @@ export function SendSheet({ paper, onClose }: { paper: Paper; onClose: () => voi
 
   const opened = () => {
     if (isDraft && me.role !== "viewer")
-      changeOffice(
+      void changeOffice(
         "papers",
         (now) => now.map((entry) => (entry.id === paper.id ? withBusiness({ ...entry, status: "sent" }, office.business) : entry)),
         `Sent the ${one} ${paper.number} by WhatsApp`,

@@ -209,10 +209,10 @@ function RemoveExamples() {
     });
     if (!yes) return;
     const note = "Removed the examples";
-    changeOffice("business", (now) => numbersWithoutExamples(now, office.papers), note);
-    changeOffice("clients", (now) => now.filter(isOwn), note);
-    changeOffice("leads", (now) => now.filter(isOwn), note);
-    changeOffice("papers", (now) => now.filter(isOwn), note);
+    void changeOffice("business", (now) => numbersWithoutExamples(now, office.papers), note);
+    void changeOffice("clients", (now) => now.filter(isOwn), note);
+    void changeOffice("leads", (now) => now.filter(isOwn), note);
+    void changeOffice("papers", (now) => now.filter(isOwn), note);
     changeTeam((now) => now.filter(isOwn), note);
     toast("The examples are gone.");
   };

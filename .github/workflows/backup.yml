@@ -112,3 +112,9 @@ jobs:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: node scripts/restore.mjs "$RUNNER_TEMP/clipbomber.dump.enc" | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
+      # Finds nothing to do on main. Started by hand on a branch with a new migration, it tries that one on a copy of the data.
+      - name: Run the migrations of this branch on the copy
+        env:
+          DATABASE_URL_UNPOOLED: postgres://clipbomber_owner:local-owner@localhost:5432/restored
+        run: node scripts/migrate.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

@@ -1,4 +1,4 @@
-import { withChanges } from "@/lib/cms/defaults";
+import { defaults, withChanges } from "@/lib/cms/defaults";
 import type { SiteDoc } from "@/lib/cms/types";
 import { counterAfter } from "./numbers";
 import type { Area, Business, Client, Lead, Office, Paper, Version, Workspace } from "./types";
@@ -56,6 +56,9 @@ export function rowsOf(operation: Operation, known: Versions): string[] {
       return Object.keys(known).filter(isSiteRow);
     case "business.save":
       return ["business"];
+    case "paper.save":
+      // What was sent keeps our details, so they have to be the ones that this person has seen
+      return [`paper/${operation.entry.id}`, ...(operation.entry.status === "draft" ? [] : ["business"])];
     default:
       return [`${operation.type.split(".")[0]}/${"entry" in operation ? operation.entry.id : operation.id}`];
   }
@@ -78,9 +81,52 @@ export function isSame(a: unknown, b: unknown): boolean {
   return [...new Set([...Object.keys(first), ...Object.keys(second)])].every((key) => isSame(first[key], second[key]));
 }
 
+/** Of texts and search results, only what differs from the code is kept, so that later corrections in the code still arrive */
+function ownOf(key: SiteKey, value: SiteDoc[SiteKey]) {
+  if (key !== "text" && key !== "seo") return value;
+  const first: Record<string, unknown> = defaults[key];
+  return Object.fromEntries(Object.entries(value).filter(([name, entry]) => !isSame(entry, first[name])));
+}
+type Dict = Record<string, unknown>;
+const isDict = (value: unknown): value is Dict => !!value && typeof value === "object" && !Array.isArray(value);
+const nameOf = (entry: unknown) => (isDict(entry) ? (entry.id ?? entry.slug) : undefined);
+const isNamedList = (value: unknown): value is Dict[] => Array.isArray(value) && value.every((entry) => typeof nameOf(entry) === "string");
+const CLASH = Symbol("clash");
+
+function join(before: unknown, own: unknown, theirs: unknown): unknown {
+  if (isSame(own, before)) return theirs;
+  if (isSame(theirs, before) || isSame(own, theirs)) return own;
+  if (isDict(own) && isDict(theirs) && isDict(before)) {
+    const keys = [...new Set([...Object.keys(theirs), ...Object.keys(own)])];
+    const entries = keys.map((key) => [key, join(before[key], own[key], theirs[key])] as const);
+    return entries.some(([, value]) => value === CLASH) ? CLASH : Object.fromEntries(entries.filter(([, value]) => value !== undefined));
+  }
+  if (isNamedList(own) && isNamedList(theirs) && isNamedList(before)) {
+    const [first, mine, other] = [before, own, theirs].map((list) => new Map(list.map((entry) => [nameOf(entry), entry])));
+    // The order of what all three have. Only one of the two may have changed it.
+    const order = (list: Dict[]) => list.map(nameOf).filter((name) => first.has(name) && mine.has(name) && other.has(name));
+    const [isMoved, isMovedThere] = [own, theirs].map((list) => !isSame(order(list), order(before)));
+    if (isMoved && isMovedThere) return CLASH;
+    const names = [...new Set([...(isMoved ? own : theirs), ...(isMoved ? theirs : own)].map(nameOf))];
+    // What was added in the panel stands in front
+    const added = names.filter((name) => !first.has(name) && !(isMoved ? mine : other).has(name));
+    const list = [...added, ...names.filter((name) => !added.includes(name))].map((name) => join(first.get(name), mine.get(name), other.get(name)));
+    return list.includes(CLASH) ? CLASH : list.filter((entry) => entry !== undefined);
+  }
+  return CLASH;
+}
+/**
+ * Joins what two people changed at the same time, compared with how it was before: other texts, other videos of the library, other fields
+ * of a client. Undefined when both changed the same thing in different ways.
+ */
+export function joined<T>(before: T, own: T, theirs: T): T | undefined {
+  const value = join(before, own, theirs);
+  return value === CLASH ? undefined : (value as T);
+}
+
 /** One part of the draft, changed */
 export function withPart(site: SiteState, key: SiteKey, value: SiteDoc[SiteKey]): SiteState {
-  const draft = { ...site.draft, [key]: value };
+  const draft = { ...site.draft, [key]: ownOf(key, value) };
   if (key !== "media") return { ...site, draft };
   // What was uploaded belongs to the library at once. Discarding other changes must not throw it away.
   const known = withChanges(site.live).media;
@@ -92,8 +138,11 @@ function withoutPart(site: SiteState, key: SiteKey): SiteState {
   return { ...site, draft };
 }
 /** What visitors see after publishing */
-const published = ({ draft, live }: SiteState, parts?: SiteKey[]): SiteChanges =>
-  parts ? { ...live, ...Object.fromEntries(parts.map((key) => [key, withChanges(draft)[key]])) } : draft;
+function published({ draft, live }: SiteState, parts?: SiteKey[]): SiteChanges {
+  if (!parts) return draft;
+  const others = Object.entries(live).filter(([key]) => !parts.includes(key as SiteKey));
+  return Object.fromEntries([...others, ...Object.entries(draft).filter(([key]) => parts.includes(key as SiteKey))]);
+}
 
 export function changeSite(site: SiteState, operation: Site): SiteState {
   switch (operation.type) {

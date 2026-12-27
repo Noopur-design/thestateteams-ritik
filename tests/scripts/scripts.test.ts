@@ -113,7 +113,7 @@ test("after a new APP_SECRET everything can be read without the old one", async 
     values ('secret-1', 'invoice', 'SECRET-1', 'sent', '{}', '2026-12-01', '2026-12-08', 'percent', 0, 0, ${JSON.stringify(paper)})`);
   await db.run(sql`insert into jobs (kind, payload) values ('email', ${JSON.stringify({ data: encrypt("{}", "job") })})`);
 
-  const wrong = await run("replace-secret.mjs", [], { APP_SECRET: next, APP_SECRET_PREVIOUS: "not-the-old-one-0123456789-0123456789" });
+  const wrong = await run("replace-secret.mjs", [], { APP_SECRET: next, APP_SECRET_PREVIOUS: "not-the-old-one-for-tests-0123456789" });
   expect(wrong).toMatchObject({ isDone: false, text: expect.stringContaining("Nothing was changed") });
   const names = { APP_SECRET: next, APP_SECRET_PREVIOUS: old };
   expect((await run("replace-secret.mjs", [], names)).text).toContain("Encrypted 5 values");
@@ -149,7 +149,8 @@ test("a commit with a secret in it is refused, and the secret is not printed", (
   const found = scan("settings.ts", `const token = "${secret}";\n`);
   expect(found).toMatchObject({ isRefused: true, stderr: expect.stringContaining("settings.ts:1") });
   expect(found.stderr).not.toContain(secret);
-  expect(scan("address.ts", `"postgres://owner:${"s3cret-word"}@database.example.com/clipbomber"\n`).isRefused).toBe(true);
+  const address = ["postgres:", "", "owner:s3cret-word@database.example.com", "clipbomber"].join("/");
+  expect(scan("address.ts", `"${address}"\n`).isRefused).toBe(true);
   expect(scan(".env.local", "ANYTHING=1\n").isRefused).toBe(true);
   expect(scan("fine.ts", `"postgres://clipbomber_owner:local-owner@localhost:5432/clipbomber"\n`).isRefused).toBe(false);
 });

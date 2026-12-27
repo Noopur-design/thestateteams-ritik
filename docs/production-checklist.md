@@ -12,21 +12,21 @@ The state of every point of "Backend checklist: from scratch to production" for 
 
 ## 1. Foundations and project setup
 
-| Point                                         | State   | Where, or why                                                                                                                               |
-| --------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Requirements written down                     | Done    | `docs/backend.md`                                                                                                                           |
-| Language, framework and database chosen       | Done    | TypeScript, Next.js, PostgreSQL: reasons in `docs/backend.md`                                                                               |
-| Git, branching, protected main, reviews       | Owner   | Git is there. Protecting `main` is a switch in GitHub, and means that every change waits for somebody's approval                            |
-| Layers separated                              | Done    | `app/api` (routes), `lib/server` (logic and data), `lib/admin` (shared rules), `components` (screens)                                       |
-| Settings from the environment, `.env.example` | Done    | `lib/server/env.ts`, `.env.example`; real files are ignored by Git                                                                          |
-| Separate environments                         | Owner   | Previews never touch the live database (`scripts/migrate.mjs deploy`). For a staging site, connect a second database to "Preview" in Vercel |
-| Linter, formatter, pre-commit hook            | Done    | `eslint.config.mjs`, `.prettierrc.json`, `.githooks/pre-commit`                                                                             |
-| Lockfile                                      | Done    | `package-lock.json`                                                                                                                         |
-| Dockerfile and one-command setup              | Done    | `docker compose up`                                                                                                                         |
-| Central error handler                         | Done    | `route()` in `lib/server/http.ts`                                                                                                           |
-| Graceful shutdown                             | Hosting | On Vercel there is no long-running server. In Docker, Next.js finishes open requests on SIGTERM                                             |
-| Health endpoints                              | Done    | `/api/health`, `/api/ready`                                                                                                                 |
-| README                                        | Done    | `README.md`                                                                                                                                 |
+| Point                                         | State   | Where, or why                                                                                                                                                                      |
+| --------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Requirements written down                     | Done    | `docs/backend.md`                                                                                                                                                                  |
+| Language, framework and database chosen       | Done    | TypeScript, Next.js, PostgreSQL: reasons in `docs/backend.md`                                                                                                                      |
+| Git, branching, protected main, reviews       | Owner   | Git is there. Protecting `main` is a switch in GitHub, and means that every change waits for somebody's approval                                                                   |
+| Layers separated                              | Done    | `app/api` (routes), `lib/server` (logic and data), `lib/admin` (shared rules), `components` (screens)                                                                              |
+| Settings from the environment, `.env.example` | Done    | `lib/server/env.ts`, `.env.example`; real files are ignored by Git                                                                                                                 |
+| Separate environments                         | Owner   | Previews have no database as long as only "Production" is ticked when you connect it, and they never migrate. For a staging site, connect a second database to "Preview" in Vercel |
+| Linter, formatter, pre-commit hook            | Done    | `eslint.config.mjs`, `.prettierrc.json`, `.githooks/pre-commit`                                                                                                                    |
+| Lockfile                                      | Done    | `package-lock.json`                                                                                                                                                                |
+| Dockerfile and one-command setup              | Done    | `docker compose up`                                                                                                                                                                |
+| Central error handler                         | Done    | `route()` in `lib/server/http.ts`                                                                                                                                                  |
+| Graceful shutdown                             | Hosting | On Vercel there is no long-running server. In Docker, Next.js finishes open requests on SIGTERM                                                                                    |
+| Health endpoints                              | Done    | `/api/health`, `/api/ready`                                                                                                                                                        |
+| README                                        | Done    | `README.md`                                                                                                                                                                        |
 
 ## 2. Architecture and API design
 
@@ -49,22 +49,22 @@ The state of every point of "Backend checklist: from scratch to production" for 
 
 ## 3. Database and data layer
 
-| Point                              | State | Where, or why                                                                                       |
-| ---------------------------------- | ----- | --------------------------------------------------------------------------------------------------- |
-| PostgreSQL                         | Done  |                                                                                                     |
-| Normalised schema with constraints | Done  | `migrations/`                                                                                       |
-| Versioned migrations with rollback | Done  | `scripts/migrate.mjs`, tried up, down and up again in CI                                            |
-| Indexes, EXPLAIN                   | Done  | `migrations/`, plans noted in `docs/backend.md`                                                     |
-| No N+1 queries                     | Done  | Papers load items and payments in one query                                                         |
-| Transactions                       | Done  | `POST /api/v1/changes` is one transaction                                                           |
-| Connection pooling                 | Done  | `lib/server/db.ts`, and the pooler of Neon                                                          |
-| Query timeouts                     | Done  | 15 seconds, set on the database                                                                     |
-| Timestamps, soft delete            | Done  | Clients, enquiries and papers                                                                       |
-| Two people at once                 | Done  | A version number on every row. The slower one is told                                               |
-| Least-privilege database user      | Done  | `scripts/app-role.sql`. The tests run with it; on Neon it is one more step for a developer          |
-| Database not public                | Owner | Neon is reached over TLS with a password. Private networking needs a larger plan of Vercel and Neon |
-| Seed data and reset                | Done  | `npm run db:seed`, `npm run db:reset`                                                               |
-| Retention                          | Done  | The daily job, periods in `docs/backend.md`                                                         |
+| Point                              | State | Where, or why                                                                                                                   |
+| ---------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL                         | Done  |                                                                                                                                 |
+| Normalised schema with constraints | Done  | `migrations/`                                                                                                                   |
+| Versioned migrations with rollback | Done  | `scripts/migrate.mjs`, tried up, down and up again in CI                                                                        |
+| Indexes, EXPLAIN                   | Done  | `migrations/`, plans with 20,000 rows in `docs/backend.md`                                                                      |
+| No N+1 queries                     | Done  | Papers load items and payments in one query                                                                                     |
+| Transactions                       | Done  | `POST /api/v1/changes` is one transaction                                                                                       |
+| Connection pooling                 | Done  | `lib/server/db.ts`, and the pooler of Neon                                                                                      |
+| Query timeouts                     | Done  | 15 seconds, set on the database                                                                                                 |
+| Timestamps, soft delete            | Done  | Clients, enquiries and papers                                                                                                   |
+| Two people at once                 | Done  | A version number on every row. The slower one is told                                                                           |
+| Least-privilege database user      | Done  | `scripts/app-role.sql`. The browser tests run with it in CI. On Neon it is one more step for a developer, see `docs/backend.md` |
+| Database not public                | Owner | Neon is reached over TLS with a password, from anywhere. Private networking needs larger plans                                  |
+| Seed data and reset                | Done  | `npm run db:seed`, `npm run db:reset`                                                                                           |
+| Retention                          | Done  | The daily job, periods in `docs/backend.md`                                                                                     |
 
 ## 4. Authentication
 
@@ -142,10 +142,10 @@ The state of every point of "Backend checklist: from scratch to production" for 
 | Security headers                          | Done    | `next.config.ts`, `proxy.ts`                                                                            |
 | No version headers                        | Done    |                                                                                                         |
 | CORS                                      | Done    | No other site may read the API                                                                          |
-| No secrets in code or history             | Done    | Checked, see below                                                                                      |
+| No secrets in code or history             | Done    | Scanned by GitHub and by `scripts/find-secrets.mjs`                                                     |
 | Encrypted environment variables           | Hosting | Vercel                                                                                                  |
 | Different secrets, rotation               | Done    | `docs/runbooks.md`, `APP_SECRET_PREVIOUS`                                                               |
-| Secret scanning                           | Done    | GitHub, with push protection, and the pre-commit hook                                                   |
+| Secret scanning                           | Done    | GitHub with push protection, as long as the repository is public. The commit hook and CI always         |
 | Encryption at rest                        | Hosting | Neon and Vercel Blob                                                                                    |
 | Sensitive fields encrypted                | Done    | Bank account, PAN and the second step. The key is an environment variable, not a key management service |
 | Card data                                 | No      | The site takes no cards                                                                                 |
@@ -179,19 +179,19 @@ The state of every point of "Backend checklist: from scratch to production" for 
 
 ## 9. Performance and caching
 
-| Point                           | State   | Where, or why                                                                    |
-| ------------------------------- | ------- | -------------------------------------------------------------------------------- |
-| Targets                         | Done    | `docs/backend.md`                                                                |
-| Slow query log                  | Hosting | Neon > Monitoring                                                                |
-| Cache                           | Done    | Published content, emptied when somebody publishes. No Redis needed              |
-| TTL and invalidation            | Done    | 5 minutes, and at once after publishing                                          |
-| Cache stampede                  | Hosting | Next.js renews a page once                                                       |
-| HTTP caching, CDN, compression  | Done    | `next.config.ts` and Vercel                                                      |
-| Only needed columns and rows    | Done    |                                                                                  |
-| Heavy work in the background    | Done    | Emails and forwarding                                                            |
-| Connections reused              | Done    |                                                                                  |
-| No heavy work on the event loop | Done    | Argon2 runs in its own thread                                                    |
-| Load test                       | Done    | `scripts/load-test.mjs`, on this machine only. Run it once against the live site |
+| Point                           | State   | Where, or why                                                                  |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| Targets                         | Done    | `docs/backend.md`                                                              |
+| Slow query log                  | Hosting | Neon > Monitoring                                                              |
+| Cache                           | Done    | Published content, emptied when somebody publishes. No Redis needed            |
+| TTL and invalidation            | Done    | An hour, and at once after publishing                                          |
+| Cache stampede                  | Hosting | Next.js renews a page once                                                     |
+| HTTP caching, CDN, compression  | Done    | `next.config.ts` and Vercel                                                    |
+| Only needed columns and rows    | Done    |                                                                                |
+| Heavy work in the background    | Done    | Emails and forwarding                                                          |
+| Connections reused              | Done    |                                                                                |
+| No heavy work on the event loop | Done    | Argon2 runs in its own thread                                                  |
+| Load test                       | Done    | `scripts/load-test.mjs`, on a machine of your own. Never against the live site |
 
 ## 10. Load balancing and scaling
 
@@ -222,40 +222,40 @@ The state of every point of "Backend checklist: from scratch to production" for 
 | No single point of failure         | Owner   | A standby database is part of the paid plans of Neon                                      |
 | Zero-downtime deployments          | Hosting | Vercel                                                                                    |
 | Resource limits, restart           | Done    | `compose.yaml`; on Vercel by the platform                                                 |
-| Uptime target                      | Done    | 99.9 %, `docs/backend.md`                                                                 |
+| Uptime target                      | Done    | 99.5 % of the checks in a month, `docs/backend.md`                                        |
 
 ## 12. Observability
 
-| Point                           | State   | Where, or why                                                       |
-| ------------------------------- | ------- | ------------------------------------------------------------------- |
-| Structured logs with request ID | Done    | `lib/server/log.ts`                                                 |
-| ID passed through               | Done    | `proxy.ts`, `X-Request-Id`                                          |
-| Central store                   | Owner   | Vercel keeps logs for a short time. For longer, connect a log drain |
-| No personal data in logs        | Done    |                                                                     |
-| Metrics and dashboards          | Hosting | Vercel > Observability, Neon > Monitoring                           |
-| Tracing                         | Later   | One service                                                         |
-| Error tracking                  | Owner   | Errors are in the logs. Sentry needs an account                     |
-| Alerts to a person              | Done    | GitHub mails the owner when the site does not answer                |
-| Uptime monitoring from outside  | Done    | `.github/workflows/uptime.yml`, needs the variable `SITE_URL`       |
-| Audit log that cannot be edited | Done    | Table `audit_log`, refused by the database itself                   |
-| Alerts on security signals      | Later   | The signals are in the audit log                                    |
+| Point                           | State   | Where, or why                                                                                                                                                                      |
+| ------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Structured logs with request ID | Done    | `lib/server/log.ts`                                                                                                                                                                |
+| ID passed through               | Done    | `proxy.ts`, `X-Request-Id`                                                                                                                                                         |
+| Central store                   | Owner   | Vercel keeps logs for a short time. For longer, connect a log drain                                                                                                                |
+| No personal data in logs        | Done    |                                                                                                                                                                                    |
+| Metrics and dashboards          | Hosting | Vercel > Observability, Neon > Monitoring                                                                                                                                          |
+| Tracing                         | Later   | One service                                                                                                                                                                        |
+| Error tracking                  | Owner   | Errors are in the logs. Sentry needs an account                                                                                                                                    |
+| Alerts to a person              | Owner   | Prepared. Set the variable `SITE_URL` on GitHub. Then, with your own account, open Actions, "Is the site up?", Disable workflow and Enable workflow: from then on GitHub mails you |
+| Uptime monitoring from outside  | Owner   | `.github/workflows/uptime.yml` looks every two hours, after the step above. In a public repository GitHub stops it after 60 days without a commit                                  |
+| Audit log that cannot be edited | Done    | Table `audit_log`, refused by the database itself                                                                                                                                  |
+| Alerts on security signals      | Later   | The signals are in the audit log                                                                                                                                                   |
 
 ## 13. Testing
 
-| Point                                  | State | Where, or why                                                      |
-| -------------------------------------- | ----- | ------------------------------------------------------------------ |
-| Unit tests                             | Done  | `tests/unit`                                                       |
-| Integration tests with a real database | Done  | `tests/`                                                           |
-| API tests for every endpoint           | Done  |                                                                    |
-| Authorization tests                    | Done  |                                                                    |
-| End-to-end tests                       | Done  | `tests/e2e`                                                        |
-| On every pull request                  | Done  | `.github/workflows/ci.yml`. Blocking a merge is a switch in GitHub |
-| Coverage                               | Done  | `npx vitest run --coverage`                                        |
-| Load tests                             | Done  | `scripts/load-test.mjs`                                            |
-| SAST and dependency scan               | Done  | CodeQL, Dependabot, npm audit                                      |
-| Dynamic scan                           | Later | Needs a staging site                                               |
-| Penetration test                       | Owner | Not needed for this size. Get one before taking payments           |
-| Migration tested on a copy of the data | Done  | The backup workflow restores into a fresh database                 |
+| Point                                  | State | Where, or why                                                                                                                  |
+| -------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Unit tests                             | Done  | `tests/unit`                                                                                                                   |
+| Integration tests with a real database | Done  | `tests/`                                                                                                                       |
+| API tests for every endpoint           | Done  |                                                                                                                                |
+| Authorization tests                    | Done  |                                                                                                                                |
+| End-to-end tests                       | Done  | `tests/e2e`                                                                                                                    |
+| On every pull request                  | Done  | `.github/workflows/ci.yml`. Blocking a merge is a switch in GitHub                                                             |
+| Coverage                               | Done  | `npx vitest run --coverage`                                                                                                    |
+| Load tests                             | Done  | `scripts/load-test.mjs`                                                                                                        |
+| SAST and dependency scan               | Done  | CodeQL (free only for public repositories), Dependabot, npm audit                                                              |
+| Dynamic scan                           | Later | Needs a staging site                                                                                                           |
+| Penetration test                       | Owner | Not needed for this size. Get one before taking payments                                                                       |
+| Migration tested on a copy of the data | Owner | Prepared: start the backup workflow by hand on the branch with the new migration. Needs the private repository and its secrets |
 
 ## 14. CI/CD, deployment and infrastructure security
 
@@ -275,41 +275,41 @@ The state of every point of "Backend checklist: from scratch to production" for 
 | Networks, firewall, SSH, patches    | Hosting | There are no servers of our own                                                  |
 | Containers not as root, read-only   | Done    |                                                                                  |
 | Cloud accounts with MFA             | Owner   | Switch it on in Vercel, GitHub and Neon                                          |
-| Admin panels not public             | Done    | `/admin` needs an account with a second step                                     |
+| Admin panels not public             | Done    | `/admin` needs an account. Owners need a second step, for others it is optional  |
 | Billing alerts                      | Owner   | Vercel and Neon > Billing                                                        |
 
 ## 15. Backups, disaster recovery and incident response
 
-| Point                                 | State   | Where, or why                                                                   |
-| ------------------------------------- | ------- | ------------------------------------------------------------------------------- |
-| Daily backups, point-in-time recovery | Hosting | Neon, for the period of the plan. A second copy: `.github/workflows/backup.yml` |
-| Encrypted, in another place           | Owner   | The workflow runs once the repository is private and has its secrets            |
-| Restore tested, time recorded         | Done    | After every backup                                                              |
-| RPO and RTO                           | Done    | `docs/runbooks.md`                                                              |
-| Object storage backed up              | Owner   | Keep the original videos                                                        |
-| Retention                             | Done    | 30 days                                                                         |
-| Disaster recovery plan                | Done    | `docs/runbooks.md`                                                              |
-| Incident plan                         | Done    | `docs/runbooks.md`                                                              |
-| Breach procedure                      | Done    | `docs/runbooks.md`                                                              |
-| Review after an incident              | Done    | Template in `docs/runbooks.md`                                                  |
+| Point                                 | State   | Where, or why                                                                            |
+| ------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
+| Daily backups, point-in-time recovery | Hosting | Neon, for the period of the plan. A second copy: `.github/workflows/backup.yml`          |
+| Encrypted, in another place           | Owner   | The workflow runs once the repository is private and has its secrets                     |
+| Restore tested, time recorded         | Owner   | Prepared, after every nightly backup, once the repository is private and has its secrets |
+| RPO and RTO                           | Done    | `docs/runbooks.md`                                                                       |
+| Object storage backed up              | Owner   | Keep the original videos                                                                 |
+| Retention                             | Done    | 30 days                                                                                  |
+| Disaster recovery plan                | Done    | `docs/runbooks.md`                                                                       |
+| Incident plan                         | Done    | `docs/runbooks.md`                                                                       |
+| Breach procedure                      | Done    | `docs/runbooks.md`                                                                       |
+| Review after an incident              | Done    | Template in `docs/runbooks.md`                                                           |
 
 ## 16. Compliance and pre-launch final check
 
-| Point                         | State | Where, or why                                                   |
-| ----------------------------- | ----- | --------------------------------------------------------------- |
-| Privacy policy and terms      | Owner | They describe what the site does. A lawyer should read them     |
-| Law identified                | Owner | India's DPDP Act. The duties are named in `docs/runbooks.md`    |
-| Export and delete data        | Done  | In the panel, on request                                        |
-| PCI DSS                       | No    | No card payments                                                |
-| Where services keep data      | Done  | `docs/backend.md`                                               |
-| OWASP Top 10                  | Done  | Reviewed, see `docs/backend.md`                                 |
-| Default credentials changed   | Done  | With a database there is no demo account                        |
-| Headers checked from outside  | Owner | securityheaders.com, after the deployment                       |
-| Limits and firewall tested    | Done  | Limits are tested. The firewall is on Vercel                    |
-| Secrets rotated               | Owner | New ones are made for the live site                             |
-| Backups and restore           | Owner | After the database is connected                                 |
-| A test alert reaches a person | Owner | Set `SITE_URL`, then run the workflow with a wrong address once |
-| Load test at peak             | Owner | Against the live site                                           |
-| Rollback tested               | Owner | Once in Vercel                                                  |
-| Documentation up to date      | Done  |                                                                 |
-| Domain and certificate dates  | Owner | After a domain is bought. Vercel renews certificates            |
+| Point                         | State | Where, or why                                                                                            |
+| ----------------------------- | ----- | -------------------------------------------------------------------------------------------------------- |
+| Privacy policy and terms      | Owner | They describe what the site does. A lawyer should read them                                              |
+| Law identified                | Owner | India's DPDP Act. The duties are named in `docs/runbooks.md`                                             |
+| Export and delete data        | Done  | In the panel, on request                                                                                 |
+| PCI DSS                       | No    | No card payments                                                                                         |
+| Where services keep data      | Done  | `docs/backend.md`                                                                                        |
+| OWASP Top 10                  | Done  | Reviewed, table in `docs/backend.md`                                                                     |
+| Default credentials changed   | Done  | With a database there is no demo account                                                                 |
+| Headers checked from outside  | Owner | securityheaders.com, after the deployment                                                                |
+| Limits and firewall tested    | Done  | Limits are tested. The firewall is on Vercel                                                             |
+| Secrets rotated               | Owner | New ones are made for the live site                                                                      |
+| Backups and restore           | Owner | After the database is connected                                                                          |
+| A test alert reaches a person | Owner | Leave a wrong `SITE_URL` until a check by the clock has failed and the mail has arrived. Then correct it |
+| Load test at peak             | Owner | Against a staging site, not the live one                                                                 |
+| Rollback tested               | Owner | Once in Vercel                                                                                           |
+| Documentation up to date      | Done  |                                                                                                          |
+| Domain and certificate dates  | Owner | After a domain is bought. Vercel renews certificates                                                     |

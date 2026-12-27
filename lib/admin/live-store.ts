@@ -1,7 +1,9 @@
 import { api, apiAll, ApiFailure } from "./api";
 import { firstBusiness } from "./first-workspace";
 import { canOpen } from "./policy";
-import { apply, entryOf, isAboutSite, isSame, rowsOf, type Operation, type SiteState, type Versions } from "./site-state";
+import { withChanges } from "@/lib/cms/defaults";
+import type { SiteDoc } from "@/lib/cms/types";
+import { apply, entryOf, isAboutSite, isSame, joined, rowsOf, type Operation, type SiteState, type Versions } from "./site-state";
 import type { Area, Business, Client, Lead, Paper, Role, Version, Workspace } from "./types";
 
 /*
@@ -17,11 +19,15 @@ const LONGEST_PAUSE = 30_000;
 /** Coming back to the window again and again does not load everything each time */
 const FRESH_FOR = 10_000;
 
-export type Unsaved = { text: string; reason: string };
+export type Unsaved = { text: string; reason: string; /** The words that were typed, so that they can be copied */ typed?: string };
 export type SaveStatus = {
   /** offline: is tried again. refused: the server does not take it like this, so it has to be corrected. */
   state: "saved" | "saving" | "offline" | "refused";
   refused: Unsaved[];
+  /** What was published last has not reached the visitors yet */
+  isPublishing: boolean;
+  /** The same for the switches, such as the kill switch */
+  isSwitching: boolean;
 };
 type Item = { operation: Operation; settle: ((isSaved: boolean) => void)[] };
 type Refused = Item & { reason: string };
@@ -86,10 +92,10 @@ async function load(role: Role): Promise<Loaded> {
 /* Writing */
 
 /** Without what the server decides by itself */
-function forServer(operation: Operation) {
+function forServer(operation: Operation): Operation {
   if (!("entry" in operation)) return operation;
   const { createdAt: _createdAt, isExample: _isExample, business: _business, ...entry } = operation.entry as Paper;
-  return { ...operation, entry };
+  return { ...operation, entry } as Operation;
 }
 const isPublish = ({ type }: Operation) => type === "site.publish";
 const unsaved = (operation: Operation, reason: string): Unsaved => ({
@@ -97,6 +103,33 @@ const unsaved = (operation: Operation, reason: string): Unsaved => ({
   reason,
 });
 const isWaitingAnyway = ({ status, code }: ApiFailure) => [0, 408, 429, 500, 502, 503, 504].includes(status) || code === "in_progress";
+/** The same change on top of what somebody else has saved meanwhile, or undefined when both changed the same thing */
+function onTopOf(operation: Operation, before: Workspace, fresh: Workspace): Operation | undefined {
+  switch (operation.type) {
+    case "site.set": {
+      const [first, theirs] = [before, fresh].map(({ draft }) => withChanges(draft)[operation.key]);
+      const value = joined(first, operation.value, theirs);
+      return value === undefined ? undefined : { ...operation, value };
+    }
+    case "client.save":
+    case "enquiry.save": {
+      const list = operation.type === "client.save" ? "clients" : "leads";
+      const [first, theirs] = [before, fresh].map(({ office }) => office[list].find(({ id }) => id === operation.entry.id));
+      const entry = first && theirs && joined<Client | Lead>(first, operation.entry, theirs);
+      return entry && ({ ...operation, entry } as Operation);
+    }
+    case "business.save": {
+      const isTheirs = (key: string) => !isSame(before.office.business[key as keyof Business], fresh.office.business[key as keyof Business]);
+      return Object.keys(operation.fields).some(isTheirs) ? undefined : operation;
+    }
+  }
+}
+/** The text that somebody has written and that is now given up */
+function typedIn(operation: Operation, before: Workspace | undefined) {
+  if (operation.type !== "site.set" || operation.key !== "text" || !before) return undefined;
+  const old = withChanges(before.draft).text;
+  return Object.entries(operation.value as SiteDoc["text"]).find(([key, value]) => value !== old[key])?.[1];
+}
 /** Which operations the server does not take, or none if it says nothing about that */
 function refusedIn({ fields, details }: ApiFailure) {
   const { operation } = (details ?? {}) as { operation?: number };
@@ -104,6 +137,25 @@ function refusedIn({ fields, details }: ApiFailure) {
   return new Set([...named.map(Number), ...(operation === undefined ? [] : [operation])]);
 }
 const reasonFor = ({ fields, message }: ApiFailure, i: number) => Object.entries(fields).find(([path]) => path.startsWith(`operations.${i}.`))?.[1] ?? message;
+
+type Request = { key: string; body: { operations: Operation[]; versions: Versions } };
+/** What was not on the server when the tab closed. It stays in this browser until the panel is opened again, or for a day. */
+const UNSENT = "clipbomber-unsent";
+type Unsent = { account: string; at: number; request?: Request; operations: Operation[]; versions: Versions };
+/** Some browsers refuse their storage, or have no room. Then only the last moment before closing is not kept. */
+function inStorage<T>(work: () => T): T | undefined {
+  try {
+    return work();
+  } catch {
+    return undefined;
+  }
+}
+const forgetUnsent = () => inStorage(() => localStorage.removeItem(UNSENT));
+function takeUnsent(account: string) {
+  const found = inStorage(() => JSON.parse(localStorage.getItem(UNSENT) ?? "null") as Unsent | null);
+  forgetUnsent();
+  return found?.account === account && Date.now() - found.at < 86_400_000 ? found : undefined;
+}
 
 /** What somebody had not sent yet when their session ended. It goes on after they have logged in again. */
 let left: { account: string; items: Item[]; versions: Versions } | undefined;
@@ -117,6 +169,8 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
   let shown: Workspace | undefined;
   let waiting: Item[] = [];
   let sending: Item[] = [];
+  /** The request that is on its way */
+  let request: Request | undefined;
   let refused: Refused[] = [];
   let hasVersions = false;
   let isLoading = false;
@@ -133,6 +187,8 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
     onStatus({
       state: refused.length ? "refused" : isOffline ? "offline" : isBusy() ? "saving" : "saved",
       refused: refused.map(({ operation, reason }) => unsaved(operation, reason)),
+      isPublishing: [...sending, ...waiting].some(({ operation }) => isPublish(operation)),
+      isSwitching: [...sending, ...waiting].some(({ operation }) => operation.type === "site.publish" && operation.parts?.includes("switches")),
     });
   /** Shows what the server has, with everything that is still on its way */
   const show = () => {
@@ -148,6 +204,7 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
   const settle = (items: Item[], isSaved: boolean) => items.forEach((item) => item.settle.forEach((tell) => tell(isSaved)));
 
   const close = () => {
+    forgetUnsent();
     const items = [...refused, ...sending, ...waiting];
     if (!isOver && items.length) left = { account, items, versions };
     isOver = true;
@@ -161,6 +218,7 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
 
   /** Asks until the server answers, or `most` times if it only says that something is broken. Undefined when the store was closed. */
   async function reach<T>(ask: () => Promise<T>, most = Infinity): Promise<T | undefined> {
+    let failures = 0;
     for (let tries = 0; !isOver; tries++)
       try {
         const answer = await ask();
@@ -168,25 +226,42 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
         return isOver ? undefined : answer;
       } catch (error) {
         if (isOver) return;
-        if (!(error instanceof ApiFailure) || !isWaitingAnyway(error) || (error.status === 500 && tries >= most)) throw error;
+        if (!(error instanceof ApiFailure) || !isWaitingAnyway(error) || (error.status === 500 && failures++ >= most)) throw error;
         isOffline = true;
         report();
         await pause(Math.min(LONGEST_PAUSE, DELAY * 2 ** tries));
       }
   }
 
-  /** Takes over a new state of the server. Changes to something that somebody else has changed meanwhile are given up. */
-  function takeOver(fresh: Loaded, hit: Item[] = [], reason = "Somebody else changed the same thing in the meantime. You see their version now.") {
+  /**
+   * Takes over a new state of the server. Where somebody else has changed the same row, both changes are joined if they are about
+   * different things in it. Otherwise ours is given up. With a `reason`, the server has refused what was `hit`.
+   */
+  function takeOver(fresh: Loaded, hit: Item[] = [], reason?: string) {
     const isChanged = (row: string) => (versions[row] ?? 0) !== (fresh.versions[row] ?? 0);
-    const isLost = (item: Item) => hit.includes(item) || rowsOf(item.operation, { ...versions, ...fresh.versions }).some(isChanged);
-    const lost = [...refused, ...waiting].filter(isLost);
-    refused = refused.filter((item) => !lost.includes(item));
-    waiting = waiting.filter((item) => !lost.includes(item));
+    /** A paper that was sent keeps the details of that day, so new ones do not matter to it */
+    const wasSent = ({ operation }: Item) =>
+      operation.type === "paper.save" && server?.office.papers.some(({ id, status }) => id === operation.entry.id && status !== "draft");
+    const reliesOn = (item: Item) => rowsOf(item.operation, { ...versions, ...fresh.versions }).filter((row) => row !== "business" || !wasSent(item));
+    const isInTheWay = (item: Item) => hit.includes(item) || reliesOn(item).some(isChanged);
+    const lost: Item[] = [];
+    const keep = <T extends Item>(items: T[]) =>
+      items.flatMap((item) => {
+        if (!isInTheWay(item)) return [item];
+        const operation = reason === undefined && server && onTopOf(item.operation, server, fresh.workspace);
+        if (operation) return [{ ...item, operation }];
+        lost.push(item);
+        return [];
+      });
+    refused = keep(refused);
+    waiting = keep(waiting);
+    const before = server;
     fresh.workspace.versions = server?.versions ?? [];
     ({ workspace: server, versions } = fresh);
     loadedAt = Date.now();
     settle(lost, false);
-    if (lost.length) onLost(lost.map(({ operation }) => unsaved(operation, reason)));
+    const why = reason ?? "Somebody else changed the same thing in the meantime. You see their version now.";
+    if (lost.length) onLost(lost.map(({ operation }) => ({ ...unsaved(operation, why), typed: typedIn(operation, before) })));
     show();
   }
   async function reload(hit?: Item[], reason?: string) {
@@ -223,8 +298,16 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
       versions: Object.fromEntries(Object.entries(versions).filter(([row]) => rows.has(row))),
     };
     const key = crypto.randomUUID();
+    request = { key, body };
+    // Only the first try may have to outlive the tab
+    let isClosing = isLast;
+    const ask = () => {
+      const isFirst = isClosing;
+      isClosing = false;
+      return api<{ versions: Versions }>("changes", { method: "POST", body, key, isLast: isFirst });
+    };
     try {
-      const answer = await reach(() => api<{ versions: Versions }>("changes", { method: "POST", body, key, isLast }), 3);
+      const answer = await reach(ask, 3);
       if (!answer) return;
       const done = sending;
       sending = [];
@@ -235,9 +318,30 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
       await giveBack(error instanceof ApiFailure ? error : new ApiFailure(500, "internal", "Something went wrong. Please try again."));
     }
     isOffline = false;
+    request = undefined;
     if (isOver) return;
+    if (!waiting.length) forgetUnsent();
     report();
     if (waiting.length) plan(0);
+  }
+  /** The tab may be closing while something is on its way or has to wait for it */
+  function keepUnsent() {
+    if (!sending.length || isOver) return;
+    const unsent: Unsent = { account, at: Date.now(), request, operations: waiting.map(({ operation }) => operation), versions };
+    inStorage(() => localStorage.setItem(UNSENT, JSON.stringify(unsent)));
+  }
+  /** What was kept when the tab closed. The request goes out again with its old key, so it acts once. */
+  async function bringBack({ request: old, operations, versions: known }: Unsent) {
+    versions = known;
+    waiting = operations.map((operation) => ({ operation, settle: [] }));
+    if (!old) return;
+    try {
+      const answer = await reach(() => api<{ versions: Versions }>("changes", { method: "POST", ...old }), 3);
+      versions = { ...versions, ...answer?.data.versions };
+    } catch (error) {
+      if (!(error instanceof ApiFailure) || error.status === 401) return;
+      onLost(old.body.operations.map((operation) => unsaved(operation, error.message)));
+    }
   }
 
   /** The server has said no */
@@ -300,10 +404,12 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
     versions = left.versions;
   }
   left = undefined;
+  const unsent = takeUnsent(account);
 
   return {
     /** Opens the state of the server */
     start: async () => {
+      if (unsent && !waiting.length) await bringBack(unsent);
       await reload();
       if (waiting.length) plan(0);
     },
@@ -345,6 +451,13 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
       await loadAllVersions();
       return shown!;
     },
+    /** Sends once more what the server did not take */
+    tryAgain: () => {
+      waiting = [...refused.map(({ operation, settle: tell }) => ({ operation, settle: tell })), ...waiting];
+      refused = [];
+      report();
+      plan(0);
+    },
     /** Forgets what the server does not take */
     dropRefused: () => {
       settle(refused, false);
@@ -357,6 +470,7 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
     flush: (isLast?: boolean) => {
       wake();
       void send(isLast);
+      if (isLast) keepUnsent();
     },
     close,
   };

@@ -57,7 +57,7 @@ function DemoPanel({ children }: { children: ReactNode }) {
 }
 
 function Frame({ children }: { children: ReactNode }) {
-  const { me, isLive, site, unpublished, publish, discard, confirm, logout } = useAdmin();
+  const { me, isLive, site, unpublished, publish, discard, confirm, logout, saving } = useAdmin();
   const pathname = usePathname();
   const [isOpen, setOpen] = useState(false);
   const [openedOn, setOpenedOn] = useState(pathname);
@@ -115,7 +115,7 @@ function Frame({ children }: { children: ReactNode }) {
                       >
                         <Icon className="size-4.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                         {label}
-                        {href === "/admin/kill-switch" && site.switches.isOffline && (
+                        {href === "/admin/kill-switch" && site.switches.isOffline && !saving?.isSwitching && (
                           <span className="ml-auto rounded-full bg-[#b42318] px-2 py-1 text-[0.6875rem] font-semibold text-white">On</span>
                         )}
                       </NextLink>
@@ -193,6 +193,12 @@ function Frame({ children }: { children: ReactNode }) {
                   <>
                     Publish<span className="-ml-1 max-sm:hidden">changes</span>
                   </>
+                ) : saving?.isPublishing ? (
+                  saving.state === "offline" ? (
+                    "Not published yet"
+                  ) : (
+                    "Publishing …"
+                  )
                 ) : (
                   "All published"
                 )}

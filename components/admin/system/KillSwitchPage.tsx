@@ -54,7 +54,9 @@ export function KillSwitchPage() {
 
 /** Says in one look whether visitors see the website, and changes it */
 function MainSwitch() {
-  const { isLive, confirm } = useAdmin();
+  const { isLive, confirm, saving } = useAdmin();
+  // Until the server has it, visitors see the website as before
+  const isPending = !!saving?.isSwitching;
   const { draft, live, switchNow } = useSwitches();
   const canChange = useCanChange();
   const isOff = live.isOffline;
@@ -76,23 +78,37 @@ function MainSwitch() {
   return (
     <section
       aria-label="State of the website"
-      className={clsx("grid gap-5 rounded-[20px] p-5 sm:p-7", isOff ? "bg-[#b42318] text-white" : "bg-accent-soft text-ink-500")}
+      className={clsx(
+        "grid gap-5 rounded-[20px] p-5 sm:p-7",
+        isPending ? "bg-[#fff1d6] text-ink-500" : isOff ? "bg-[#b42318] text-white" : "bg-accent-soft text-ink-500",
+      )}
     >
       <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
         <div className="flex min-w-0 grow items-center gap-4">
-          <span className={clsx("flex size-14 shrink-0 items-center justify-center rounded-full", isOff ? "bg-white text-[#b42318]" : "bg-accent")}>
+          <span
+            className={clsx("flex size-14 shrink-0 items-center justify-center rounded-full", isOff && !isPending ? "bg-white text-[#b42318]" : "bg-accent")}
+          >
             <Power className="size-7" strokeWidth={2.25} aria-hidden="true" />
           </span>
           <div className="min-w-0" role="status">
-            <h2 className="text-[1.5rem] leading-tight font-bold tracking-[-0.03em] sm:text-[1.75rem]">{isOff ? "The website is off" : "The website is on"}</h2>
-            <p className={clsx("mt-1 text-[0.9375rem] leading-snug text-pretty", isOff ? "text-white/85" : "text-ink-300")}>
-              {isOff ? "Visitors see only the message below." : "Visitors see all pages."}
+            <h2 className="text-[1.5rem] leading-tight font-bold tracking-[-0.03em] sm:text-[1.75rem]">
+              {isPending ? `Switching ${isOff ? "off" : "on"} …` : isOff ? "The website is off" : "The website is on"}
+            </h2>
+            <p className={clsx("mt-1 text-[0.9375rem] leading-snug text-pretty", isOff && !isPending ? "text-white/85" : "text-ink-300")}>
+              {isPending
+                ? saving.state === "offline"
+                  ? "There is no connection, so nothing has changed for visitors. Keep this page open, or use Vercel as described below."
+                  : "Nothing has changed for visitors yet."
+                : isOff
+                  ? "Visitors see only the message below."
+                  : "Visitors see all pages."}
             </p>
           </div>
         </div>
         {isOff ? (
           <Btn
             tone="accent"
+            disabled={isPending}
             icon={Power}
             className="max-sm:w-full"
             onClick={() => switchNow({ isOffline: false }, "Switched the website on", "The website is on again.")}
@@ -100,12 +116,14 @@ function MainSwitch() {
             Switch the website on
           </Btn>
         ) : (
-          <Btn tone="danger" icon={Power} className="max-sm:w-full" onClick={() => void switchOff()}>
+          <Btn tone="danger" disabled={isPending} icon={Power} className="max-sm:w-full" onClick={() => void switchOff()}>
             Switch the website off
           </Btn>
         )}
       </div>
-      <p className={clsx("max-w-[80ch] border-t pt-4 text-[0.875rem] leading-normal text-pretty", isOff ? "border-white/25" : "border-ink-500/12")}>
+      <p
+        className={clsx("max-w-[80ch] border-t pt-4 text-[0.875rem] leading-normal text-pretty", isOff && !isPending ? "border-white/25" : "border-ink-500/12")}
+      >
         {isLive
           ? "It takes a few seconds until this holds for every visitor. If this panel ever does not open, you can take the website down in Vercel: "
           : "In the demo this switches the website off in this browser only; for everybody it needs the database. Until then you can take the public website down in Vercel: "}

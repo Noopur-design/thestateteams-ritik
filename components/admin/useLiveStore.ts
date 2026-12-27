@@ -11,7 +11,7 @@ type Props = { id: string; name: string; role: Role; onLost: (lost: Unsaved[]) =
 /** The panel with a database: opens the state of the server, and sends every change to it */
 export function useLiveStore({ id, name, role, onLost, onEnd }: Props) {
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [status, setStatus] = useState<SaveStatus>({ state: "saving", refused: [] });
+  const [status, setStatus] = useState<SaveStatus>({ state: "saving", refused: [], isPublishing: false, isSwitching: false });
   const [store, setStore] = useState<LiveStore | null>(null);
   const tell = useRef({ onLost, onEnd });
   useEffect(() => {

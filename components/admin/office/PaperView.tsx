@@ -26,7 +26,7 @@ export function PaperView({ paper, onChange }: { paper: Paper; onChange: () => v
   const isViewer = me.role === "viewer";
   const quote = office.papers.find(({ id }) => id === paper.quoteId);
   const setStatus = (next: Paper["status"], note: string) =>
-    changeOffice("papers", (now) => now.map((entry) => (entry.id === paper.id ? withBusiness({ ...entry, status: next }, office.business) : entry)), note);
+    void changeOffice("papers", (now) => now.map((entry) => (entry.id === paper.id ? withBusiness({ ...entry, status: next }, office.business) : entry)), note);
 
   const edit = async () => {
     const yes = await confirm({
@@ -50,7 +50,7 @@ export function PaperView({ paper, onChange }: { paper: Paper; onChange: () => v
   const remove = async () => {
     const yes = await confirm({ title: `Delete the ${one} ${number}?`, text: "This cannot be undone.", action: "Delete", isDangerous: true });
     if (!yes) return;
-    changeOffice("papers", (now) => now.filter(({ id }) => id !== paper.id), `Deleted the ${one} ${number}`);
+    void changeOffice("papers", (now) => now.filter(({ id }) => id !== paper.id), `Deleted the ${one} ${number}`);
     toast(`${name} deleted.`);
     router.replace(path);
   };

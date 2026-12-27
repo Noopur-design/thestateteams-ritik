@@ -19,7 +19,7 @@ export function InvoiceSettings() {
   const edit = (patch: Partial<Business>) => changeOffice("business", (now) => ({ ...now, ...patch }), "Changed the details for invoices");
   /** A number that is set by hand counts for this financial year. The other counter starts again if it was from the last one. */
   const setCounter = (key: "nextInvoice" | "nextQuote") => (value: number) =>
-    changeOffice("business", (now) => ({ ...inThisYear(now), [key]: value }), "Changed the details for invoices");
+    void changeOffice("business", (now) => ({ ...inThisYear(now), [key]: value }), "Changed the details for invoices");
   // Tax invoices may have 16 characters in their number, and no others than these
   const numberProblem =
     business.gstin && !/^[A-Za-z0-9/-]{1,16}$/.test(nextNumber("invoice", today(), office))

@@ -73,7 +73,7 @@ export function ClientSheet({ client, onClose }: { client: Client; onClose: () =
       isDangerous: true,
     });
     if (!yes) return;
-    changeOffice("clients", (now) => now.filter(({ id }) => id !== client.id), "Deleted a client");
+    void changeOffice("clients", (now) => now.filter(({ id }) => id !== client.id), "Deleted a client");
     if (me.role !== "viewer") toast("Client deleted.");
     onClose();
   };

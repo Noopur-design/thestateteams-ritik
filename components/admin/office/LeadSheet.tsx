@@ -67,7 +67,7 @@ export function NewLeadSheet({ onClose }: { onClose: () => void }) {
   const [isTried, setTried] = useState(false);
   const add = () => {
     if (!lead.name.trim()) return setTried(true);
-    changeOffice("leads", (now) => [lead, ...now], "Added an enquiry");
+    void changeOffice("leads", (now) => [lead, ...now], "Added an enquiry");
     if (me.role !== "viewer") toast("Enquiry added.");
     onClose();
   };
@@ -98,13 +98,13 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
   const hasNumber = !!fullNumber(lead.contact);
   const isViewer = me.role === "viewer";
   const change = (part: Partial<Lead>, note = "Changed an enquiry") =>
-    changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, ...part } : entry)), note);
+    void changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, ...part } : entry)), note);
 
   const makeClient = () => {
     const made = clientFromLead(lead);
     const note = "Made a client from an enquiry";
-    changeOffice("clients", (now) => [...now, made], note);
-    changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, clientId: made.id } : entry)), note);
+    void changeOffice("clients", (now) => [...now, made], note);
+    void changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, clientId: made.id } : entry)), note);
     if (!isViewer) toast(`${lead.name} is now in your clients.`);
   };
   const remove = async () => {
@@ -115,7 +115,7 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
       isDangerous: true,
     });
     if (!yes) return;
-    changeOffice("leads", (now) => now.filter(({ id }) => id !== lead.id), "Deleted an enquiry");
+    void changeOffice("leads", (now) => now.filter(({ id }) => id !== lead.id), "Deleted an enquiry");
     if (!isViewer) toast("Enquiry deleted.");
     onClose();
   };
@@ -148,6 +148,12 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
           items={leadStates}
         />
         {isFollowUpDue(lead) && <Notice>{followUpText(lead)}.</Notice>}
+        {lead.source === "Website form" && !lead.contact.trim() && (
+          <Notice>
+            The form opened WhatsApp and did not ask for a number. Look for a message with this name in WhatsApp and copy the number here. If there is none, the
+            person did not press send.
+          </Notice>
+        )}
         <div className="grid gap-2">
           <div className="flex flex-wrap gap-2">
             {hasNumber && (

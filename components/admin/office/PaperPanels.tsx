@@ -93,7 +93,7 @@ export function ClientPanel({ paper: { client, kind }, onChange, error, isNew }:
           onSave={(next) => {
             const isKnown = office.clients.some(({ id }) => id === next.id);
             if (isKnown || form === "add")
-              changeOffice(
+              void changeOffice(
                 "clients",
                 (now) => (isKnown ? now.map((entry) => (entry.id === next.id ? next : entry)) : [...now, next]),
                 `${isKnown ? "Changed" : "Added"} the client ${titleOf(next)}`,

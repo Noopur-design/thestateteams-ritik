@@ -154,3 +154,9 @@ test("without a database the form is passed on, or says how else to reach us", a
   vi.unstubAllEnvs();
   expect(await leadsOf(body.submissionId)).toEqual([]);
 });
+
+test("characters that nobody sees do not get in the way later", async () => {
+  const body = form({ message: "One\u000bTwo\u0001\u0000", name: "Test\u0000 Visitor" });
+  expect((await send(body)).status).toBe(201);
+  expect(await leadsOf(body.submissionId)).toMatchObject([{ message: "One\nTwo", name: "Test Visitor" }]);
+});

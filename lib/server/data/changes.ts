@@ -57,8 +57,9 @@ async function writeDown(db: Db, operation: Operation, user: User, requestId: st
   const { text, area } = entryOf(operation);
   const { type } = operation;
   if (typed.includes(type)) {
+    const rows = JSON.stringify(rowsOf(operation, {}));
     const last = await db.first<{ isSame: boolean }>(sql`
-      select user_id = ${user.id} and event = ${type} and text = ${text} and at > now() - make_interval(secs => ${SAME_CHANGE / 1000}) as "isSame"
+      select user_id = ${user.id} and event = ${type} and text = ${text} and details->'rows' = ${rows}::jsonb and at > now() - make_interval(secs => ${SAME_CHANGE / 1000}) as "isSame"
       from audit_log where area = ${area} order by id desc limit 1`);
     if (last?.isSame) return;
   }
@@ -149,7 +150,9 @@ async function savePaper(db: Db, paper: Omit<Paper, "createdAt" | "business">, c
   const twin = await db.first(sql`select 1 from papers where kind = ${kind} and lower(number) = lower(${number}) and id <> ${id} and deleted_at is null`);
   if (twin) throw conflict(`The number ${number} is taken. Open the paper and choose another one.`, "number_taken");
 
-  const { details } = await readBusiness(db);
+  const { details, version: detailsVersion } = await readBusiness(db);
+  // It leaves the house with the details that this person has seen
+  if (status !== "draft" && !old?.business) check("business", detailsVersion);
   // Our details stay as they were on the day it was sent, whatever the panel says
   const business = status === "draft" ? null : (old?.business ?? seal(details, `paper:${id}`));
   await db.run(sql`

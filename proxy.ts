@@ -6,6 +6,9 @@ import { isLive } from "@/lib/server/env";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const headers = new Headers(request.headers);
+  // Next.js takes a nonce for its scripts from here. One from a visitor would end up in the cached page of everybody.
+  headers.delete("Content-Security-Policy");
+  headers.delete("Content-Security-Policy-Report-Only");
   // One id for everything that this request causes, in the answer and in the logs. What a visitor sends as theirs is replaced.
   const requestId = crypto.randomUUID();
   headers.set("X-Request-Id", requestId);
@@ -33,6 +36,6 @@ const isClosed = async (request: NextRequest) => (await import("@/lib/server/sit
 export const config = {
   matcher: [
     // Not for files. An upload to our own server is left out as well, because what passes here is kept in memory and cut off after 10 MB.
-    "/((?!_next/|assets/|images/|rive/|files/|favicon\\.ico|api/v1/uploads/[^/]+/file).*)",
+    "/((?!_next/|site-state$|assets/|images/|rive/|files/|favicon\\.ico|api/v1/uploads/[^/]+/file).*)",
   ],
 };

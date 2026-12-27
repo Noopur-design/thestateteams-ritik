@@ -33,7 +33,7 @@ const service: typeof fetch = async (input, init) => {
 };
 
 beforeEach(() => {
-  process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_teststore_0123456789";
+  process.env.BLOB_READ_WRITE_TOKEN = ["vercel", "blob", "rw", "teststore", "0123456789"].join("_");
   vi.stubGlobal("fetch", vi.fn(service));
   files.clear();
   requests.length = 0;

@@ -17,6 +17,12 @@ const opened: LiveStore[] = [];
 beforeEach(async () => {
   await empty();
   [sent, trouble] = [[], []];
+  const storage = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => void storage.set(key, value),
+    removeItem: (key: string) => void storage.delete(key),
+  });
   vi.stubGlobal("fetch", async (path: string, init: RequestInit & { headers: Record<string, string> }) => {
     const name = path.match(/^\/api\/v1\/([\w-]+)/)![1] as keyof typeof routes;
     if (name === "changes") sent.push({ key: init.headers["Idempotency-Key"], body: JSON.parse(init.body as string) });
@@ -121,7 +127,7 @@ test("what the server does not take stays on the screen until it is corrected", 
   // Publishing now would leave out what is on the screen
   expect(await isPublished).toBe(false);
   await vi.waitFor(() =>
-    expect(seen.status).toEqual({ state: "refused", refused: [{ text: "Changed the announcement", reason: expect.stringContaining("link") }] }),
+    expect(seen.status).toMatchObject({ state: "refused", refused: [{ text: "Changed the announcement", reason: expect.stringContaining("link") }] }),
   );
   await vi.waitFor(async () => expect((await onServer()).draft).toEqual({ heroWords: ["fine"] }), { timeout: 5000 });
   expect(withChanges(now().draft).switches.banner.href).toBe("htt");
@@ -129,7 +135,7 @@ test("what the server does not take stays on the screen until it is corrected", 
   expect(await run(publish)).toBe(false);
 
   expect(await run(link("https://example.com"))).toBe(true);
-  expect(seen.status).toEqual({ state: "saved", refused: [] });
+  expect(seen.status).toMatchObject({ state: "saved", refused: [] });
   expect(await run(publish)).toBe(true);
 
   void run(link("javascript:alert(1)"));
@@ -223,4 +229,67 @@ test("the published versions are loaded when they are needed", async () => {
   ]);
   await store.loadAll();
   expect(now().versions).toHaveLength(2);
+});
+
+const text = (key: string, value: string, now: Workspace): Operation => ({
+  type: "site.set",
+  key: "text",
+  value: { ...withChanges(now.draft).text, [key]: value },
+  note: `Changed ${key}`,
+});
+
+test("two people who write different texts at the same time both keep theirs", async () => {
+  const first = await open("owner");
+  const second = await open("editor");
+  cookie = first.user.cookie;
+  first.run(text("home.hero.line1", "From the first", first.now())).catch(() => {});
+  await isSaved(first.seen);
+  cookie = second.user.cookie;
+  expect(await second.run(text("home.hero.line2", "from the second", second.now()))).toBe(true);
+  expect(second.seen.lost).toEqual([]);
+  expect((await onServer()).draft.text).toEqual({ "home.hero.line1": "From the first", "home.hero.line2": "from the second" });
+});
+
+test("an upload is not lost when somebody changes another video meanwhile", async () => {
+  const first = await open("owner");
+  const second = await open("editor");
+  const library = (now: Workspace) => withChanges(now.draft).media;
+  cookie = second.user.cookie;
+  const [video] = library(second.now());
+  await second.run({
+    type: "site.set",
+    key: "media",
+    value: library(second.now()).map((item) => (item === video ? { ...item, title: "New title" } : item)),
+    note: "",
+  });
+  cookie = first.user.cookie;
+  const upload = { ...video, id: "upload", title: "Upload" };
+  expect(await first.run({ type: "site.set", key: "media", value: [upload, ...library(first.now())], note: "" })).toBe(true);
+  const media = (await onServer()).draft.media!;
+  expect(media[0].title).toBe("Upload");
+  expect(media.find(({ id }) => id === video.id)?.title).toBe("New title");
+});
+
+test("what was typed while a save was on its way is there again after the tab was closed", async () => {
+  const { store, run, user } = await open("owner");
+  // The first request arrives, but its answer never comes back
+  let arrived = () => {};
+  const isThere = new Promise<void>((resolve) => (arrived = resolve));
+  const real = globalThis.fetch;
+  trouble.push(async () => {
+    const { key, body } = sent[0];
+    await real("/api/v1/changes", { method: "POST", body: JSON.stringify(body), headers: { "Idempotency-Key": key, "Content-Type": "application/json" } });
+    arrived();
+    return new Promise<Response>(() => {});
+  });
+  void run(words(["first"]));
+  store.flush();
+  await isThere;
+  void run({ type: "site.set", key: "name", value: "Typed at the end", note: "Changed the name" });
+  store.flush(true);
+
+  const again = await open("owner", user);
+  await isSaved(again.seen);
+  expect(again.seen.lost).toEqual([]);
+  expect((await onServer()).draft).toEqual({ heroWords: ["first"], name: "Typed at the end" });
 });

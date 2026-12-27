@@ -79,7 +79,10 @@ What to have ready: when it began and was noticed, what kind of data and about h
 
 Set it up once:
 
-1. The repository has to be **private**. In a public one, everybody could download the files, so the job refuses.
+1. The repository has to be **private**. In a public one, everybody could download the files, so the job refuses. Three things change with that:
+   - Vercel may deploy a private repository only when the author of the commit belongs to your Vercel account or team. Make a small change afterwards and see whether it is deployed.
+   - Code scanning is not free for private repositories. Set the repository variable `NO_CODEQL` to `1`, unless you pay for it. GitHub also stops looking for secrets; the commit hook and CI go on doing that.
+   - The minutes of GitHub Actions are counted. The checks here need about 600 of the free ones a month.
 2. GitHub, Settings, Secrets and variables, Actions, New repository secret: `BACKUP_DATABASE_URL` (the direct address of the database, in Neon the one without "-pooler") and `BACKUP_PASSPHRASE` (at least 20 random characters).
 3. Save the passphrase in the password manager of the owner as well. **Without it no backup can be opened, by nobody.**
 4. Actions, Backup, Run workflow. Both parts have to be green.
@@ -171,6 +174,6 @@ update jobs set status = 'waiting', attempts = 0, run_after = now() where id = '
 
 1. Make sure that it is them.
 2. Search their name, phone and email under Enquiries and Clients. "Download a copy" under History and backup has everything in one file.
-3. Deleting an enquiry in the panel hides it at once and removes it after 90 days. To remove it now: `delete from leads where id = '…' and deleted_at is not null;`. A deleted client stays hidden in the database until somebody runs the same for `clients`.
+3. Deleting an enquiry in the panel hides it at once and removes it after 90 days. To remove it now: `delete from leads where id = '…' and deleted_at is not null;`. A deleted client goes after 90 days as well. To remove one sooner, do the same with `clients`.
 4. Invoices have to be kept for years under the tax rules. Ask the accountant before you delete one.
 5. In backups it is gone after 30 days.

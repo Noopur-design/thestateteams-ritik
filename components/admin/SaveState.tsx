@@ -6,7 +6,7 @@ import { Btn, Sheet } from "./ui";
 
 /** Says in the top bar whether everything that was changed is saved */
 export function SaveState() {
-  const { saving, dropRefused } = useAdmin();
+  const { saving, tryAgain, dropRefused } = useAdmin();
   const [isOpen, setOpen] = useState(false);
   if (!saving) return <p className="text-[0.8125rem] leading-tight text-ink-300 max-sm:hidden">Saved in this browser only</p>;
   const { state, refused } = saving;
@@ -36,6 +36,14 @@ export function SaveState() {
               }}
             >
               Forget it
+            </Btn>
+            <Btn
+              onClick={() => {
+                tryAgain();
+                setOpen(false);
+              }}
+            >
+              Try again
             </Btn>
             <Btn tone="main" onClick={() => setOpen(false)}>
               Correct it

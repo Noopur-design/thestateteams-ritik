@@ -12,7 +12,7 @@ export type Page = { limit: number; after?: { createdAt: string; id: string } };
 const tidy = <T extends object>(row: T) => Object.fromEntries(Object.entries(row).filter(([, value]) => value !== null)) as T;
 /** The newest first. One row more than asked for says that there is another page. */
 const newest = ({ limit, after }: Page, where: Sql) => sql`
-  where ${where} ${after ? sql`and (created_at < ${after.createdAt} or (created_at = ${after.createdAt} and id > ${after.id}))` : sql``}
+  where ${where} ${after ? sql`and created_at <= ${after.createdAt} and (created_at < ${after.createdAt} or id > ${after.id})` : sql``}
   order by created_at desc, id limit ${limit + 1}`;
 const exists = sql`deleted_at is null`;
 

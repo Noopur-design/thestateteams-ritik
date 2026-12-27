@@ -89,17 +89,16 @@ The numbers are next to each route. They are counted in the database, so they ho
 
 ## How long things are kept
 
-| What                                               | How long                                                       |
-| -------------------------------------------------- | -------------------------------------------------------------- |
-| Sessions                                           | 30 days at most, with address and browser                      |
-| Answers to repeated requests                       | 2 days                                                         |
-| Finished jobs                                      | 14 days, without their contents                                |
-| Uploads that were not finished                     | 1 day                                                          |
-| Files that nothing uses any more                   | 30 days after the last use, counting the kept versions         |
-| Deleted enquiries                                  | 90 days                                                        |
-| Deleted clients, quotations and drafts of invoices | Hidden, and kept until somebody deletes the row                |
-| History                                            | Without end. It names the person in the team and what was done |
-| Backups on GitHub                                  | 30 days                                                        |
+| What                                                          | How long                                                       |
+| ------------------------------------------------------------- | -------------------------------------------------------------- |
+| Sessions                                                      | 30 days at most, with address and browser                      |
+| Answers to repeated requests                                  | 2 days                                                         |
+| Finished jobs                                                 | 14 days, without their contents                                |
+| Uploads that were not finished                                | 1 day                                                          |
+| Files that nothing uses any more                              | 30 days after the last use, counting the kept versions         |
+| Deleted enquiries, clients, quotations and drafts of invoices | 90 days                                                        |
+| History                                                       | Without end. It names the person in the team and what was done |
+| Backups on GitHub                                             | 30 days                                                        |
 
 `/api/cron/daily` does this every night at 2:00 in India (`vercel.json`).
 
@@ -107,7 +106,38 @@ The numbers are next to each route. They are counted in the database, so they ho
 
 Goals to measure against, not promises: the site and `/api/ready` answer in 99.5% of the checks of a month. Pages come within half a second at the server for 95 of 100 requests. What is published shows within 10 seconds, the kill switch as well. Backups: see [runbooks.md](runbooks.md).
 
-Watched by `.github/workflows/uptime.yml` every 30 minutes, once the repository variable `SITE_URL` is set. `node scripts/load-test.mjs` measures a server of your own. Never point it at the live site.
+Watched by `.github/workflows/uptime.yml` every two hours, once the repository variable `SITE_URL` is set. `node scripts/load-test.mjs` measures a server of your own. Never point it at the live site.
+
+## Speed of the database
+
+Measured with 20,000 clients, enquiries and invoices and 50,000 lines of history, on a machine with 4 cores. Every list and the login use an index:
+
+| Question                          | Plan                                                           | Time   |
+| --------------------------------- | -------------------------------------------------------------- | ------ |
+| First page of a list, 200 entries | Index scan `clients_newest`, the same for enquiries and papers | 0.1 ms |
+| A page after 19,000 entries       | The same index, starting at the place of the last page         | 0.4 ms |
+| Who is asking                     | Index scan `sessions_token_hash_key`                           | 0.1 ms |
+| Is this number taken              | Index scan `papers_number`                                     | 0.1 ms |
+| Newest lines of the history       | Index scan backwards on the key                                | 0.1 ms |
+
+The kill switch is asked for on every page. On Vercel the answer comes from `app/site-state`, which is cached like a page, so visitors do not keep the database awake. Its free hours are for the panel, the form and one question an hour.
+
+## Against the usual attacks
+
+The OWASP Top 10 of 2021, and what stands against each here. It was reviewed in December 2026 by trying to break in as a stranger, as each role, and with a copy of the database.
+
+| Risk                                       | What stands against it                                                                                    |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Broken access control                      | Every route names who may use it, checked in one place, with a test for each role and route               |
+| Cryptographic failures                     | TLS everywhere, Argon2id, AES-256-GCM for bank account, PAN and second step, tokens stored only as a hash |
+| Injection                                  | Values never become SQL, texts are never put out as HTML, a content policy, strict schemas                |
+| Insecure design                            | Limits on everything that can be guessed, one-time links, no public sign-up                               |
+| Security misconfiguration                  | Security headers with a test, no default account once there is a database, errors without details         |
+| Vulnerable components                      | Few packages, Dependabot, `npm audit` in CI                                                               |
+| Identification and authentication failures | Second step for owners, known passwords refused, sessions that can be ended                               |
+| Software and data integrity failures       | Lockfile, CI, no scripts from other sites                                                                 |
+| Logging and monitoring failures            | A history that the database protects, one line for each request, a check from outside                     |
+| Server-side request forgery                | The server only calls fixed addresses                                                                     |
 
 ## Decisions
 

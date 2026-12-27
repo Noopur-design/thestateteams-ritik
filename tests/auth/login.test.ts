@@ -85,6 +85,20 @@ test("guessing is limited for each account and address, for each account, and fo
   expect(last).toBe(429);
 }, 60_000);
 
+test("strangers who know the address cannot lock out a browser that was logged in before", async () => {
+  const { email } = await person();
+  const known = cookiesOf(await enter(email))
+    .split("; ")
+    .find((cookie) => cookie.includes("-known"));
+  for (let i = 0; i < 61; i++) await enter(email, "wrong password");
+  expect((await enter(email)).status).toBe(429);
+  expect((await enter(email, PASSWORD, { cookie: known })).status).toBe(200);
+  // Guessing with such a browser is limited as well, and it opens no other account
+  let last = 0;
+  for (let i = 0; i < 21; i++) last = (await enter(email, "wrong password", { cookie: known })).status;
+  expect(last).toBe(429);
+}, 60_000);
+
 test("a success forgets the wrong tries before it", async () => {
   const { email } = await person();
   for (let round = 0; round < 2; round++) {

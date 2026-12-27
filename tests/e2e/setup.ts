@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import pg from "pg";
 
 /** Every run starts with a panel that nobody has set up yet */
@@ -8,6 +9,8 @@ export default async function setup() {
   const client = new pg.Client({ connectionString: url });
   await client.connect();
   await client.query("drop schema public cascade; create schema public");
-  await client.end();
   execFileSync("node", ["scripts/migrate.mjs"], { env: { ...process.env, DATABASE_URL_UNPOOLED: url }, stdio: "pipe" });
+  // The rights went away with the tables
+  if (process.env.E2E_APP_DATABASE_URL) await client.query(readFileSync("scripts/app-role.sql", "utf8"));
+  await client.end();
 }

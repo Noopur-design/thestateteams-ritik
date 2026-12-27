@@ -1,4 +1,5 @@
 import "server-only";
+import { isIPv6 } from "node:net";
 import { pseudonym } from "./crypto";
 import { sql, type Db } from "./db";
 import { tooMany } from "./errors";
@@ -10,6 +11,15 @@ export type Limit = {
   /** The length of a window in seconds */
   per: number;
 };
+
+/** One connection has countless addresses of the newer kind (IPv6). They share their first half, so that is what counts. */
+export function networkOf(ip: string) {
+  if (!isIPv6(ip)) return ip;
+  const [start, end] = new URL(`http://[${ip}]`).hostname.slice(1, -1).split("::");
+  const first = start ? start.split(":") : [];
+  const missing = end === undefined ? 0 : 8 - first.length - (end ? end.split(":").length : 0);
+  return [...first, ...Array<string>(missing).fill("0"), ...(end ? end.split(":") : [])].slice(0, 4).join(":");
+}
 
 /**
  * Counts one more in a fixed window and refuses when there were too many. The counters are in the database, so they hold for all

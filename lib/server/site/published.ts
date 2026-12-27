@@ -9,14 +9,31 @@ import { isLive } from "@/lib/server/env";
 import { log } from "@/lib/server/log";
 
 const TAG = "site";
+/** Publishing empties the cache at once. This is only the net below it, and long enough to let the database sleep. */
+const HOUR = 3600;
 type Parts = Partial<SiteDoc>;
 
-/** Pages carry their data with them, so what visitors do not see stays out of it: videos that show nowhere, hidden clips and reviews */
-export function forVisitors({ media, portfolio, reviews, ...parts }: Parts): Parts {
+const noWords = {
+  title: "",
+  name: "",
+  recordings: "",
+  searchTitle: "",
+  text: "",
+  description: "",
+  headline: "",
+  intro: "",
+  points: [],
+  sources: [],
+  questions: [],
+};
+/** Pages carry their data with them, so what visitors do not see stays out of it: videos that show nowhere, hidden clips and reviews, and the words of hidden services */
+export function forVisitors({ media, portfolio, reviews, services, ...parts }: Parts): Parts {
   const shown: Parts = {
     ...parts,
     ...(portfolio && { portfolio: portfolio.filter(({ isHidden }) => !isHidden) }),
     ...(reviews && { reviews: reviews.filter(({ isHidden }) => !isHidden) }),
+    // Their addresses stay, because links to them have to be left out
+    ...(services && { services: services.map((service) => (service.isHidden ? { ...service, ...noWords } : service)) }),
   };
   if (!media) return shown;
   const uses = usesByVideo(withChanges(shown));
@@ -33,7 +50,7 @@ export async function readPublished(): Promise<Parts> {
  * All servers share this cache, and every page that asks it is made again when the tag expires. Whether there is a database is part
  * of the key: a build without one must not leave "nothing was published" behind for a server that has one.
  */
-const readCached = unstable_cache(async (hasDatabase: boolean) => (hasDatabase ? readPublished() : null), ["published"], { tags: [TAG], revalidate: 300 });
+const readCached = unstable_cache(async (hasDatabase: boolean) => (hasDatabase ? readPublished() : null), ["published"], { tags: [TAG], revalidate: HOUR });
 
 /** A page that was made without the database is made again after a few seconds instead of minutes. The shortest time of a page counts. */
 const tryAgainSoon = unstable_cache(async () => true, ["published-again"], { tags: [TAG], revalidate: 10 });
@@ -66,7 +83,7 @@ export function refreshSite() {
   try {
     revalidateTag(TAG, { expire: 0 });
   } catch (error) {
-    // Outside of a request, e.g. in a test or a script. The site follows by itself within five minutes.
+    // Outside of a request, e.g. in a test or a script. The site follows by itself within an hour.
     log.warn("The pages could not be refreshed", { error });
   }
 }

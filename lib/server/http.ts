@@ -7,7 +7,7 @@ import { decrypt, encrypt, hashToken, isSame } from "./crypto";
 import { db as pool, sql, type Db } from "./db";
 import { env, isLive } from "./env";
 import { ApiError, badRequest, conflict, forbidden, fromDatabase, invalid, notLoggedIn, unavailable } from "./errors";
-import { limit, type Limit } from "./limits";
+import { limit, networkOf, type Limit } from "./limits";
 import { log as root, type Log } from "./log";
 import { userOf, type User } from "./sessions";
 
@@ -205,7 +205,7 @@ export function route<B = undefined, Q = undefined, P = undefined, const A exten
       if (!isDemo && (!env.secret || env.secret.length < 32)) throw unavailable("The setting APP_SECRET is missing or too short.", "not_configured");
       if (request.method !== "GET" && spec.access !== "job") checkOrigin(request);
       const ip = ipOf(request);
-      for (const rule of spec.limits ?? []) if (rule.by === "ip" && !isDemo) await limit(pool, `${spec.name}:ip:${rule.per}`, ip, rule);
+      for (const rule of spec.limits ?? []) if (rule.by === "ip" && !isDemo) await limit(pool, `${spec.name}:ip:${rule.per}`, networkOf(ip), rule);
       const user = await letIn(request, spec.access);
       if (user) log = log.with({ user: user.id });
       for (const rule of spec.limits ?? []) if (rule.by === "user" && user) await limit(pool, `${spec.name}:user:${rule.per}`, user.id, rule);

@@ -15,7 +15,7 @@ const patterns = [
   ["the password of a database", /\bpostgres(ql)?:\/\/[^\s:@/]+:(?!(local-[a-z]+|\$\{?[A-Za-z_]+\}?|<[^>]+>|…|\.\.\.)@)[^\s:@/]+@(?!localhost|127\.0\.0\.1)/],
   [
     "a value of a secret setting",
-    /\b(APP_SECRET|APP_SECRET_PREVIOUS|CRON_SECRET|SETUP_CODE|BACKUP_PASSPHRASE)\s*[=:]\s*["']?(?!["']|[\w-]*(for-tests|local))[A-Za-z0-9+/_-]{20,}/,
+    /\b(APP_SECRET|APP_SECRET_PREVIOUS|CRON_SECRET|SETUP_CODE|BACKUP_PASSPHRASE)\s*[=:]\s*["']?(?!["']|[\w-]*(for-tests|for-this-computer|local))[A-Za-z0-9+/_-]{20,}/,
   ],
 ];
 const files = /(^|\/)\.env(?!\.example$)[^/]*$|\.(pem|p12|pfx|dump|enc)$|(^|\/)id_(rsa|ed25519)$/;

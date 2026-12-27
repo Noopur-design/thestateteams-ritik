@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, BtnLink, Page, Panel, TextArea } from "@/components/admin/ui";
 import { money, totalsOf } from "@/lib/admin/money";
+import { isSame } from "@/lib/admin/site-state";
 import type { Paper } from "@/lib/admin/types";
 import { PaperItems } from "./PaperItems";
 import { ClientPanel, NumberPanel, SumFields, Sums } from "./PaperPanels";
@@ -15,7 +16,10 @@ import { SendSheet } from "./SendSheet";
 import { useLeaveGuard } from "./useLeaveGuard";
 
 /** What was typed but not saved. With it, the back button of the browser loses nothing. */
-const unsaved = new Map<string, Paper>();
+const unsaved = new Map<string, { paper: Paper; start: Paper }>();
+
+/** What this form can change. Payments and the state have their own buttons, and the server says when it was made. */
+const ownPart = ({ payments: _payments, status: _status, business: _business, createdAt: _createdAt, ...own }: Paper) => own;
 
 type Props = {
   /** Under which unsaved changes are remembered */
@@ -32,9 +36,10 @@ type Props = {
 export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
   const { office, changeOffice, confirm, toast } = useAdmin();
   const router = useRouter();
-  const [start, setStart] = useState(first);
+  /** The paper when somebody began to type here */
+  const [start, setStart] = useState(() => unsaved.get(name)?.start ?? first());
   const [paper, setPaper] = useState(() => {
-    const kept = unsaved.get(name);
+    const kept = unsaved.get(name)?.paper;
     // Payments and the state are not changed here, but may have changed since
     return kept && saved ? { ...kept, payments: saved.payments, status: saved.status, business: saved.business } : (kept ?? start);
   });
@@ -46,19 +51,25 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
   const { one, path } = kinds[kind];
   const { business } = office;
   const wasSent = !!saved && saved.status !== "draft";
-  const isChanged = JSON.stringify(paper) !== JSON.stringify(start);
+  const isChanged = !isSame(ownPart(paper), ownPart(start));
+  // Somebody else has saved this paper meanwhile
+  const isOutdated = !!saved && !isSame(ownPart(saved), ownPart(start));
+  if (isOutdated && !isChanged) {
+    setStart(saved);
+    setPaper(saved);
+  }
   const problems = isTried ? problemsOf(paper, office) : {};
 
   const change = (part: Partial<Paper>) => {
     const next = { ...paper, ...part };
-    unsaved.set(name, next);
+    unsaved.set(name, { paper: next, start });
     setPaper(next);
   };
   const forget = () => unsaved.delete(name);
   useLeaveGuard(isChanged, forget);
 
   /** Returns whether it worked. Otherwise the fields say what is missing. */
-  const save = () => {
+  const save = async () => {
     if (saved && !isChanged) {
       onDone?.();
       return true;
@@ -72,6 +83,15 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
       });
       return false;
     }
+    if (isOutdated) {
+      const yes = await confirm({
+        title: `Somebody else changed this ${one}`,
+        text: "They saved it while you were writing. If you go on, your version replaces theirs. To see theirs, cancel and discard your changes.",
+        action: "Replace their version",
+        isDangerous: true,
+      });
+      if (!yes) return false;
+    }
     const next: Paper = {
       ...paper,
       number: paper.number.trim(),
@@ -81,8 +101,8 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     const note = `${saved ? "Changed" : "Wrote"} the ${one} ${next.number}`;
     // Somebody who came from an enquiry, or was deleted since
     if (!saved && !office.clients.some(({ id }) => id === next.client.id))
-      changeOffice("clients", (now) => (now.some(({ id }) => id === next.client.id) ? now : [...now, next.client]), note);
-    changeOffice(
+      void changeOffice("clients", (now) => (now.some(({ id }) => id === next.client.id) ? now : [...now, next.client]), note);
+    void changeOffice(
       "papers",
       (now) =>
         // "Save" may be pressed twice before the address of a new paper opens
@@ -95,7 +115,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     );
     if (!saved) {
       if (leadId)
-        changeOffice(
+        void changeOffice(
           "leads",
           (now) =>
             now.map((lead) =>
@@ -104,7 +124,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
           note,
         );
       if (next.quoteId)
-        changeOffice(
+        void changeOffice(
           "papers",
           (now) => now.map((entry) => (entry.id === next.quoteId && entry.status !== "declined" ? { ...entry, status: "accepted" } : entry)),
           note,
@@ -121,14 +141,14 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     return true;
   };
 
-  const markSent = () => {
-    if (!save()) return;
-    changeOffice(
+  const markSent = async () => {
+    if (!(await save())) return;
+    const isDone = await changeOffice(
       "papers",
       (now) => now.map((entry) => (entry.id === paper.id ? withBusiness({ ...entry, status: "sent" }, business) : entry)),
       `Marked the ${one} ${paper.number} as sent`,
     );
-    toast(`Marked as sent.`);
+    if (isDone) toast("Marked as sent.");
   };
   const remove = async () => {
     const yes = await confirm({
@@ -139,7 +159,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     });
     if (!yes) return;
     forget();
-    changeOffice("papers", (now) => now.filter(({ id }) => id !== paper.id), `Deleted the draft ${paper.number}`);
+    void changeOffice("papers", (now) => now.filter(({ id }) => id !== paper.id), `Deleted the draft ${paper.number}`);
     toast("Draft deleted.");
     router.replace(path);
   };
@@ -147,7 +167,8 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
     const yes = await confirm({ title: "Discard the changes?", text: "Everything goes back to how it was saved.", action: "Discard", isDangerous: true });
     if (!yes) return;
     forget();
-    setPaper(start);
+    setStart(saved ?? start);
+    setPaper(saved ?? start);
     setTried(false);
     onDone?.();
   };
@@ -160,13 +181,13 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
       actions={
         isDraft && (
           <>
-            <Btn tone="outline" icon={Printer} onClick={() => save() && router.push(`${path}/${paper.id}/print`)}>
+            <Btn tone="outline" icon={Printer} onClick={async () => (await save()) && router.push(`${path}/${paper.id}/print`)}>
               Print or save as PDF
             </Btn>
-            <Btn tone="outline" icon={MessageCircle} onClick={() => save() && setSending(true)}>
+            <Btn tone="outline" icon={MessageCircle} onClick={async () => (await save()) && setSending(true)}>
               Send by WhatsApp
             </Btn>
-            <Btn tone="outline" icon={Check} onClick={markSent}>
+            <Btn tone="outline" icon={Check} onClick={() => void markSent()}>
               Mark as sent
             </Btn>
           </>
@@ -205,7 +226,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
           total={totalsOf(paper, business).total}
           note={isChanged || !(saved || isStored) ? "Not saved yet" : "Nothing changed yet"}
           problem={Object.values(problems)[0]}
-          onSave={save}
+          onSave={() => void save()}
           onDiscard={isChanged ? discard : wasSent ? onDone : undefined}
           discardLabel={isChanged ? "Discard" : "Back"}
         />

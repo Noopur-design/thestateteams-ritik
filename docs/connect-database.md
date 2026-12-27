@@ -19,7 +19,7 @@ If you have made anything in the demo that you want to keep, open the demo first
 2. Open **Storage**, then **Create Database** or **Create Storage** **(may look different)**.
 3. Choose **Neon** (it says "Postgres" next to it) and go on. If you are asked to accept the terms of Neon, read and accept them.
 4. For the region, choose **Singapore**. The website runs there as well, so the two are close together. This cannot be changed later.
-5. Choose a plan. The free one is enough to start.
+5. Choose a plan. The free one is enough to start. It has a limited number of hours a month. If the panel says one day that the database does not answer, look here first: the hours may be used up, and then you need the next plan.
 6. Give it a name, for example `clipbomber`, and create it.
 7. Connect it to the project of the website. When you are asked for environments, leave only **Production** ticked. **(may look different)** This way, test versions of the website never touch your data.
 8. If there is a field for a prefix, leave it empty.
@@ -78,14 +78,14 @@ Do step 5 soon after step 4: until there is an account, whoever knows the setup 
 
 ## If something does not work
 
-| The panel says                                | What to do                                                                                                   |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| "Log in to the panel" with a demo account     | The website does not know the database yet. Check that it is connected to **Production**, then redeploy      |
-| "One setting is missing"                      | Do what the page says. If you have just added the setting, redeploy                                          |
-| "It is connected, but its tables are missing" | Redeploy. If it stays, open the newest deployment, copy the lines in red and send them to your developer     |
-| "The database does not answer"                | Wait a minute. If it stays, open Storage in Vercel and look whether the database is paused or over its limit |
-| "This is not the setup code"                  | Compare it with the one in Vercel. After changing it there, redeploy                                         |
-| The code of the app is refused                | Set the time of your phone to automatic. The code changes every 30 seconds, so wait for a new one            |
-| "There is no storage for files yet"           | See the tick in step 2, then redeploy                                                                        |
+| The panel says                                | What to do                                                                                                                                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Log in to the panel" with a demo account     | The website does not know the database yet. Check that it is connected to **Production**, then redeploy                                                                                      |
+| "One setting is missing"                      | Do what the page says. If you have just added the setting, redeploy                                                                                                                          |
+| "It is connected, but its tables are missing" | Redeploy. If it stays, open the newest deployment, copy the lines in red and send them to your developer                                                                                     |
+| "The database does not answer"                | Wait a minute. If it stays, open Storage in Vercel and look whether the database is paused or over its limit                                                                                 |
+| "This is not the setup code"                  | Compare it with the one in Vercel. After changing it there, redeploy                                                                                                                         |
+| The code of the app is refused                | Set the time of your phone to automatic, and wait for the next code. If you loaded the page again after you scanned the picture, delete ClipBomber in the app and scan the picture once more |
+| "There is no storage for files yet"           | See the tick in step 2, then redeploy                                                                                                                                                        |
 
 To go back to the demo at any time: remove the connection of the database in Vercel under Storage, and redeploy. Your data stays in the database.

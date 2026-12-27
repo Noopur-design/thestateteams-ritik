@@ -222,7 +222,7 @@ test("the bank account and the PAN are unreadable in the database", async () => 
   const { data } = await read("business", owner);
   await change(owner, [{ type: "business.save", fields: secrets }], { business: data.version });
   const sent = paper({ status: "sent" });
-  await change(owner, [{ type: "paper.save", entry: sent }]);
+  await change(owner, [{ type: "paper.save", entry: sent }], { business: data.version + 1 });
   expect((await read("business", owner)).data).toMatchObject(secrets);
   expect((await read("papers", owner)).data[0].business).toMatchObject(secrets);
   const stored = JSON.stringify([
@@ -259,7 +259,8 @@ test("the rules for quotations and invoices", async () => {
   expect((await save({ ...entry, business: { legalName: "Somebody else" } }, 1)).status).toBe(422);
 
   // What was sent keeps our details from that day
-  expect((await save({ ...entry, status: "sent" }, 1)).status).toBe(200);
+  const row = `paper/${entry.id}`;
+  expect((await change(cookie, [{ type: "paper.save", entry: { ...entry, status: "sent" } }], { [row]: 1, business: 1 })).status).toBe(200);
   const owner = await as("owner");
   await change(owner, [{ type: "business.save", fields: { legalName: "New name" } }], { business: 1 });
   const payments = [{ id: "p1", date: "2026-12-05", amount: 100.5, method: "UPI", reference: "" }];
@@ -307,4 +308,22 @@ test("a client that is deleted stays on the papers", async () => {
   expect((await read("papers", cookie)).data[0].client).toMatchObject(person);
   await db.run(sql`delete from clients where id = ${person.id}`);
   expect((await read("papers", cookie)).data).toHaveLength(1);
+});
+
+test("the history names every client that was changed, also with the same words", async () => {
+  const user = await login("accounts");
+  const [one, two] = [client(), client()];
+  for (const entry of [one, two]) await change(user.cookie, [{ type: "client.save", entry, note: "Changed a client" }]);
+  const lines = await db.rows<{ rows: string[] }>(sql`select details->'rows' as rows from audit_log where user_id = ${user.id} order by id`);
+  expect(lines.map(({ rows }) => rows)).toEqual([[`client/${one.id}`], [`client/${two.id}`]]);
+});
+
+test("an invoice does not leave with other details than the ones that were on the screen", async () => {
+  const [owner, accounts] = [await login("owner"), await login("accounts")];
+  const { version } = (await read("business", accounts.cookie)).data;
+  const entry = paper({ status: "sent" });
+  await change(owner.cookie, [{ type: "business.save", fields: { accountNumber: "5555" } }], { business: version });
+  const row = `paper/${entry.id}`;
+  expect((await change(accounts.cookie, [{ type: "paper.save", entry }], { [row]: 0, business: version })).error.code).toBe("conflict");
+  expect((await change(accounts.cookie, [{ type: "paper.save", entry }], { [row]: 0, business: version + 1 })).status).toBe(200);
 });

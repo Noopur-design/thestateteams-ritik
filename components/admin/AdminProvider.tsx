@@ -39,13 +39,16 @@ type Admin = {
   /** The published versions are large, so with a database they are loaded only when a screen needs them */
   loadVersions: () => Promise<Workspace>;
   office: Office;
-  changeOffice: <K extends keyof Office>(key: K, next: Next<Office[K]>, note: string) => void;
+  /** Says later whether it was kept. The screen shows it at once. */
+  changeOffice: <K extends keyof Office>(key: K, next: Next<Office[K]>, note: string) => Promise<boolean>;
   log: LogEntry[];
   me: { id: string; name: string; email: string; role: Role };
   /** For a backup */
   workspace: Workspace;
   /** Whether everything has arrived on the server. Null in the demo. */
   saving: SaveStatus | null;
+  /** Sends once more what the server did not take */
+  tryAgain: () => void;
   /** Forgets what the server does not take */
   dropRefused: () => void;
   /** These are only there in the demo */
@@ -82,7 +85,7 @@ function DemoAdmin({ account, onLogout, children }: Props) {
     <Panel
       account={account}
       messages={messages}
-      store={{ ...store, workspace, saving: null, dropRefused: () => {}, loadVersions: async () => workspace, replace }}
+      store={{ ...store, workspace, saving: null, tryAgain: () => {}, dropRefused: () => {}, loadVersions: async () => workspace, replace }}
       logout={() => onLogout()}
     >
       {children}
@@ -137,7 +140,7 @@ const Problem = ({ children }: { children: ReactNode }) => (
 );
 
 /** Where the data is, in this browser or on the server. Both work with the same operations. */
-type Store = Pick<Admin, "workspace" | "saving" | "dropRefused" | "loadVersions" | "reset"> & {
+type Store = Pick<Admin, "workspace" | "saving" | "tryAgain" | "dropRefused" | "loadVersions" | "reset"> & {
   latest: () => Workspace | null | undefined;
   /** Shows the changes at once, and says later whether they were kept */
   run: (operations: Operation[]) => Promise<boolean>;
@@ -181,11 +184,12 @@ function Panel({ account: { mode, id, name, email, role }, messages, store, logo
     versions: workspace.versions,
     loadVersions: store.loadVersions,
     office: workspace.office,
-    changeOffice: (key, next, note) => void run(({ office }) => officeOperations(key, office[key], resolve(next, office[key]), note)),
+    changeOffice: (key, next, note) => run(({ office }) => officeOperations(key, office[key], resolve(next, office[key]), note)),
     log: workspace.log,
     me,
     workspace,
     saving: store.saving,
+    tryAgain: store.tryAgain,
     dropRefused: store.dropRefused,
     team: workspace.team,
     changeTeam: (next, note) => replace(note, (now) => ({ ...now, team: resolve(next, now.team) })),
@@ -294,10 +298,11 @@ function useMessages() {
 /** Changes that are not on the server, each with the reason */
 export const UnsavedList = ({ items }: { items: Unsaved[] }) => (
   <ul className="grid list-none gap-3 p-0">
-    {items.map(({ text, reason }, i) => (
+    {items.map(({ text, reason, typed }, i) => (
       <li key={i} className="rounded-[16px] bg-neutral-300 px-4 py-3 text-[0.9375rem] leading-snug">
         <span className="block font-medium wrap-anywhere">{text}</span>
         <span className="mt-1 block text-pretty text-ink-300">{reason}</span>
+        {typed && <span className="mt-2 block rounded-[10px] bg-white px-3 py-2 wrap-anywhere select-text">{typed}</span>}
       </li>
     ))}
   </ul>

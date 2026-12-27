@@ -23,14 +23,18 @@ export const tooMany = (seconds: number, message = "That was too often. Please w
   new ApiError(429, "too_many_requests", message, { headers: { "Retry-After": String(Math.max(1, Math.ceil(seconds))) } });
 export const unavailable = (message: string, code = "unavailable") => new ApiError(503, code, message, { headers: { "Retry-After": "30" } });
 
+/** No connection, or it was lost: 08… and 57P0… come from PostgreSQL, the others from the network */
+const isUnreachable = (code: string, message: string) =>
+  /^(08...|57P0.|57014|53300|ECONN\w+|ETIMEDOUT|EPIPE|ENOTFOUND|EAI_AGAIN)$/.test(code) ||
+  /timeout exceeded when trying to connect|Connection terminated|Query read timeout|not queryable/.test(message);
+
 /** What went wrong in the database, without its words */
 export function fromDatabase(error: unknown): ApiError | undefined {
-  const code = (error as { code?: string } | null)?.code;
+  const { code = "", message = "" } = (error ?? {}) as { code?: string; message?: string };
   if (code === "23505") return conflict("This exists already.", "exists");
   if (code === "23503") return conflict("Something that belongs to this does not exist any more.");
-  if (code === "23514" || code === "22P02" || code === "22003" || code === "22007" || code === "22008") return invalid("A value is not possible here.");
-  if (code === "40001" || code === "40P01" || code === "55P03") return conflict("Somebody else changed this at the same moment. Please try again.");
-  if (code === "57014" || code === "53300" || code === "57P01" || code === "ECONNREFUSED" || code === "ETIMEDOUT")
-    return unavailable("The database did not answer in time. Please try again.");
+  if (["23514", "22P02", "22003", "22007", "22008", "22021", "22P05"].includes(code)) return invalid("A value is not possible here.");
+  if (["40001", "40P01", "55P03"].includes(code)) return conflict("Somebody else changed this at the same moment. Please try again.");
+  if (isUnreachable(code, message)) return unavailable("The database did not answer in time. Please try again.");
   return undefined;
 }

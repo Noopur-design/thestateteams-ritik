@@ -18,7 +18,7 @@ export function PaymentsPanel({ paper }: { paper: Paper }) {
   const { total, paid, due } = totalsOf(paper, office.business);
   const canEdit = me.role !== "viewer";
   const change = (payments: Payment[], note: string) =>
-    changeOffice("papers", (now) => now.map((entry) => (entry.id === paper.id ? { ...entry, payments } : entry)), note);
+    void changeOffice("papers", (now) => now.map((entry) => (entry.id === paper.id ? { ...entry, payments } : entry)), note);
 
   const save = (payment: Payment) => {
     const isNew = !paper.payments.some(({ id }) => id === payment.id);

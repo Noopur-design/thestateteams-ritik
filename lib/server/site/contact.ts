@@ -10,7 +10,10 @@ import { forward, queue } from "@/lib/server/jobs";
 import { log } from "@/lib/server/log";
 import { getSite } from "./published";
 
-const answer = (max: number) => z.string().trim().max(max, `Please use at most ${max} characters.`).default("");
+/** Without characters that nobody sees and the panel refuses. A soft line break, as Word makes it, becomes a normal one. */
+const clean = (value: string) => value.replace(/[\u000B\u000C]/g, "\n").replace(/[\u0000-\u0008\u000E-\u001F\u007F]/g, "");
+const typed = () => z.string().overwrite(clean).trim();
+const answer = (max: number) => typed().max(max, `Please use at most ${max} characters.`).default("");
 
 /** What the contact form sends to POST /api/v1/contact. Its fields have the names of the answers, so that each error finds its field. */
 export const contactForm = z.strictObject({
@@ -22,7 +25,7 @@ export const contactForm = z.strictObject({
   page: z.string().max(200),
   /** A field that people do not see. Programs that fill in everything give themselves away. */
   website: z.string().max(500).default(""),
-  name: z.string().trim().min(1, "Please enter your name.").max(120, "Please use at most 120 characters."),
+  name: typed().min(1, "Please enter your name.").max(120, "Please use at most 120 characters."),
   phone: answer(40),
   email: z.union([z.literal(""), z.email("Enter a valid email address.").max(254)]).default(""),
   contentType: answer(200),

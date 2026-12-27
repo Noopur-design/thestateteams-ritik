@@ -6,6 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
  *   npm run test:e2e                    starts both in development mode
  *   E2E_BUILT=1 npm run test:e2e        uses the builds in .next and .next-live, like .github/workflows/ci.yml does
  *
+ * E2E_APP_DATABASE_URL is the same database with the limited role that the app should use, see scripts/app-role.sql.
  * E2E_DATABASE_URL names a database that is emptied, so there has to be "test" in its name.
  */
 const port = Number(process.env.E2E_PORT ?? 3115);
@@ -44,7 +45,7 @@ export default defineConfig({
   webServer: [
     server(0, isBuilt ? ".next" : ".next-e2e-demo", { DATABASE_URL: "", APP_SECRET: "" }),
     server(1, isBuilt ? ".next-live" : ".next-e2e-live", {
-      DATABASE_URL: database,
+      DATABASE_URL: process.env.E2E_APP_DATABASE_URL ?? database,
       APP_SECRET: "only-for-tests-0123456789-0123456789",
       SETUP_CODE: "setup-code-for-tests",
       UPLOADS_DIR: "test-results/uploads",

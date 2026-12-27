@@ -21,7 +21,8 @@ export const POST = route(
   async ({ body: { ticket, code, password }, user, db, requestId }) => {
     const found = openTicket(user.id, ticket, code);
     if (!found) {
-      const message = "This code is not right. Please type the one that the app shows now.";
+      const message =
+        "This code is not right. If you loaded this page again after you scanned the picture, delete ClipBomber in the app and scan the picture once more.";
       throw invalid(message, { code: message });
     }
     await confirmPassword(db, user, password, requestId);

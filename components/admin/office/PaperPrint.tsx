@@ -3,6 +3,7 @@
 import { ArrowLeft, Check, FileText, Printer } from "lucide-react";
 import { useEffect } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { SaveState } from "@/components/admin/SaveState";
 import { Btn, BtnLink, Empty } from "@/components/admin/ui";
 import { kinds, withBusiness } from "./papers";
 import { MissingDetails } from "./parts";
@@ -25,7 +26,9 @@ const printStyles = (name: string) => `
 
 /** One quotation or invoice on a sheet of A4 */
 export function PaperPrint({ id }: { id: string }) {
-  const { office, changeOffice, toast, me } = useAdmin();
+  const { office, changeOffice, toast, me, saving } = useAdmin();
+  // A number may be taken already, and only the server knows
+  const isSaved = !saving || saving.state === "saved";
   const paper = office.papers.find((entry) => entry.id === id);
   const name = paper && `${kinds[paper.kind].name} ${paper.number}`;
 
@@ -52,13 +55,13 @@ export function PaperPrint({ id }: { id: string }) {
     );
 
   const { one, path } = kinds[paper.kind];
-  const markSent = () => {
-    changeOffice(
+  const markSent = async () => {
+    const isDone = await changeOffice(
       "papers",
       (now) => now.map((entry) => (entry.id === id ? withBusiness({ ...entry, status: "sent" }, office.business) : entry)),
       `Marked the ${one} ${paper.number} as sent`,
     );
-    toast("Marked as sent.");
+    if (isDone) toast("Marked as sent.");
   };
   return (
     <main className="min-h-dvh bg-neutral-500 print:min-h-0 print:bg-white">
@@ -69,12 +72,13 @@ export function PaperPrint({ id }: { id: string }) {
             Back
           </BtnLink>
           <span className="grow" />
+          {!isSaved && <SaveState />}
           {paper.status === "draft" && me.role !== "viewer" && (
-            <Btn tone="outline" icon={Check} onClick={markSent}>
+            <Btn tone="outline" icon={Check} onClick={() => void markSent()}>
               Mark as sent
             </Btn>
           )}
-          <Btn tone="main" icon={Printer} onClick={() => window.print()}>
+          <Btn tone="main" icon={Printer} disabled={!isSaved} onClick={() => window.print()}>
             Print
           </Btn>
           <p className="w-full text-[0.875rem] leading-snug text-ink-300">
@@ -86,6 +90,8 @@ export function PaperPrint({ id }: { id: string }) {
         <div className="print:hidden">
           <MissingDetails paper={paper} />
         </div>
+        {/* The share menu of a browser can print without our button */}
+        {!isSaved && <p className="hidden text-[1.25rem] font-bold print:block">This is not saved yet. Do not send it.</p>}
         <FitSheet>
           <PaperSheet paper={paper} />
         </FitSheet>

@@ -2,6 +2,7 @@ import { afterAll, expect, test } from "vitest";
 import { z } from "zod";
 import { GET as me } from "@/app/api/v1/auth/me/route";
 import { reply, route } from "@/lib/server/http";
+import { networkOf } from "@/lib/server/limits";
 import { call, closeDb, db, login, sql } from "./helpers";
 
 afterAll(closeDb);
@@ -86,4 +87,22 @@ test("values never become SQL", async () => {
   const evil = "'; drop table users; --";
   expect((await db.first<{ text: string }>(sql`select ${evil}::text as text`))?.text).toBe(evil);
   expect(await db.rows(sql`select id from users where email = ${evil} or ${sql`name = ${evil}`}`)).toEqual([]);
+});
+
+test("a database that is away is no mistake of ours, so the panel tries again", async () => {
+  for (const error of [
+    new Error("timeout exceeded when trying to connect"),
+    new Error("Connection terminated unexpectedly"),
+    Object.assign(new Error(), { code: "57P03" }),
+  ]) {
+    const broken = route({ name: "test.away", about: "", access: "public" }, () => Promise.reject(error));
+    expect((await call(broken)).status).toBe(503);
+  }
+});
+
+test("all addresses of one IPv6 connection count together", () => {
+  expect(networkOf("2001:db8:1:1::1")).toBe(networkOf("2001:0db8:0001:0001:ffff::9"));
+  expect(networkOf("2001:db8::1")).toBe("2001:db8:0:0");
+  expect(networkOf("2001:db8:1:2::1")).not.toBe(networkOf("2001:db8:1:1::1"));
+  expect(networkOf("10.1.2.3")).toBe("10.1.2.3");
 });
