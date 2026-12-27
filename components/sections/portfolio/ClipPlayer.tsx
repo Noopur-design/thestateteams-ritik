@@ -15,7 +15,7 @@ export function ClipPlayer({ video }: { video: VideoData }) {
       <iframe
         src={youtubePlayer(video.youtube, { isSilent: false })}
         title={video.alt ?? "Video"}
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        allow="autoplay; encrypted-media; picture-in-picture"
         allowFullScreen
         className="c-clip-player block border-0 bg-ink-500"
         style={shape}

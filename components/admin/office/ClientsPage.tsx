@@ -38,7 +38,7 @@ function Clients() {
   const open = office.clients.find(({ id }) => id === openId);
 
   const add = (client: Client) => {
-    changeOffice("clients", (now) => [...now, client], `Added the client ${titleOf(client)}`);
+    changeOffice("clients", (now) => [...now, client], "Added a client");
     if (me.role !== "viewer") toast("Client added.");
     setAdding(false);
   };

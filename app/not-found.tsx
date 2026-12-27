@@ -1,11 +1,12 @@
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { Button } from "@/components/ui/Button";
 import { CursorWord } from "@/components/ui/CursorWord";
+import { getPublished } from "@/lib/server/site/published";
 
 /** Shown for addresses that do not exist */
-export default function NotFound() {
+export default async function NotFound() {
   return (
-    <SiteChrome>
+    <SiteChrome saved={await getPublished()}>
       <main>
         <title>Page not found</title>
         <section className="flex min-h-svh items-center justify-center py-safe-header">

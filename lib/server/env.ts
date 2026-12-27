@@ -25,6 +25,10 @@ export const env = {
   get blobToken() {
     return read("BLOB_READ_WRITE_TOKEN");
   },
+  /** Without that token, uploads are kept in this folder */
+  get uploadsDir() {
+    return read("UPLOADS_DIR") ?? ".data/uploads";
+  },
   get resendKey() {
     return read("RESEND_API_KEY");
   },

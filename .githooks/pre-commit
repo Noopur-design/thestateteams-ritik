@@ -1,0 +1,11 @@
+#!/bin/sh
+# Looks at the files of this commit only. In an emergency: git commit --no-verify (the checks on GitHub still run).
+set -e
+[ -d node_modules ] || { echo "Run npm install first."; exit 1; }
+
+node scripts/find-secrets.mjs --staged
+
+git diff --cached --name-only --diff-filter=ACMR -z -- ':!archive' |
+  xargs -0 -r npx prettier --check --ignore-unknown
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.ts' '*.tsx' '*.mjs' ':!archive' |
+  xargs -0 -r npx eslint --max-warnings 0 --no-warn-ignored

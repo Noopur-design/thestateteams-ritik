@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdmin } from "@/components/admin/AdminProvider";
 import { Select, TextArea, TextInput } from "@/components/admin/ui";
 import { stateOf, states } from "@/lib/admin/money";
 import type { Client } from "@/lib/admin/types";
@@ -9,6 +10,7 @@ const ABROAD = "Outside India";
 
 /** Everything about a client. `error` shows under the name. */
 export function ClientFields({ value, onChange, error }: { value: Client; onChange: (part: Partial<Client>) => void; error?: string }) {
+  const { isLive } = useAdmin();
   const field = (key: keyof Client) => ({ value: String(value[key] ?? ""), onChange: (text: string) => onChange({ [key]: text }) });
   const names = states.map(([, name]) => name);
   const known = !value.state || value.state === ABROAD || names.includes(value.state) ? [] : [value.state];
@@ -44,7 +46,7 @@ export function ClientFields({ value, onChange, error }: { value: Client; onChan
           onChange({ gstin, ...(!value.state && gstin.length === 15 && { state: stateOf({ gstin, state: "" }) }) });
         }}
       />
-      <TextArea label="Notes" className="sm:col-span-2" hint="Only you see these." {...field("notes")} />
+      <TextArea label="Notes" className="sm:col-span-2" hint={isLive ? "Only your team sees these." : "Only you see these."} {...field("notes")} />
     </div>
   );
 }

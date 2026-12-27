@@ -14,10 +14,15 @@ export function useLibrary() {
   const { site, workspace, change, me } = useAdmin();
   const uses = useMemo(() => usesByVideo(site), [site]);
 
-  /** Deletes files that nothing needs any more. The published site and its older versions may still show them. */
+  /**
+   * Deletes files of the demo that nothing needs any more. The published site and its older versions may still show them. On the
+   * server, the daily job does this.
+   */
   const dropFiles = (addresses: (string | undefined)[], media: MediaItem[]) => {
+    const files = addresses.filter(isLocal);
+    if (!files.length) return;
     const needed = JSON.stringify([workspace.live, workspace.versions, { ...workspace.draft, media }]);
-    for (const address of addresses) if (isLocal(address) && !needed.includes(address)) void deleteFile(address).catch(() => undefined);
+    for (const address of files) if (!needed.includes(address)) void deleteFile(address).catch(() => undefined);
   };
 
   /** Puts another video, or none, wherever one of these was */

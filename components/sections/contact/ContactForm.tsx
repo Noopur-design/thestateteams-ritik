@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
-import { mayBeDemo, useLinks, useSite } from "@/components/cms/SiteProvider";
+import { mayBeDemo, useIsLive, useLinks, useSite } from "@/components/cms/SiteProvider";
 import { daysOf, isTrialChoice, trialChoice, trialDelivery } from "@/lib/cms/pricing";
 import type { Pricing } from "@/lib/cms/types";
 
@@ -25,9 +25,10 @@ function keepInDemo({ target }: FormEvent) {
   void import("@/lib/admin/add-lead").then(({ addLead }) => addLead(values));
 }
 
-/** The form to start working with us. With a WhatsApp number it opens a chat, without one it is sent to /api/forms. */
+/** The form to start working with us. With a WhatsApp number it opens a chat. The server gets the answers if it stores them, or if there is no chat. */
 export function ContactForm() {
   const { name, categories } = useSite();
+  const isLive = useIsLive();
   const { whatsappLink } = useLinks();
   const hasChat = !!whatsappLink();
 
@@ -46,9 +47,9 @@ export function ContactForm() {
     );
 
   return (
-    <div className="contents" onSubmit={keepInDemo}>
+    <div className="contents" onSubmit={isLive ? undefined : keepInDemo}>
       <Form
-        name="contact"
+        isStored={isLive}
         {...(hasChat
           ? { toChat, submitLabel: "Continue on WhatsApp", successMessage: "Your message is ready in WhatsApp. Press send there, and we reply in the chat." }
           : { successMessage: "Thanks. We received your message and will get back to you." })}

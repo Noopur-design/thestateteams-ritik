@@ -46,12 +46,7 @@
     z-index: 1;
     height: calc(var(--header-height) + calc(var(--spacing, 0.25rem) * 8));
     margin-bottom: calc((var(--header-height) + calc(var(--spacing, 0.25rem) * 8)) * -1);
-    background: linear-gradient(
-      to bottom,
-      var(--color-white) 0%,
-      var(--color-white) var(--header-height),
-      transparent 100%
-    );
+    background: linear-gradient(to bottom, var(--color-white) 0%, var(--color-white) var(--header-height), transparent 100%);
     pointer-events: none;
     display: block;
     position: sticky;
@@ -199,8 +194,7 @@
   .c-menu-mobile_children {
     --stagger-step: 40ms;
     gap: calc(var(--spacing, 0.25rem) * 1.5);
-    padding: calc(var(--spacing, 0.25rem) * 4) calc(var(--spacing, 0.25rem) * 3.5)
-      calc(var(--spacing, 0.25rem) * 3.5);
+    padding: calc(var(--spacing, 0.25rem) * 4) calc(var(--spacing, 0.25rem) * 3.5) calc(var(--spacing, 0.25rem) * 3.5);
     flex-direction: column;
     margin: 0;
     list-style: none;
@@ -335,8 +329,7 @@
   }
 
   .c-menu-mobile_view-all {
-    padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 3.5)
-      calc(var(--spacing, 0.25rem) * 3.5);
+    padding: calc(var(--spacing, 0.25rem) * 2) calc(var(--spacing, 0.25rem) * 3.5) calc(var(--spacing, 0.25rem) * 3.5);
   }
 
   .c-menu-mobile_child {

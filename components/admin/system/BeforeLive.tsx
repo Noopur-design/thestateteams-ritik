@@ -8,8 +8,8 @@ import { checklistOf } from "./checklist";
 
 /** What is still missing, each point with a way to the place where it is done */
 export function BeforeLive() {
-  const { site, workspace, me } = useAdmin();
-  const points = checklistOf(site, workspace).filter(({ area }) => canOpen(me.role, area));
+  const { isLive, site, workspace, me } = useAdmin();
+  const points = checklistOf(site, workspace, isLive).filter(({ area }) => canOpen(me.role, area));
   const open = points.filter(({ isDone }) => !isDone);
   const done = points.filter(({ isDone }) => isDone);
   return (

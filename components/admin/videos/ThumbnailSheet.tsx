@@ -7,7 +7,7 @@ import { useFileUrl } from "@/hooks/useFileUrl";
 import type { MediaItem } from "@/lib/cms/types";
 import { isLocal, saveFile } from "@/lib/cms/workspace";
 import { pictureOf, useRound } from "./media";
-import { readFrames, ReadError } from "./read-file";
+import { readFrames, reasonOf } from "./read-file";
 import { ThumbnailChooser } from "./ThumbnailChooser";
 import { useLibrary } from "./useLibrary";
 import { picturesOf } from "./useYouTubeDraft";
@@ -21,7 +21,7 @@ export function ThumbnailSheet(props: Props) {
 }
 
 function ThumbnailWindow({ item, isOpen, onClose }: Props) {
-  const { toast } = useAdmin();
+  const { toast, isLive } = useAdmin();
   const { update } = useLibrary();
   const src = useFileUrl(item.kind === "file" ? item.src : undefined);
   const [options, setOptions] = useState<(Blob | string)[]>([]);
@@ -38,9 +38,7 @@ function ThumbnailWindow({ item, isOpen, onClose }: Props) {
     else if (src)
       readFrames(src, (part) => !isGone && setProgress(part))
         .then(({ frames }) => keep(frames))
-        .catch(
-          (problem) => !isGone && setError(problem instanceof ReadError && problem.message ? problem.message : "The moments of this video could not be read."),
-        );
+        .catch((problem) => !isGone && setError(reasonOf(problem, "The moments of this video could not be read.")));
     return () => {
       isGone = true;
     };
@@ -54,8 +52,13 @@ function ThumbnailWindow({ item, isOpen, onClose }: Props) {
       update(item.id, { poster }, `Changed the thumbnail of "${item.title}"`);
       toast("The thumbnail is changed.");
       onClose();
-    } catch {
-      setError("The picture could not be saved. The storage of this browser may be full.");
+    } catch (problem) {
+      setError(
+        reasonOf(
+          problem,
+          isLive ? "The picture could not be saved. Please try again." : "The picture could not be saved. The storage of this browser may be full.",
+        ),
+      );
       setSaving(false);
     }
   };

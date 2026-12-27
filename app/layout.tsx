@@ -7,10 +7,10 @@ import "@/styles/globals.css";
 // Four fixed weights from one file: text set at 450 is drawn at 500, as in the design
 const outfit = localFont({
   src: [
-    { path: "./fonts/outfit.woff2", weight: "400" },
-    { path: "./fonts/outfit.woff2", weight: "500" },
-    { path: "./fonts/outfit.woff2", weight: "600" },
-    { path: "./fonts/outfit.woff2", weight: "700" },
+    { path: "../public/assets/brand/outfit.woff2", weight: "400" },
+    { path: "../public/assets/brand/outfit.woff2", weight: "500" },
+    { path: "../public/assets/brand/outfit.woff2", weight: "600" },
+    { path: "../public/assets/brand/outfit.woff2", weight: "700" },
   ],
   variable: "--font-outfit",
   display: "swap",
@@ -21,7 +21,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   metadataBase: site.url ? new URL(site.url) : undefined,
   icons: { icon: site.icon, apple: site.touchIcon },
-  robots: site.isSearchable ? undefined : { index: false, follow: false },
+  // Pages of the site say themselves whether they may be found, see lib/metadata.ts
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

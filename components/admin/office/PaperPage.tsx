@@ -40,7 +40,7 @@ function firstPaper(kind: Kind, params: URLSearchParams, office: Office, pricing
 }
 
 function Paper({ kind, id }: Props) {
-  const { office, me, site } = useAdmin();
+  const { isLive, office, me, site } = useAdmin();
   const params = useSearchParams();
   /** A paper that has been sent opens for reading, until somebody decides to change it */
   const [changing, setChanging] = useState("");
@@ -62,7 +62,13 @@ function Paper({ kind, id }: Props) {
         <Empty
           icon={FileText}
           title={id === "new" ? "Your account can only look" : `This ${one} does not exist`}
-          text={id === "new" ? `Ask the owner to let you write ${many}.` : "It may have been deleted, or it was made in another browser."}
+          text={
+            id === "new"
+              ? `Ask the owner to let you write ${many}.`
+              : isLive
+                ? "It may have been deleted."
+                : "It may have been deleted, or it was made in another browser."
+          }
           action={<BtnLink href={path}>All {many}</BtnLink>}
         />
       </Page>

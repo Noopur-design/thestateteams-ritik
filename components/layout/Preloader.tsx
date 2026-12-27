@@ -22,7 +22,6 @@ export function Preloader() {
   useEffect(() => {
     const element = root.current;
     if (!element) return;
-    let timeline: gsap.core.Timeline | undefined;
     let timer = 0;
     let isDismissed = false;
     const dismiss = () => {
@@ -43,7 +42,7 @@ export function Preloader() {
     document.dispatchEvent(new Event(REVEAL));
 
     const [panel, mark, name] = [".c-preloader_panel", ".c-preloader_mark", ".c-preloader_name span"].map((part) => element.querySelector(part));
-    timeline = gsap
+    const timeline = gsap
       .timeline({ onComplete: dismiss })
       .set(mark, { visibility: "visible" })
       .fromTo(mark, { y: "-75vh", rotate: 90 }, { y: 0, duration: 0.5, ease: "power2.in" })
@@ -53,7 +52,7 @@ export function Preloader() {
       .to(panel, { yPercent: -100, duration: 0.6, ease: "power4.inOut" }, "+=0.25");
 
     return () => {
-      timeline?.kill();
+      timeline.kill();
       window.clearTimeout(timer);
     };
   }, []);

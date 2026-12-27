@@ -32,8 +32,7 @@
   left: 50%;
   width: var(--card);
   aspect-ratio: 9 / 16;
-  transform: translate(calc(-50% + var(--at) * (var(--card) + var(--gap))), calc(var(--at) * var(--at) * var(--drop)))
-    rotate(calc(var(--at) * var(--turn)));
+  transform: translate(calc(-50% + var(--at) * (var(--card) + var(--gap))), calc(var(--at) * var(--at) * var(--drop))) rotate(calc(var(--at) * var(--turn)));
   will-change: transform;
 }
 

@@ -6,8 +6,22 @@ import { Btn } from "@/components/admin/ui";
 import { deleteFile, listFiles } from "@/lib/cms/workspace";
 import { count, weight } from "./media";
 
+export const StorageLine = () => (useAdmin().isLive ? <OnServer /> : <InBrowser />);
+
+/** What the uploads weigh. Nobody has to clear anything here, the server does that by itself. */
+function OnServer() {
+  const { site } = useAdmin();
+  const total = site.media.reduce((sum, { origin, size = 0 }) => sum + (origin === "upload" ? size : 0), 0);
+  if (!total) return null;
+  return (
+    <p className="text-[0.8125rem] leading-snug text-pretty text-ink-300">
+      Your uploads take {weight(total)}. Files that you delete are kept for as long as an older version of the site needs them, and for 30 days after that.
+    </p>
+  );
+}
+
 /** How much room this browser has left, and a way to clear files that only older versions still need */
-export function StorageLine() {
+function InBrowser() {
   const { workspace, me, confirm, toast } = useAdmin();
   const [space, setSpace] = useState<{ used: number; free: number } | null>(null);
   const [leftover, setLeftover] = useState<string[]>([]);

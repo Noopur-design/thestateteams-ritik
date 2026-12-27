@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { newId } from "@/components/admin/ui";
+import { api, ApiFailure } from "@/lib/admin/api";
 import type { MediaItem } from "@/lib/cms/types";
 import { youtubeId } from "@/lib/cms/video";
 import { saveFile } from "@/lib/cms/workspace";
 import type { Details } from "./fields";
-import { pictureSize } from "./read-file";
+import { pictureSize, reasonOf } from "./read-file";
 
 type Shape = "tall" | "wide";
 const sizes = { tall: { width: 1080, height: 1920 }, wide: { width: 1920, height: 1080 } };
@@ -60,22 +61,17 @@ export function useYouTubeDraft() {
       setPictures(urls);
       setPicture((now) => now ?? urls[0] ?? null);
     });
-    fetch(`/api/youtube?id=${id}`, { signal: abort.signal })
-      .then(async (response) => ({ status: response.status, ...((await response.json()) as { title?: string; author?: string; error?: string }) }))
-      .then((answer) => {
-        if (answer.error) {
-          setStatus(answer.status < 500 ? "refused" : "unknown");
-          setError(answer.error);
-          return;
-        }
+    api<{ title: string; author: string }>(`youtube?id=${id}`, { signal: abort.signal })
+      .then(({ data }) => {
         setStatus("known");
-        setAuthor(answer.author ?? "");
-        setDetails((now) => (now.title ? now : { ...now, title: answer.title ?? "" }));
+        setAuthor(data.author);
+        setDetails((now) => (now.title ? now : { ...now, title: data.title }));
       })
-      .catch(() => {
+      .catch((problem) => {
         if (abort.signal.aborted) return;
-        setStatus("unknown");
-        setError("YouTube could not be asked for the title. Please type it yourself.");
+        const isRefused = problem instanceof ApiFailure && ["video_missing", "video_private"].includes(problem.code);
+        setStatus(isRefused ? "refused" : "unknown");
+        setError(reasonOf(problem, "YouTube could not be asked for the title. Please type it yourself."));
       });
     return () => abort.abort();
   }, [id, isShortLink, round]);

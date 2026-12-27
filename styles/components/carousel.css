@@ -13,9 +13,7 @@
     .c-carousel {
       --carousel-col-count: 14;
       --carousel-slide-span: 7;
-      --container-sm-pad: calc(
-        (var(--unit-md) * 2) + (100cqi - (2 * var(--unit-md)) - 15 * var(--spacing-gutter)) / 16
-      );
+      --container-sm-pad: calc((var(--unit-md) * 2) + (100cqi - (2 * var(--unit-md)) - 15 * var(--spacing-gutter)) / 16);
       --carousel-side: max(0px, (100cqi - var(--container-sm-width)) / 2);
       --carousel-inset-inline: calc(var(--carousel-side) + var(--container-sm-pad));
       --carousel-content-inset: calc(var(--carousel-side) + var(--container-sm-pad));
@@ -33,21 +31,13 @@
       --carousel-inset-inline: 0;
     }
     .c-carousel.is-contained [blossom-carousel].c-carousel_track {
-      --carousel-col: calc(
-        (
-            100cqi - 2 * var(--carousel-content-inset) - (var(--carousel-col-count) - 1) *
-              var(--spacing-gutter)
-          ) /
-          var(--carousel-col-count)
-      );
+      --carousel-col: calc((100cqi - 2 * var(--carousel-content-inset) - (var(--carousel-col-count) - 1) * var(--spacing-gutter)) / var(--carousel-col-count));
       inline-size: 100% !important;
     }
   }
 
   [blossom-carousel].c-carousel_track {
-    --carousel-col: calc(
-      (100% - (var(--carousel-col-count) - 1) * var(--spacing-gutter)) / var(--carousel-col-count)
-    );
+    --carousel-col: calc((100% - (var(--carousel-col-count) - 1) * var(--spacing-gutter)) / var(--carousel-col-count));
     box-sizing: border-box;
     grid-template-columns: repeat(var(--carousel-col-count), var(--carousel-col));
     grid-auto-columns: var(--carousel-col);

@@ -3,5 +3,6 @@ archive
 public
 package-lock.json
 next-env.d.ts
+tsconfig.json
 AGENTS.md
 docs/openapi.json

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Behaviour, BehaviourClass } from "@/lib/behaviour";
+import type { BehaviourClass } from "@/lib/behaviour";
 import { scheduleLoad, type LoadWhen } from "@/lib/load-when";
 
 type Options = {
@@ -17,7 +17,7 @@ type Options = {
  *   return <div ref={ref}>…</div>;
  */
 export function useBehaviour<T extends HTMLElement = HTMLDivElement>(
-  load: () => Promise<{ default: BehaviourClass<any> }>,
+  load: () => Promise<{ default: BehaviourClass<NoInfer<T>> }>,
   { when = "visible", rootMargin = "200px" }: Options = {},
 ) {
   const ref = useRef<T>(null);
@@ -26,7 +26,7 @@ export function useBehaviour<T extends HTMLElement = HTMLDivElement>(
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    let behaviour: Behaviour | undefined;
+    let behaviour: InstanceType<BehaviourClass> | undefined;
     let cancelled = false;
     const cancel = scheduleLoad(
       when,

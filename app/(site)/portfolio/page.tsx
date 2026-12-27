@@ -1,6 +1,7 @@
 import { PortfolioPage } from "@/components/pages/PortfolioPage";
 import { pageMetadata } from "@/lib/metadata";
+import { getSite } from "@/lib/server/site/published";
 
-export const metadata = pageMetadata("/portfolio");
+export const generateMetadata = async () => pageMetadata(await getSite(), "/portfolio");
 
 export default PortfolioPage;

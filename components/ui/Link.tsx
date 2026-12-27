@@ -11,7 +11,18 @@ export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & 
   ref?: Ref<HTMLAnchorElement>;
 };
 
-const isInternal = (href: string) => href.startsWith("/") && !href.startsWith("//");
+/** Addresses can come from the panel, so they are read like a browser does: "/\\example.com" and "//example.com" lead to another site */
+const NOWHERE = "https://nowhere.invalid";
+function read(href: string) {
+  try {
+    return new URL(href, NOWHERE);
+  } catch {
+    return undefined;
+  }
+}
+const isInternal = (href: string) => href.startsWith("/") && read(href)?.origin === NOWHERE;
+/** Never "javascript:" or "data:" */
+const isSafe = (href: string) => ["https:", "http:", "mailto:", "tel:"].includes(read(href)?.protocol ?? "");
 
 /** A link to anywhere: pages of this site fade between each other, #links scroll smoothly, other sites open in a new tab */
 export function Link({ href, onClick, ...props }: LinkProps) {
@@ -33,7 +44,7 @@ export function Link({ href, onClick, ...props }: LinkProps) {
 
   return (
     <a
-      href={href}
+      href={isSafe(href) ? href : undefined}
       {...(href.startsWith("https://") && { target: "_blank", rel: "noopener" })}
       onClick={(event) => {
         onClick?.(event);

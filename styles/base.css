@@ -7,10 +7,7 @@
 :root {
   --unit-sm: 10px;
   --unit-md: 20px;
-  --grid-column: calc(
-    (100% - (2 * var(--unit-md)) - ((var(--grid-columns) - 1) * var(--spacing-gutter))) /
-      var(--grid-columns)
-  );
+  --grid-column: calc((100% - (2 * var(--unit-md)) - ((var(--grid-columns) - 1) * var(--spacing-gutter))) / var(--grid-columns));
   --inset-container-sm: var(--unit-md);
 }
 

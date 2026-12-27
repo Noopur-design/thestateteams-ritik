@@ -1,4 +1,5 @@
 -- Everything the panel keeps. The app itself may only read and write rows: see scripts/app-role.sql.
+-- "created_at" has milliseconds like the app, because lists continue after the time of their last row.
 
 -- One bad query must not hold a connection forever. Set here and not by the app, because connection poolers refuse it from there.
 do $$
@@ -34,7 +35,7 @@ create table users (
   mfa_enabled_at timestamptz,
   -- The last time step that was used, so that a code works once
   mfa_last_step bigint not null default 0,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
 );
@@ -50,7 +51,7 @@ create table sessions (
   state text not null check (state in ('pending', 'active')),
   ip text,
   user_agent text,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   last_seen_at timestamptz not null default now(),
   expires_at timestamptz not null
 );
@@ -63,7 +64,7 @@ create table user_tokens (
   token_hash bytea not null unique,
   user_id uuid not null references users (id) on delete cascade,
   purpose text not null check (purpose in ('invite', 'reset')),
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   expires_at timestamptz not null,
   used_at timestamptz
 );
@@ -83,9 +84,10 @@ create table site_parts (
   state text not null check (state in ('draft', 'live')),
   key text not null check (length(key) between 1 and 40),
   value jsonb not null,
-  version integer not null default 1,
+  -- Counts on for the whole table, so that a part that was removed and comes back never has a version somebody still knows from before
+  version bigint generated always as identity,
   updated_by uuid references users (id) on delete set null,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now(),
   primary key (state, key)
 );
@@ -98,7 +100,7 @@ create table site_versions (
   note text not null default '',
   changes jsonb not null,
   is_switch boolean not null default false,
-  created_at timestamptz not null default now()
+  created_at timestamptz(3) not null default now()
 );
 create index site_versions_newest on site_versions (created_at desc, id);
 
@@ -107,14 +109,19 @@ create table uploads (
   -- The random name in the storage
   path text not null unique,
   url text unique,
+  -- What the file was called on the device, for the history
+  name text not null check (length(name) between 1 and 200),
   mime text not null,
   size bigint not null check (size > 0),
   status text not null default 'pending' check (status in ('pending', 'ready')),
   user_id uuid references users (id) on delete set null,
-  created_at timestamptz not null default now(),
+  -- Set by the daily job when neither the site nor a kept version needs the file any more
+  unused_since timestamptz,
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now()
 );
 create index uploads_status on uploads (status, created_at);
+create index uploads_user on uploads (user_id, created_at);
 create trigger uploads_touch before update on uploads for each row execute function touch_updated_at();
 
 -- Business -----------------------------------------------------------------------------------------------------------------------
@@ -124,7 +131,7 @@ create table business (
   id integer primary key default 1 check (id = 1),
   details jsonb not null,
   version integer not null default 1,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now()
 );
 create trigger business_touch before update on business for each row execute function touch_updated_at();
@@ -142,7 +149,7 @@ create table clients (
   pincode text not null default '',
   notes text not null default '',
   version integer not null default 1,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
 );
@@ -165,7 +172,7 @@ create table leads (
   -- Stays the same when a visitor sends the form again
   submission_id uuid unique,
   version integer not null default 1,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
 );
@@ -192,7 +199,7 @@ create table papers (
   business jsonb,
   quote_id text references papers (id) on delete set null,
   version integer not null default 1,
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz,
   check (until >= date),
@@ -211,7 +218,7 @@ create table paper_items (
   position integer not null check (position >= 0),
   description text not null,
   detail text not null default '',
-  quantity numeric(12, 2) not null check (quantity >= 0),
+  quantity numeric(12, 3) not null check (quantity >= 0),
   rate numeric(14, 2) not null check (rate >= 0),
   primary key (paper_id, id)
 );
@@ -259,7 +266,7 @@ create table idempotency_keys (
   key text primary key,
   request_hash bytea not null,
   answer jsonb,
-  created_at timestamptz not null default now()
+  created_at timestamptz(3) not null default now()
 );
 create index idempotency_keys_age on idempotency_keys (created_at);
 
@@ -272,7 +279,7 @@ create table jobs (
   status text not null default 'waiting' check (status in ('waiting', 'done', 'dead')),
   last_error text,
   run_after timestamptz not null default now(),
-  created_at timestamptz not null default now(),
+  created_at timestamptz(3) not null default now(),
   updated_at timestamptz not null default now()
 );
 create index jobs_next on jobs (run_after) where status = 'waiting';

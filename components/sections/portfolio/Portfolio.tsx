@@ -116,7 +116,7 @@ function Clips({ selected }: { selected: string }) {
       >
         <strong className="font-semibold text-ink-500">{text("portfolio.call.title")}</strong> {text("portfolio.call.text")}
       </ActionPanel>
-      <Modal ref={modal} label={playing?.video.alt ?? "Clip"} trigger={null} className="is-clip" onClose={() => setPlaying(null)}>
+      <Modal ref={modal} label={playing?.video.alt ?? "Clip"} className="is-clip" onClose={() => setPlaying(null)}>
         {playing && <ClipPlayer key={playing.id} video={playing.video} />}
       </Modal>
     </>

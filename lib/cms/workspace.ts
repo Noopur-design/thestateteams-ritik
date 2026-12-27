@@ -1,9 +1,9 @@
 import type { Workspace } from "@/lib/admin/types";
+import type { Sending } from "./send-file";
 
 /**
- * Where the admin panel keeps its data. There is no database yet, so the demo account uses this browser: nothing leaves the device,
- * and nobody else sees the changes. A database takes over by replacing this file: the same functions, with requests to a server that
- * checks who is asking. `saved` in components/cms/SiteProvider.tsx is the place to hand its published changes to every visitor.
+ * Where the demo of the admin panel keeps its data: in this browser. Nothing leaves the device, and nobody else sees the changes.
+ * With a database, lib/admin/live-store.ts takes the place of the workspace, and only the files still go through here.
  */
 const NAME = "clipbomber-demo";
 const FLAG = `${NAME}-is-on`;
@@ -90,13 +90,18 @@ export const keepFilesOnServer = (isOn: boolean) => {
 };
 export const areFilesOnServer = () => isOnServer;
 
-/** Keeps a file and returns its address, "local:<id>" */
-export async function saveFile(file: Blob) {
+/** Keeps a file and returns its address: "local:<id>" in the demo, or the one that every visitor can load it from */
+export async function saveFile(file: Blob, sending?: Sending) {
+  if (isOnServer) return (await import("./send-file")).sendFile(file, sending);
   const id = crypto.randomUUID();
   await run("files", "readwrite", (store) => store.put(file, id));
   return `local:${id}`;
 }
-export const readFile = (address: string) => run<Blob | undefined>("files", "readonly", (store) => store.get(idOf(address)));
+export async function readFile(address: string) {
+  if (isLocal(address)) return run<Blob | undefined>("files", "readonly", (store) => store.get(idOf(address)));
+  const response = await fetch(address);
+  return response.ok ? response.blob() : undefined;
+}
 export async function deleteFile(address: string) {
   urls.delete(address);
   await run("files", "readwrite", (store) => store.delete(idOf(address)));

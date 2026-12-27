@@ -1,4 +1,5 @@
-import type { Client, Lead, Office, Paper, TeamMember, Workspace } from "./types";
+import { site } from "@/content/site";
+import type { Business, Client, Lead, Office, Paper, TeamMember, Workspace } from "./types";
 
 /** A day before or after today, as "2026-12-27" */
 const inDays = (days: number) => {
@@ -76,36 +77,40 @@ const paper = (
   isExample: true,
 });
 
+/** Our own details before somebody fills them in */
+export const firstBusiness = (): Business => ({
+  legalName: site.name,
+  address: "",
+  city: "",
+  state: "",
+  pincode: "",
+  email: "",
+  phone: site.contact.phone,
+  gstin: "",
+  pan: "",
+  sac: "",
+  bankName: "",
+  accountName: "",
+  accountNumber: "",
+  ifsc: "",
+  upiId: "",
+  signatory: "",
+  invoicePrefix: "INV",
+  quotePrefix: "QUO",
+  nextInvoice: 1,
+  nextQuote: 1,
+  taxRate: 0,
+  dueDays: 7,
+  quoteDays: 15,
+  invoiceNotes: "Thank you for working with us.",
+  quoteNotes: "Prices are in Indian rupees.",
+  terms: "One revision round is included for each batch. Extra work is agreed in writing before it starts.",
+});
+
 /** Example entries, so that every list has something to try. All of them are marked, and can be removed with one button. */
 export const firstOffice = (): Office => ({
-  business: {
-    legalName: "ClipBomber",
-    address: "",
-    city: "",
-    state: "",
-    pincode: "",
-    email: "",
-    phone: "+91 83681 19569",
-    gstin: "",
-    pan: "",
-    sac: "",
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
-    ifsc: "",
-    upiId: "",
-    signatory: "",
-    invoicePrefix: "INV",
-    quotePrefix: "QUO",
-    nextInvoice: 3,
-    nextQuote: 3,
-    taxRate: 0,
-    dueDays: 7,
-    quoteDays: 15,
-    invoiceNotes: "Thank you for working with us.",
-    quoteNotes: "Prices are in Indian rupees.",
-    terms: "One revision round is included for each batch. Extra work is agreed in writing before it starts.",
-  },
+  // After the examples
+  business: { ...firstBusiness(), nextInvoice: 3, nextQuote: 3 },
   clients: [studio, school],
   leads: [
     lead("lead-1", "Example: a podcast host", "Podcasts", "100 clips", "new", 0, "We publish one episode a week and want to post every day."),

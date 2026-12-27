@@ -5,7 +5,7 @@ import { Check, ImagePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { readFile } from "@/lib/cms/workspace";
-import { readPicture, ReadError, toThumbnail } from "./read-file";
+import { readPicture, reasonOf, toThumbnail } from "./read-file";
 import { CardThumb } from "./Thumb";
 
 /** A picture that is not saved yet */
@@ -43,6 +43,10 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
   const box = clsx("relative block w-full overflow-hidden rounded-[10px]");
   const style = { aspectRatio: Math.max(0.5, Math.min(1.8, ratio)) };
 
+  const takeUploaded = (address: string) =>
+    readFile(address)
+      .then(takeOwn)
+      .catch(() => setError("This picture could not be opened. Please try again."));
   const takeOwn = async (file: Blob | undefined) => {
     if (!file) return;
     setError("");
@@ -52,7 +56,7 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
       setOwn(picture);
       onChange(picture);
     } catch (problem) {
-      setError(problem instanceof ReadError && problem.message ? problem.message : "This picture could not be read.");
+      setError(reasonOf(problem, "This picture could not be read."));
     }
   };
 
@@ -126,7 +130,7 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
                 <button
                   type="button"
                   aria-label={`Use the picture ${picture.title}`}
-                  onClick={() => void readFile(picture.src).then(takeOwn)}
+                  onClick={() => void takeUploaded(picture.src)}
                   className="block cursor-pointer rounded-[10px] outline-offset-2 hover:brightness-90"
                 >
                   <CardThumb item={picture} className="w-12" />

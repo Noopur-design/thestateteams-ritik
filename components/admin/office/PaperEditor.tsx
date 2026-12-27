@@ -9,7 +9,7 @@ import { money, totalsOf } from "@/lib/admin/money";
 import type { Paper } from "@/lib/admin/types";
 import { PaperItems } from "./PaperItems";
 import { ClientPanel, NumberPanel, SumFields, Sums } from "./PaperPanels";
-import { counterAfter, isEmptyItem, kinds, problemsOf, withBusiness } from "./papers";
+import { isEmptyItem, kinds, problemsOf, withBusiness } from "./papers";
 import { MissingDetails, Notice } from "./parts";
 import { SendSheet } from "./SendSheet";
 import { useLeaveGuard } from "./useLeaveGuard";
@@ -79,6 +79,9 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
       ...(!wasSent && !business.gstin && { taxRate: 0 }),
     };
     const note = `${saved ? "Changed" : "Wrote"} the ${one} ${next.number}`;
+    // Somebody who came from an enquiry, or was deleted since
+    if (!saved && !office.clients.some(({ id }) => id === next.client.id))
+      changeOffice("clients", (now) => (now.some(({ id }) => id === next.client.id) ? now : [...now, next.client]), note);
     changeOffice(
       "papers",
       (now) =>
@@ -90,11 +93,7 @@ export function PaperEditor({ name, first, saved, leadId, onDone }: Props) {
           : [withBusiness(next, business), ...now],
       note,
     );
-    if (next.number !== saved?.number) changeOffice("business", (now) => counterAfter(next, now), note);
     if (!saved) {
-      // Somebody who came from an enquiry, or was deleted since
-      if (!office.clients.some(({ id }) => id === next.client.id))
-        changeOffice("clients", (now) => (now.some(({ id }) => id === next.client.id) ? now : [...now, next.client]), note);
       if (leadId)
         changeOffice(
           "leads",

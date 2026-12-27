@@ -6,9 +6,11 @@ import { useRef, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, Sheet, Tabs } from "@/components/admin/ui";
 import type { MediaItem } from "@/lib/cms/types";
+import { MOST_BYTES } from "@/lib/cms/upload-rules";
 import { PortfolioChoice } from "./fields";
 import { FileCard } from "./FileCard";
-import { count, isVideo, useRound } from "./media";
+import { count, isVideo, useRound, weight } from "./media";
+import { reasonOf } from "./read-file";
 import { useFileDrafts } from "./useFileDrafts";
 import { useLibrary } from "./useLibrary";
 import { useYouTubeDraft } from "./useYouTubeDraft";
@@ -34,7 +36,7 @@ export function UploadSheet(props: Props) {
 }
 
 function UploadWindow({ isOpen, onClose, onAdded, category: firstCategory = "", onlyVideos, replaces }: Props) {
-  const { toast, confirm } = useAdmin();
+  const { toast, confirm, isLive } = useAdmin();
   const { media, add, update, canEdit } = useLibrary();
   const isPicture = replaces?.kind === "image";
   const [way, setWay] = useState<"file" | "youtube">(replaces?.kind === "youtube" ? "youtube" : "file");
@@ -45,6 +47,8 @@ function UploadWindow({ isOpen, onClose, onAdded, category: firstCategory = "", 
   const content = useRef<HTMLDivElement>(null);
   const files = useFileDrafts({ takes: isPicture ? "image" : onlyVideos || replaces ? "file" : "all" });
   const youtube = useYouTubeDraft();
+  const reason = (error: unknown) =>
+    reasonOf(error, isLive ? "This could not be saved. Please try again." : "This could not be saved. The storage of this browser may be full.");
 
   const { drafts } = files;
   const ready = drafts.filter(({ status }) => status === "ready");
@@ -101,18 +105,25 @@ function UploadWindow({ isOpen, onClose, onAdded, category: firstCategory = "", 
       if (!isAllDone) return setMessage(items.length ? `${count(items.length, "file")} added. The rest needs a look.` : "");
       toast(items.length === 1 ? `"${items[0].title}" is in your uploads.` : `${items.length} files are in your uploads.`);
       finish();
-    } catch {
-      setMessage("This could not be saved. The storage of this browser may be full.");
+    } catch (error) {
+      setMessage(reason(error));
     } finally {
       setSaving(false);
     }
   };
   /** For several links in a row */
   const saveAndNext = async () => {
-    const item = await youtube.save();
-    keep([item]);
-    youtube.clear();
-    setMessage(`"${item.title}" is added. Paste the next link.`);
+    setSaving(true);
+    try {
+      const item = await youtube.save();
+      keep([item]);
+      youtube.clear();
+      setMessage(`"${item.title}" is added. Paste the next link.`);
+    } catch (error) {
+      setMessage(reason(error));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const action = replaces
@@ -131,16 +142,20 @@ function UploadWindow({ isOpen, onClose, onAdded, category: firstCategory = "", 
       onClose={() => void close()}
       footer={
         <>
-          <Btn onClick={() => void close()} disabled={isSaving} className={clsx(way === "youtube" && !replaces && "max-sm:hidden")}>
-            {message ? "Close" : "Cancel"}
-          </Btn>
+          {files.stop ? (
+            <Btn onClick={files.stop}>Stop sending</Btn>
+          ) : (
+            <Btn onClick={() => void close()} disabled={isSaving} className={clsx(way === "youtube" && !replaces && "max-sm:hidden")}>
+              {message ? "Close" : "Cancel"}
+            </Btn>
+          )}
           {way === "youtube" && !replaces && (
             <Btn tone="outline" disabled={!canSave} onClick={() => void saveAndNext()}>
               Add and paste another
             </Btn>
           )}
           <Btn tone="main" disabled={!canSave} onClick={() => void save()}>
-            {isSaving ? "Saving …" : action}
+            {files.stop ? "Sending …" : isSaving ? "Saving …" : action}
           </Btn>
         </>
       }
@@ -202,7 +217,9 @@ function UploadWindow({ isOpen, onClose, onAdded, category: firstCategory = "", 
         )}
         <p className="text-[0.8125rem] leading-snug text-pretty text-ink-300">
           {way === "file"
-            ? "There is no database yet, so files stay in this browser, and only you can see them on the site."
+            ? isLive
+              ? `At most ${weight(MOST_BYTES.video)} for a video and ${weight(MOST_BYTES.image)} for a picture. Keep this page open until everything is sent.`
+              : "There is no database yet, so files stay in this browser, and only you can see them on the site."
             : "The video stays on YouTube. The site only shows it, so it takes no space here."}
         </p>
       </div>

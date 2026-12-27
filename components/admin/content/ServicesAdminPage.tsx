@@ -70,8 +70,7 @@ function Services() {
           ))}
         </ul>
         <p className="mt-4 max-w-[68ch] text-[0.875rem] leading-normal text-pretty text-ink-300">
-          A new service needs a page and an address of its own, and that needs the database, so for now you can change, hide and reorder these {services.length}
-          .
+          You can change, hide and reorder these {services.length}. A new one needs a page and an address of its own, which a developer has to add.
         </p>
       </Panel>
     </Page>

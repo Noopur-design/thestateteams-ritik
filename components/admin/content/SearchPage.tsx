@@ -14,9 +14,7 @@ import { useParam } from "./useParam";
 /** What people read about the website before they are on it */
 export const SearchPage = () => (
   <Page title="Search results" text="The titles and descriptions that Google shows, and that WhatsApp shows when somebody shares a link.">
-    <p className="rounded-[20px] bg-[#fff1d6] px-4 py-3.5 text-[0.9375rem] leading-normal text-pretty text-[#7a4b00] sm:px-6">
-      In the demo, your changes reach only the browser tab in this browser. Search engines and WhatsApp get them once the database is connected.
-    </p>
+    <DemoNote />
     <Suspense>
       <Entries />
     </Suspense>
@@ -24,6 +22,13 @@ export const SearchPage = () => (
     <LetIn />
   </Page>
 );
+
+const DemoNote = () =>
+  !useAdmin().isLive && (
+    <p className="rounded-[20px] bg-[#fff1d6] px-4 py-3.5 text-[0.9375rem] leading-normal text-pretty text-[#7a4b00] sm:px-6">
+      In the demo, your changes reach only the browser tab in this browser. Search engines and WhatsApp get them once the database is connected.
+    </p>
+  );
 
 /** One entry for every address of the site */
 function Entries() {

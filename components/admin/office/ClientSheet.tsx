@@ -60,7 +60,7 @@ export function ClientSheet({ client, onClose }: { client: Client; onClose: () =
     .filter(({ paper }) => paper.client.id === client.id)
     .sort((a, b) => b.paper.date.localeCompare(a.paper.date));
   // The note keeps the first name, so that typing a new one is a single change in the history
-  const [note] = useState(`Changed the details of ${titleOf(client)}`);
+  const [note] = useState("Changed the details of a client");
   const { billed, paid, due } = accountOf(client.id);
 
   const remove = async () => {
@@ -73,7 +73,7 @@ export function ClientSheet({ client, onClose }: { client: Client; onClose: () =
       isDangerous: true,
     });
     if (!yes) return;
-    changeOffice("clients", (now) => now.filter(({ id }) => id !== client.id), `Deleted the client ${titleOf(client)}`);
+    changeOffice("clients", (now) => now.filter(({ id }) => id !== client.id), "Deleted a client");
     if (me.role !== "viewer") toast("Client deleted.");
     onClose();
   };

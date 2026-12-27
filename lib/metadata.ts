@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
-import { seo } from "@/content/seo";
-import { site } from "@/content/site";
+import { site as company } from "@/content/site";
 import { titleOf } from "./cms/texts";
+import type { SiteDoc } from "./cms/types";
 
-/** Address, title and description of a page, for search results, the browser tab and link previews, such as those in WhatsApp. They come from content/seo.ts. */
-export const pageMetadata = (path: string, { title: name, description } = seo[path]): Metadata => {
-  const title = titleOf(name, site.name);
+type Entry = { title: string; description: string };
+
+/** Address, title and description of a page, for search results, the browser tab and link previews, such as those in WhatsApp */
+export const pageMetadata = ({ name, seo, isSearchable }: SiteDoc, path: string, entry: Entry = seo[path], mayBeFound = true): Metadata => {
+  const title = titleOf(entry.title, name);
+  const { description } = entry;
   return {
     title,
     description,
+    robots: { index: isSearchable && mayBeFound, follow: isSearchable },
     // Needs the address of the site
-    alternates: site.url ? { canonical: path } : undefined,
+    alternates: company.url ? { canonical: path } : undefined,
     openGraph: {
       title,
       description,
-      url: site.url ? path : undefined,
-      siteName: site.name,
+      url: company.url ? path : undefined,
+      siteName: name,
       type: "website",
       locale: "en_IN",
-      images: site.url ? site.sharePicture : undefined,
+      images: company.url ? company.sharePicture : undefined,
     },
     twitter: { card: "summary_large_image" },
   };

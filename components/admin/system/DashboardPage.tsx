@@ -39,7 +39,7 @@ const useMayOpen = () => {
 };
 
 function SiteState() {
-  const { workspace } = useAdmin();
+  const { isLive, workspace } = useAdmin();
   const mayOpen = useMayOpen();
   const isOff = withChanges(workspace.live).switches.isOffline;
   return (
@@ -54,7 +54,7 @@ function SiteState() {
         <div>
           <h2 className="text-[1.375rem] leading-tight font-bold tracking-[-0.03em]">{isOff ? "The website is off" : "The website is on"}</h2>
           <p className="mt-0.5 text-[0.9375rem] leading-snug text-white/80">
-            {isOff ? "In this browser, visitors see only your message." : "Visitors see all pages."}
+            {!isOff ? "Visitors see all pages." : isLive ? "Visitors see only your message." : "In this browser, visitors see only your message."}
           </p>
         </div>
       </div>

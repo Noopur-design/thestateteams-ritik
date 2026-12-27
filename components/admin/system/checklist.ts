@@ -6,8 +6,9 @@ import { countExamples } from "./examples";
 
 export type Point = { title: string; text: string; action: string; href: string; area: Area; isDone: boolean };
 
+const EXAMPLES = "Remove the example entries";
 /** What still has to be done before the site can meet its visitors, worked out from the data */
-export function checklistOf(site: SiteDoc, { office, team }: Workspace): Point[] {
+export function checklistOf(site: SiteDoc, { office, team }: Workspace, isLive: boolean): Point[] {
   const { contact, social } = site;
   const { business } = office;
   const missing = [
@@ -18,7 +19,7 @@ export function checklistOf(site: SiteDoc, { office, team }: Workspace): Point[]
   ].filter(Boolean);
   const withoutText = site.media.filter(({ kind, alt }) => kind !== "image" && !alt?.trim()).length;
   const examples = countExamples({ office, team });
-  return [
+  const points: Point[] = [
     {
       title: "Add your email address",
       text: `The website shows the example ${site.examples.email}.`,
@@ -60,7 +61,7 @@ export function checklistOf(site: SiteDoc, { office, team }: Workspace): Point[]
       isDone: !withoutText,
     },
     {
-      title: "Remove the example entries",
+      title: EXAMPLES,
       text: `${examples} enquiries, clients, papers and team members are only examples.`,
       action: "Remove them",
       href: "/admin/history?tab=backup",
@@ -84,4 +85,6 @@ export function checklistOf(site: SiteDoc, { office, team }: Workspace): Point[]
       isDone: site.isSearchable,
     },
   ];
+  // Only the demo starts with examples
+  return isLive ? points.filter(({ title }) => title !== EXAMPLES) : points;
 }

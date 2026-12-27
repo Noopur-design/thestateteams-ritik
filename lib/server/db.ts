@@ -32,12 +32,14 @@ export type Db = {
 };
 
 const { types } = pg;
+/** With the microseconds, if there are any. Lists go on after the time of their last row, and a rounded one would skip rows. */
+const toIso = (text: string) => new Date(text).toISOString().replace("Z", `${/\.\d{3}(\d+)/.exec(text)?.[1] ?? ""}Z`);
 const parsers: Record<number, (text: string) => unknown> = {
   // A day stays "2026-12-31", whatever the time zone of the server
   [types.builtins.DATE]: (text) => text,
   [types.builtins.NUMERIC]: Number,
   [types.builtins.INT8]: Number,
-  [types.builtins.TIMESTAMPTZ]: (text) => new Date(text).toISOString(),
+  [types.builtins.TIMESTAMPTZ]: toIso,
 };
 const typeParsers = { getTypeParser: (id: number, format?: "text" | "binary") => parsers[id] ?? types.getTypeParser(id, format as "text") };
 

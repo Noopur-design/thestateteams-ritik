@@ -3,7 +3,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { canOpen, canWrite } from "@/lib/admin/policy";
 import type { Area } from "@/lib/admin/types";
-import { hashToken, isSame } from "./crypto";
+import { decrypt, encrypt, hashToken, isSame } from "./crypto";
 import { db as pool, sql, type Db } from "./db";
 import { env, isLive } from "./env";
 import { ApiError, badRequest, conflict, forbidden, fromDatabase, invalid, notLoggedIn, unavailable } from "./errors";
@@ -24,8 +24,8 @@ export type Access =
   | "session"
   /** A scheduled job of the hosting */
   | "job"
-  /** Logged in, with a role that may open this part of the panel, or change it */
-  | { area: Area; write?: boolean };
+  /** Logged in, with a role that may open this part of the panel, or change it. Of several parts, one is enough. */
+  | { area: Area | readonly Area[]; write?: boolean };
 
 type Spec<B, Q, P, A extends Access> = {
   /** For the logs and the documentation, e.g. "auth.login" */
@@ -44,6 +44,8 @@ type Spec<B, Q, P, A extends Access> = {
    * arrives twice acts once and gets the same answer.
    */
   isOnce?: boolean;
+  /** For public routes that also do something without a database. There are no limits then, and `db` cannot be used. */
+  worksInDemo?: boolean;
 };
 
 export type Context<B, Q, P, A extends Access> = {
@@ -60,11 +62,11 @@ export type Context<B, Q, P, A extends Access> = {
 };
 
 type Meta = Record<string, unknown>;
-/** An answer with more than its data */
+/** An answer with more than its data. Headers may be pairs, because one answer can set two cookies. */
 export class Reply {
   constructor(
     readonly data: unknown,
-    readonly options: { status?: number; headers?: Record<string, string>; meta?: Meta } = {},
+    readonly options: { status?: number; headers?: Record<string, string> | [string, string][]; meta?: Meta } = {},
   ) {}
 }
 export const reply = (data: unknown, options?: Reply["options"]) => new Reply(data, options);
@@ -145,29 +147,34 @@ async function letIn(request: Request, access: Access): Promise<User | null> {
   if (access === "session") return user;
   // An owner can do everything, so a password alone is not enough
   if (user.role === "owner" && !user.hasMfa) throw forbidden("Please set up the second step of the login first.", "mfa_needed");
-  if (!(access.write ? canWrite : canOpen)(user.role, access.area)) throw forbidden();
+  const isAllowed = access.write ? canWrite : canOpen;
+  if (![access.area].flat().some((area) => isAllowed(user.role, area))) throw forbidden();
   return user;
 }
 
 const KEY = /^[\w-]{16,64}$/;
-/** Runs the work once for each key. A second request waits for the first one and gets its answer. */
+/**
+ * Runs the work once for each key. A second request waits for the first one and gets its answer. The answer is kept encrypted,
+ * because it may have personal data or a link in it that opens an account.
+ */
 async function once(name: string, who: string, request: Request, text: string, work: (db: Db) => Promise<Reply>) {
   const sent = request.headers.get("idempotency-key") ?? "";
   if (!KEY.test(sent)) throw badRequest("The header Idempotency-Key is missing.", "key_missing");
   const key = `${name}:${who}:${sent}`;
-  const hash = hashToken(text);
+  // The path belongs to it: some routes have no body, only an id in their address
+  const hash = hashToken(`${new URL(request.url).pathname}\n${text}`);
   return pool.transaction(async (db) => {
     const isNew = await db.run(sql`insert into idempotency_keys (key, request_hash) values (${key}, ${hash}) on conflict do nothing`);
     if (!isNew) {
-      const old = await db.first<{ request_hash: Buffer; answer: { data: unknown; options: Reply["options"] } | null }>(
-        sql`select request_hash, answer from idempotency_keys where key = ${key}`,
-      );
+      const old = await db.first<{ request_hash: Buffer; answer: string | null }>(sql`select request_hash, answer from idempotency_keys where key = ${key}`);
       if (!old?.answer) throw conflict("This request is still being worked on.", "in_progress");
       if (!old.request_hash.equals(hash)) throw conflict("This Idempotency-Key was used for something else.", "key_used");
-      return reply(old.answer.data, old.answer.options);
+      const { data, options } = JSON.parse(decrypt(old.answer, key)) as Reply;
+      return reply(data, options);
     }
     const result = await work(db);
-    await db.run(sql`update idempotency_keys set answer = ${JSON.stringify({ data: result.data ?? null, options: result.options })} where key = ${key}`);
+    const answer = encrypt(JSON.stringify({ data: result.data ?? null, options: result.options }), key);
+    await db.run(sql`update idempotency_keys set answer = ${JSON.stringify(answer)} where key = ${key}`);
     return result;
   });
 }
@@ -187,19 +194,21 @@ type Segment = { params: Promise<Record<string, string | string[] | undefined>> 
 export function route<B = undefined, Q = undefined, P = undefined, const A extends Access = Access>(spec: Spec<B, Q, P, A>, handler: Handler<B, Q, P, A>) {
   const respond = async (request: Request, segment?: Segment): Promise<Response> => {
     const started = performance.now();
-    const sentId = request.headers.get("x-request-id") ?? "";
+    // proxy.ts sets this header, whatever a visitor sends. Uploads to our own server do not pass there, so theirs does not count.
+    const sentId = new URL(request.url).pathname.endsWith("/file") ? "" : (request.headers.get("x-request-id") ?? "");
     const requestId = /^[\w:-]{8,100}$/.test(sentId) ? sentId : crypto.randomUUID();
     let log = root.with({ requestId, route: spec.name, method: request.method });
     let response: Response;
     try {
-      if (!isLive()) throw unavailable("There is no database yet, so there is only the demo.", "not_connected");
-      if (!env.secret || env.secret.length < 32) throw unavailable("The setting APP_SECRET is missing or too short.", "not_configured");
+      const isDemo = !isLive();
+      if (isDemo && !spec.worksInDemo) throw unavailable("There is no database yet, so there is only the demo.", "not_connected");
+      if (!isDemo && (!env.secret || env.secret.length < 32)) throw unavailable("The setting APP_SECRET is missing or too short.", "not_configured");
       if (request.method !== "GET" && spec.access !== "job") checkOrigin(request);
       const ip = ipOf(request);
-      for (const rule of spec.limits ?? []) if (rule.by === "ip") await limit(pool, `${spec.name}:ip`, ip, rule);
+      for (const rule of spec.limits ?? []) if (rule.by === "ip" && !isDemo) await limit(pool, `${spec.name}:ip:${rule.per}`, ip, rule);
       const user = await letIn(request, spec.access);
       if (user) log = log.with({ user: user.id });
-      for (const rule of spec.limits ?? []) if (rule.by === "user" && user) await limit(pool, `${spec.name}:user`, user.id, rule);
+      for (const rule of spec.limits ?? []) if (rule.by === "user" && user) await limit(pool, `${spec.name}:user:${rule.per}`, user.id, rule);
       const params = check(spec.params, await segment?.params);
       const query = check(spec.query, Object.fromEntries(new URL(request.url).searchParams));
       const sent = spec.body ? await readBody(request, spec.maxBody ?? MAX_BODY) : { text: "", value: undefined };

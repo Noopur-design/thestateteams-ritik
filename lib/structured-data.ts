@@ -1,33 +1,32 @@
-import { pricing } from "@/content/pricing";
-import { services } from "@/content/services";
-import { site } from "@/content/site";
+import { site as company } from "@/content/site";
 import { clipsOf, daysOf, monthlyTotal, type Speed } from "./cms/pricing";
+import type { SiteDoc } from "./cms/types";
 import type { Service } from "./page-content";
 
 /**
- * Facts about us in the form that search engines read, see https://schema.org. They come from content/, so they never say
- * something else than the pages do. The examples in content/site.ts are left out.
+ * Facts about us in the form that search engines read, see https://schema.org. They come from the same place as the pages, so they
+ * never say something else. The examples in content/site.ts are left out.
  */
-const absolute = (path: string) => new URL(path, site.url).href;
+const absolute = (path: string) => new URL(path, company.url).href;
 const provider = () => ({ "@id": absolute("/#organization") });
 
 /** On every page: who we are */
-export const organization = () => ({
+export const organization = ({ name, description, contact, social }: SiteDoc) => ({
   "@type": "Organization",
   ...provider(),
-  name: site.name,
+  name,
   url: absolute("/"),
-  logo: absolute(site.touchIcon),
-  image: absolute(site.sharePicture.url),
-  description: site.description,
+  logo: absolute(company.touchIcon),
+  image: absolute(company.sharePicture.url),
+  description,
   areaServed: "IN",
-  ...(site.contact.phone && { telephone: site.contact.phone.replaceAll(" ", "") }),
-  ...(site.contact.email && { email: site.contact.email }),
-  ...(site.contact.address && { address: site.contact.address }),
-  ...(Object.values(site.social).some(Boolean) && { sameAs: Object.values(site.social).filter(Boolean) }),
+  ...(contact.phone && { telephone: contact.phone.replaceAll(" ", "") }),
+  ...(contact.email && { email: contact.email }),
+  ...(contact.address && { address: contact.address }),
+  ...(Object.values(social).some(Boolean) && { sameAs: Object.values(social).filter(Boolean) }),
 });
 
-export const website = () => ({ "@type": "WebSite", name: site.name, url: absolute("/"), publisher: provider() });
+export const website = ({ name }: SiteDoc) => ({ "@type": "WebSite", name, url: absolute("/"), publisher: provider() });
 
 export const serviceFacts = ({ slug, title, text }: Service) => ({
   "@type": "Service",
@@ -44,10 +43,13 @@ export const breadcrumbs = (...pages: [name: string, path: string][]) => ({
 });
 
 /** The trial, and every plan with its price a month */
-export const plans = () => ({
+export const plans = ({ pricing, services }: SiteDoc) => ({
   "@type": "Service",
   name: "Video clipping",
-  description: `Monthly plans for ${services.map(({ recordings }) => recordings).join(", ")}.`,
+  description: `Monthly plans for ${services
+    .filter(({ isHidden }) => !isHidden)
+    .map(({ recordings }) => recordings)
+    .join(", ")}.`,
   url: absolute("/pricing"),
   areaServed: "IN",
   provider: provider(),

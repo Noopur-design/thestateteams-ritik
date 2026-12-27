@@ -1,3 +1,5 @@
+import { ApiFailure } from "@/lib/admin/api";
+
 /** What the browser can tell about a file before it is uploaded */
 export type FileFacts = {
   width: number;
@@ -9,6 +11,8 @@ export type FileFacts = {
 };
 
 export class ReadError extends Error {}
+/** What to say about a failure. Only our own errors and those of our server are written for people. */
+export const reasonOf = (error: unknown, otherwise: string) => ((error instanceof ReadError || error instanceof ApiFailure) && error.message) || otherwise;
 
 const PATIENCE = 20_000;
 const FRAMES = 6;
@@ -98,6 +102,8 @@ function isDark({ canvas, context }: ReturnType<typeof draw>) {
 /** A video that is open for reading, and has to be closed again */
 async function open(url: string) {
   const video = document.createElement("video");
+  // Without this, a browser does not hand out pictures of a video that lies on another server
+  if (url.startsWith("https:")) video.crossOrigin = "anonymous";
   video.muted = true;
   video.playsInline = true;
   video.preload = "auto";

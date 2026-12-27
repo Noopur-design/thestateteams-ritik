@@ -54,7 +54,7 @@ export function KillSwitchPage() {
 
 /** Says in one look whether visitors see the website, and changes it */
 function MainSwitch() {
-  const { confirm } = useAdmin();
+  const { isLive, confirm } = useAdmin();
   const { draft, live, switchNow } = useSwitches();
   const canChange = useCanChange();
   const isOff = live.isOffline;
@@ -63,14 +63,14 @@ function MainSwitch() {
     if (!canChange()) return;
     const yes = await confirm({
       title: "Switch the website off?",
-      text: "All pages disappear, and visitors only see the message below. In the demo this happens in this browser only.",
+      text: `All pages disappear, and visitors only see the message below.${isLive ? "" : " In the demo this happens in this browser only."}`,
       action: "Switch it off",
       isDangerous: true,
       word: "OFF",
     });
     if (!yes) return;
     const { offlineTitle, offlineText } = draft;
-    switchNow({ isOffline: true, offlineTitle, offlineText }, "Switched the website off", "The website is off.");
+    void switchNow({ isOffline: true, offlineTitle, offlineText }, "Switched the website off", "The website is off.");
   };
 
   return (
@@ -106,8 +106,10 @@ function MainSwitch() {
         )}
       </div>
       <p className={clsx("max-w-[80ch] border-t pt-4 text-[0.875rem] leading-normal text-pretty", isOff ? "border-white/25" : "border-ink-500/12")}>
-        In the demo this switches the website off in this browser only; for everybody it needs the database. Until then you can take the public website down in
-        Vercel: open the project, then Settings and General, and press “Pause Project”.
+        {isLive
+          ? "It takes a few seconds until this holds for every visitor. If this panel ever does not open, you can take the website down in Vercel: "
+          : "In the demo this switches the website off in this browser only; for everybody it needs the database. Until then you can take the public website down in Vercel: "}
+        open the project, then Settings and General, and press “Pause Project”.
       </p>
     </section>
   );

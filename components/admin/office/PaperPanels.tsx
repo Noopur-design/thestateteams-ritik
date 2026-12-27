@@ -7,10 +7,11 @@ import { useAdmin } from "@/components/admin/AdminProvider";
 import { canOpen } from "@/components/admin/navigation";
 import { Btn, NumberInput, Panel, Select, Tabs, TextInput } from "@/components/admin/ui";
 import { inWords, isSameState, money, stateOf, toPaise, totalsOf } from "@/lib/admin/money";
+import { nextNumber } from "@/lib/admin/numbers";
 import type { Paper } from "@/lib/admin/types";
 import { ClientForm } from "./ClientSheet";
 import { titleOf } from "./contact";
-import { addDays, emptyClient, kinds, nextNumber, type Problems } from "./papers";
+import { addDays, emptyClient, kinds, type Problems } from "./papers";
 import { Notice, SumLine } from "./parts";
 
 type PartProps = { paper: Paper; onChange: (part: Partial<Paper>) => void };

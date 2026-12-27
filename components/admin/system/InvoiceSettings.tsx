@@ -3,8 +3,9 @@
 import type { ReactNode } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { NumberInput, Panel, Select, TextArea, TextInput, today } from "@/components/admin/ui";
-import { inThisYear, nextNumber, type Kind } from "@/components/admin/office/papers";
+import type { Kind } from "@/components/admin/office/papers";
 import { states } from "@/lib/admin/money";
+import { inThisYear, nextNumber } from "@/lib/admin/numbers";
 import type { Business } from "@/lib/admin/types";
 import { CheckedInput } from "./CheckedInput";
 import { asCode, checkAccount, checkEmail, checkGstin, checkIfsc, checkPan, checkPhone, checkPincode, checkSac, checkUpi } from "./checks";

@@ -1,22 +1,14 @@
 "use client";
 
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { firstWorkspace } from "@/lib/admin/first-workspace";
-import type { Area, LogEntry, Office, Role, TeamMember, Version, Workspace } from "@/lib/admin/types";
+import type { SaveStatus, Unsaved } from "@/lib/admin/live-store";
+import { draftOperations, officeOperations, unpublishedIn, withEntry, type Operation, type SiteChanges } from "@/lib/admin/site-state";
+import type { Account, LogEntry, Office, Role, TeamMember, Workspace } from "@/lib/admin/types";
 import { withChanges } from "@/lib/cms/defaults";
 import type { SiteDoc } from "@/lib/cms/types";
-import { clearWorkspace, isDemoOn, onWorkspaceChange, readWorkspace, rescueWorkspace, setDemoOn, writeWorkspace } from "@/lib/cms/workspace";
-import { Btn, newId, Sheet, TextInput } from "./ui";
-
-const MOST_LOGS = 300;
-const MOST_VERSIONS = 30;
-
-/** Turning a switch is a version too, but it does not push out the ones with real work in them */
-const withoutOldest = (versions: Version[]) => {
-  if (versions.length <= MOST_VERSIONS) return versions;
-  const oldest = versions.findLast(({ isSwitch }, i) => isSwitch && i > 0) ?? versions[versions.length - 1];
-  return versions.filter((version) => version !== oldest);
-};
+import { Btn, Sheet, TextInput } from "./ui";
+import { useDemoStore } from "./useDemoStore";
+import { useLiveStore } from "./useLiveStore";
 
 type Next<T> = T | ((now: T) => T);
 const resolve = <T,>(next: Next<T>, now: T) => (typeof next === "function" ? (next as (now: T) => T)(now) : next);
@@ -24,6 +16,8 @@ const resolve = <T,>(next: Next<T>, now: T) => (typeof next === "function" ? (ne
 type Question = { title: string; text: string; action: string; isDangerous?: boolean; /** A word that has to be typed first */ word?: string };
 
 type Admin = {
+  /** With a database, changes hold for everybody. Without one this is the demo, and everything stays in this browser. */
+  isLive: boolean;
   /** The site with all changes that are not published yet */
   site: SiteDoc;
   /**
@@ -31,20 +25,32 @@ type Admin = {
    * The note goes into the history, e.g. "Changed the prices".
    */
   change: <K extends keyof SiteDoc>(key: K, next: Next<SiteDoc[K]>, note: string) => void;
+  /** Puts another state into the draft, e.g. an older version */
+  replaceDraft: (draft: SiteChanges, note: string) => void;
   /** The parts of the site that differ from what is published */
   unpublished: (keyof SiteDoc)[];
-  /** `parts`: only these, e.g. the kill switch, which does not wait for the rest */
-  publish: (note?: string, parts?: (keyof SiteDoc)[]) => void;
+  /**
+   * `parts`: only these, e.g. the kill switch, which does not wait for the rest.
+   * Says whether visitors see it now, which takes a moment with a database.
+   */
+  publish: (note?: string, parts?: (keyof SiteDoc)[]) => Promise<boolean>;
   discard: () => void;
   versions: Workspace["versions"];
+  /** The published versions are large, so with a database they are loaded only when a screen needs them */
+  loadVersions: () => Promise<Workspace>;
   office: Office;
   changeOffice: <K extends keyof Office>(key: K, next: Next<Office[K]>, note: string) => void;
-  team: TeamMember[];
-  changeTeam: (next: Next<TeamMember[]>, note: string) => void;
   log: LogEntry[];
-  me: { name: string; role: Role };
+  me: { id: string; name: string; email: string; role: Role };
   /** For a backup */
   workspace: Workspace;
+  /** Whether everything has arrived on the server. Null in the demo. */
+  saving: SaveStatus | null;
+  /** Forgets what the server does not take */
+  dropRefused: () => void;
+  /** These are only there in the demo */
+  team: TeamMember[];
+  changeTeam: (next: Next<TeamMember[]>, note: string) => void;
   replaceWorkspace: (workspace: Workspace, note: string) => void;
   /** Forgets everything in this browser and starts the demo again */
   reset: () => Promise<void>;
@@ -58,17 +64,152 @@ type Admin = {
 const AdminContext = createContext<Admin | null>(null);
 export const useAdmin = () => use(AdminContext)!;
 
-export function AdminProvider({ role, onLogout, children }: { role: Role; onLogout: () => void; children: ReactNode }) {
-  const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [isUnreadable, setUnreadable] = useState(false);
+type Props = { account: Account; onLogout: (reason?: "expired") => void; children: ReactNode };
+export const AdminProvider = (props: Props) => (props.account.mode === "live" ? <LiveAdmin {...props} /> : <DemoAdmin {...props} />);
+
+function DemoAdmin({ account, onLogout, children }: Props) {
+  const messages = useMessages();
+  const { workspace, isUnreadable, replace, ...store } = useDemoStore(account.name, messages.toast);
+  if (isUnreadable)
+    return (
+      <Problem>
+        This browser did not open its storage, so the panel cannot show your work. Nothing was deleted. Close other tabs of this site and try again. Private
+        windows often do not allow it at all.
+      </Problem>
+    );
+  if (!workspace) return <Opening />;
+  return (
+    <Panel
+      account={account}
+      messages={messages}
+      store={{ ...store, workspace, saving: null, dropRefused: () => {}, loadVersions: async () => workspace, replace }}
+      logout={() => onLogout()}
+    >
+      {children}
+    </Panel>
+  );
+}
+
+const onlyInDemo = () => {
+  throw new Error("This is only there in the demo");
+};
+
+function LiveAdmin({ account, onLogout, children }: Props) {
+  const messages = useMessages();
+  const { workspace, status, store } = useLiveStore({ ...account, onLost: messages.showLost, onEnd: () => onLogout("expired") });
+  if (!workspace || !store)
+    return status.state === "offline" ? <Problem>The server cannot be reached. Please check your internet connection.</Problem> : <Opening />;
+
+  const logout = async () => {
+    store.flush();
+    // What was typed in the last second is still on its way
+    for (let i = 0; store.hasUnsaved() && i < 20; i++) await new Promise((next) => window.setTimeout(next, 150));
+    const isSure =
+      !store.hasUnsaved() ||
+      (await messages.confirm({
+        title: "Log out without saving?",
+        text: "Some changes have not arrived on the server yet. They are lost if you log out now.",
+        action: "Log out",
+        isDangerous: true,
+      }));
+    if (isSure) onLogout();
+  };
+  return (
+    <Panel
+      account={account}
+      messages={messages}
+      store={{ ...store, workspace, saving: status, loadVersions: store.loadAll, replace: onlyInDemo, reset: onlyInDemo }}
+      logout={() => void logout()}
+    >
+      {children}
+    </Panel>
+  );
+}
+
+const Opening = () => <p className="p-10 text-center text-[0.9375rem] text-ink-300">Opening the panel …</p>;
+const Problem = ({ children }: { children: ReactNode }) => (
+  <div className="mx-auto grid max-w-md justify-items-center gap-5 px-6 py-24 text-center">
+    <p className="text-[0.9375rem] leading-normal text-pretty text-ink-500">{children}</p>
+    <Btn tone="main" onClick={() => location.reload()}>
+      Try again
+    </Btn>
+  </div>
+);
+
+/** Where the data is, in this browser or on the server. Both work with the same operations. */
+type Store = Pick<Admin, "workspace" | "saving" | "dropRefused" | "loadVersions" | "reset"> & {
+  latest: () => Workspace | null | undefined;
+  /** Shows the changes at once, and says later whether they were kept */
+  run: (operations: Operation[]) => Promise<boolean>;
+  replace: (workspace: Workspace) => void;
+};
+type PanelProps = { account: Account; messages: ReturnType<typeof useMessages>; store: Store; logout: () => void; children: ReactNode };
+
+function Panel({ account: { mode, id, name, email, role }, messages, store, logout, children }: PanelProps) {
+  const { toast, confirm } = messages;
+  const { workspace } = store;
+  const { draft, live } = workspace;
+  const isLive = mode === "live";
+  const site = useMemo(() => withChanges(draft), [draft]);
+  const unpublished = useMemo(() => unpublishedIn({ draft, live }), [draft, live]);
+  const me = useMemo(() => ({ id, name, email, role }), [id, name, email, role]);
+
+  /** `operations` works with the latest state, because a screen may change several things before React shows the first one */
+  const run = async (operations: (now: Workspace) => Operation[]) => {
+    const now = store.latest();
+    if (role === "viewer") toast("This account can look, but not change anything.", "bad");
+    return !!now && role !== "viewer" && store.run(operations(now));
+  };
+  const replace = (note: string, next: (now: Workspace) => Workspace) => {
+    if (role === "viewer") return toast("This account can look, but not change anything.", "bad");
+    const now = store.latest();
+    if (now) store.replace(withEntry({ ...next(now), log: now.log }, { text: note, area: "system" }, name));
+  };
+
+  const admin: Admin = {
+    isLive,
+    site,
+    change: (key, next, note) => void run((now) => [{ type: "site.set", key, value: resolve(next, withChanges(now.draft)[key]), note }]),
+    replaceDraft: (next, note) => void run((now) => draftOperations(now.draft, next, note)),
+    unpublished,
+    publish: async (note = "", parts) => {
+      const isDone = await run(() => [{ type: "site.publish", parts, note }]);
+      if (isDone) toast(isLive ? "Published for every visitor." : "Published. In the demo, only this browser shows it.");
+      return isDone;
+    },
+    discard: () => void run(() => [{ type: "site.discard", note: "Discarded the changes that were not published" }]),
+    versions: workspace.versions,
+    loadVersions: store.loadVersions,
+    office: workspace.office,
+    changeOffice: (key, next, note) => void run(({ office }) => officeOperations(key, office[key], resolve(next, office[key]), note)),
+    log: workspace.log,
+    me,
+    workspace,
+    saving: store.saving,
+    dropRefused: store.dropRefused,
+    team: workspace.team,
+    changeTeam: (next, note) => replace(note, (now) => ({ ...now, team: resolve(next, now.team) })),
+    replaceWorkspace: (next, note) => replace(note, () => next),
+    reset: store.reset,
+    toast,
+    confirm,
+    logout,
+  };
+  return (
+    <AdminContext value={admin}>
+      {children}
+      {messages.windows}
+    </AdminContext>
+  );
+}
+
+/** The short messages at the bottom, and the windows that ask or tell something */
+function useMessages() {
   const [message, setMessage] = useState<{ text: string; tone: "good" | "bad"; id: number } | null>(null);
   const toastBox = useRef<HTMLDivElement>(null);
   const [question, setQuestion] = useState<(Question & { answer: (yes: boolean) => void }) | null>(null);
   const [typed, setTyped] = useState("");
-  const isUnsaved = useRef(false);
-  const isSaving = useRef(false);
-  const latest = useRef<Workspace | null>(null);
-  const me = useMemo(() => ({ name: "Demo account", role }), [role]);
+  const [lost, setLost] = useState<Unsaved[]>([]);
 
   const toast = useCallback((text: string, tone: "good" | "bad" = "good") => setMessage({ text, tone, id: Date.now() }), []);
   useEffect(() => {
@@ -79,160 +220,36 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
     const timer = window.setTimeout(() => setMessage(null), message.tone === "bad" ? 7000 : 3500);
     return () => window.clearTimeout(timer);
   }, [message]);
-
-  useEffect(() => {
-    let isGone = false;
-    const read = async () => {
-      let found: Workspace | undefined;
-      try {
-        // The first try sometimes fails while another tab is closing
-        found = await readWorkspace().catch(() => new Promise((next) => window.setTimeout(next, 500)).then(readWorkspace));
-      } catch {
-        // The work may still be there, so nothing is written over it
-        if (!isGone && !latest.current) setUnreadable(true);
-        return;
-      }
-      if (isGone || isUnsaved.current) return;
-      const next = found ?? firstWorkspace();
-      latest.current = next;
-      setWorkspace(next);
-      if (!found) await writeWorkspace(next).catch(() => toast("This browser does not let us save anything. Private windows often do that.", "bad"));
-    };
-    setDemoOn(true);
-    void read();
-    // The panel may be open in two tabs
-    const stop = onWorkspaceChange(() => void read());
-    // Somebody may have chosen "show the public site" in another tab. Whoever comes back to the panel wants to see their changes again.
-    const comeBack = () => !isDemoOn() && setDemoOn(true);
-    window.addEventListener("focus", comeBack);
-    return () => {
-      isGone = true;
-      stop();
-      window.removeEventListener("focus", comeBack);
-    };
-  }, [toast]);
-
-  /** Saves the latest state, one write at a time */
-  const save = useCallback(async () => {
-    if (isSaving.current) return;
-    isSaving.current = true;
-    while (isUnsaved.current && latest.current) {
-      const state = latest.current;
-      try {
-        await writeWorkspace(state);
-      } catch {
-        toast("That could not be saved. The storage of this browser may be full.", "bad");
-        break;
-      }
-      if (latest.current === state) isUnsaved.current = false;
-    }
-    isSaving.current = false;
-  }, [toast]);
-  useEffect(() => {
-    const rescue = () => {
-      if (isUnsaved.current && latest.current) rescueWorkspace(latest.current);
-    };
-    window.addEventListener("pagehide", rescue);
-    return () => window.removeEventListener("pagehide", rescue);
-  }, []);
-
-  const update = useCallback(
-    (area: Area, note: string, next: (now: Workspace) => Partial<Workspace>) => {
-      if (role === "viewer") return toast("This account can look, but not change anything.", "bad");
-      const now = latest.current;
-      if (!now) return;
-      if (!isDemoOn()) setDemoOn(true);
-      const [last, ...older] = now.log;
-      const entry = { id: newId(), at: new Date().toISOString(), by: me.name, text: note, area };
-      // Typing in one field is one change, not one for every letter
-      const isSame = last?.text === note && last.by === me.name && Date.now() - Date.parse(last.at) < 5 * 60_000;
-      const changed = { ...now, ...next(now), log: (isSame ? [{ ...entry, id: last.id }, ...older] : [entry, ...now.log]).slice(0, MOST_LOGS) };
-      latest.current = changed;
-      isUnsaved.current = true;
-      setWorkspace(changed);
-      void save();
-    },
-    [me, role, save, toast],
-  );
-
-  const site = useMemo(() => withChanges(workspace?.draft), [workspace?.draft]);
-  const unpublished = useMemo(() => {
-    if (!workspace) return [];
-    const { draft, live } = workspace;
-    const keys = [...new Set([...Object.keys(draft), ...Object.keys(live)])] as (keyof SiteDoc)[];
-    const [before, after] = [withChanges(live), withChanges(draft)];
-    // The order of the library is no change
-    const compare = (doc: SiteDoc, key: keyof SiteDoc) => JSON.stringify(key === "media" ? doc.media.toSorted((a, b) => (a.id < b.id ? -1 : 1)) : doc[key]);
-    return keys.filter((key) => compare(before, key) !== compare(after, key));
-  }, [workspace]);
-
-  if (isUnreadable)
-    return (
-      <div className="mx-auto grid max-w-md justify-items-center gap-5 px-6 py-24 text-center">
-        <p className="text-[0.9375rem] leading-normal text-pretty text-ink-500">
-          This browser did not open its storage, so the panel cannot show your work. Nothing was deleted. Close other tabs of this site and try again. Private
-          windows often do not allow it at all.
-        </p>
-        <Btn tone="main" onClick={() => location.reload()}>
-          Try again
-        </Btn>
-      </div>
-    );
-  if (!workspace) return <p className="p-10 text-center text-[0.9375rem] text-ink-300">Opening the panel …</p>;
-
-  const admin: Admin = {
-    site,
-    change: (key, next, note) =>
-      update("site", note, (now) => {
-        const draft = { ...now.draft, [key]: resolve(next, withChanges(now.draft)[key]) };
-        if (key !== "media") return { draft };
-        // What was uploaded belongs to the library at once. Discarding other changes must not throw it away.
-        const known = withChanges(now.live).media;
-        const added = draft.media!.filter(({ id }) => !known.some((item) => item.id === id));
-        return { draft, live: added.length ? { ...now.live, media: [...added, ...known] } : now.live };
-      }),
-    unpublished,
-    publish: (note = "", parts) => {
-      update("site", note ? `Published: ${note}` : "Published the changes", (now) => {
-        const live = parts ? { ...now.live, ...Object.fromEntries(parts.map((key) => [key, withChanges(now.draft)[key]])) } : now.draft;
-        return {
-          live,
-          versions: withoutOldest([{ id: newId(), at: new Date().toISOString(), by: me.name, note, changes: live, isSwitch: !!parts }, ...now.versions]),
-        };
-      });
-      if (role !== "viewer") toast("Published. In the demo, only this browser shows it.");
-    },
-    discard: () => update("site", "Discarded the changes that were not published", (now) => ({ draft: now.live })),
-    versions: workspace.versions,
-    office: workspace.office,
-    changeOffice: (key, next, note) => update("office", note, (now) => ({ office: { ...now.office, [key]: resolve(next, now.office[key]) } })),
-    team: workspace.team,
-    changeTeam: (next, note) => update("system", note, (now) => ({ team: resolve(next, now.team) })),
-    log: workspace.log,
-    me,
-    workspace,
-    replaceWorkspace: (next, note) => update("system", note, () => next),
-    reset: async () => {
-      isUnsaved.current = false;
-      await clearWorkspace();
-      location.assign("/admin");
-    },
-    toast,
-    confirm: (next) =>
-      new Promise((answer) => {
+  const confirm = useCallback(
+    (next: Question) =>
+      new Promise<boolean>((answer) => {
         setTyped("");
         setQuestion({ ...next, answer });
       }),
-    logout: onLogout,
-  };
+    [],
+  );
+  const showLost = useCallback((next: Unsaved[]) => setLost((now) => [...now, ...next]), []);
   const answer = (yes: boolean) => {
     question?.answer(yes);
     setQuestion(null);
   };
 
-  return (
-    <AdminContext value={admin}>
-      {children}
+  const windows = (
+    <>
+      <Sheet
+        title="This was not saved"
+        isOpen={lost.length > 0}
+        onClose={() => setLost([])}
+        size="sm"
+        footer={
+          <Btn tone="main" onClick={() => setLost([])}>
+            OK
+          </Btn>
+        }
+      >
+        <UnsavedList items={lost} />
+        <p className="mt-4 text-[0.9375rem] leading-normal text-pretty text-ink-300">Please check it and try again.</p>
+      </Sheet>
       <Sheet
         title={question?.title ?? ""}
         isOpen={!!question}
@@ -269,6 +286,19 @@ export function AdminProvider({ role, onLogout, children }: { role: Role; onLogo
           </p>
         )}
       </div>
-    </AdminContext>
+    </>
   );
+  return { toast, confirm, showLost, windows };
 }
+
+/** Changes that are not on the server, each with the reason */
+export const UnsavedList = ({ items }: { items: Unsaved[] }) => (
+  <ul className="grid list-none gap-3 p-0">
+    {items.map(({ text, reason }, i) => (
+      <li key={i} className="rounded-[16px] bg-neutral-300 px-4 py-3 text-[0.9375rem] leading-snug">
+        <span className="block font-medium wrap-anywhere">{text}</span>
+        <span className="mt-1 block text-pretty text-ink-300">{reason}</span>
+      </li>
+    ))}
+  </ul>
+);

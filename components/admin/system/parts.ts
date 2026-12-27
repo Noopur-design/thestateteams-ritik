@@ -1,3 +1,4 @@
+import { isSame } from "@/lib/admin/site-state";
 import { withChanges } from "@/lib/cms/defaults";
 import { placesOf } from "@/lib/cms/places";
 import { sections } from "@/lib/cms/sections";
@@ -34,8 +35,6 @@ export const parts: Record<keyof SiteDoc, { name: string; href: string }> = {
   isSearchable: { name: "Search engines", href: "/admin/search" },
   switches: { name: "Switches and announcement", href: "/admin/kill-switch" },
 };
-
-const isSame = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /** "Home, Prices and 2 more" */
 const inShort = (names: string[]) => {

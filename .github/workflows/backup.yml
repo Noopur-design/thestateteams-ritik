@@ -1,0 +1,114 @@
+# Saves the database every night, encrypted, and proves that the file can be restored. Only in a private repository with both
+# secrets: BACKUP_DATABASE_URL (the direct address, without a pooler) and BACKUP_PASSPHRASE. See docs/runbooks.md.
+name: Backup
+
+on:
+  schedule:
+    - cron: "43 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      can-run: ${{ steps.check.outputs.can-run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_SECRETS: ${{ secrets.BACKUP_DATABASE_URL != '' && secrets.BACKUP_PASSPHRASE != '' }}
+        run: |
+          can_run=false
+          if [ "$HAS_SECRETS" != true ]; then echo "::notice::There is no backup, because the secrets are missing."
+          elif [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != true ]; then echo "::warning::There is no backup: everybody could download it from a public repository."
+          else can_run=true; fi
+          echo "can-run=$can_run" >> "$GITHUB_OUTPUT"
+
+  backup:
+    needs: check
+    if: needs.check.outputs.can-run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      DATABASE_URL_UNPOOLED: ${{ secrets.BACKUP_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts --omit=dev
+      - id: version
+        name: Ask the database for its version
+        run: echo "version=$(node scripts/database-version.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Get the tools of the same version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y "postgresql-client-$VERSION" > /dev/null
+          echo "/usr/lib/postgresql/$VERSION/bin" >> "$GITHUB_PATH"
+      - name: Save
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          node scripts/backup.mjs "$RUNNER_TEMP/clipbomber.dump.enc" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          name: backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/clipbomber.dump.enc
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+
+  restore:
+    needs: backup
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:${{ needs.backup.outputs.version }}-alpine
+        env:
+          POSTGRES_DB: restored
+          POSTGRES_USER: clipbomber_owner
+          POSTGRES_PASSWORD: local-owner
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts --omit=dev
+      - name: Get the tools of the same version
+        env:
+          VERSION: ${{ needs.backup.outputs.version }}
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y "postgresql-client-$VERSION" > /dev/null
+          echo "/usr/lib/postgresql/$VERSION/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v8
+        with:
+          name: backup-${{ github.run_id }}
+          path: ${{ runner.temp }}
+      - name: Restore into an empty database and compare
+        env:
+          DATABASE_URL_UNPOOLED: postgres://clipbomber_owner:local-owner@localhost:5432/restored
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: node scripts/restore.mjs "$RUNNER_TEMP/clipbomber.dump.enc" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

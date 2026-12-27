@@ -1,23 +1,25 @@
 "use client";
 
 import { Check, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
-import { createContext, use, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, use, useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from "react";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/components/ui/Link";
+import { FASTEST } from "@/lib/contact";
+import { wait } from "@/lib/maths";
 
 export type FormValues = Record<string, string>;
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-type Result = { ok: true } | { ok: false; error: string; field?: string };
+type Result = { ok: true } | { ok: false; error: string; fields: FormValues };
 
 type FormProps = {
-  /** Tells the server which form this is */
-  name: string;
   /** Fields from ./fields */
   children: ReactNode;
   successMessage: string;
   submitLabel?: string;
-  /** Makes a link to a chat with the answers already typed. With it, the form opens that chat instead of sending anything to the server. */
+  /** Makes a link to a chat with the answers already typed, which the form then opens */
   toChat?: (values: FormValues) => string;
+  /** The server keeps the answers. Without this, it only gets them when there is no chat. */
+  isStored?: boolean;
 };
 
 const GENERAL_ERROR = "Something went wrong. Please try again.";
@@ -28,8 +30,8 @@ const ErrorsContext = createContext<FormValues>({});
 /** The error of one field, if it has any */
 export const useFieldError = (name: string): string | undefined => use(ErrorsContext)[name];
 
-/** A form that checks its fields, sends them to /api/forms or opens a chat with them, and shows how that went */
-export function Form({ name, children, successMessage, submitLabel = "Send Message", toChat }: FormProps) {
+/** A form that checks its fields, sends them to the server or opens a chat with them, and shows how that went */
+export function Form({ children, successMessage, submitLabel = "Send Message", toChat, isStored }: FormProps) {
   const [errors, setErrors] = useState<FormValues>({});
   const [formError, setFormError] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
@@ -38,6 +40,10 @@ export function Form({ name, children, successMessage, submitLabel = "Send Messa
   const [chatLink, setChatLink] = useState("");
   /** Stays the same when somebody tries again, so the server can recognise a repeat */
   const submissionId = useRef<string>(undefined);
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
 
   useEffect(() => {
     if (!isSentLabelShown) return;
@@ -64,8 +70,9 @@ export function Form({ name, children, successMessage, submitLabel = "Send Messa
     if (Object.keys(invalid).length) return;
 
     const values = readValues(form);
+    const sending = !toChat || isStored ? send(values, submissionId, shownAt.current) : undefined;
     if (toChat) {
-      // Right away: browsers only allow a new tab as a direct result of the click. The answers stay in the form.
+      // Right away, whatever the server says: browsers only allow a new tab as a direct result of the click. The answers stay in the form.
       const link = toChat(values);
       setChatLink(link);
       setStatus("success");
@@ -74,9 +81,7 @@ export function Form({ name, children, successMessage, submitLabel = "Send Messa
     }
 
     setStatus("sending");
-    submissionId.current ??= crypto.randomUUID();
-    const result = await send({ form: name, submissionId: submissionId.current, pagePath: location.pathname, fields: values });
-
+    const result = await sending!;
     if (result.ok) {
       submissionId.current = undefined;
       form.reset();
@@ -85,7 +90,7 @@ export function Form({ name, children, successMessage, submitLabel = "Send Messa
       return;
     }
     setStatus("idle");
-    if (result.field && form.elements.namedItem(result.field)) showErrors(form, { [result.field]: result.error });
+    if (Object.keys(result.fields).some((field) => form.elements.namedItem(field))) showErrors(form, result.fields);
     else setFormError(result.error);
   };
 
@@ -99,6 +104,8 @@ export function Form({ name, children, successMessage, submitLabel = "Send Messa
   return (
     <form className="flex flex-col gap-fluid-sm" noValidate aria-busy={status === "sending" || undefined} onSubmit={handleSubmit} onChange={handleChange}>
       <ErrorsContext value={errors}>{children}</ErrorsContext>
+      {/* Only programs find this field, see lib/server/site/contact.ts */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
       <p className="text-md text-ink-300 [&_a]:text-ink-300 [&_a]:underline">
         By sending this you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
       </p>
@@ -155,7 +162,9 @@ function Message({ role, isShown, children }: { role: "alert" | "status"; isShow
       role={role}
       hidden={!isShown}
       className={`text-md flex items-start gap-3 rounded-md px-5 py-4 transition-[opacity,translate] duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none ${
-        isError ? "bg-[color-mix(in_srgb,var(--color-accent),white_88%)] text-accent-deep" : "bg-[color-mix(in_srgb,var(--color-accent),white_88%)] text-ink-500"
+        isError
+          ? "bg-[color-mix(in_srgb,var(--color-accent),white_88%)] text-accent-deep"
+          : "bg-[color-mix(in_srgb,var(--color-accent),white_88%)] text-ink-500"
       }`}
     >
       <Icon className={`mt-0.5 size-5 shrink-0 ${isError ? "text-accent-deep" : "text-accent-deep"}`} strokeWidth={1.75} aria-hidden="true" />
@@ -194,17 +203,22 @@ const validate = (form: HTMLFormElement): FormValues =>
 const readValues = (form: HTMLFormElement): FormValues =>
   Object.fromEntries([...new FormData(form)].flatMap(([key, value]) => (typeof value === "string" && value.trim() ? [[key, value.trim()]] : [])));
 
-async function send(body: { form: string; submissionId: string; pagePath: string; fields: FormValues }): Promise<Result> {
+/** `keepalive` lets the browser finish this when the chat takes the place of the page */
+async function send(answers: FormValues, submissionId: RefObject<string | undefined>, shownAt: number): Promise<Result> {
   try {
-    const response = await fetch("/api/forms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    submissionId.current ??= crypto.randomUUID();
+    // Somebody whose browser fills in everything can be faster than we take for human
+    if (performance.now() - shownAt < FASTEST) await wait(FASTEST - (performance.now() - shownAt));
+    const response = await fetch("/api/v1/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...answers, submissionId: submissionId.current, page: location.pathname, elapsed: performance.now() - shownAt }),
+      keepalive: true,
+    });
     if (response.ok) return { ok: true };
     const answer = await response.json().catch(() => null);
-    return {
-      ok: false,
-      error: typeof answer?.error === "string" ? answer.error.slice(0, 200) : GENERAL_ERROR,
-      field: typeof answer?.field === "string" ? answer.field : undefined,
-    };
+    return { ok: false, error: answer?.error?.message ?? GENERAL_ERROR, fields: answer?.error?.fields ?? {} };
   } catch {
-    return { ok: false, error: GENERAL_ERROR };
+    return { ok: false, error: GENERAL_ERROR, fields: {} };
   }
 }

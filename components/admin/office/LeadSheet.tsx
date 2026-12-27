@@ -11,7 +11,8 @@ import { clientFromLead, emptyLead, firstMessage, followUpText, isFollowUpDue, l
 import { Notice } from "./parts";
 
 function LeadFields({ value, onChange, error }: { value: Lead; onChange: (part: Partial<Lead>) => void; error?: string }) {
-  const { categories, pricing } = useAdmin().site;
+  const { isLive, site } = useAdmin();
+  const { categories, pricing } = site;
   const id = useId();
   const field = (key: "name" | "contact" | "records" | "clips" | "delivery" | "message" | "notes") => ({
     value: value[key],
@@ -31,7 +32,7 @@ function LeadFields({ value, onChange, error }: { value: Lead; onChange: (part: 
         options={[...new Set([...sources, value.source])].map((name) => ({ value: name, label: name }))}
       />
       <TextArea label="Their message" className="sm:col-span-2" {...field("message")} />
-      <TextArea label="Your notes" className="sm:col-span-2" hint="Only you see these." {...field("notes")} />
+      <TextArea label="Your notes" className="sm:col-span-2" hint={isLive ? "Only your team sees these." : "Only you see these."} {...field("notes")} />
       <div className="flex flex-wrap items-end gap-2 sm:col-span-2">
         <TextInput
           label="Get back to them on"
@@ -66,7 +67,7 @@ export function NewLeadSheet({ onClose }: { onClose: () => void }) {
   const [isTried, setTried] = useState(false);
   const add = () => {
     if (!lead.name.trim()) return setTried(true);
-    changeOffice("leads", (now) => [lead, ...now], `Added the enquiry of ${lead.name}`);
+    changeOffice("leads", (now) => [lead, ...now], "Added an enquiry");
     if (me.role !== "viewer") toast("Enquiry added.");
     onClose();
   };
@@ -96,12 +97,12 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
   const client = clientOfLead(lead, office.clients);
   const hasNumber = !!fullNumber(lead.contact);
   const isViewer = me.role === "viewer";
-  const change = (part: Partial<Lead>, note = `Changed the enquiry of ${firstName}`) =>
+  const change = (part: Partial<Lead>, note = "Changed an enquiry") =>
     changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, ...part } : entry)), note);
 
   const makeClient = () => {
     const made = clientFromLead(lead);
-    const note = `Made a client from the enquiry of ${firstName}`;
+    const note = "Made a client from an enquiry";
     changeOffice("clients", (now) => [...now, made], note);
     changeOffice("leads", (now) => now.map((entry) => (entry.id === lead.id ? { ...entry, clientId: made.id } : entry)), note);
     if (!isViewer) toast(`${lead.name} is now in your clients.`);
@@ -114,7 +115,7 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
       isDangerous: true,
     });
     if (!yes) return;
-    changeOffice("leads", (now) => now.filter(({ id }) => id !== lead.id), `Deleted the enquiry of ${firstName}`);
+    changeOffice("leads", (now) => now.filter(({ id }) => id !== lead.id), "Deleted an enquiry");
     if (!isViewer) toast("Enquiry deleted.");
     onClose();
   };
@@ -143,7 +144,7 @@ export function LeadSheet({ lead, onClose }: { lead: Lead; onClose: () => void }
         <Tabs
           label="Status"
           value={lead.status}
-          onChange={(status) => change({ status }, `Set the enquiry of ${firstName} to "${leadStates.find(({ value }) => value === status)?.label}"`)}
+          onChange={(status) => change({ status }, `Set an enquiry to "${leadStates.find(({ value }) => value === status)?.label}"`)}
           items={leadStates}
         />
         {isFollowUpDue(lead) && <Notice>{followUpText(lead)}.</Notice>}

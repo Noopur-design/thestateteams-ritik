@@ -17,7 +17,8 @@ export const EnquiriesPage = () => (
 );
 
 function Enquiries() {
-  const { leads } = useAdmin().office;
+  const { isLive, office } = useAdmin();
+  const { leads } = office;
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<LeadStatus | "all" | "due">("all");
   // Other screens can link to one enquiry: /admin/enquiries?open=<id>
@@ -78,8 +79,10 @@ function Enquiries() {
         )}
       </Panel>
       <p className="max-w-[72ch] text-[0.875rem] leading-normal text-pretty text-ink-300">
-        Messages from the WhatsApp buttons on the website arrive in WhatsApp, not here: add them by hand. The contact form adds itself to this list, but in the
-        demo only when it is sent from this browser. For every visitor, that needs a database.
+        Messages from the WhatsApp buttons on the website arrive in WhatsApp, not here: add them by hand.{" "}
+        {isLive
+          ? "What visitors send with the contact form is added by itself."
+          : "The contact form adds itself to this list, but in the demo only when it is sent from this browser. For every visitor, that needs a database."}
       </p>
       {open && <LeadSheet key={open.id} lead={open} onClose={() => setOpenId(null)} />}
       {isAdding && <NewLeadSheet onClose={() => setAdding(false)} />}

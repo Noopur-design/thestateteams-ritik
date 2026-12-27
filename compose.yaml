@@ -1,0 +1,67 @@
+# The whole website with its database on one computer:
+#
+#   docker compose up --build        then open http://localhost:3000/admin
+#
+# The passwords in here are only for this computer. For a server of your own, set APP_SECRET, SETUP_CODE and CRON_SECRET to other
+# values, change the passwords of both roles, and put a proxy with HTTPS in front of it (and TRUSTED_PROXIES to 1).
+name: clipbomber
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: clipbomber
+      POSTGRES_USER: clipbomber_owner
+      POSTGRES_PASSWORD: local-owner
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clipbomber_owner -d clipbomber"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 512M }
+
+  # Runs once at each start: the role of the app, the migrations, and what that role may do
+  migrate:
+    build: { context: ., target: migrate }
+    command: ["node", "scripts/prepare-database.mjs"]
+    environment:
+      DATABASE_URL_UNPOOLED: postgres://clipbomber_owner:local-owner@db:5432/clipbomber
+      APP_ROLE_PASSWORD: local-app
+    depends_on:
+      db: { condition: service_healthy }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  app:
+    build: { context: ., target: app }
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgres://clipbomber_app:local-app@db:5432/clipbomber
+      APP_SECRET: ${APP_SECRET:-only-for-this-computer-0123456789-0123456789}
+      SETUP_CODE: ${SETUP_CODE:-local-setup-code}
+      CRON_SECRET: ${CRON_SECRET:-local-cron}
+    volumes:
+      - uploads:/data
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+      - /app/.next/server/route-cache:uid=1000,gid=1000
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 1G }
+
+volumes:
+  database:
+  uploads:

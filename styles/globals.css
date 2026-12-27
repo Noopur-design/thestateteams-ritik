@@ -5,6 +5,8 @@
 @source "../components";
 @source "../content";
 @source "../lib";
+/* Prettier would write "classname", which the plugin does not know */
+/* prettier-ignore */
 @plugin "@tailwindcss/typography" {
   className: wysiwyg;
 }
@@ -23,16 +25,11 @@
 @import "./components/carousel.css";
 @import "./components/clip-reel.css";
 @import "./components/cursor-word.css";
-@import "./components/footer-textures.css";
 @import "./components/header.css";
-@import "./components/html-table.css";
 @import "./components/menu-desktop.css";
 @import "./components/menu-mobile.css";
 @import "./components/modal.css";
 @import "./components/preloader.css";
-@import "./components/rail.css";
-@import "./components/rive-title.css";
 @import "./components/router.css";
 @import "./components/segmented-tab.css";
-@import "./components/split-lines.css";
 @import "./components/testimonial.css";

@@ -24,7 +24,7 @@ export function ServicePage({ slug }: { slug: string }) {
   if (!service || service.isHidden)
     return <PageTop title="This page has *moved*." text="We do not offer this at the moment. Tell us what you record, and we find a way." />;
 
-  const { name, recordings, headline, intro, sources, questions } = service;
+  const { recordings, headline, intro, sources, questions } = service;
   const portfolio = viewPortfolio(categories.some(({ id }) => id === service.category) ? service.category : undefined);
   return (
     <main>

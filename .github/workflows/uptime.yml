@@ -1,0 +1,29 @@
+# Asks every 30 minutes whether the website works. When it does not, this run fails, and GitHub sends an email to the person who
+# changed the schedule in this file last (Settings, Notifications, Actions). Does nothing without the repository variable SITE_URL.
+name: Is the site up?
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ask:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: The home page and the database answer
+        run: |
+          for path in /api/ready /; do
+            status=$(curl --silent --show-error --location --max-time 20 --retry 3 --retry-delay 20 --retry-all-errors --fail \
+              --output /dev/null --write-out '%{http_code} in %{time_total} seconds' "${SITE_URL%/}$path") || {
+              echo "::error::$path does not work: $status. See docs/runbooks.md. If the kill switch is on, this is expected."
+              exit 1
+            }
+            echo "$path: $status"
+          done

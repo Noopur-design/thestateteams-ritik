@@ -55,6 +55,3 @@ export const site = {
     linkedin: "",
   },
 };
-
-/** Search engines get a list of our pages only once they are allowed in and the address of the site is known */
-export const isListed = site.isSearchable && !!site.url;

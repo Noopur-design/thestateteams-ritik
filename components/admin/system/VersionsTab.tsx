@@ -1,7 +1,7 @@
 "use client";
 
 import { Layers, Undo2 } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, Empty, moment, Panel, Tag } from "@/components/admin/ui";
 import { withChanges } from "@/lib/cms/defaults";
@@ -13,7 +13,7 @@ import { useCanChange } from "./useCanChange";
 
 /** The library as it was, and everything that was uploaded since. A video whose file was deleted cannot come back. */
 async function mergeMedia(old: MediaItem[], now: MediaItem[]) {
-  const files = new Set(await listFiles());
+  const files = new Set(old.some(({ src, poster }) => isLocal(src) || isLocal(poster)) ? await listFiles() : []);
   const isThere = (address: string | undefined) => !isLocal(address) || files.has(address);
   const usable = old.filter(({ src }) => isThere(src)).map((item) => (isThere(item.poster) ? item : { ...item, poster: undefined }));
   return [...now.map((item) => usable.find(({ id }) => id === item.id) ?? item), ...usable.filter(({ id }) => !now.some((item) => item.id === id))];
@@ -21,12 +21,22 @@ async function mergeMedia(old: MediaItem[], now: MediaItem[]) {
 
 /** Every state of the site that was published, with what was new in it */
 export function VersionsTab() {
-  const { site, versions, unpublished, workspace, replaceWorkspace, confirm, toast } = useAdmin();
+  const { isLive, site, versions, unpublished, loadVersions, replaceDraft, confirm, toast } = useAdmin();
   const canChange = useCanChange();
   const list = useMemo(
     () => versions.map((version, i) => ({ ...version, changed: changesBetween(versions[i + 1]?.changes ?? {}, version.changes) })),
     [versions],
   );
+
+  const [state, setState] = useState<"loading" | "ready" | "failed">(isLive ? "loading" : "ready");
+  useEffect(() => {
+    if (!isLive) return;
+    loadVersions().then(
+      () => setState("ready"),
+      () => setState("failed"),
+    );
+    // Once is enough: what is published after that is added to the list
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const putBack = async (changes: Partial<SiteDoc>, name: string) => {
     if (!canChange()) return;
@@ -38,16 +48,17 @@ export function VersionsTab() {
     });
     if (!yes) return;
     const media = await mergeMedia(withChanges(changes).media, site.media);
-    replaceWorkspace(
-      { ...workspace, draft: { ...changes, media, switches: site.switches, isSearchable: site.isSearchable } },
-      `Put ${name} back into the draft`,
-    );
+    replaceDraft({ ...changes, media, switches: site.switches, isSearchable: site.isSearchable }, `Put ${name} back into the draft`);
     toast("The older version is in your draft. Look at it, then publish it.");
   };
 
   return (
     <Panel title="Published versions" text="The last 30 are kept. An older one goes into your draft first, so you can check it before visitors see it.">
-      {list.length ? (
+      {state !== "ready" ? (
+        <p role="status" className="text-[0.9375rem] text-ink-300">
+          {state === "loading" ? "Opening the versions …" : "The versions could not be loaded. Please open this page again."}
+        </p>
+      ) : list.length ? (
         <ol className="grid list-none divide-y divide-ink-500/10 p-0">
           {list.map(({ id, at, by, note, changes, changed }, i) => (
             <li key={id} className="grid gap-3 py-5 first:pt-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">

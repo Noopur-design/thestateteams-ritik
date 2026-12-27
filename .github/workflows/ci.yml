@@ -1,0 +1,110 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer commit makes the checks of the older one pointless
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: No secrets in what this change adds
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # After a force push, the old commit may be gone
+          if git cat-file -e "$BASE^{commit}"; then node scripts/find-secrets.mjs "$BASE"; else echo "Nothing to compare with."; fi
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=moderate
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services: &postgres
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: clipbomber_test
+          POSTGRES_USER: clipbomber_owner
+          POSTGRES_PASSWORD: local-owner
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://clipbomber_owner:local-owner@localhost:5432/clipbomber_test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Every migration can be taken back
+        env:
+          DATABASE_URL_UNPOOLED: ${{ env.TEST_DATABASE_URL }}
+        run: |
+          node scripts/migrate.mjs
+          for _ in migrations/*.up.sql; do node scripts/migrate.mjs down; done
+          node scripts/migrate.mjs
+          node scripts/migrate.mjs status
+      - run: npm test
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services: *postgres
+    env:
+      E2E_DATABASE_URL: postgres://clipbomber_owner:local-owner@localhost:5432/clipbomber_test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Build without a database
+        run: npm run build
+      - name: Build with a database, like the hosting does
+        env:
+          NEXT_DIST_DIR: .next-live
+          DATABASE_URL: ${{ env.E2E_DATABASE_URL }}
+          APP_SECRET: only-for-tests-0123456789-0123456789
+        run: npm run vercel-build
+      - run: npm run test:e2e
+        env:
+          E2E_BUILT: 1
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: what-the-browser-saw
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore

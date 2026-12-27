@@ -17,18 +17,19 @@ const times = [
 
 /** Who changed what and when, grouped by day */
 export function ChangesTab() {
-  const { log } = useAdmin();
+  const { isLive, log } = useAdmin();
   const [search, setSearch] = useState("");
   const [person, setPerson] = useState(EVERYBODY);
   const [time, setTime] = useState(times[0].value);
   const [shown, setShown] = useState(STEP);
+  const [now] = useState(() => Date.now());
 
   const people = [...new Set(log.map(({ by }) => by))];
   const found = useMemo(() => {
     const words = search.trim().toLowerCase();
-    const since = Number(time) ? Date.now() - Number(time) * 864e5 : 0;
+    const since = Number(time) ? now - Number(time) * 864e5 : 0;
     return log.filter(({ text, by, at }) => (!person || by === person) && Date.parse(at) >= since && text.toLowerCase().includes(words));
-  }, [log, search, person, time]);
+  }, [log, search, person, time, now]);
 
   const days = new Map<string, LogEntry[]>();
   for (const entry of found.slice(0, shown)) days.set(day(entry.at), [...(days.get(day(entry.at)) ?? []), entry]);
@@ -93,7 +94,9 @@ export function ChangesTab() {
           }
         />
       )}
-      <p className="mt-5 text-[0.8125rem] leading-snug text-ink-300">The last 300 changes are kept.</p>
+      <p className="mt-5 text-[0.8125rem] leading-snug text-ink-300">
+        {isLive ? "These are the latest changes. Older ones stay in the database." : "The last 300 changes are kept."}
+      </p>
     </Panel>
   );
 }

@@ -13,6 +13,7 @@ import { RestoreSheet, type Scope } from "./RestoreSheet";
 import { useCanChange } from "./useCanChange";
 
 export function BackupTab() {
+  if (useAdmin().isLive) return <SaveCopy />;
   return (
     <>
       <SaveBackup />
@@ -20,6 +21,48 @@ export function BackupTab() {
       <RemoveExamples />
       <StartAgain />
     </>
+  );
+}
+
+/** Gives a file to the browser to save */
+function download(content: Blob, name: string) {
+  const url = URL.createObjectURL(content);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+/** With a database, putting back is the work of the hosting: one file must not replace what several people work on */
+function SaveCopy() {
+  const { loadVersions, toast } = useAdmin();
+  const [isBusy, setBusy] = useState(false);
+  const save = async () => {
+    setBusy(true);
+    try {
+      const { draft, live, versions, office, log } = await loadVersions();
+      const copy = { savedAt: new Date().toISOString(), draft, live, versions, office, log };
+      download(new Blob([JSON.stringify(copy, null, 2)], { type: "application/json" }), `clipbomber-copy-${today()}.json`);
+      toast("The copy is being downloaded.");
+    } catch {
+      toast("The copy could not be made. Please check your internet connection and try again.", "bad");
+    }
+    setBusy(false);
+  };
+  return (
+    <Panel
+      title="Download a copy"
+      text="One file with the website, enquiries, clients, quotations, invoices, settings and the latest changes. It holds client data, so keep it in a safe place."
+    >
+      <Btn tone="main" icon={Download} disabled={isBusy} onClick={() => void save()}>
+        {isBusy ? "Making the file" : "Download the copy"}
+      </Btn>
+      <p className="mt-4 max-w-[68ch] text-[0.875rem] leading-normal text-pretty text-ink-300">
+        The file is for your records and for another program. Videos and pictures are in it as links, not as files. It cannot be put back here: an older version
+        of the website is under “Published versions”, and if data is ever lost, your developer gets it back from the backup of the database.
+      </p>
+    </Panel>
   );
 }
 
@@ -43,12 +86,7 @@ function SaveBackup() {
   const save = async () => {
     setBusy(true);
     try {
-      const url = URL.createObjectURL(await packBackup(workspace));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `clipbomber-backup-${today()}.backup`;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      download(await packBackup(workspace), `clipbomber-backup-${today()}.backup`);
       toast("The backup is being downloaded.");
     } catch {
       toast("The backup could not be made. The uploads may be too big for this device.", "bad");

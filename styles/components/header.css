@@ -198,9 +198,7 @@
 
   @media not all and (width>=1200px) {
     html.has-menu-open .c-header_logo {
-      transition-delay:
-        var(--transition-duration-fast), var(--transition-duration-fast),
-        var(--transition-duration-fast);
+      transition-delay: var(--transition-duration-fast), var(--transition-duration-fast), var(--transition-duration-fast);
       opacity: 1 !important;
       visibility: visible !important;
       transform: translate(0) !important;

@@ -6,10 +6,11 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, BtnLink, Empty, Page, Panel, SearchInput, Select, Tabs, Tag, today } from "@/components/admin/ui";
 import { money, totalsOf, type Totals } from "@/lib/admin/money";
+import { financialYear } from "@/lib/admin/numbers";
 import type { Paper } from "@/lib/admin/types";
 import { titleOf } from "./contact";
 import { downloadCsv } from "./csv";
-import { addDays, financialYear, kinds, shortDate, stateNames, stateOfPaper, type Kind, type PaperState } from "./papers";
+import { addDays, kinds, shortDate, stateNames, stateOfPaper, type Kind, type PaperState } from "./papers";
 import { StateTag } from "./parts";
 
 export type Entry = { paper: Paper; state: PaperState; totals: Totals };

@@ -10,7 +10,7 @@ import type { VideoData } from "@/lib/types";
 
 /** The address of YouTube's player. Without sound and controls it runs in a loop, like our own clips. */
 export const youtubePlayer = (id: string, { isSilent }: { isSilent: boolean }) =>
-  `https://www.youtube-nocookie.com/embed/${id}?${new URLSearchParams({
+  `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${new URLSearchParams({
     autoplay: "1",
     loop: "1",
     playlist: id,
@@ -51,11 +51,12 @@ export function YouTubeLoop({ video, className }: { video: VideoData; className?
 
   // The player starts with a black picture and its own signs. They are gone after a moment.
   useEffect(() => {
-    if (!isReady) return;
-    const timer = window.setTimeout(() => ref.current?.classList.add("is-video-ready"), 900);
+    const box = ref.current;
+    if (!isReady || !box) return;
+    const timer = window.setTimeout(() => box.classList.add("is-video-ready"), 900);
     return () => {
       window.clearTimeout(timer);
-      ref.current?.classList.remove("is-video-ready");
+      box.classList.remove("is-video-ready");
     };
   }, [isReady]);
 

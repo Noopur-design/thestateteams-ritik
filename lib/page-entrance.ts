@@ -3,7 +3,7 @@ import { createStore } from "./store";
 
 /**
  * Coordinates the logo intro, page changes and content entrances.
- * `is-anim-ready` on <html> means "page content may animate in". The enter-* utilities and SplitLines wait for it.
+ * `is-anim-ready` on <html> means "page content may animate in". The enter-* utilities wait for it.
  */
 export const DISMISSED = "site:preloader-dismissed";
 export const REVEAL = "site:preloader-reveal";
@@ -33,7 +33,7 @@ export const preloaderDismissed = () => (preloader() && !isPreloaderSkipped() ? 
 const revealTime = () => Number(preloader()?.dataset.revealAt) || null;
 
 /** Resolves with the time the intro started to open, or null if there is no intro */
-export function preloaderReveal(): Promise<number | null> {
+function preloaderReveal(): Promise<number | null> {
   if (!preloader() || isPreloaderSkipped()) return Promise.resolve(null);
   const time = revealTime();
   return time === null ? waitForEvent(REVEAL, revealTime) : Promise.resolve(time);

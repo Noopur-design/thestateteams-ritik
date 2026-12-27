@@ -7,7 +7,7 @@ import { useAdmin } from "@/components/admin/AdminProvider";
 import { canOpen } from "@/components/admin/navigation";
 import { Stat, Tag } from "@/components/admin/ui";
 import type { Paper } from "@/lib/admin/types";
-import { kinds, missingIn, stateNames, stateTones, type Kind, type PaperState } from "./papers";
+import { kinds, missingIn, stateNames, stateTones, type PaperState } from "./papers";
 
 export const StateTag = ({ state }: { state: PaperState }) => <Tag tone={stateTones[state]}>{stateNames[state]}</Tag>;
 

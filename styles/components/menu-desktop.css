@@ -173,8 +173,7 @@
   }
 
   .c-menu-desktop_panel-scroll {
-    padding: calc(var(--spacing, 0.25rem) * 30) var(--spacing-fluid-lg) var(--spacing-fluid-lg)
-      var(--spacing-fluid-lg);
+    padding: calc(var(--spacing, 0.25rem) * 30) var(--spacing-fluid-lg) var(--spacing-fluid-lg) var(--spacing-fluid-lg);
     overscroll-behavior: contain;
     max-height: calc(100dvh - (var(--unit-md) * 2));
     overflow-y: auto;

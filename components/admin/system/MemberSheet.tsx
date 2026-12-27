@@ -1,18 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import type { Member } from "@/components/admin/account/TeamList";
+import { Note } from "@/components/admin/account/fields";
+import { useSend } from "@/components/admin/account/useSend";
 import { Btn, Select, Sheet, TextInput, Toggle } from "@/components/admin/ui";
-import type { Role, TeamMember } from "@/lib/admin/types";
+import type { Role } from "@/lib/admin/types";
 import { checkEmail } from "./checks";
 import { isActiveOwner, roles } from "./roles";
 
-type Props = { member: TeamMember; team: TeamMember[]; onSave: (member: TeamMember) => void; onClose: () => void };
+type Props = {
+  member: Member;
+  team: Member[];
+  /** With accounts: a person is invited first, and an address stays as it is */
+  isLive?: boolean;
+  /** What the server refuses is shown in the window, which then stays open */
+  onSave: (member: Member) => unknown;
+  onClose: () => void;
+  children?: ReactNode;
+};
 
 /** Adds a person or changes one */
-export function MemberSheet({ member, team, onSave, onClose }: Props) {
+export function MemberSheet({ member, team, isLive, onSave, onClose, children }: Props) {
   const [draft, setDraft] = useState(member);
   const [isChecked, setChecked] = useState(false);
-  const edit = (patch: Partial<TeamMember>) => setDraft((now) => ({ ...now, ...patch }));
+  const { isBusy, send, fields, problem } = useSend();
+  const edit = (patch: Partial<Member>) => setDraft((now) => ({ ...now, ...patch }));
   const isNew = !team.some(({ id }) => id === member.id);
 
   const email = draft.email.trim().toLowerCase();
@@ -23,7 +36,7 @@ export function MemberSheet({ member, team, onSave, onClose }: Props) {
   const roleError = [...team.filter(({ id }) => id !== member.id), draft].some(isActiveOwner) ? undefined : "At least one active owner has to stay.";
   const save = () => {
     setChecked(true);
-    if (!nameError && !emailError && !roleError) onSave({ ...draft, name: draft.name.trim(), email });
+    if (!nameError && !emailError && !roleError) void send(async () => onSave({ ...draft, name: draft.name.trim(), email }));
   };
 
   return (
@@ -35,21 +48,29 @@ export function MemberSheet({ member, team, onSave, onClose }: Props) {
       footer={
         <>
           <Btn onClick={onClose}>Cancel</Btn>
-          <Btn tone="main" onClick={save}>
-            {isNew ? "Add" : "Save"}
+          <Btn tone="main" onClick={save} disabled={isBusy}>
+            {!isNew ? "Save" : isLive ? "Invite" : "Add"}
           </Btn>
         </>
       }
     >
       <div className="grid gap-4">
-        <TextInput label="Name" autoComplete="off" value={draft.name} onChange={(name) => edit({ name })} error={isChecked ? nameError : undefined} />
+        <TextInput
+          label="Name"
+          autoComplete="off"
+          value={draft.name}
+          onChange={(name) => edit({ name })}
+          error={isChecked ? (nameError ?? fields.name) : undefined}
+        />
         <TextInput
           label="Email"
           type="email"
           autoComplete="off"
+          disabled={isLive && !isNew}
+          hint={isLive && !isNew ? "For another address, remove this person and add them again." : undefined}
           value={draft.email}
           onChange={(next) => edit({ email: next })}
-          error={isChecked ? emailError : undefined}
+          error={isChecked ? (emailError ?? fields.email) : undefined}
         />
         <Select
           label="Role"
@@ -59,12 +80,16 @@ export function MemberSheet({ member, team, onSave, onClose }: Props) {
           value={draft.role}
           onChange={(role) => edit({ role })}
         />
-        <Toggle
-          label="Active"
-          hint="Without this, the person stays in the list but cannot log in."
-          checked={draft.isActive}
-          onChange={(isActive) => edit({ isActive })}
-        />
+        {!(isLive && isNew) && (
+          <Toggle
+            label="Active"
+            hint="Without this, the person stays in the list but cannot log in."
+            checked={draft.isActive}
+            onChange={(isActive) => edit({ isActive })}
+          />
+        )}
+        <Note>{problem}</Note>
+        {children}
       </div>
     </Sheet>
   );

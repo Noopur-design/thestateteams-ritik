@@ -12,20 +12,20 @@ type Jobs = {
 };
 const MOST_ATTEMPTS = 6;
 
+/** Hands an enquiry to the address in FORM_ENDPOINT */
+export async function forward(payload: Jobs["forward"], id: string) {
+  if (!env.formEndpoint) return;
+  const response = await fetch(env.formEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json", "Idempotency-Key": id },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error(`The form service answered with ${response.status}`);
+}
+
 /** Handlers may run twice for the same job, so they pass its id on to the service, which then acts once */
-const handlers: { [K in keyof Jobs]: (payload: Jobs[K], id: string) => Promise<void> } = {
-  email: sendEmail,
-  forward: async (payload, id) => {
-    if (!env.formEndpoint) return;
-    const response = await fetch(env.formEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json", "Idempotency-Key": id },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) throw new Error(`The form service answered with ${response.status}`);
-  },
-};
+const handlers: { [K in keyof Jobs]: (payload: Jobs[K], id: string) => Promise<void> } = { email: sendEmail, forward };
 
 /** Puts work into the queue, in the same transaction as what it belongs to. What it carries may be personal, so it is encrypted. */
 export async function queue<K extends keyof Jobs>(db: Db, kind: K, payload: Jobs[K]) {

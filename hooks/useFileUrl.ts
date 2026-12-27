@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-/** The address to load a file from. A file that is kept in this browser ("local:…") first has to be opened, and is undefined until then. */
+/**
+ * The address to load a file from. In the demo, files are kept in this browser ("local:…"): such a file first has to be opened, and is
+ * undefined until then. Files in the storage of the site have an address that works as it is.
+ */
 export function useFileUrl(address: string | undefined) {
   const isLocal = !!address?.startsWith("local:");
   const [opened, setOpened] = useState<{ address: string; url: string | undefined }>();

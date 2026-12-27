@@ -7,15 +7,26 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LogoMark } from "@/components/icons/LogoMark";
 import type { Role } from "@/lib/admin/types";
+import type { PanelState } from "@/lib/server/auth/panel-state";
+import { LivePanel } from "./account/LivePanel";
 import { AdminProvider, useAdmin } from "./AdminProvider";
-import { Login } from "./Login";
+import { DEMO, Login } from "./Login";
+import { SaveState } from "./SaveState";
 import { canOpen, groups, linkFor, startOf } from "./navigation";
 import { Btn, Empty, IconBtn, Tag } from "./ui";
 
 const SESSION = "clipbomber-demo-session";
 
 /** The login, and behind it the panel with its menu */
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({ panel, children }: { panel: PanelState; children: ReactNode }) {
+  // Whoever opens an invitation has no login yet
+  if (usePathname() === "/admin/welcome") return children;
+  const frame = <Frame>{children}</Frame>;
+  return panel.mode === "live" ? <LivePanel panel={panel}>{frame}</LivePanel> : <DemoPanel>{frame}</DemoPanel>;
+}
+
+/** Without a database: everybody chooses a role, and everything stays in the browser */
+function DemoPanel({ children }: { children: ReactNode }) {
   /** Undefined until the browser has been asked */
   const [role, setRole] = useState<Role | null>();
   const router = useRouter();
@@ -33,20 +44,20 @@ export function AdminShell({ children }: { children: ReactNode }) {
     );
   return (
     <AdminProvider
-      role={role}
+      account={{ mode: "demo", id: "demo", name: "Demo account", email: DEMO.email, role }}
       onLogout={() => {
         localStorage.removeItem(SESSION);
         setRole(null);
         router.replace("/admin");
       }}
     >
-      <Frame>{children}</Frame>
+      {children}
     </AdminProvider>
   );
 }
 
 function Frame({ children }: { children: ReactNode }) {
-  const { me, site, unpublished, publish, discard, confirm, logout } = useAdmin();
+  const { me, isLive, site, unpublished, publish, discard, confirm, logout } = useAdmin();
   const pathname = usePathname();
   const [isOpen, setOpen] = useState(false);
   const [openedOn, setOpenedOn] = useState(pathname);
@@ -116,10 +127,21 @@ function Frame({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="flex items-center justify-between gap-3 border-t border-white/12 px-5 py-4">
-          <p className="min-w-0 text-[0.875rem] leading-snug">
-            <span className="block truncate font-medium">{me.name}</span>
-            <span className="text-ink-200 capitalize">{me.role}</span>
-          </p>
+          {isLive ? (
+            <NextLink
+              href="/admin/account"
+              aria-current={pathname === "/admin/account" ? "page" : undefined}
+              className="-m-2 min-w-0 rounded-[12px] p-2 text-[0.875rem] leading-snug hover:bg-white/8 aria-[current]:bg-white/12"
+            >
+              <span className="block truncate font-medium">{me.name}</span>
+              <span className="text-ink-200">Your account</span>
+            </NextLink>
+          ) : (
+            <p className="min-w-0 text-[0.875rem] leading-snug">
+              <span className="block truncate font-medium">{me.name}</span>
+              <span className="text-ink-200 capitalize">{me.role}</span>
+            </p>
+          )}
           <button
             type="button"
             aria-label="Log out"
@@ -136,9 +158,9 @@ function Frame({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 grow flex-col md:pl-[17rem]">
         <div className="sticky top-0 z-20 flex min-h-16 flex-wrap items-center gap-2 bg-neutral-300/95 px-4 py-2.5 shadow-[0_1px_0_rgba(13,46,48,0.1)] sm:px-6 md:px-8">
           <IconBtn icon={Menu} label="Open the menu" tone="outline" className="md:hidden" onClick={() => setOpen(true)} />
-          <Tag tone="warn">Demo</Tag>
-          <p className="mr-auto text-[0.8125rem] leading-tight text-ink-300 max-sm:hidden">Saved in this browser only</p>
-          <span className="max-sm:ml-auto" />
+          {!isLive && <Tag tone="warn">Demo</Tag>}
+          <SaveState />
+          <span className="ml-auto" />
           <a
             href="/"
             target="_blank"

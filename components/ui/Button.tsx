@@ -7,8 +7,7 @@ export const buttonBase =
   "relative isolate inline-flex items-center justify-center rounded-full no-underline cursor-pointer before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:rounded-full before:content-[''] before:origin-center before:transform-gpu motion-safe:before:transition-[transform,scale] motion-safe:before:ease-bounce motion-reduce:before:transition-none after:pointer-events-none after:absolute after:inset-0 after:-z-1 after:rounded-full after:content-[''] after:origin-center after:transform-gpu motion-safe:after:transition-[transform,scale,opacity] motion-safe:after:ease-[var(--ease-bounce)] motion-reduce:after:transition-none";
 
 const variants = {
-  ink:
-    "text-white before:bg-[var(--button-bg,var(--color-ink-500))] after:bg-[color-mix(in_srgb,var(--button-bg,var(--color-ink-500)),black_15%)]",
+  ink: "text-white before:bg-[var(--button-bg,var(--color-ink-500))] after:bg-[color-mix(in_srgb,var(--button-bg,var(--color-ink-500)),black_15%)]",
   accent: "text-ink-500 before:bg-accent after:bg-[color-mix(in_srgb,var(--color-accent),black_15%)]",
   white: "text-black before:bg-white after:bg-[color-mix(in_srgb,var(--color-white),black_10%)]",
   grey: "text-ink-500 before:bg-grey-200 after:bg-neutral-500",
@@ -21,8 +20,7 @@ const sizes = {
 };
 
 const hover = "md:[@media(hover:hover)]:hover:after:scale-y-105 md:[@media(hover:hover)]:hover:after:opacity-100";
-const hoverInline =
-  "after:scale-x-95 after:scale-y-90 md:[@media(hover:hover)]:hover:before:scale-105 md:[@media(hover:hover)]:hover:after:scale-x-105";
+const hoverInline = "after:scale-x-95 after:scale-y-90 md:[@media(hover:hover)]:hover:before:scale-105 md:[@media(hover:hover)]:hover:after:scale-x-105";
 const hoverWide =
   "w-full after:scale-x-100 after:scale-y-100 md:[@media(hover:hover)]:hover:before:scale-x-101 md:[@media(hover:hover)]:hover:before:scale-y-107 md:[@media(hover:hover)]:hover:after:scale-x-101";
 

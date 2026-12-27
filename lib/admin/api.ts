@@ -17,19 +17,23 @@ type Options = {
   /** For routes that act once: the same key again gives the same answer, and does nothing twice */
   key?: string;
   signal?: AbortSignal;
+  /** The tab may be closing: the browser finishes the request anyway, if it is small enough */
+  isLast?: boolean;
 };
 export type Answer<T> = { data: T; meta: { next?: string | null } };
 
 const TIMEOUT = 20_000;
 
 /** Asks our own server, e.g. api("auth/me"). See docs/openapi.json for all routes. */
-export async function api<T = undefined>(path: string, { method = "GET", body, key, signal }: Options = {}): Promise<Answer<T>> {
+export async function api<T = undefined>(path: string, { method = "GET", body, key, signal, isLast }: Options = {}): Promise<Answer<T>> {
+  const text = body === undefined ? undefined : JSON.stringify(body);
   let response: Response;
   try {
     response = await fetch(`/api/v1/${path}`, {
       method,
       headers: { ...(body !== undefined && { "Content-Type": "application/json" }), ...(key && { "Idempotency-Key": key }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: text,
+      keepalive: isLast && (text?.length ?? 0) < 60_000,
       signal: AbortSignal.any([AbortSignal.timeout(TIMEOUT), ...(signal ? [signal] : [])]),
       credentials: "same-origin",
       cache: "no-store",
@@ -45,11 +49,11 @@ export async function api<T = undefined>(path: string, { method = "GET", body, k
   throw new ApiFailure(response.status, code ?? "internal", message ?? "Something went wrong. Please try again.", fields, details);
 }
 
-/** All pages of a list */
-export async function apiAll<T>(path: string): Promise<T[]> {
+/** All pages of a list. `size` is how many come at once. */
+export async function apiAll<T>(path: string, size = 200): Promise<T[]> {
   const list: T[] = [];
   for (let cursor: string | null | undefined = ""; cursor !== null && cursor !== undefined;) {
-    const { data, meta }: Answer<T[]> = await api<T[]>(`${path}?limit=200${cursor && `&cursor=${encodeURIComponent(cursor)}`}`);
+    const { data, meta }: Answer<T[]> = await api<T[]>(`${path}?limit=${size}${cursor && `&cursor=${encodeURIComponent(cursor)}`}`);
     list.push(...data);
     cursor = meta.next;
   }

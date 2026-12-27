@@ -106,6 +106,9 @@ export type Office = { business: Business; clients: Client[]; leads: Lead[]; pap
 export type Role = "owner" | "editor" | "accounts" | "viewer";
 export type TeamMember = { id: string; name: string; email: string; role: Role; isActive: boolean; isExample?: boolean };
 
+/** Who has the panel open. The demo has no accounts, only a role that was chosen. */
+export type Account = { mode: "demo" | "live"; id: string; name: string; email: string; role: Role };
+
 /** The parts of the panel. Each role may open some of them. */
 export type Area = "site" | "office" | "system";
 export type LogEntry = { id: string; at: string; by: string; text: string; /** What was changed */ area?: Area };

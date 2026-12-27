@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { ChevronDown, FileWarning, X } from "lucide-react";
+import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, IconBtn } from "@/components/admin/ui";
 import { DetailFields, TitleInput } from "./fields";
 import { advice, length, shapeName, weight } from "./media";
@@ -20,8 +21,11 @@ type Props = {
 
 /** One chosen file: how far it is, what it is, its thumbnail and its details */
 export function FileCard({ draft, onChange, onRemove, isReplacing, isOpen }: Props) {
+  const { isLive } = useAdmin();
   const { file, kind, status, progress, error, facts, frames, thumbnail } = draft;
   const isBusy = status === "reading" || status === "saving";
+  // The browser keeps a file at once, but sending it to the server takes a while
+  const isSending = isLive && status === "saving";
   const known = facts && [
     `${shapeName(facts)}, ${facts.width} × ${facts.height}`,
     length(facts.duration),
@@ -51,12 +55,18 @@ export function FileCard({ draft, onChange, onRemove, isReplacing, isOpen }: Pro
             <div className="mt-2 grid gap-1.5">
               <div className="h-2 overflow-hidden rounded-full bg-neutral-500">
                 <div
-                  className={clsx("h-full rounded-full bg-accent-deep transition-[width] duration-200", status === "saving" && "animate-pulse")}
-                  style={{ width: status === "saving" ? "100%" : `${Math.max(4, progress * 100)}%` }}
+                  className={clsx("h-full rounded-full bg-accent-deep transition-[width] duration-200", status === "saving" && !isSending && "animate-pulse")}
+                  style={{ width: status === "saving" && !isSending ? "100%" : `${Math.max(4, progress * 100)}%` }}
                 />
               </div>
               <p className="text-[0.8125rem] text-ink-300" role="status">
-                {status === "saving" ? "Saving …" : `Reading the ${kind === "image" ? "picture" : "video"}, ${Math.round(progress * 100)}% …`}
+                {isSending
+                  ? progress < 1
+                    ? `Sending, ${Math.floor(progress * 100)}% of ${weight(file.size)} …`
+                    : "Checking the file …"
+                  : status === "saving"
+                    ? "Saving …"
+                    : `Reading the ${kind === "image" ? "picture" : "video"}, ${Math.round(progress * 100)}% …`}
               </p>
             </div>
           )}

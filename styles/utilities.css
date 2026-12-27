@@ -243,10 +243,7 @@
 /* Scroll effects, driven by --progress */
 @utility reveal-section {
   @variant motion-safe {
-    clip-path: inset(
-      calc(var(--unit-md) * (1 - var(--progress, 0))) round
-        calc(var(--radius-lg) * (1 - var(--progress, 0)))
-    );
+    clip-path: inset(calc(var(--unit-md) * (1 - var(--progress, 0))) round calc(var(--radius-lg) * (1 - var(--progress, 0))));
   }
 }
 
