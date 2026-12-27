@@ -79,6 +79,7 @@ test("outside of v1 there are only routes for the hosting, for files, and the pa
     "app/api/ready/route.ts",
     "app/files/[name]/route.ts",
     "app/offline/route.ts",
+    "app/site-state/route.ts",
   ]);
   expect(readFileSync("app/api/cron/daily/route.ts", "utf8")).toMatch(/access: "job"/);
 });

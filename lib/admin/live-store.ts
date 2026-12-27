@@ -122,6 +122,9 @@ function onTopOf(operation: Operation, before: Workspace, fresh: Workspace): Ope
       const isTheirs = (key: string) => !isSame(before.office.business[key as keyof Business], fresh.office.business[key as keyof Business]);
       return Object.keys(operation.fields).some(isTheirs) ? undefined : operation;
     }
+    // Publishing relies on everything that was on the screen, and the lines of a paper belong together
+    default:
+      return undefined;
   }
 }
 /** The text that somebody has written and that is now given up */
