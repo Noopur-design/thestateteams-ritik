@@ -5,9 +5,13 @@ updates:
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
     groups:
-      # Small steps come together in one pull request, big ones alone
+      # Small steps come together in one pull request
       small-updates:
         update-types: [minor, patch]
+    ignore:
+      # Big steps need somebody who tries them. Repairs of known holes come anyway.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }

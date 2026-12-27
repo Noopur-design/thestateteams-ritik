@@ -1,6 +1,7 @@
 name: Checks
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -64,6 +65,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Get the tools of the same version as the database
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y postgresql-client-16 > /dev/null
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
       - name: Every migration can be taken back
         env:
           DATABASE_URL_UNPOOLED: ${{ env.TEST_DATABASE_URL }}
