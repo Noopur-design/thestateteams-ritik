@@ -1,0 +1,7 @@
+archive
+.next*
+public
+package-lock.json
+next-env.d.ts
+AGENTS.md
+docs/openapi.json

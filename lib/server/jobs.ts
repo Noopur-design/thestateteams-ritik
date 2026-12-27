@@ -1,0 +1,64 @@
+import "server-only";
+import { decrypt, encrypt } from "./crypto";
+import { db as pool, sql, type Db } from "./db";
+import { canSendEmail, sendEmail, type Email } from "./email";
+import { env } from "./env";
+import { log } from "./log";
+
+type Jobs = {
+  email: Email;
+  /** An enquiry for the address in FORM_ENDPOINT */
+  forward: Record<string, unknown>;
+};
+const MOST_ATTEMPTS = 6;
+
+/** Handlers may run twice for the same job, so they pass its id on to the service, which then acts once */
+const handlers: { [K in keyof Jobs]: (payload: Jobs[K], id: string) => Promise<void> } = {
+  email: sendEmail,
+  forward: async (payload, id) => {
+    if (!env.formEndpoint) return;
+    const response = await fetch(env.formEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", "Idempotency-Key": id },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`The form service answered with ${response.status}`);
+  },
+};
+
+/** Puts work into the queue, in the same transaction as what it belongs to. What it carries may be personal, so it is encrypted. */
+export async function queue<K extends keyof Jobs>(db: Db, kind: K, payload: Jobs[K]) {
+  if (kind === "email" && !canSendEmail()) return;
+  await db.run(sql`insert into jobs (kind, payload) values (${kind}, ${JSON.stringify({ data: encrypt(JSON.stringify(payload), "job") })})`);
+}
+
+/** Runs what is waiting. Several servers may do this at once: each job is taken by one of them. */
+export async function runJobs(most = 10) {
+  let done = 0;
+  for (; done < most; done++) {
+    const isEmpty = await pool.transaction(async (db) => {
+      const job = await db.first<{ id: string; kind: keyof Jobs; payload: { data: string }; attempts: number }>(sql`
+        select id, kind, payload, attempts from jobs where status = 'waiting' and run_after <= now()
+        order by run_after limit 1 for update skip locked`);
+      if (!job) return true;
+      try {
+        await handlers[job.kind](JSON.parse(decrypt(job.payload.data, "job")), job.id);
+        // Nothing personal stays behind
+        await db.run(sql`update jobs set status = 'done', payload = '{}', attempts = attempts + 1, last_error = null where id = ${job.id}`);
+      } catch (error) {
+        const attempts = job.attempts + 1;
+        const isDead = attempts >= MOST_ATTEMPTS;
+        // 1, 4, 16 … minutes, and a little chance, so that they do not all come back at once
+        const wait = 60 * 4 ** job.attempts * (0.8 + Math.random() * 0.4);
+        await db.run(sql`
+          update jobs set attempts = ${attempts}, status = ${isDead ? "dead" : "waiting"}, last_error = ${String(error).slice(0, 300)},
+            run_after = now() + make_interval(secs => ${wait}) where id = ${job.id}`);
+        log[isDead ? "error" : "warn"]("A job failed", { job: job.id, kind: job.kind, attempts, error });
+      }
+      return false;
+    });
+    if (isEmpty) break;
+  }
+  return done;
+}

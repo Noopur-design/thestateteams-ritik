@@ -83,6 +83,13 @@ const urls = new Map<string, Promise<string | undefined>>();
 const idOf = (address: string) => address.slice("local:".length);
 export const isLocal = (address: string | undefined): address is string => !!address?.startsWith("local:");
 
+let isOnServer = false;
+/** With a database, files go to the storage of the site instead of this browser. AdminProvider switches it on. */
+export const keepFilesOnServer = (isOn: boolean) => {
+  isOnServer = isOn;
+};
+export const areFilesOnServer = () => isOnServer;
+
 /** Keeps a file and returns its address, "local:<id>" */
 export async function saveFile(file: Blob) {
   const id = crypto.randomUUID();

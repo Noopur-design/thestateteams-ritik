@@ -10,6 +10,8 @@ const moved: [string, string][] = [
 ];
 
 const config: NextConfig = {
+  // Another folder lets two servers run from one checkout, e.g. one with and one without a database
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
   poweredByHeader: false,
   turbopack: {

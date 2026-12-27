@@ -19,8 +19,10 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { canOpen } from "@/lib/admin/policy";
 import type { Area, Role } from "@/lib/admin/types";
 
+export { canOpen };
 export type { Area };
 export type AdminLink = { href: string; label: string; icon: LucideIcon; area: Area };
 
@@ -65,8 +67,6 @@ export const groups: { title: string; links: AdminLink[] }[] = [
   },
 ];
 
-const areas: Record<Role, Area[]> = { owner: ["site", "office", "system"], editor: ["site"], accounts: ["office"], viewer: ["site", "office", "system"] };
-export const canOpen = (role: Role, area: Area) => areas[role].includes(area);
 /** Where an account starts: accountants have no dashboard of the site */
 export const startOf = (role: Role) => (role === "accounts" ? "/admin/invoices" : "/admin");
 export const linkFor = (pathname: string) =>
