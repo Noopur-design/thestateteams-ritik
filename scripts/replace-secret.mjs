@@ -62,7 +62,7 @@ try {
   for (const { id, payload } of jobs.rows)
     await client.query("update jobs set payload = $2 where id = $1", [id, JSON.stringify({ ...payload, data: renew(payload.data, "job") })]);
   await client.query("commit");
-  console.log(`Encrypted ${count} values with the new APP_SECRET. APP_SECRET_PREVIOUS is not needed any more.`);
+  console.log(`Encrypted ${count} values with the new APP_SECRET. APP_SECRET_PREVIOUS is needed only for older backups now.`);
 } catch (error) {
   await client.query("rollback");
   // The library only says "unable to authenticate data"

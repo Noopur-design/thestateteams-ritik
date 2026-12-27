@@ -35,7 +35,8 @@ const isClosed = async (request: NextRequest) => (await import("@/lib/server/sit
 
 export const config = {
   matcher: [
-    // Not for files. An upload to our own server is left out as well, because what passes here is kept in memory and cut off after 10 MB.
-    "/((?!_next/|site-state$|assets/|images/|rive/|files/|favicon\\.ico|api/v1/uploads/[^/]+/file).*)",
+    // Not for files. What passes here is kept in memory and cut off after 100 KB, see next.config.ts. So the two routes that take more
+    // are left out as well: they look at the login before they read anything.
+    "/((?!_next/|site-state$|assets/|images/|rive/|files/|favicon\\.ico|api/v1/uploads/[^/]+/file|api/v1/changes$).*)",
   ],
 };

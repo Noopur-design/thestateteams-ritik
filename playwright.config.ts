@@ -8,7 +8,11 @@ import { defineConfig, devices } from "@playwright/test";
  *
  * E2E_APP_DATABASE_URL is the same database with the limited role that the app should use, see scripts/app-role.sql.
  * E2E_DATABASE_URL names a database that is emptied, so there has to be "test" in its name.
+ *
+ * E2E_SERVER is the address of a fresh installation of deploy/ that nobody has set up yet, and E2E_SETUP_CODE its code. Then only the
+ * tests with accounts run, there. They write into it, so never use the live site. E2E_SERVER_IP says where it is without a DNS.
  */
+const installed = process.env.E2E_SERVER;
 const port = Number(process.env.E2E_PORT ?? 3115);
 const database = process.env.E2E_DATABASE_URL ?? "postgres://clipbomber_owner:local-owner@localhost:5433/clipbomber_test";
 const isBuilt = !!process.env.E2E_BUILT;
@@ -21,7 +25,7 @@ const server = (number: number, folder: string, env: Record<string, string>) => 
 
 export default defineConfig({
   testDir: "tests/e2e",
-  globalSetup: "./tests/e2e/setup.ts",
+  globalSetup: installed ? undefined : "./tests/e2e/setup.ts",
   // The tests of one mode share their server, and those with accounts build on each other
   workers: 1,
   timeout: 90_000,
@@ -36,19 +40,31 @@ export default defineConfig({
     trace: "off",
     screenshot: "only-on-failure",
     contextOptions: { reducedMotion: "reduce" },
-    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM || undefined },
+    launchOptions: {
+      executablePath: process.env.PLAYWRIGHT_CHROMIUM || undefined,
+      args:
+        installed && process.env.E2E_SERVER_IP
+          ? ["--no-proxy-server", `--host-resolver-rules=MAP ${new URL(installed).hostname} ${process.env.E2E_SERVER_IP}`]
+          : [],
+    },
+    // Without a public name, its certificate comes from its own Caddy
+    ignoreHTTPSErrors: !!installed,
   },
-  projects: [
-    { name: "demo", testMatch: "demo.spec.ts", use: { baseURL: `http://localhost:${port}` } },
-    { name: "live", testMatch: "live.spec.ts", use: { baseURL: `http://localhost:${port + 1}` } },
-  ],
-  webServer: [
-    server(0, isBuilt ? ".next" : ".next-e2e-demo", { DATABASE_URL: "", APP_SECRET: "" }),
-    server(1, isBuilt ? ".next-live" : ".next-e2e-live", {
-      DATABASE_URL: process.env.E2E_APP_DATABASE_URL ?? database,
-      APP_SECRET: "only-for-tests-0123456789-0123456789",
-      SETUP_CODE: "setup-code-for-tests",
-      UPLOADS_DIR: "test-results/uploads",
-    }),
-  ],
+  projects: installed
+    ? [{ name: "server", testMatch: "live.spec.ts", use: { baseURL: installed } }]
+    : [
+        { name: "demo", testMatch: "demo.spec.ts", use: { baseURL: `http://localhost:${port}` } },
+        { name: "live", testMatch: "live.spec.ts", use: { baseURL: `http://localhost:${port + 1}` } },
+      ],
+  webServer: installed
+    ? undefined
+    : [
+        server(0, isBuilt ? ".next" : ".next-e2e-demo", { DATABASE_URL: "", APP_SECRET: "" }),
+        server(1, isBuilt ? ".next-live" : ".next-e2e-live", {
+          DATABASE_URL: process.env.E2E_APP_DATABASE_URL ?? database,
+          APP_SECRET: "only-for-tests-0123456789-0123456789",
+          SETUP_CODE: "setup-code-for-tests",
+          UPLOADS_DIR: "test-results/uploads",
+        }),
+      ],
 });

@@ -20,7 +20,12 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly, day: monday }
+    ignore: # The database and Node.js get a new major version by hand
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: docker-compose
+    directories: [/, /deploy]
+    schedule: { interval: weekly, day: monday }
     ignore:
-      # The database and Node.js get a new major version by hand
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

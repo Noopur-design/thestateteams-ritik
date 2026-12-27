@@ -17,6 +17,8 @@ const config: NextConfig = {
   output: process.env.DOCKER ? "standalone" : undefined,
   // That image knows no database while it is built. A page that is older than this is made anew before anybody sees it.
   expireTime: process.env.DOCKER ? 301 : undefined,
+  // What passes proxy.ts is kept in memory first, whoever sends it. No route behind it takes more than 64 KB.
+  experimental: { proxyClientMaxBodySize: "100kb" },
   devIndicators: false,
   poweredByHeader: false,
   turbopack: {

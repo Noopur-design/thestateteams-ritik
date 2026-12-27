@@ -153,8 +153,16 @@ test("everything has security headers", async () => {
 
 test("files and uploads to our own server do not pass here", () => {
   const matcher = new RegExp(`^${proxyConfig.matcher[0]}$`);
-  for (const path of ["/", "/pricing", "/admin/videos", "/api/v1/uploads", "/api/v1/uploads/1/complete", "/robots.txt"])
+  for (const path of ["/", "/pricing", "/admin/videos", "/api/v1/uploads", "/api/v1/uploads/1/complete", "/api/v1/uploads/1/fil%65", "/robots.txt"])
     expect(matcher.test(path), path).toBe(true);
-  for (const path of ["/_next/static/a.js", "/assets/clips/a.mp4", "/images/a.webp", "/files/a.mp4", "/favicon.ico", "/api/v1/uploads/1/file"])
+  for (const path of [
+    "/_next/static/a.js",
+    "/assets/clips/a.mp4",
+    "/images/a.webp",
+    "/files/a.mp4",
+    "/favicon.ico",
+    "/api/v1/uploads/1/file",
+    "/api/v1/changes",
+  ])
     expect(matcher.test(path), path).toBe(false);
 });

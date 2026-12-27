@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { Power } from "lucide-react";
 import { useMemo } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { useIsOwnServer } from "@/components/admin/hosting";
 import { Btn, BtnLink, Page, Panel, TextArea, TextInput, Toggle } from "@/components/admin/ui";
 import { withChanges } from "@/lib/cms/defaults";
 import type { Switches } from "@/lib/cms/types";
@@ -55,6 +56,7 @@ export function KillSwitchPage() {
 /** Says in one look whether visitors see the website, and changes it */
 function MainSwitch() {
   const { isLive, confirm, saving } = useAdmin();
+  const isOwnServer = useIsOwnServer();
   // Until the server has it, visitors see the website as before
   const isPending = !!saving?.isSwitching;
   const { draft, live, switchNow } = useSwitches();
@@ -97,7 +99,7 @@ function MainSwitch() {
             <p className={clsx("mt-1 text-[0.9375rem] leading-snug text-pretty", isOff && !isPending ? "text-white/85" : "text-ink-300")}>
               {isPending
                 ? saving.state === "offline"
-                  ? "There is no connection, so nothing has changed for visitors. Keep this page open, or use Vercel as described below."
+                  ? "There is no connection, so nothing has changed for visitors. Keep this page open, or do it as described below."
                   : "Nothing has changed for visitors yet."
                 : isOff
                   ? "Visitors see only the message below."
@@ -124,10 +126,12 @@ function MainSwitch() {
       <p
         className={clsx("max-w-[80ch] border-t pt-4 text-[0.875rem] leading-normal text-pretty", isOff && !isPending ? "border-white/25" : "border-ink-500/12")}
       >
-        {isLive
-          ? "It takes a few seconds until this holds for every visitor. If this panel ever does not open, you can take the website down in Vercel: "
-          : "In the demo this switches the website off in this browser only; for everybody it needs the database. Until then you can take the public website down in Vercel: "}
-        open the project, then Settings and General, and press “Pause Project”.
+        {!isLive
+          ? "In the demo this switches the website off in this browser only; for everybody it needs the database. Until then you can take the public website down in Vercel: "
+          : `It takes a few seconds until this holds for every visitor. If this panel ever does not open, you can take the website down ${isOwnServer ? "in the terminal of the server: " : "in Vercel: "}`}
+        {isOwnServer
+          ? "type “clipbomber stop”, and “clipbomber start” to bring it back. The panel is closed as well in between."
+          : "open the project, then Settings and General, and press “Pause Project”."}
       </p>
     </section>
   );

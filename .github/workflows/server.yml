@@ -1,0 +1,61 @@
+name: Own server
+
+# Installs the website like docs/hostinger-vps.md says, on the empty computer of this job, and tries everything on it
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - deploy/**
+      - Dockerfile
+      - .dockerignore
+      - scripts/**
+      - migrations/**
+      - lib/server/**
+      - proxy.ts
+      - next.config.ts
+      - package-lock.json
+      - tests/e2e/**
+      - tests/server.sh
+      - .github/workflows/server.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: shellcheck -S style deploy/install.sh deploy/clipbomber tests/server.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Install
+        run: |
+          # This computer is thrown away after the job
+          sudo touch /etc/clipbomber-test-server
+          sudo tests/server.sh install
+      - name: Click through it, from the first account on
+        run: E2E_SETUP_CODE=$(sudo tests/server.sh code) npm run test:e2e
+        env:
+          E2E_SERVER: https://www.clipbomber.internal
+          E2E_SERVER_IP: 127.0.0.1
+      - name: Backup, restore, updates that fail, updates that work, and the way back
+        run: sudo tests/server.sh try
+      - name: What the server says
+        if: failure()
+        run: sudo tests/server.sh logs

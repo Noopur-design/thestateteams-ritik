@@ -1,0 +1,78 @@
+# The door to the website: HTTPS with certificates that renew themselves, and the only program that the internet can reach.
+# DOMAIN and OTHER_DOMAINS come from the settings, see `clipbomber domain`.
+{
+	servers {
+		timeouts {
+			read_header 15s
+			idle 2m
+		}
+	}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# One line for each page, with the address of the visitor. Cookies are left out by Caddy itself.
+	log {
+		output stdout
+		format filter {
+			resp_headers delete
+			request>tls delete
+			request>headers>Accept delete
+			request>headers>Accept-Encoding delete
+			request>headers>Accept-Language delete
+			request>headers>Cookie delete
+		}
+	}
+	@files path /_next/* /assets/* /images/* /rive/*
+	log_skip @files
+
+	# The panel takes videos of up to 300 MB
+	request_body {
+		max_size 310MB
+	}
+
+	# After `clipbomber stop`
+	@stopped file {
+		root /state
+		try_files stopped
+	}
+	error @stopped 503
+
+	reverse_proxy 127.0.0.1:3000 {
+		# While a new version starts, visitors wait a moment and see no error
+		lb_try_duration 20s
+		lb_try_interval 250ms
+		transport http {
+			keepalive 60s
+		}
+	}
+
+	handle_errors 502 503 504 {
+		header Content-Type "text/html; charset=utf-8"
+		header Cache-Control no-store
+		header Retry-After 60
+		respond <<HTML
+			<!doctype html>
+			<html lang="en">
+			<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<title>Back in a moment</title>
+			<body style="margin:0;min-height:100vh;display:grid;place-content:center;padding:24px;text-align:center;font:18px/1.5 system-ui,sans-serif;color:#14213d;background:#fff">
+			<h1 style="margin:0;font-size:28px">Back in a moment</h1>
+			<p style="margin:8px 0 0">This website is being worked on. Please try again in a few minutes.</p>
+			</body>
+			</html>
+			HTML 503
+	}
+}
+
+# The address with www, or without it, whichever is not the main one
+{$OTHER_DOMAINS:http://unused.localhost} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+# Whoever types the bare number of the server
+:80 {
+	redir https://{$DOMAIN}{uri}
+}

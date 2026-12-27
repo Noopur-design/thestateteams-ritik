@@ -14,7 +14,7 @@ export async function legalMetadata(path: string, { title, description, isDraft 
 
 /** Privacy policy and terms: the title on the left, the text on the right */
 export async function LegalPage({ page: { title, updated, isDraft, body } }: { page: LegalText }) {
-  const facts = { site: await getSite(), isStored: isLive(), isForwarded: !!env.formEndpoint };
+  const facts = { site: await getSite(), isStored: isLive(), isForwarded: !!env.formEndpoint, hasLogs: env.isOwnServer };
   return (
     <main>
       <div className="container-sm pt-safe-header pb-fluid-xl">

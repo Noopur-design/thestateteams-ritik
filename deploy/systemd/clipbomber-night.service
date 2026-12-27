@@ -1,0 +1,10 @@
+[Unit]
+Description=ClipBomber: backup, a test of the backup, and tidying up
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/clipbomber night
+TimeoutStartSec=2h
+Nice=10

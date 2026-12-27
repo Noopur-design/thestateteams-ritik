@@ -2,7 +2,9 @@
 
 What to do when something has to be done, or has gone wrong. For the developer, unless it says "owner". How it all works is in [backend.md](backend.md).
 
-Commands that touch the database of the live site need its direct address (without a pooler). Give it to one command only, and do not save it in a file:
+The website runs in one of two places, and the steps differ. **On a server of your own** (see [hostinger-vps.md](hostinger-vps.md)) the command `clipbomber` does most of it: log into the server and start with `clipbomber status`. `clipbomber sql` opens the database, and `clipbomber tools node scripts/…` runs a script on it. **On Vercel**, use its dashboard and the commands below.
+
+There, commands that touch the database of the live site need its direct address (without a pooler). Give it to one command only, and do not save it in a file:
 
 ```
 read -rs DATABASE_URL_UNPOOLED && export DATABASE_URL_UNPOOLED
@@ -14,18 +16,21 @@ read -rs DATABASE_URL_UNPOOLED && export DATABASE_URL_UNPOOLED
 2. Merge into `main`. Vercel runs `vercel-build`: first the migrations, then the build. If a migration fails, the build stops and the old version stays online.
 3. Look at the site, at `/api/ready`, and log in once.
 
+**On a server of your own**, it asks GitHub every three minutes for a new `main` and puts it online. `clipbomber update` does it at once, `clipbomber auto off` stops it. It does not wait for the checks on GitHub: a version that cannot be built or does not start is left out, but a mistake that only a test finds goes online. So let the checks of a pull request finish before you merge. `clipbomber logs update` shows what it did.
+
 Settings that were changed in Vercel hold only after a redeploy.
 
 ## Roll back
 
-- **A new version is broken:** Vercel, Deployments, the last good one, Instant Rollback. It takes seconds. While a rollback is active, Vercel does not put new versions of `main` online by itself: promote the repaired one by hand.
+- **A new version is broken, on a server of your own:** `clipbomber rollback`. It takes seconds. The broken version stays out, and the next one on GitHub goes online by itself again.
+- **A new version is broken, on Vercel:** Deployments, the last good one, Instant Rollback. It takes seconds. While a rollback is active, Vercel does not put new versions of `main` online by itself: promote the repaired one by hand.
 - **Only texts, prices or videos are wrong (owner):** History and backup, Published versions, take an older one, publish.
 - **The database was changed by a migration:** the older version has to work with it. That is why each migration must fit both versions, see below. Do not run `down` on the live database unless there is no other way: it deletes what the migration added.
 
 ## Migrations
 
 - Each one is a pair of files in `migrations/`: `0002_name.up.sql` and `0002_name.down.sql`. A file that ran is never changed. The script checks this.
-- While Vercel switches over, the old and the new version run at the same time. So: first add (with a default), then use, and remove the old thing in a later release.
+- The old version still runs while the migration does its work, and it may have to come back afterwards. So: first add (with a default), then use, and remove the old thing in a later release.
 - An index on a large table locks it. The script gives up after waiting 10 seconds for a lock, and nothing is changed.
 - Try it: `npm run migrate`, `npm run migrate:down`, `npm run migrate`. `node scripts/migrate.mjs status` lists what ran.
 
@@ -37,11 +42,15 @@ Settings that were changed in Vercel hold only after a redeploy.
 | 2     | The panel, the enquiries or the uploads do not work                                             | 2 hours          | the same day     |
 | 3     | Something is wrong, and there is a way around it                                                | next working day | when it is fixed |
 
-For level 1 and 2: write down times and what you did from the first minute. Look at the logs in Vercel (each line has a `requestId`, which the panel shows with an error) and at the history in the panel. Afterwards, write half a page: what happened, why, what stops it next time. Look for causes, not for somebody to blame.
+For level 1 and 2: write down times and what you did from the first minute. Look at the logs in Vercel, or with `clipbomber logs app` (each line has a `requestId`, which the panel shows with an error) and at the history in the panel. Afterwards, write half a page: what happened, why, what stops it next time. Look for causes, not for somebody to blame.
 
 ## The site is under attack
 
-Many requests at once, high costs, or a site that hardly answers. In this order, all in Vercel under **Firewall**, names may differ:
+Many requests at once, high costs, or a site that hardly answers.
+
+**On a server of your own:** `clipbomber logs caddy 1000` shows who asks for what. Block an address with `ufw prepend deny from <address>`, or in the firewall of Hostinger (Security, Firewall), which stops it before it reaches the server. If it comes from everywhere, no single server withstands it: write to the support of Hostinger, and think about a service in front such as Cloudflare. That needs a change in `deploy/caddy/Caddyfile` (`trusted_proxies`) first, or all visitors look like one and share the limits. `clipbomber stop` takes the site down.
+
+**On Vercel**, in this order, all under **Firewall**, names may differ:
 
 1. **Attack Challenge Mode** (also "Attack Mode"): on. Browsers have to pass a short check, known search engines get through. It works at once and ends by itself after the time you choose, at most 24 hours.
 2. Block what stands out in the traffic: an address, a country, a user agent, a path.
@@ -56,7 +65,7 @@ Spam through the form: 10 messages in 10 minutes for each address are the limit.
 ## Data got out, or somebody was in
 
 1. **Stop it.** Take the account away (Team, switch it off), or end every session: `delete from sessions;`. If you do not know how they came in, pause the project.
-2. **Keep what shows what happened.** Save the logs of Vercel now, because it keeps them only for a short time (hours or days, depending on the plan). Export the history: `select * from audit_log where at > '…'`. Do not delete anything.
+2. **Keep what shows what happened.** On a server of your own, do not switch it off. The logs are in its journal for 180 days: `journalctl --since "2026-12-01" > logs.txt`, and copy this file to your computer. A snapshot in the dashboard of Hostinger keeps the whole server as it is, but only for one day. On Vercel, save the logs now, because it keeps them only for a short time (hours or days, depending on the plan). Export the history: `select * from audit_log where at > '…'`. Do not delete anything.
 3. **Replace the secrets** that may be known, see below.
 4. **Find out** whose data it was, which, how many people, since when.
 5. **Tell the owner,** who decides together with a lawyer what has to be reported.
@@ -66,7 +75,7 @@ Spam through the form: 10 messages in 10 minutes for each address are the limit.
 
 This is no legal advice, and rules change. Ask a lawyer now, not on the day it happens, and check the pages of the authorities.
 
-- **CERT-In:** its directions of 28 April 2022 ask companies to report many kinds of incidents, such as a break-in or a leak of data, **within 6 hours** after noticing them. The form and the addresses are on cert-in.org.in. A first report may be incomplete and is completed later. The same directions ask to keep logs for 180 days. Vercel keeps them for a much shorter time, so ask the lawyer whether this applies here. If so, connect a log drain in Vercel.
+- **CERT-In:** its directions of 28 April 2022 ask companies to report many kinds of incidents, such as a break-in or a leak of data, **within 6 hours** after noticing them. The form and the addresses are on cert-in.org.in. A first report may be incomplete and is completed later. The same directions ask to keep logs for 180 days. A server of your own does that (`deploy/systemd/journald.conf`), and the privacy policy says so. Vercel keeps them for a much shorter time, so ask the lawyer whether this applies here. If so, connect a log drain in Vercel.
 - **Digital Personal Data Protection Act, 2023, and its Rules of 2025:** when personal data is affected, they ask to inform the people concerned and the Data Protection Board of India without delay, and to send the Board the details within 72 hours. They come into force in steps, and as far as we know the duties about breaches start in 2027. Let the lawyer say from when they count for you.
 - **Contracts:** some clients ask in theirs to be told within a certain time.
 - **People in the European Union or other countries** have rules of their own, for example 72 hours for the authority in the EU.
@@ -75,7 +84,9 @@ What to have ready: when it began and was noticed, what kind of data and about h
 
 ## Backups
 
-`.github/workflows/backup.yml` saves the database every night at about 2:15 in India, encrypts it, restores it into an empty database and compares every table. The summary of the run says how many rows there were and how long it took. The files are kept for 30 days.
+**On a server of your own**, this happens every night at 2:10 in India, and `clipbomber status` shows the newest one: the database is saved and encrypted, put into an empty database next to the real one, and every table is compared. `clipbomber logs night` says how many rows there were and how long it took. The files stay in `/opt/clipbomber/backups` for 30 days. They are on the same disk as the database, so they help after a mistake and not after a fire. For that, there are the backups of the whole server at Hostinger, weekly or daily, which also hold the uploaded files. Copy a file to another place now and then: `scp root@<server>:/opt/clipbomber/backups/<file> .`
+
+**On Vercel**, `.github/workflows/backup.yml` saves the database every night at about 2:15 in India, encrypts it, restores it into an empty database and compares every table. The summary of the run says how many rows there were and how long it took. The files are kept for 30 days.
 
 Set it up once:
 
@@ -89,6 +100,8 @@ Set it up once:
 
 What is **not** in it: sessions, open links and counters, on purpose. And **the uploaded files themselves**, which are in Vercel Blob. Keep the originals of your videos somewhere else.
 
+For Vercel:
+
 |                                     | Goal     | Where it comes from                                                                                             |
 | ----------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
 | How much work may be lost (RPO)     | 24 hours | One backup every night. The history of Neon goes back to the minute, as far as the plan keeps it                |
@@ -98,7 +111,9 @@ These are goals and not promises. Try a restore twice a year and write down how 
 
 ## Restore a backup
 
-First look whether Neon can take the database back to a time before the mistake (in Neon: Backup & Restore, names may differ). This is faster and loses less.
+**On a server of your own:** `clipbomber backups` lists them, `clipbomber restore <file>` puts one back. It saves the way it is now first, and goes back to that by itself if the file cannot be read. If the whole server is lost, put back the newest backup in the dashboard of Hostinger (Backups & Monitoring). It is a week old at most, or a day with daily backups.
+
+**On Vercel**, first look whether Neon can take the database back to a time before the mistake (in Neon: Backup & Restore, names may differ). This is faster and loses less.
 
 From a backup, always into a **new and empty** database, so that nothing is lost if it goes wrong:
 
@@ -118,7 +133,11 @@ A backup brings back what was deleted since then. If somebody asked for their da
 
 ## Replace a secret
 
-When it may be known to somebody, and when a person leaves who knew it. After each change in Vercel: redeploy.
+When it may be known to somebody, and when a person leaves who knew it.
+
+**On a server of your own**, `clipbomber set <name>` changes one and starts the website again with it. Instead of the steps for `APP_SECRET` below: `clipbomber set APP_SECRET_PREVIOUS` with the old one (`clipbomber secrets` shows it), `clipbomber set APP_SECRET` with a new one (`openssl rand -hex 48`), then `clipbomber tools node scripts/replace-secret.mjs`. After two days, `clipbomber set APP_SECRET_PREVIOUS` with nothing. Keep the old `APP_SECRET` in the password manager for 30 days. After restoring a backup from before the change, set it as `APP_SECRET_PREVIOUS` once more, run `replace-secret.mjs`, and take it away again. After a new `BACKUP_PASSPHRASE`, old backups still need the old one.
+
+**On Vercel**, redeploy after each change:
 
 | Secret                                | How                                                                                                                                                                                            | What happens                                                                               |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -149,21 +168,21 @@ If a secret was committed: replace it first. Taking it out of the history of Git
    ```
    node scripts/new-owner.mjs name@company.com "Full Name"
    ```
-   It prints the end of an address, which works once and for one hour. Put it behind the address of the website and give it only to this person. The old password, the second step and all sessions of the account are gone. The history shows that this was done.
+   On a server of your own: `clipbomber new-owner name@company.com "Full Name"`. It prints the end of an address, or there the whole one, which works once and for one hour. Put it behind the address of the website and give it only to this person. The old password, the second step and all sessions of the account are gone. The history shows that this was done.
 
 ## The kill switch does not go off
 
 The panel stays open while the site is off: `/admin`, Kill switch. If the panel does not work either:
 
 ```
-delete from site_parts where state = 'live' and key = 'switches';
+update site_parts set value = jsonb_set(value, '{isOffline}', 'false'), version = default where key = 'switches';
 ```
 
-Every page is back after five minutes at the latest, with the switches as they are in the code.
+Every page is back after an hour at the latest, or at once after `clipbomber restart`. The other switches stay as they were.
 
 ## A job has failed
 
-Emails and messages to `FORM_ENDPOINT` are tried 6 times, with longer and longer pauses. On Vercel nothing runs by itself in between: waiting jobs run after the next login, invitation or enquiry, and every night. After the sixth time they are "dead":
+Emails and messages to `FORM_ENDPOINT` are tried 6 times, with longer and longer pauses. Nothing runs by itself in between: waiting jobs run after the next login, invitation or enquiry, and every night. After the sixth time they are "dead":
 
 ```
 select id, kind, attempts, last_error, created_at from jobs where status = 'dead';

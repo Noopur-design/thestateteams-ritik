@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LogoMark } from "@/components/icons/LogoMark";
 import type { Role } from "@/lib/admin/types";
 import type { PanelState } from "@/lib/server/auth/panel-state";
+import { OwnServerContext } from "./hosting";
 import { LivePanel } from "./account/LivePanel";
 import { AdminProvider, useAdmin } from "./AdminProvider";
 import { DEMO, Login } from "./Login";
@@ -22,7 +23,12 @@ export function AdminShell({ panel, children }: { panel: PanelState; children: R
   // Whoever opens an invitation has no login yet
   if (usePathname() === "/admin/welcome") return children;
   const frame = <Frame>{children}</Frame>;
-  return panel.mode === "live" ? <LivePanel panel={panel}>{frame}</LivePanel> : <DemoPanel>{frame}</DemoPanel>;
+  if (panel.mode === "demo") return <DemoPanel>{frame}</DemoPanel>;
+  return (
+    <OwnServerContext value={panel.isOwnServer}>
+      <LivePanel panel={panel}>{frame}</LivePanel>
+    </OwnServerContext>
+  );
 }
 
 /** Without a database: everybody chooses a role, and everything stays in the browser */

@@ -123,8 +123,8 @@ test("the offline page answers with 503 and shows texts as texts", async () => {
 });
 
 test("the privacy page says what happens to an enquiry", () => {
-  const text = (isStored: boolean, isForwarded = false, contact = defaults.contact) =>
-    JSON.stringify(privacy.body({ site: { ...defaults, contact }, isStored, isForwarded }));
+  const text = (isStored: boolean, isForwarded = false, contact = defaults.contact, hasLogs = false) =>
+    JSON.stringify(privacy.body({ site: { ...defaults, contact }, isStored, isForwarded, hasLogs }));
   expect(text(false)).toContain("Nothing is stored on this site");
   expect(text(false)).not.toMatch(/90 days|our own database/);
   expect(text(true)).toMatch(/our own database.*90 days.*Digital Personal Data Protection Act/);
@@ -132,5 +132,7 @@ test("the privacy page says what happens to an enquiry", () => {
   expect(text(true)).toMatch(/Backups can hold a copy/);
   expect(text(true)).not.toContain("gets a copy");
   expect(text(true, true)).toContain("gets a copy");
+  expect(text(true)).not.toContain("180 days");
+  expect(text(true, false, defaults.contact, true)).toMatch(/your IP address. Our server keeps this for 180 days/);
   expect(text(false, true, { phone: "", whatsapp: "", email: "", address: "" })).toMatch(/your email address and phone number.*gets a copy/);
 });

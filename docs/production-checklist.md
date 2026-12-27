@@ -10,6 +10,37 @@ The state of every point of "Backend checklist: from scratch to production" for 
 | **Later**   | Not worth it at this size. The note says when it is                       |
 | **No**      | Does not apply here. The note says why                                    |
 
+The tables describe the website on Vercel. **On a server of your own** ([hostinger-vps.md](hostinger-vps.md)), these points are different:
+
+| Point                                      | State | Where, or why                                                                                                                                                                        |
+| ------------------------------------------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| HTTPS, redirect, certificates              | Done  | Caddy, `deploy/caddy/Caddyfile`                                                                                                                                                      |
+| Origin hidden, only port 443               | Done  | Only 80, 443 and SSH are open (`ufw`), and neither the app nor the database can be reached. The address of the server itself is known                                                |
+| Networks, firewall, SSH, patches           | Done  | `ufw`, `fail2ban`, repairs of Ubuntu by themselves, no rights for the containers that they do not need. A key instead of a password for SSH is better still: that is up to the owner |
+| Encrypted environment variables            | No    | They are in a file that only root can read                                                                                                                                           |
+| Encryption at rest                         | Later | Bank account, PAN and second steps are encrypted, the disk is not                                                                                                                    |
+| CDN and DDoS protection                    | Later | None in front. A service such as Cloudflare needs one change first, see [runbooks.md](runbooks.md)                                                                                   |
+| Web application firewall                   | Later | Comes with such a service                                                                                                                                                            |
+| Geo or IP blocking                         | Done  | `ufw`, or the firewall in the dashboard of Hostinger                                                                                                                                 |
+| Auto-scaling, load balancer, several zones | No    | One server. The next step is a larger plan: 50 visitors at once are no load for the smallest one                                                                                     |
+| No single point of failure                 | No    | One server. After a loss, the backup of Hostinger brings it back                                                                                                                     |
+| Bulkheads, load shedding                   | Done  | Each container has its limit of memory, and the app its limits for each address                                                                                                      |
+| Slow query log                             | Done  | `clipbomber logs db`, from one second on                                                                                                                                             |
+| Connection pooler                          | Done  | The pool of the app. There is only one app                                                                                                                                           |
+| Separate environments, staging             | Owner | A second small server with its own address                                                                                                                                           |
+| Zero-downtime deployments                  | Done  | Requests wait in Caddy for the second or two that the new version needs to start                                                                                                     |
+| Rollback in one step                       | Done  | `clipbomber rollback`. By itself, if a new version does not start                                                                                                                    |
+| Build once                                 | Done  | The image that was built and tried is the one that runs, and stays for the way back                                                                                                  |
+| Migration tested on a copy of the data     | Done  | Before every update, by itself                                                                                                                                                       |
+| Daily backups                              | Done  | Every night, kept for 30 days. Back to any minute: later                                                                                                                             |
+| Backups encrypted, in another place        | Owner | They are encrypted, but on the same server. For another place: the backups of the whole server at Hostinger, weekly or daily. Hostinger says that it does not encrypt those          |
+| Restore tested, time recorded              | Done  | Every night, `clipbomber logs night`                                                                                                                                                 |
+| Object storage backed up                   | Owner | The uploads are in the backups of the whole server at Hostinger                                                                                                                      |
+| Central store for logs                     | Done  | The journal of the server, 180 days                                                                                                                                                  |
+| Metrics and dashboards                     | Later | `clipbomber status`, and the graphs of the server at Hostinger                                                                                                                       |
+| Cloud accounts with MFA                    | Owner | Hostinger and GitHub                                                                                                                                                                 |
+| Billing alerts                             | No    | The price is fixed                                                                                                                                                                   |
+
 ## 1. Foundations and project setup
 
 | Point                                         | State   | Where, or why                                                                                                                                                                      |

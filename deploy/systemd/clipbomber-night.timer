@@ -1,0 +1,10 @@
+[Unit]
+Description=ClipBomber: the work of every night
+
+[Timer]
+OnCalendar=*-*-* 02:10:00 Asia/Kolkata
+# After a night without power, it is done in the morning
+Persistent=true
+
+[Install]
+WantedBy=timers.target

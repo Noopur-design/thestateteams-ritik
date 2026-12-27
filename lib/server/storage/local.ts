@@ -1,6 +1,6 @@
 import "server-only";
 import { createWriteStream } from "node:fs";
-import { mkdir, open, rename, rm, stat } from "node:fs/promises";
+import { mkdir, open, rename, rm, stat, statfs } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -15,6 +15,8 @@ const inFolder = (name: string) => {
   if (!NAME.test(name)) throw new Error("This is no name of a file");
   return path.resolve(/*turbopackIgnore: true*/ env.uploadsDir, name);
 };
+/** This much of the disk stays free, in bytes */
+const SPARE = 3e9;
 /** Until a file was checked it has another name, which nobody can ask for */
 const unchecked = (name: string) => `${inFolder(name)}.part`;
 
@@ -26,7 +28,13 @@ const orNothing = <T>(work: Promise<T>) =>
 
 /** A folder on this computer: for development, tests and a server of your own */
 export const local: Storage = {
-  ticket: async ({ id }) => ({ id, way: "server" }),
+  ticket: async ({ id, size }) => {
+    await mkdir(env.uploadsDir, { recursive: true });
+    const { bavail, bsize } = await statfs(env.uploadsDir);
+    // The database lies on the same disk. When that is full, nobody can log in any more to delete something.
+    if (bavail * bsize - size < SPARE) throw invalid("The disk of the server is nearly full. Delete videos that you do not need, or take a larger plan.");
+    return { id, way: "server" };
+  },
   look: async (name) => {
     const file = await orNothing(open(unchecked(name)));
     if (!file) return undefined;

@@ -1,0 +1,130 @@
+# The website on a server of your own, e.g. a VPS of Hostinger: docs/hostinger-vps.md. Do not call it by hand: `clipbomber` fills in
+# the settings and the version. Your own additions go into /opt/clipbomber/compose.override.yaml, which no update touches.
+#
+# Only Caddy can be reached from the internet. The database has no way out and no way in, except for the app and the tools.
+name: clipbomber
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  # The journal of the server keeps them for 180 days, see deploy/systemd/journald.conf
+  logging: { driver: "${LOG_DRIVER:-journald}" }
+
+services:
+  caddy:
+    <<: *common
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    # Straight on the network of the server. Behind Docker's own network, visitors with an IPv6 address would all look the same,
+    # and the limits against guessing passwords would lock them out together.
+    network_mode: host
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      DOMAIN: ${DOMAIN:?}
+      OTHER_DOMAINS: ${OTHER_DOMAINS:-http://unused.localhost}
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      # Says whether the website was stopped on purpose
+      - ${STATE:?}:/state:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    deploy:
+      resources:
+        limits: { memory: 512M, pids: 200 }
+
+  app:
+    <<: *common
+    image: clipbomber-app:${VERSION:?}
+    build:
+      context: ..
+      target: app
+      args: { SITE_URL: "https://${DOMAIN}" }
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [inside, outside]
+    environment:
+      SITE_URL: https://${DOMAIN}
+      DATABASE_URL: postgres://clipbomber_app:${DB_APP_PASSWORD:?}@db:5432/clipbomber
+      DATABASE_POOL: 10
+      TRUSTED_PROXIES: 1
+      APP_SECRET: ${APP_SECRET:?}
+      APP_SECRET_PREVIOUS: ${APP_SECRET_PREVIOUS:-}
+      SETUP_CODE: ${SETUP_CODE:-}
+      CRON_SECRET: ${CRON_SECRET:?}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      FORM_ENDPOINT: ${FORM_ENDPOINT:-}
+    volumes:
+      - uploads:/data
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+      - /app/.next/server/route-cache:uid=1000,gid=1000
+    depends_on:
+      db: { condition: service_healthy }
+    read_only: true
+    stop_grace_period: 20s
+    deploy:
+      resources:
+        limits: { memory: 1500M, pids: 300 }
+
+  db:
+    <<: *common
+    image: postgres:16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    # What its start script needs to hand the files to the user "postgres" and to become that user
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    # Questions that take longer than a second go into the log, without the values in them, which may be about a client
+    command: ["postgres", "-c", "log_min_duration_statement=1000", "-c", "log_parameter_max_length=0"]
+    networks: [inside]
+    environment:
+      POSTGRES_DB: clipbomber
+      POSTGRES_USER: clipbomber_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?}
+    volumes:
+      - database:/var/lib/postgresql/data
+    shm_size: 128m
+    stop_grace_period: 1m
+    healthcheck:
+      # Over the network: while the database is being made, it answers only inside of its own container
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U clipbomber_owner -d clipbomber"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 1s
+      retries: 3
+    deploy:
+      resources:
+        limits: { memory: 1G, pids: 200 }
+
+  # Migrations, backups and restores. Runs only when `clipbomber` calls it.
+  tools:
+    <<: *common
+    restart: "no"
+    profiles: [tools]
+    image: clipbomber-tools:${VERSION:?}
+    build:
+      context: ..
+      target: tools
+      args: { SITE_URL: "https://${DOMAIN}" }
+    networks: [inside]
+    environment:
+      DATABASE_URL_UNPOOLED: postgres://clipbomber_owner:${DB_OWNER_PASSWORD:?}@db:5432/clipbomber
+      APP_ROLE_PASSWORD: ${DB_APP_PASSWORD:?}
+      APP_SECRET: ${APP_SECRET:?}
+      APP_SECRET_PREVIOUS: ${APP_SECRET_PREVIOUS:-}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:?}
+    volumes:
+      - ${BACKUPS:?}:/backups
+    tmpfs: [/tmp]
+    read_only: true
+    depends_on:
+      db: { condition: service_healthy }
+
+networks:
+  inside: { internal: true }
+  outside: {}
+
+volumes:
+  database:
+  uploads:
+  caddy_data:
+  caddy_config:

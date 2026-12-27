@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useIsOwnServer } from "@/components/admin/hosting";
 import { Btn, TextInput } from "@/components/admin/ui";
 import { api } from "@/lib/admin/api";
 import { Note, PasswordInput } from "./fields";
@@ -11,6 +12,7 @@ import { useSend } from "./useSend";
 export function FirstSetup({ onDone }: { onDone: () => Promise<void> }) {
   const [draft, setDraft] = useState({ code: "", name: "", email: "", password: "" });
   const { isBusy, send, fields, problem } = useSend();
+  const isOwnServer = useIsOwnServer();
   const field = (key: keyof typeof draft) => ({
     value: draft[key],
     error: fields[key],
@@ -33,7 +35,11 @@ export function FirstSetup({ onDone }: { onDone: () => Promise<void> }) {
         autoComplete="off"
         autoCapitalize="none"
         spellCheck={false}
-        hint="It is in the settings of the hosting, under the name SETUP_CODE."
+        hint={
+          isOwnServer
+            ? "It was shown at the end of the installation. On the server, “clipbomber secrets” shows it again."
+            : "It is in the settings of the hosting, under the name SETUP_CODE."
+        }
         {...field("code")}
       />
       <TextInput label="Your name" name="name" autoComplete="name" {...field("name")} />

@@ -1,6 +1,8 @@
 /**
- * TODO: once the domain is connected, the exact address that visitors end up on, with or without www, e.g. "https://www.example.com".
- * While it is empty, the address that Vercel gives the site is used.
+ * On a server of your own, `clipbomber domain` sets the address, and this can stay empty.
+ *
+ * TODO, on Vercel: once the domain is connected, the exact address that visitors end up on, with or without www, e.g.
+ * "https://www.example.com". While it is empty, the address that Vercel gives the site is used.
  */
 const ADDRESS: string = "";
 
@@ -15,7 +17,7 @@ export const site = {
   description: "A video clipping agency in India for creators, brands and media teams.",
 
   /** The address of the live site, for link previews and search engines */
-  url: ADDRESS || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""),
+  url: process.env.SITE_URL || ADDRESS || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""),
   /** TODO: set this to true once the real content is in place. Until then search engines are asked to stay away. */
   isSearchable: false,
 

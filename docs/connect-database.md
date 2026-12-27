@@ -1,4 +1,6 @@
-# Connect the database
+# Connect the database on Vercel
+
+For a server of your own, such as a VPS of Hostinger, there is [hostinger-vps.md](hostinger-vps.md) instead. Nothing on this page is needed then.
 
 After these steps the panel at `/admin` has its own accounts, and what you publish shows for every visitor. It takes about 30 minutes, and an iPad is enough. The website stays online the whole time.
 

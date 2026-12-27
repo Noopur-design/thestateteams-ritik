@@ -6,6 +6,7 @@ test.describe.configure({ mode: "serial" });
 
 const owner = { name: "Test Boss", email: "boss@example.com", password: "seven purple umbrellas dance" };
 const editor = { name: "Test Helper", email: "helper@example.com", password: "nine quick lanterns in fog" };
+const setupCode = process.env.E2E_SETUP_CODE ?? "setup-code-for-tests";
 let recoveryCodes: string[] = [];
 let page: Page;
 
@@ -30,7 +31,7 @@ test("the first visit makes the owner, with a second step", async () => {
   await byName("button", "Make the account").click();
   await expect(page.getByRole("alert").filter({ hasText: /\w/ }).or(page.locator("[aria-invalid=true]")).first()).toBeVisible();
 
-  await page.getByLabel("Setup code").fill("setup-code-for-tests");
+  await page.getByLabel("Setup code").fill(setupCode);
   await byName("button", "Make the account").click();
   // An owner cannot go on without it
   await expect(byName("heading", /authenticator app/)).toBeVisible();
@@ -57,7 +58,7 @@ test("the setup works only once", async ({ browser, baseURL }) => {
       const response = await fetch("/api/v1/auth/setup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       return { status: response.status };
     },
-    { code: "setup-code-for-tests", name: "Stranger", email: "stranger@example.com", password: "a long stranger password" },
+    { code: setupCode, name: "Stranger", email: "stranger@example.com", password: "a long stranger password" },
   );
   expect(status).toBeGreaterThanOrEqual(400);
   await stranger.context().close();

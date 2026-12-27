@@ -7,13 +7,13 @@ import { canSendLinks } from "./links";
 
 /** What the owner has to set up first */
 export type Problem = "secret" | "setup-code" | "tables" | "database";
-export type PanelState = { mode: "demo" } | { mode: "live"; problem?: Problem; needsSetup: boolean; hasEmail: boolean };
+export type PanelState = { mode: "demo" } | { mode: "live"; problem?: Problem; needsSetup: boolean; hasEmail: boolean; isOwnServer: boolean };
 
 /** Asked for every visit of the panel. A build may not know the database yet, so nothing of this can be decided there. */
 export async function getPanelState(): Promise<PanelState> {
   await connection();
   if (!isLive()) return { mode: "demo" };
-  const state = { mode: "live", needsSetup: false, hasEmail: canSendLinks() } as const;
+  const state = { mode: "live", needsSetup: false, hasEmail: canSendLinks(), isOwnServer: env.isOwnServer } as const;
   if ((env.secret?.length ?? 0) < 32) return { ...state, problem: "secret" };
   try {
     const needsSetup = !(await hasAccounts());

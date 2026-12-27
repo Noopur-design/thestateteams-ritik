@@ -2,13 +2,12 @@
 #
 #   docker compose up --build        then open http://localhost:3000/admin
 #
-# The passwords in here are only for this computer. For a server of your own, set APP_SECRET, SETUP_CODE and CRON_SECRET to other
-# values, change the passwords of both roles, and put a proxy with HTTPS in front of it (and TRUSTED_PROXIES to 1).
+# The passwords in here are only for this computer. For a server of your own there is deploy/, see docs/hostinger-vps.md.
 name: clipbomber
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     environment:
       POSTGRES_DB: clipbomber
@@ -17,7 +16,8 @@ services:
     volumes:
       - database:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U clipbomber_owner -d clipbomber"]
+      # Over the network: while the database is being made, it answers only inside of its own container
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U clipbomber_owner -d clipbomber"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -27,7 +27,7 @@ services:
 
   # Runs once at each start: the role of the app, the migrations, and what that role may do
   migrate:
-    build: { context: ., target: migrate }
+    build: { context: ., target: tools }
     command: ["node", "scripts/prepare-database.mjs"]
     environment:
       DATABASE_URL_UNPOOLED: postgres://clipbomber_owner:local-owner@db:5432/clipbomber

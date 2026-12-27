@@ -100,7 +100,7 @@ The numbers are next to each route. They are counted in the database, so they ho
 | History                                                       | Without end. It names the person in the team and what was done |
 | Backups on GitHub                                             | 30 days                                                        |
 
-`/api/cron/daily` does this every night at 2:00 in India (`vercel.json`).
+`/api/cron/daily` does this every night at about 2:00 in India (`vercel.json`, or `clipbomber night` on a server of your own).
 
 ## Goals
 
@@ -144,20 +144,22 @@ The OWASP Top 10 of 2021, and what stands against each here. It was reviewed in 
 - **PostgreSQL and plain SQL** instead of an ORM: the queries are few, and a constraint in the database holds for every program. The cost: types of rows are written by hand.
 - **Our own accounts** instead of a service: about five people log in, no client data leaves for another company, and there is no monthly price. The cost: we have to keep this part up to date. It is small and has the most tests.
 - **Limits, queue and cache in PostgreSQL and Next.js** instead of Redis: one thing less to pay and to run. When the counters show up as a load on the database, this is the part to move.
-- **Uploads go from the browser straight to Vercel Blob,** because a function takes 4.5 MB at most. The server hands out a token for one name, type and size, and looks at the file afterwards. Files are public under random names.
+- **Two places to run, one program.** On Vercel, the database and the files are services. On a server of your own (`deploy/`), PostgreSQL runs next to the app, files are in a folder, and Caddy gets the certificates. What differs in the code is in `lib/server/env.ts`: with `BLOB_READ_WRITE_TOKEN` files go to Vercel Blob, `OWN_SERVER` changes some advice in the panel and a line in the privacy policy.
+- **On Vercel, uploads go from the browser straight to Vercel Blob,** because a function takes 4.5 MB at most. The server hands out a token for one name, type and size, and looks at the file afterwards. Files are public under random names.
 - **Drafts are saved for the whole team,** not for each person. Two people see each other's changes, and are told when they change the same thing.
 - **`APP_SECRET` is not in the database.** The cost: without it, the encrypted fields are lost. That is why it belongs into a password manager.
 
 ## A role that may do less
 
-By default the app logs into the database as its owner. It works, but the app could then also delete tables. Better, and set up like this in `compose.yaml`: the app uses the role `clipbomber_app`, which may read and write rows and cannot change the history. For Neon:
+By default the app logs into the database as its owner. It works, but the app could then also delete tables. Better, and set up like this in `compose.yaml` and `deploy/`: the app uses the role `clipbomber_app`, which may read and write rows and cannot change the history. For Neon:
 
 1. Run in its SQL editor: `create role clipbomber_app login password '<a long random password>';` and then the rest of `scripts/app-role.sql`.
 2. In Vercel, `DATABASE_URL` gets the address with a pooler and this role. `DATABASE_URL_UNPOOLED` keeps the owner and the direct address, for the migrations. Variables that come from the Marketplace may be locked: then connect the database with a prefix such as `NEON_`, and add these two by hand.
 
 ## What is not there
 
-- No second region. If Singapore is down, so is the panel. Cached pages may still be served.
+- No second region. On Vercel: if Singapore is down, so is the panel. Cached pages may still be served.
 - No virus scanner for uploads. Only people with an account can upload.
-- The files in Vercel Blob are not in the backup.
+- The uploaded files are not in the backup of the database. On a server of your own, they are in the backups of the whole server at Hostinger.
+- A server of your own is one server. If it is down, so is the website, until it is repaired or its backup runs on another one.
 - Logs are kept as long as the plan of Vercel keeps them, see "Duties in India" in [runbooks.md](runbooks.md).

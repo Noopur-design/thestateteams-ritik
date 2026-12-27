@@ -1,0 +1,647 @@
+#!/usr/bin/env bash
+# The command for the website on a server of your own. `clipbomber help` says what it can do, docs/hostinger-vps.md explains it.
+#
+# In /opt/clipbomber: app/ (this repository), settings.env (passwords and keys), backups/ and state/ (which version is online).
+set -Eeuo pipefail
+export LC_ALL=C.UTF-8
+umask 077
+
+ROOT=${CLIPBOMBER_HOME:-/opt/clipbomber}
+CODE=$ROOT/app
+SETTINGS=$ROOT/settings.env
+STATE=$ROOT/state
+BACKUPS=$ROOT/backups
+KEEP_DAYS=30
+# What a person may change. Everything else is made once and stays.
+CHANGEABLE="RESEND_API_KEY EMAIL_FROM FORM_ENDPOINT SETUP_CODE APP_SECRET APP_SECRET_PREVIOUS BACKUP_PASSPHRASE"
+
+say() { printf '%s\n' "$*"; }
+step() { printf '\n→ %s\n' "$*"; }
+warn() { printf '! %s\n' "$*" >&2; }
+die() {
+  printf '\n✗ %s\n' "$1" >&2
+  shift
+  if (($#)); then printf '  %s\n' "$@" >&2; fi
+  exit 1
+}
+
+# ---------- Settings and state ----------
+
+setting() { sed -n "s/^$1='\(.*\)'\$/\1/p" "$SETTINGS" | tail -n 1; }
+put() {
+  local name=$1 value=$2
+  [[ $value != *"'"* && $value != *$'\n'* ]] || die "A setting cannot contain the character ' or a line break."
+  { grep -v "^$name=" "$SETTINGS" || true; printf "%s='%s'\n" "$name" "$value"; } >"$SETTINGS.new"
+  mv "$SETTINGS.new" "$SETTINGS"
+}
+random() { openssl rand -hex "$1"; }
+remembered() { cat "$STATE/$1" 2>/dev/null || true; }
+remember() { printf '%s\n' "$2" >"$STATE/$1"; }
+forget() { rm -f "$STATE/$1"; }
+
+make_settings() {
+  mkdir -p "$STATE"
+  install -d -m 700 -o 1000 -g 1000 "$BACKUPS"
+  [[ -f $SETTINGS ]] || printf '# Passwords and keys of this server. Never show this file to anybody.\n' >"$SETTINGS"
+  local name
+  for name in DB_OWNER_PASSWORD DB_APP_PASSWORD CRON_SECRET BACKUP_PASSPHRASE; do [[ -n $(setting $name) ]] || put $name "$(random 24)"; done
+  [[ -n $(setting APP_SECRET) ]] || put APP_SECRET "$(random 48)"
+  [[ -n $(setting SETUP_CODE) ]] || put SETUP_CODE "$(random 2)-$(random 2)-$(random 2)-$(random 2)"
+}
+
+# Only one of these commands may work on the server at a time
+lock() {
+  exec 9>"$ROOT/lock"
+  flock "$@" 9 || return 1
+}
+lock_or_die() { lock -w 5 || die "Another clipbomber command is running, perhaps an update. Please try again in a few minutes."; }
+
+# ---------- Docker ----------
+
+VERSION=
+compose() {
+  local files=(-f "$CODE/deploy/compose.yaml")
+  [[ ! -f $ROOT/compose.override.yaml ]] || files+=(-f "$ROOT/compose.override.yaml")
+  VERSION=${VERSION:-$(remembered current)} BACKUPS=$BACKUPS STATE=$STATE docker compose --progress quiet --env-file "$SETTINGS" "${files[@]}" "$@" 9>&-
+}
+# Runs a command in the container with the scripts for the database
+tools() { compose run --rm -T tools "$@" </dev/null; }
+# Asks the app from inside of its container
+ask_app() {
+  # shellcheck disable=SC2016 # This is JavaScript
+  compose exec -T app node -e '
+    const [path, secret] = process.argv.slice(1);
+    // The kill switch of the panel lets everybody pass who has such a cookie. A website that is off on purpose is not broken.
+    const headers = { cookie: "__Host-clipbomber=check", ...(secret ? { authorization: `Bearer ${process.env.CRON_SECRET}` } : {}) };
+    fetch(`http://127.0.0.1:3000${path}`, { headers, redirect: "manual" }).then(
+      async (response) => { if (!response.ok) { console.error(response.status, await response.text()); process.exit(1); } },
+      (error) => { console.error(error.message); process.exit(1); });' "$@" </dev/null
+}
+
+# ---------- Addresses ----------
+
+own_addresses() { ip -o addr show scope global | awk '{ split($4, a, "/"); print a[1] }'; }
+is_private() { [[ $1 =~ ^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.|f[cd]) ]]; }
+public_address() {
+  local address
+  while read -r address; do
+    if [[ $address != *:* ]] && ! is_private "$address"; then say "$address" && return; fi
+  done < <(own_addresses)
+  say "the IPv4 address that the dashboard of Hostinger shows"
+}
+# What the world finds under this name, asked directly, because this server may know old or private answers
+found_at() { for kind in A AAAA; do dig +short +time=3 +tries=2 "$1" $kind @1.1.1.1 2>/dev/null | grep -E '^[0-9a-f.:]+$' || true; done; }
+# 0: this server and nothing else. 1: not (yet). Says what is wrong.
+points_here() {
+  local name=$1 found address own is_good=0
+  own=$(own_addresses)
+  found=$(found_at "$name")
+  if [[ -z $found ]]; then
+    say "$name does not exist in the DNS yet."
+    return 1
+  fi
+  for address in $found; do
+    grep -qxF "$address" <<<"$own" && continue
+    say "$name points to $address, which is another server."
+    is_good=1
+  done
+  return $is_good
+}
+
+# ---------- Versions ----------
+
+# Also repairs what is left when the disk was full or the server went off in the middle of it. Nobody else is at work here, because of
+# the lock. Its files go into the images, where another user has to be able to read them.
+checkout() {
+  (umask 022 && rm -f "$CODE/.git/index.lock" "$CODE/.git/HEAD.lock" && git -C "$CODE" checkout -q --force --detach "$1" && git -C "$CODE" clean -fdq)
+}
+has_images() { docker image inspect "clipbomber-app:$1" "clipbomber-tools:$1" >/dev/null 2>&1; }
+short() { git -C "$CODE" rev-parse --short=12 "$1"; }
+about() { git -C "$CODE" log -1 --date=format:'%d %b %Y, %H:%M' --format='%h of %cd: %s' "$1" 2>/dev/null || say "$1"; }
+
+build() {
+  local log=$STATE/build.log
+  if ! compose build --progress plain app tools >"$log" 2>&1; then
+    tail -n 30 "$log" >&2
+    return 1
+  fi
+}
+prepare_database() { compose up -d --wait --wait-timeout 180 db && tools node scripts/prepare-database.mjs; }
+start_app() {
+  compose up -d --wait --wait-timeout 180 app && ask_app /api/ready && ask_app /
+}
+start_door() {
+  compose up -d caddy || return 1
+  # Its container stays the same when only the file has changed
+  local tries
+  for tries in 1 2 3 4 5; do
+    compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile </dev/null >/dev/null 2>&1 && return
+    sleep "$tries"
+  done
+  return 1
+}
+
+# Old versions and what is left of building them. The one before stays, for `clipbomber rollback`.
+tidy_images() {
+  local image version
+  for image in clipbomber-app clipbomber-tools; do
+    for version in $(docker images "$image" --format '{{.Tag}}'); do
+      [[ $version == "$(remembered current)" || $version == "$(remembered previous)" ]] || docker rmi "$image:$version" >/dev/null 2>&1 || true
+    done
+  done
+  docker image prune -f >/dev/null 2>&1 || true
+  docker builder prune -f --filter until=240h >/dev/null 2>&1 || true
+}
+
+# Builds a version and lets it take over. Whatever goes wrong, the old version stays or comes back.
+put_online() {
+  local new=$1 old
+  old=$(remembered current)
+  local go_back="The website goes on with the version that was online before."
+  [[ -n $old ]] || go_back="Nothing is online yet."
+  give_up() {
+    [[ $new == "$old" ]] || remember skip "$new"
+    if [[ -n $old ]]; then checkout "$old"; fi
+    die "$1" "$go_back" "${@:2}"
+  }
+
+  checkout "$new"
+  VERSION=$new
+  step "Building $(about "$new")"
+  if [[ -n $old ]]; then say "This takes a few minutes. The website stays online meanwhile."; else say "This takes a few minutes."; fi
+  forget retry
+  if ! build; then
+    # Perhaps only the internet was away. The automatic update tries it again after some hours.
+    remember retry "$new"
+    give_up "This version cannot be built." "The whole output is in $STATE/build.log"
+  fi
+
+  if [[ -n $old && $old != "$new" ]]; then
+    step "Saving the database"
+    save_database "before-$new" || give_up "There is no backup, so nothing was changed."
+    step "Trying the new version on a copy of the database"
+    try_backup "$(newest_backup)" || give_up "The database could not be prepared for this version."
+  fi
+  step "Preparing the database"
+  prepare_database || give_up "The database could not be prepared for this version."
+
+  step "Starting"
+  if ! start_app; then
+    compose logs --tail 30 app >&2 || true
+    if [[ -n $old && $old != "$new" ]] && has_images "$old"; then
+      checkout "$old"
+      VERSION=$old
+      if ! start_app; then
+        remember skip "$new"
+        die "The new version does not start, and neither does the old one." "Look at: clipbomber logs app"
+      fi
+    fi
+    give_up "This version does not start."
+  fi
+  start_door || warn "The web server did not take over its settings. Look at: clipbomber logs caddy"
+  if [[ $old != "$new" ]]; then
+    [[ -z $old ]] || remember previous "$old"
+    remember current "$new"
+    forget skip
+  fi
+  forget stopped
+  install_units
+  tidy_images
+}
+
+# ---------- Commands ----------
+
+cmd_update() {
+  local is_auto=0
+  [[ ${1:-} != --auto ]] || is_auto=1
+  if ((is_auto)); then
+    # Whoever stopped the website on purpose does not want it back five minutes later
+    [[ ! -f $STATE/stopped && -n $(remembered current) ]] || return 0
+    lock -n || return 0
+  else
+    lock_or_die
+  fi
+  if ! timeout 60 git -C "$CODE" fetch -q origin main; then
+    die "GitHub does not answer, or no longer shows the repository." "If it was made private: clipbomber key"
+  fi
+  local new
+  new=$(short origin/main)
+  if [[ $new == "$(remembered current)" ]]; then
+    ((is_auto)) || say "This is the newest version already: $(about "$new")"
+    return 0
+  fi
+  if ((is_auto)) && [[ $new == "$(remembered skip)" && -z $(find "$STATE/retry" -mmin +180 2>/dev/null) ]]; then return 0; fi
+  put_online "$new"
+  say
+  say "✓ Online: $(about "$new")"
+}
+
+cmd_rollback() {
+  lock_or_die
+  local bad good
+  bad=$(remembered current)
+  good=$(remembered previous)
+  [[ -n $good ]] || die "There is no version before this one."
+  has_images "$good" || die "The version before, $good, is no longer on this server."
+  step "Going back to $(about "$good")"
+  checkout "$good"
+  VERSION=$good
+  start_app || die "The old version does not start. Look at: clipbomber logs app"
+  start_door || warn "The web server did not take over its settings. Look at: clipbomber logs caddy"
+  remember current "$good"
+  remember previous "$bad"
+  # Not the newest one of GitHub again. The next one after it will come by itself.
+  remember skip "$(short origin/main)"
+  forget retry
+  forget stopped
+  say
+  say "✓ Online: $(about "$good")"
+  say "What was changed in the panel is still there. The next new version on GitHub goes online by itself again."
+}
+
+cmd_domain() {
+  local name=${1:-} trust=${2:-} other reason
+  name=${name,,}
+  name=${name#http://}
+  name=${name#https://}
+  name=${name%%/*}
+  name=${name%.}
+  [[ $name =~ ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$ ]] || die "Which address? For example: clipbomber domain www.example.com"
+  if ! reason=$(points_here "$name"); then
+    [[ $trust == --anyway ]] || die "$reason" \
+      "Make an A record for $name with the value $(public_address), and delete all other A and AAAA records of this name." \
+      "It can take from a few minutes to a day until everybody knows it. Then try it again."
+    warn "$reason There is no certificate until this is right."
+  fi
+  if [[ $name == www.* ]]; then other=${name#www.}; else other=www.$name; fi
+  if [[ $name == *.hstgr.cloud ]]; then
+    other=
+  elif reason=$(points_here "$other"); then
+    say "$other will lead to $name as well."
+  else
+    warn "$other does not lead here yet: $reason"
+    warn "If it should, run this again when it does: clipbomber domain $name"
+    other=
+  fi
+  if [[ -n $(remembered current) ]]; then
+    lock_or_die
+    # The pages carry their address in them, for search engines and link previews. Until it works, the old one stays in the settings.
+    export DOMAIN=$name OTHER_DOMAINS=$other
+    put_online "$(remembered current)"
+  fi
+  put DOMAIN "$name"
+  put OTHER_DOMAINS "$other"
+  [[ -n $(remembered current) ]] || return 0
+  say
+  say "✓ The address is now https://$name"
+  say "The certificate for HTTPS needs up to a minute."
+}
+
+cmd_set() {
+  local name=${1:-} value
+  [[ " $CHANGEABLE " == *" $name "* && -n $name ]] || die "Which setting? One of: $CHANGEABLE"
+  if [[ $name == APP_SECRET || $name == BACKUP_PASSPHRASE ]]; then
+    warn "Read \"Replace a secret\" in docs/runbooks.md first. With a wrong APP_SECRET, logins and bank details cannot be read."
+  fi
+  read -rsp "The value of $name (it does not show while you type; empty takes it away): " value
+  say
+  [[ $name != APP_SECRET || ${#value} -ge 32 ]] || die "APP_SECRET needs at least 32 characters."
+  [[ $name != BACKUP_PASSPHRASE || ${#value} -ge 20 ]] || die "BACKUP_PASSPHRASE needs at least 20 characters."
+  if [[ $name == EMAIL_FROM && -n $value ]]; then
+    local address='[^[:space:]<>@]+@[^[:space:]<>@]+\.[^[:space:]<>@.]+'
+    [[ $value =~ ^$address$ || $value =~ ^[^\<\>@]+\ \<$address\>$ ]] || die "Write it like this: ClipBomber <team@your-domain.com>"
+  fi
+  lock_or_die
+  put "$name" "$value"
+  start_app || die "The website does not start with this value. Set another one."
+  if [[ -n $value ]]; then say "✓ Saved."; else say "✓ Taken away."; fi
+}
+
+cmd_secrets() {
+  say "Save these in your password manager and show them to nobody:"
+  say
+  say "BACKUP_PASSPHRASE  $(setting BACKUP_PASSPHRASE)"
+  say "APP_SECRET         $(setting APP_SECRET)"
+  say
+  say "Without them, no backup can be read on another server."
+  say "The setup code, only for the very first account: $(setting SETUP_CODE)"
+}
+
+save_database() { tools node scripts/backup.mjs "/backups/clipbomber-$(TZ=Asia/Kolkata date +%Y-%m-%d-%H%M%S)-$1.dump.enc"; }
+newest_backup() { find "$BACKUPS" -name '*.dump.enc' -printf '%T@ %f\n' | sort -n | tail -n 1 | cut -d' ' -f2-; }
+
+# Puts a backup into an empty database next to the real one, compares every table, and runs the migrations of this version on it
+try_backup() {
+  local result=0
+  compose exec -T db dropdb -U clipbomber_owner --if-exists clipbomber_check </dev/null 2>/dev/null || return 1
+  compose exec -T db createdb -U clipbomber_owner clipbomber_check </dev/null || return 1
+  # The container fills in its own address, so that no password shows in the list of processes
+  # shellcheck disable=SC2016
+  tools sh -c 'export DATABASE_URL_UNPOOLED="${DATABASE_URL_UNPOOLED%/*}/clipbomber_check" && node scripts/restore.mjs "/backups/$0" && node scripts/migrate.mjs' \
+    "$1" || result=1
+  compose exec -T db dropdb -U clipbomber_owner --if-exists clipbomber_check </dev/null || true
+  return $result
+}
+
+cmd_backup() {
+  lock_or_die
+  save_database by-hand
+  try_backup "$(newest_backup)"
+}
+
+cmd_backups() { TZ=Asia/Kolkata find "$BACKUPS" -name '*.dump.enc' -printf '%TY-%Tm-%Td %TH:%TM  %k KB  %f\n' | sort; }
+
+cmd_restore() {
+  local file=${1:-} word
+  file=${file##*/}
+  [[ -n $file && -f $BACKUPS/$file ]] || die "Which backup? For example: clipbomber restore $(newest_backup)" "clipbomber backups lists them all."
+  say "Everything in the panel goes back to the state of this backup. What was done since then is gone:"
+  say "clients, enquiries, invoices, texts and accounts. The way it is now is saved first."
+  read -rp "Type RESTORE to go on: " word
+  [[ $word == RESTORE ]] || die "Nothing was changed."
+  lock_or_die
+  step "Saving the way it is now"
+  save_database before-restore || die "This did not work, so nothing was changed."
+  local now
+  now=$(newest_backup)
+  step "Putting back $file"
+  compose stop app
+  if tools node scripts/restore.mjs "/backups/$file" --force && prepare_database; then
+    start_app || die "The website does not start. Look at: clipbomber logs app"
+    say
+    say "✓ Done. Everybody has to log in again. If this was a mistake: clipbomber restore $now"
+  else
+    warn "This did not work. Putting back the way it was before."
+    if tools node scripts/restore.mjs "/backups/$now" --force && prepare_database && start_app; then
+      die "The backup could not be read. Everything is as it was before."
+    fi
+    die "This did not work either. The website is stopped, and the data is safe in $BACKUPS/$now"
+  fi
+}
+
+cmd_night() {
+  local failed=()
+  lock -w 3600 || die "Another command has been running for an hour."
+  [[ -n $(remembered current) ]] || return 0
+  step "Saving the database"
+  if save_database night; then
+    step "Trying whether this backup can be put back"
+    try_backup "$(newest_backup)" || failed+=("the test of the backup")
+    find "$BACKUPS" -name '*.dump.enc' -mtime "+$KEEP_DAYS" -delete
+  else
+    failed+=("the backup")
+  fi
+  if [[ ! -f $STATE/stopped ]]; then
+    step "Tidying up in the database"
+    ask_app /api/cron/daily with-secret || failed+=("tidying up")
+  fi
+  local used
+  # What is left of building old versions is the first thing to go
+  (($(disk_used) < 85)) || docker builder prune -af >/dev/null 2>&1 || true
+  used=$(disk_used)
+  ((used < 85)) || failed+=("disk space: $used % are full")
+  if ((${#failed[@]})); then
+    printf '%s\n' "${failed[@]}" >"$STATE/night-failed"
+    die "Not everything went well:" "${failed[@]}"
+  fi
+  forget night-failed
+  date +%s >"$STATE/night"
+}
+
+disk_used() { df --output=pcent "$ROOT" | tail -n 1 | tr -dc 0-9; }
+
+cmd_status() {
+  local domain current code newest until
+  domain=$(setting DOMAIN)
+  current=$(remembered current)
+  if [[ -z $current ]]; then
+    say "Nothing is online yet. Run: clipbomber setup"
+    return
+  fi
+  say "Address     https://$domain"
+  say "Version     $(about "$current")"
+  if [[ -f $STATE/stopped ]]; then
+    say "Website     stopped with \"clipbomber stop\". Start it with: clipbomber start"
+  else
+    code=$(curl -s -o /dev/null -m 30 -w '%{http_code}' --resolve "$domain:443:127.0.0.1" "https://$domain/api/ready" || true)
+    case $code in
+      200) say "Website     works" ;;
+      000) say "Website     no HTTPS yet. Look at: clipbomber logs caddy" ;;
+      *) say "Website     has a problem ($code). Try: clipbomber restart. If that does not help: clipbomber logs app" ;;
+    esac
+  fi
+  until=$(openssl s_client -connect 127.0.0.1:443 -servername "$domain" </dev/null 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+  [[ -z $until ]] || say "HTTPS       until $(date -d "$until" '+%d %b %Y'), renews itself"
+  newest=$(newest_backup)
+  if [[ -n $newest ]]; then say "Backup      $newest"; else say "Backup      none yet. The first one is made tonight, or with: clipbomber backup"; fi
+  if [[ -f $STATE/night-failed ]]; then say "Last night  failed: $(paste -sd, "$STATE/night-failed"). Look at: clipbomber logs night"; fi
+  say "Disk        $(disk_used) % full"
+  say "Memory      $(free -m | awk '/^Mem/ { printf "%d of %d MB in use", $3, $2 }')"
+  if systemctl is-enabled -q clipbomber-update.timer 2>/dev/null; then say "Updates     come from GitHub by themselves"; else say "Updates     only with: clipbomber update"; fi
+  if systemctl is-failed -q clipbomber-update.service 2>/dev/null; then say "            The last try did not work. Look at: clipbomber logs update"; fi
+  if [[ -n $(remembered skip) ]]; then
+    say "            The version $(remembered skip) is left out, because it did not work or was taken back."
+    say "            To try it again: clipbomber update"
+  fi
+  if [[ -f /run/reboot-required ]]; then say "Server      wants a restart for an update of the system. It does this by itself at night"; fi
+}
+
+cmd_logs() {
+  case ${1:-app} in
+    app | caddy | db) compose logs --tail "${2:-200}" "${1:-app}" ;;
+    night | update) journalctl -u "clipbomber-${1}.service" -n "${2:-200}" --no-pager ;;
+    *) die "Whose logs? One of: app, caddy, db, night, update" ;;
+  esac
+}
+
+cmd_stop() {
+  lock_or_die
+  date +%s >"$STATE/stopped"
+  compose stop app
+  say "✓ The website is stopped. Visitors read \"Back in a moment\", and the panel is closed as well. Start it with: clipbomber start"
+}
+cmd_start() {
+  lock_or_die
+  [[ -n $(remembered current) ]] || die "Nothing is installed yet. Run: clipbomber setup"
+  if ! { start_app && start_door; }; then die "The website does not start. Look at: clipbomber logs app"; fi
+  forget stopped
+  say "✓ The website is online."
+}
+cmd_restart() {
+  lock_or_die
+  # Caddy as well: after a mistake in the DNS or the firewall, it then asks for its certificate at once and not in some minutes
+  compose restart app caddy
+  start_app || die "The website does not start. Look at: clipbomber logs app"
+  forget stopped
+  say "✓ The website was started again."
+}
+
+cmd_auto() {
+  case ${1:-} in
+    on) systemctl enable -q --now clipbomber-update.timer && say "✓ New versions from GitHub go online by themselves." ;;
+    off) systemctl disable -q --now clipbomber-update.timer && say "✓ New versions wait until you run: clipbomber update" ;;
+    *) die "clipbomber auto on, or clipbomber auto off" ;;
+  esac
+}
+
+cmd_new_owner() {
+  [[ -n ${1:-} ]] || die 'Whose account? clipbomber new-owner name@example.com "Full Name"'
+  tools node scripts/new-owner.mjs "$@" | sed "s#^/admin#https://$(setting DOMAIN)/admin#; s#^Open this after the address of the website#Open this#"
+}
+
+# For a private repository: a key that may only read this one repository
+cmd_key() {
+  local file=$ROOT/github-key address repo
+  address=$(git -C "$CODE" remote get-url origin)
+  repo=${address#https://github.com/}
+  repo=${repo#git@github.com:}
+  repo=${repo%.git}
+  [[ -f $file ]] || ssh-keygen -q -t ed25519 -N "" -C "clipbomber server" -f "$file"
+  printf 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\n' >"$ROOT/github-host"
+  say "1. Open https://github.com/$repo/settings/keys/new"
+  say "2. Title: Server. Key: the next line. Leave \"Allow write access\" empty. Then press \"Add key\"."
+  say
+  cat "$file.pub"
+  say
+  read -rp "Press Enter when this is done. "
+  git -C "$CODE" config core.sshCommand "ssh -i $file -o IdentitiesOnly=yes -o UserKnownHostsFile=$ROOT/github-host -o StrictHostKeyChecking=yes"
+  if timeout 60 git -C "$CODE" ls-remote -q "git@github.com:$repo.git" main >/dev/null; then
+    git -C "$CODE" remote set-url origin "git@github.com:$repo.git"
+    say "✓ It works. The repository can be private now."
+  else
+    die "GitHub does not take this key yet. Do the two steps again: clipbomber key"
+  fi
+}
+
+cmd_sql() { compose exec db psql -U clipbomber_owner clipbomber; }
+
+# ---------- The first time ----------
+
+install_units() {
+  command -v systemctl >/dev/null || return 0
+  local file is_new=0
+  for file in "$CODE"/deploy/systemd/clipbomber-*; do
+    cmp -s "$file" "/etc/systemd/system/${file##*/}" && continue
+    install -m 644 "$file" /etc/systemd/system/
+    is_new=1
+  done
+  ((!is_new)) || systemctl daemon-reload
+  systemctl enable -q --now clipbomber-night.timer
+  if ! cmp -s "$CODE/deploy/systemd/journald.conf" /etc/systemd/journald.conf.d/clipbomber.conf; then
+    install -D -m 644 "$CODE/deploy/systemd/journald.conf" /etc/systemd/journald.conf.d/clipbomber.conf
+    systemctl restart systemd-journald
+  fi
+}
+
+protect_server() {
+  # Everything is closed except the door for the terminal and the website
+  local port
+  for port in $(sshd -T 2>/dev/null | awk '$1 == "port" { print $2 }' || true) 80 443; do ufw allow "$port/tcp" >/dev/null; done
+  ufw allow 22/tcp >/dev/null
+  ufw allow 443/udp >/dev/null
+  ufw --force enable >/dev/null
+  # Whoever tries passwords for the terminal is shut out for a while, but never the web console of Hostinger, which comes from here
+  printf '[DEFAULT]\nignoreip = 127.0.0.1/8 ::1 169.254.0.0/16\n[sshd]\nenabled = true\n' >/etc/fail2ban/jail.d/clipbomber.conf
+  systemctl restart fail2ban
+  # Repairs of the system come by themselves. If one needs a restart, it happens at 3:45 at night in India.
+  printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' >/etc/apt/apt.conf.d/20auto-upgrades
+  printf 'Unattended-Upgrade::Automatic-Reboot "true";\nUnattended-Upgrade::Automatic-Reboot-Time "%s";\n' \
+    "$(date -d 'TZ="Asia/Kolkata" 03:45' +%H:%M)" >/etc/apt/apt.conf.d/52clipbomber
+}
+
+ask_domain() {
+  local host suggestion answer reason
+  host=$(hostname -f 2>/dev/null || hostname)
+  if [[ $host == *.*.* ]] && points_here "$host" >/dev/null; then suggestion=$host; fi
+  step "The address of the website"
+  say "If your domain points to this server already, type only its address, for example www.example.com"
+  say "The number of this server is $(public_address)."
+  [[ -z ${suggestion:-} ]] || say "If you have no domain yet, press only Enter for $suggestion. You can change it later."
+  while true; do
+    read -rp "Address${suggestion:+ (Enter for $suggestion)}: " answer
+    answer=${answer#clipbomber domain }
+    answer=${answer:-${suggestion:-}}
+    if [[ -z $answer ]]; then
+      warn "The name of this server, $host, is not known in the DNS. Type a domain that points to this server."
+      continue
+    fi
+    # In a shell of its own, so that a mistake asks again instead of ending everything
+    if (cmd_domain "$answer"); then return; fi
+  done
+}
+
+cmd_setup() {
+  lock_or_die
+  make_settings
+  [[ -n $(setting DOMAIN) ]] || ask_domain
+  step "Closing all doors of the server that nobody needs"
+  protect_server
+  install_units
+  if [[ -z $(remembered current) ]]; then
+    systemctl enable -q --now clipbomber-update.timer
+    put_online "$(short HEAD)"
+  fi
+  local domain
+  domain=$(setting DOMAIN)
+  cat <<TEXT
+
+✓ The website is online: https://$domain
+
+  The certificate for HTTPS can need a minute. Then:
+
+  1. Open https://$domain/admin and make your account. The setup code is
+
+         $(setting SETUP_CODE)
+
+  2. Run this command and save what it shows in your password manager:
+
+         clipbomber secrets
+
+  Later, "clipbomber status" says how everything is, and "clipbomber help" what else you can do.
+TEXT
+}
+
+cmd_help() {
+  cat <<'TEXT'
+clipbomber status              How everything is
+clipbomber update              Puts the newest version from GitHub online
+clipbomber rollback            Goes back to the version before
+clipbomber auto on|off         Whether new versions go online by themselves
+clipbomber domain <address>    Changes the address of the website
+clipbomber stop | start        Takes the website down, and brings it back
+clipbomber restart             Starts the website again
+clipbomber logs [app|caddy|db|night|update]
+
+clipbomber backup              Saves the database now. This also happens every night
+clipbomber backups             Lists the backups
+clipbomber restore <file>      Goes back to a backup
+
+clipbomber secrets             Shows what belongs in your password manager
+clipbomber set <name>          Changes a setting, for example RESEND_API_KEY
+clipbomber new-owner <email>   A new way in when no owner can log in any more
+clipbomber key                 Lets this server read the repository after it was made private
+
+For developers: clipbomber sql, clipbomber tools <command>, clipbomber compose <arguments>
+TEXT
+}
+
+main() {
+  local command=${1:-help}
+  shift || true
+  [[ $command != help && $command != --help ]] || { cmd_help && return; }
+  ((EUID == 0)) || die "Only the administrator of the server can do this. Try: sudo clipbomber $command"
+  [[ -f $SETTINGS || $command == setup ]] || die "Nothing is installed yet. See docs/hostinger-vps.md"
+  case $command in
+    status | update | rollback | domain | set | secrets | backup | backups | restore | night | logs | stop | start | restart | auto | key | sql | setup)
+      "cmd_$command" "$@"
+      ;;
+    new-owner) cmd_new_owner "$@" ;;
+    tools) tools "$@" ;;
+    compose) compose "$@" ;;
+    *)
+      cmd_help
+      die "There is no command \"$command\"."
+      ;;
+  esac
+}
+main "$@"

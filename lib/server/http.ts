@@ -194,8 +194,8 @@ type Segment = { params: Promise<Record<string, string | string[] | undefined>> 
 export function route<B = undefined, Q = undefined, P = undefined, const A extends Access = Access>(spec: Spec<B, Q, P, A>, handler: Handler<B, Q, P, A>) {
   const respond = async (request: Request, segment?: Segment): Promise<Response> => {
     const started = performance.now();
-    // proxy.ts sets this header, whatever a visitor sends. Uploads to our own server do not pass there, so theirs does not count.
-    const sentId = new URL(request.url).pathname.endsWith("/file") ? "" : (request.headers.get("x-request-id") ?? "");
+    // proxy.ts sets this header, whatever a visitor sends. Two routes do not pass there, so theirs does not count.
+    const sentId = /\/(file|changes)$/.test(new URL(request.url).pathname) ? "" : (request.headers.get("x-request-id") ?? "");
     const requestId = /^[\w:-]{8,100}$/.test(sentId) ? sentId : crypto.randomUUID();
     let log = root.with({ requestId, route: spec.name, method: request.method });
     let response: Response;

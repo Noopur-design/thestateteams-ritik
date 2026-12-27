@@ -45,6 +45,10 @@ export const env = {
   get trustedProxies() {
     return Number(read("TRUSTED_PROXIES") ?? 0);
   },
+  /** The image from the Dockerfile, set up by deploy/. It keeps its own logs, and its owner has the command `clipbomber`. */
+  get isOwnServer() {
+    return !!read("OWN_SERVER");
+  },
   get isOnVercel() {
     return !!process.env.VERCEL;
   },

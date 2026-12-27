@@ -1,9 +1,16 @@
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { afterAll, expect, test } from "vitest";
+import { afterAll, expect, test, vi } from "vitest";
 import { MOST_BYTES, typeOf } from "@/lib/cms/upload-rules";
 import { closeDb, db, login, sql } from "../helpers";
 import { announce, fileOf, finish, load, send, starts, upload, makeFolder } from "./files";
+
+/** Bytes that are free on the disk, or undefined for the real number */
+let free: number | undefined;
+vi.mock("node:fs/promises", async (original) => {
+  const real = await original<typeof import("node:fs/promises")>();
+  return { ...real, statfs: async (folder: string) => (free === undefined ? real.statfs(folder) : { bavail: free, bsize: 1 }) };
+});
 
 const folder = makeFolder();
 afterAll(closeDb);
@@ -175,4 +182,15 @@ test("the demo has no files on the server", async () => {
   } finally {
     process.env.DATABASE_URL = url;
   }
+});
+
+test("the last space of the disk belongs to the database", async () => {
+  const { cookie } = await login("editor");
+  const file = { name: "Large.mp4", mime: "video/mp4", size: 200e6 };
+  free = 3.1e9;
+  expect((await announce(cookie, file)).error.message).toContain("The disk of the server is nearly full");
+  expect(await db.rows(sql`select 1 from uploads where name = 'Large.mp4'`)).toEqual([]);
+  free = 3.3e9;
+  expect((await announce(cookie, file)).status).toBe(201);
+  free = undefined;
 });

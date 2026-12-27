@@ -29,7 +29,7 @@ To work on the code, start only a database, with one more for the tests:
 
 ```
 docker run --name clipbomber-db -d -p 127.0.0.1:5432:5432 -e POSTGRES_DB=clipbomber \
-  -e POSTGRES_USER=clipbomber_owner -e POSTGRES_PASSWORD=local-owner postgres:16-alpine
+  -e POSTGRES_USER=clipbomber_owner -e POSTGRES_PASSWORD=local-owner postgres:16
 docker exec clipbomber-db createdb -U clipbomber_owner clipbomber_test
 export TEST_DATABASE_URL=postgres://clipbomber_owner:local-owner@localhost:5432/clipbomber_test
 export E2E_DATABASE_URL=$TEST_DATABASE_URL
@@ -56,27 +56,33 @@ npm run dev
 
 ## Deploy
 
-Vercel builds every push to `main` with `npm run vercel-build`, which runs the migrations first. `.github/workflows/ci.yml` checks every pull request.
+There are two ways, and both take every push to `main` by themselves:
 
-| Document                   | For                                                                 |
-| -------------------------- | ------------------------------------------------------------------- |
-| `docs/connect-database.md` | The owner: from the demo to a panel with accounts, step by step     |
-| `docs/admin-panel.md`      | What is in the panel, and where its code is                         |
-| `docs/backend.md`          | How the server works, and why                                       |
-| `docs/runbooks.md`         | Deploy, roll back, attack, data breach, backup, secrets, lost login |
-| `SECURITY.md`              | Reporting a problem                                                 |
+- **A server of your own,** for example a VPS of Hostinger: one command installs everything, see `docs/hostinger-vps.md`. The parts are in `deploy/`.
+- **Vercel** builds with `npm run vercel-build`, which runs the migrations first. The database and the storage come from there as well, see `docs/connect-database.md`.
+
+`.github/workflows/ci.yml` checks every push and every pull request. When something changes that a server needs, `.github/workflows/server.yml` also installs the website like on a server of your own and clicks through it.
+
+| Document                   | For                                                                       |
+| -------------------------- | ------------------------------------------------------------------------- |
+| `docs/hostinger-vps.md`    | The owner: the website on a server of your own, step by step              |
+| `docs/connect-database.md` | The owner: from the demo to a panel with accounts on Vercel, step by step |
+| `docs/admin-panel.md`      | What is in the panel, and where its code is                               |
+| `docs/backend.md`          | How the server works, and why                                             |
+| `docs/runbooks.md`         | Deploy, roll back, attack, data breach, backup, secrets, lost login       |
+| `SECURITY.md`              | Reporting a problem                                                       |
 
 ## Before it goes live
 
 Search for `TODO` in `content/` to find everything that is still missing:
 
-| What                                                                                                                        | Where                               |
-| --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Email address, office address and social profiles. Until then the footer and the contact page show the `examples`           | `content/site.ts`                   |
-| Quotes from clients                                                                                                         | `content/clients.ts`                |
-| Privacy policy and terms (both are drafts)                                                                                  | `content/legal.ts`                  |
-| The domain: connect it in the settings of Vercel, then write the exact address that visitors end up on, with or without www | `ADDRESS` in `content/site.ts`      |
-| Allowing search engines, as the last step. This also fills `/sitemap.xml`                                                   | `isSearchable` in `content/site.ts` |
+| What                                                                                                                                                                                  | Where                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Email address, office address and social profiles. Until then the footer and the contact page show the `examples`                                                                     | `content/site.ts`                   |
+| Quotes from clients                                                                                                                                                                   | `content/clients.ts`                |
+| Privacy policy and terms (both are drafts)                                                                                                                                            | `content/legal.ts`                  |
+| The domain, only on Vercel: connect it in the settings there, then write the exact address that visitors end up on, with or without www. On a server of your own: `clipbomber domain` | `ADDRESS` in `content/site.ts`      |
+| Allowing search engines, as the last step. This also fills `/sitemap.xml`                                                                                                             | `isSearchable` in `content/site.ts` |
 
 ## Adding a clip by hand
 

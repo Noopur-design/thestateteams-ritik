@@ -9,6 +9,9 @@
 archive
 backups
 coverage
+compose.yaml
+deploy
+Dockerfile
 docs
 node_modules
 playwright-report

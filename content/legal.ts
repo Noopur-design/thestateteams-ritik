@@ -8,6 +8,8 @@ export type LegalFacts = {
   isStored: boolean;
   /** Another service gets a copy of every enquiry, see FORM_ENDPOINT */
   isForwarded: boolean;
+  /** On a server of our own, which notes every visit, see deploy/ */
+  hasLogs: boolean;
 };
 
 export type LegalText = {
@@ -76,6 +78,11 @@ export const privacy: LegalText = {
       "What we need to work with you, such as orders, invoices and our messages.",
       ...(facts.isStored
         ? ["Your IP address, for about a day and only as a code that nobody can read, to count how often the form is sent. This keeps out spam."]
+        : []),
+      ...(facts.hasLogs
+        ? [
+            "For each page you open: the time, the page, the browser and your IP address. Our server keeps this for 180 days, so that we can find errors and attacks.",
+          ]
         : []),
       "Cookies, as described below.",
     ),
