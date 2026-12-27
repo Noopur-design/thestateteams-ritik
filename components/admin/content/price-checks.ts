@@ -29,11 +29,11 @@ export function mistakesIn(plan: Plan, { plans, speeds }: Pricing): string[] {
 
 export type OldNumber = { place: string; text: string; words: string[]; href: string };
 
-/** Texts written by hand that name a price, a number of clips or a speed that no plan has any more. They do not follow the prices by themselves. */
+/** Texts written by hand that name a price, a number of clips or a speed that neither a plan nor the trial has any more. They do not follow the prices by themselves. */
 export function textsWithOldNumbers({ pricing, seo, questions, services, text }: SiteDoc): OldNumber[] {
-  const { plans, speeds } = pricing;
-  const amounts = new Set(plans.flatMap((plan) => speedsOf.flatMap((speed) => [plan.prices[speed], monthlyTotal(plan, speed)])));
-  const volumes = new Set(plans.map(({ clips }) => clips));
+  const { plans, speeds, trial } = pricing;
+  const amounts = new Set([trial.price, ...plans.flatMap((plan) => speedsOf.flatMap((speed) => [plan.prices[speed], monthlyTotal(plan, speed)]))]);
+  const volumes = new Set([trial.clips, ...plans.map(({ clips }) => clips)]);
   const oldSpeeds = defaults.pricing.speeds.filter((name) => !speeds.includes(name));
   const number = (digits: string) => Number(digits.replaceAll(",", ""));
   const oldIn = (value: string) => [

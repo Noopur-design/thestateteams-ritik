@@ -5,12 +5,15 @@ import { Suspense, useState, type FormEvent } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
 import { mayBeDemo, useLinks, useSite } from "@/components/cms/SiteProvider";
+import { isTrialChoice, trialChoice } from "@/lib/cms/pricing";
 import type { Pricing } from "@/lib/cms/types";
 
 const NOT_SURE = "Not sure yet";
+const TRIAL = "trial";
 
-/** Every plan has its own delivery times. Without one, only the names of the speeds are left to choose from. */
-const speedsFor = ({ plans, speeds }: Pricing, plan?: string | null) => {
+/** Every plan has its own two delivery times, and the trial has one. Without a plan, only the names of the speeds are left to choose from. */
+const speedsFor = ({ trial, plans, speeds }: Pricing, plan?: string | null) => {
+  if (plan === TRIAL && trial.isOn) return [{ id: "0", label: `${trial.days} days` }];
   const days = plans.find(({ clips }) => String(clips) === plan)?.days;
   return speeds.map((name, i) => ({ id: String(i), label: days ? `${days[i]} days, ${name}` : i ? `${name}, ready sooner` : name }));
 };
@@ -34,7 +37,7 @@ export function ContactForm() {
       [
         `Hi ${name}, I am ${values.name}.`,
         values.contentType && `I record: ${values.contentType}`,
-        values.clipsPerMonth && `Clips a month: ${values.clipsPerMonth}`,
+        values.clipsPerMonth && (isTrialChoice(String(values.clipsPerMonth)) ? values.clipsPerMonth : `Clips a month: ${values.clipsPerMonth}`),
         values.delivery && `Delivery: ${values.delivery}`,
         values.message && `\n${values.message}`,
       ]
@@ -76,7 +79,9 @@ function PlanFields({ plan: firstPlan, delivery: firstDelivery }: { plan?: strin
   const [delivery, setDelivery] = useState(firstDelivery);
   const { pricing } = useSite();
   const speeds = speedsFor(pricing, plan);
+  const isTrial = plan === TRIAL && pricing.trial.isOn;
   const volumes = [
+    ...(pricing.trial.isOn ? [{ id: TRIAL, label: trialChoice(pricing.trial) }] : []),
     ...pricing.plans.map(({ clips }) => ({ id: String(clips), label: `${clips} clips` })),
     { id: "custom", label: `${pricing.plans.at(-1)?.clips ?? ""}+ clips` },
   ];
@@ -94,15 +99,15 @@ function PlanFields({ plan: firstPlan, delivery: firstDelivery }: { plan?: strin
         key={plan}
         label="Delivery"
         name="delivery"
-        options={[...speeds.map(({ label }) => label), NOT_SURE]}
-        defaultValue={delivery === NOT_SURE ? NOT_SURE : speeds.find(({ id }) => id === delivery)?.label}
-        onChange={(chosen) => setDelivery(speeds.find(({ label }) => label === chosen)?.id ?? chosen)}
+        options={[...speeds.map(({ label }) => label), ...(isTrial ? [] : [NOT_SURE])]}
+        defaultValue={isTrial ? speeds[0].label : delivery === NOT_SURE ? NOT_SURE : speeds.find(({ id }) => id === delivery)?.label}
+        onChange={(chosen) => !isTrial && setDelivery(speeds.find(({ label }) => label === chosen)?.id ?? chosen)}
       />
     </>
   );
 }
 
-/** The buttons of the plans lead here with both choices, e.g. ?plan=300&delivery=1 */
+/** The buttons of the plans lead here with both choices, e.g. ?plan=300&delivery=1, or ?plan=trial */
 const PlanFromAddress = () => {
   const params = useSearchParams();
   return <PlanFields key={params.toString()} plan={params.get("plan")} delivery={params.get("delivery")} />;

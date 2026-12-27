@@ -1,7 +1,7 @@
 import { pricing } from "@/content/pricing";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { monthlyTotal, type Speed } from "./cms/pricing";
+import { clipsOf, monthlyTotal, type Speed } from "./cms/pricing";
 import type { Service } from "./page-content";
 
 /**
@@ -43,7 +43,7 @@ export const breadcrumbs = (...pages: [name: string, path: string][]) => ({
   itemListElement: pages.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(path) })),
 });
 
-/** Every plan with its price a month */
+/** The trial, and every plan with its price a month */
 export const plans = () => ({
   "@type": "Service",
   name: "Video clipping",
@@ -51,11 +51,16 @@ export const plans = () => ({
   url: absolute("/pricing"),
   areaServed: "IN",
   provider: provider(),
-  offers: pricing.speeds.flatMap((name, i) =>
-    pricing.plans.map((plan) => ({
-      "@type": "Offer",
-      name: `${plan.clips} clips a month, ${name} delivery within ${plan.days[i]} days`,
-      priceSpecification: { "@type": "UnitPriceSpecification", price: monthlyTotal(plan, i as Speed), priceCurrency: "INR", unitText: "month" },
-    })),
-  ),
+  offers: [
+    ...(pricing.trial.isOn
+      ? [{ "@type": "Offer", name: `Trial for new clients, ${clipsOf(pricing.trial.clips)}, paid once`, price: pricing.trial.price, priceCurrency: "INR" }]
+      : []),
+    ...pricing.speeds.flatMap((name, i) =>
+      pricing.plans.map((plan) => ({
+        "@type": "Offer",
+        name: `${plan.clips} clips a month, ${name} delivery within ${plan.days[i]} days`,
+        priceSpecification: { "@type": "UnitPriceSpecification", price: monthlyTotal(plan, i as Speed), priceCurrency: "INR", unitText: "month" },
+      })),
+    ),
+  ],
 });

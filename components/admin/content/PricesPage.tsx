@@ -10,6 +10,7 @@ import { ChangePrices } from "./ChangePrices";
 import { ItemList, LineList } from "./ItemList";
 import { mistakesIn, textsWithOldNumbers } from "./price-checks";
 import { PlanFields } from "./PlanFields";
+import { TrialPanel } from "./TrialPanel";
 import { showInPreview, WithPreview } from "@/components/admin/SitePreview";
 
 const nameOf = ({ clips }: Plan) => `${clips} clips a month`;
@@ -18,7 +19,7 @@ const nameOf = ({ clips }: Plan) => `${clips} clips a month`;
 export function PricesPage() {
   const { site, change } = useAdmin();
   const { pricing } = site;
-  const { plans, speeds, facts, customTitle, customText, extrasNote } = pricing;
+  const { trial, plans, speeds, facts, customTitle, customText, extrasNote } = pricing;
   const [isChanging, setChanging] = useState(false);
   const set = (part: Partial<Pricing>, note: string) => change("pricing", (now) => ({ ...now, ...part }), note);
   const changePlans = (next: (plans: Plan[]) => Plan[], note: string) => change("pricing", (now) => ({ ...now, plans: next(now.plans) }), note);
@@ -77,6 +78,11 @@ export function PricesPage() {
             )}
           </ItemList>
         </Panel>
+
+        <TrialPanel
+          trial={trial}
+          set={(next, note = "Changed the trial") => change("pricing", (now) => ({ ...now, trial: { ...now.trial, ...next(now.trial) } }), note)}
+        />
 
         <Panel title="Names of the two delivery speeds" text="The slower one comes first.">
           <div className="grid gap-4 xs:grid-cols-2">

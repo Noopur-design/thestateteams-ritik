@@ -46,7 +46,7 @@ export type IconText = { icon: IconName; title: string; text: string };
 export type StyleItem = { id: string; name: string; text: string };
 
 /** A question. With `auto`, the answer is worked out from the prices, so it is always right. */
-export type Question = { question: string; answer: string; auto?: "speeds" | "monthly" | "extras" | "cost" };
+export type Question = { question: string; answer: string; auto?: "speeds" | "monthly" | "extras" | "cost" | "trial" };
 
 export type Plan = {
   clips: number;
@@ -59,7 +59,23 @@ export type Plan = {
   isRecommended?: boolean;
 };
 
+/** A few clips for a small price, paid once, so that new clients can see our work before they choose a plan */
+export type Trial = {
+  isOn: boolean;
+  clips: number;
+  /** Rupees for all of them together */
+  price: number;
+  days: number;
+  /** Next to the delivery time */
+  note: string;
+  bestFor: string;
+  pace: string;
+  /** In place of the facts of the plans */
+  facts: string[];
+};
+
 export type Pricing = {
+  trial: Trial;
   /** The names of the two delivery speeds */
   speeds: [string, string];
   plans: Plan[];

@@ -1,5 +1,6 @@
 import { newId, today } from "@/components/admin/ui";
 import type { Client, Lead, LeadStatus } from "@/lib/admin/types";
+import { isTrialChoice } from "@/lib/cms/pricing";
 import { emailIn, phoneIn } from "./contact";
 import { emptyClient, shortDate } from "./papers";
 
@@ -42,7 +43,7 @@ export const clientFromLead = (lead: Lead): Client => ({
   email: emailIn(lead.contact),
   notes: [
     lead.records && `Records: ${lead.records}`,
-    lead.clips && `Clips a month: ${lead.clips}`,
+    lead.clips && (isTrialChoice(lead.clips) ? lead.clips : `Clips a month: ${lead.clips}`),
     lead.delivery && `Delivery: ${lead.delivery}`,
     lead.message,
     lead.notes,
@@ -56,10 +57,10 @@ export const clientFromLead = (lead: Lead): Client => ({
 /** The first message to somebody who asked us something */
 export const firstMessage = ({ name, records, clips }: Lead, us: string) =>
   [
-    `Hi${name ? ` ${name}` : ""}, this is ${us}. Thank you for your enquiry${/\d/.test(clips) ? ` about ${clips} a month` : ""}.`,
+    `Hi${name ? ` ${name}` : ""}, this is ${us}. Thank you for your enquiry${isTrialChoice(clips) ? " about the trial" : /\d/.test(clips) ? ` about ${clips} a month` : ""}.`,
     // Not the answer "A mix, or something else" of the form
     records && !records.startsWith("A mix") && `You record: ${records}.`,
-    "Can you send us a link to one of your videos? Then we can tell you which plan fits.",
+    `Can you send us a link to one of your videos? Then we can ${isTrialChoice(clips) ? "start" : "tell you which plan fits"}.`,
   ]
     .filter(Boolean)
     .join(" ");

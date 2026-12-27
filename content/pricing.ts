@@ -2,11 +2,23 @@ import type { IconText, Pricing } from "@/lib/cms/types";
 
 /**
  * The plans. Each has two delivery times with a price per clip: first the slower one, then the faster one.
+ * The trial is no plan: it is paid once and has one delivery time.
  * Monthly totals, savings and the answers about prices are worked out from these numbers, see lib/cms/pricing.ts.
  */
 export const pricing: Pricing = {
   speeds: ["Standard", "Priority"],
+  trial: {
+    isOn: true,
+    clips: 3,
+    price: 299,
+    days: 3,
+    note: "Once for new clients",
+    bestFor: "See what we find in your own recording",
+    pace: "Before you choose a plan",
+    facts: ["Hand-picked moments", "Animated captions", "One revision round", "Vertical, 1080\u00a0×\u00a01920"],
+  },
   plans: [
+    { clips: 50, days: [7, 5], prices: [369, 469], bestFor: "A new channel that wants to post every day", pace: "More than 1 post a day" },
     { clips: 100, days: [10, 7], prices: [349, 449], bestFor: "One channel that posts every day", pace: "More than 3 posts a day" },
     { clips: 200, days: [15, 10], prices: [329, 429], bestFor: "Two channels, or one that posts more often", pace: "More than 6 posts a day" },
     { clips: 300, days: [25, 18], prices: [309, 409], bestFor: "Three channels or hosts, each posting every day", pace: "10 posts a day", isRecommended: true },

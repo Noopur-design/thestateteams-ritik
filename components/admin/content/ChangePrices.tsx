@@ -72,7 +72,7 @@ function PriceForm({ onClose }: { onClose: () => void }) {
           label={how.unit === "percent" ? "How many percent" : "How many rupees per clip"}
           value={how.amount}
           onChange={(amount) => setHow({ ...how, amount })}
-          hint="Results are rounded to whole rupees."
+          hint="Results are rounded to whole rupees. The trial keeps its price."
         />
         <Select
           label="Which prices"

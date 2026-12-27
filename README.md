@@ -49,7 +49,7 @@ Until a database is connected, a clip that every visitor should see goes into th
 
 | To change | Edit |
 |---|---|
-| Plans, prices and what is included | `content/pricing.ts` (monthly totals follow from the price per clip) |
+| Plans, the trial, prices and what is included | `content/pricing.ts` (monthly totals follow from the price per clip) |
 | WhatsApp number behind every "Discuss Your Project" button, and the phone number | `contact` in `content/site.ts` |
 | Services | `content/services.ts` |
 | Titles, paragraphs and buttons | `lib/cms/texts.ts` |

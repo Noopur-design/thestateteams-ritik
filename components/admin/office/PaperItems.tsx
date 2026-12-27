@@ -8,8 +8,8 @@ import { canOpen } from "@/components/admin/navigation";
 import { Btn, Empty, IconBtn, MoveButtons, moved, NumberInput, Panel, Sheet, Tabs, TextArea, TextInput } from "@/components/admin/ui";
 import { lineTotal, money, toPaise } from "@/lib/admin/money";
 import type { PaperItem } from "@/lib/admin/types";
-import type { Speed } from "@/lib/cms/pricing";
-import { emptyItem, isEmptyItem, planItem } from "./papers";
+import { clipsOf, type Speed } from "@/lib/cms/pricing";
+import { emptyItem, isEmptyItem, planItem, trialItem } from "./papers";
 
 /** The lines of a quotation or invoice */
 export function PaperItems({ items, onChange, error }: { items: PaperItem[]; onChange: (items: PaperItem[]) => void; error?: string }) {
@@ -82,7 +82,23 @@ export function PaperItems({ items, onChange, error }: { items: PaperItem[]; onC
   );
 }
 
-/** The plans from the pricing page with both delivery times */
+const PlanRow = ({ name, text, item, onChoose }: { name: string; text: string; item: PaperItem; onChoose: (item: PaperItem) => void }) => (
+  <li>
+    <button
+      type="button"
+      onClick={() => onChoose(item)}
+      className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 rounded-[14px] bg-neutral-300 px-4 py-3 text-left transition-colors hover:bg-neutral-500"
+    >
+      <span>
+        <span className="block text-[1rem] font-semibold">{name}</span>
+        <span className="block text-[0.875rem] text-ink-300">{text}</span>
+      </span>
+      <span className="text-[1.0625rem] font-semibold tabular-nums">{money(lineTotal(item))}</span>
+    </button>
+  </li>
+);
+
+/** The trial, and the plans from the pricing page with both delivery times */
 function PlanSheet({ onChoose, onClose }: { onChoose: (item: PaperItem) => void; onClose: () => void }) {
   const { site, me } = useAdmin();
   const { pricing } = site;
@@ -97,24 +113,24 @@ function PlanSheet({ onChoose, onClose }: { onChoose: (item: PaperItem) => void;
           onChange={setSpeed}
           items={pricing.speeds.map((name, i) => ({ value: i ? "1" : "0", label: name }))}
         />
-        {pricing.plans.length ? (
+        {pricing.plans.length || pricing.trial.isOn ? (
           <ul className="grid list-none gap-2 p-0">
+            {pricing.trial.isOn && (
+              <PlanRow
+                name={`Trial with ${clipsOf(pricing.trial.clips)}`}
+                text={`Within ${pricing.trial.days} days, paid once`}
+                item={trialItem(pricing.trial)}
+                onChoose={onChoose}
+              />
+            )}
             {pricing.plans.map((plan) => (
-              <li key={plan.clips}>
-                <button
-                  type="button"
-                  onClick={() => onChoose(planItem(plan, mode, pricing))}
-                  className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 rounded-[14px] bg-neutral-300 px-4 py-3 text-left transition-colors hover:bg-neutral-500"
-                >
-                  <span>
-                    <span className="block text-[1rem] font-semibold">{plan.clips} clips a month</span>
-                    <span className="block text-[0.875rem] text-ink-300">
-                      Within {plan.days[mode]} days, {money(toPaise(plan.prices[mode]))} per clip
-                    </span>
-                  </span>
-                  <span className="text-[1.0625rem] font-semibold tabular-nums">{money(lineTotal({ quantity: plan.clips, rate: plan.prices[mode] }))}</span>
-                </button>
-              </li>
+              <PlanRow
+                key={plan.clips}
+                name={`${plan.clips} clips a month`}
+                text={`Within ${plan.days[mode]} days, ${money(toPaise(plan.prices[mode]))} per clip`}
+                item={planItem(plan, mode, pricing)}
+                onChoose={onChoose}
+              />
             ))}
           </ul>
         ) : (

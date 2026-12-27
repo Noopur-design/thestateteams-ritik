@@ -28,7 +28,7 @@ export const seo: Record<string, { title: string; description: string }> = {
   },
   "/pricing": {
     title: `Video Clipping Prices: ${rupees(largest.prices[0])} to ${rupees(smallest.prices[1])} per Clip`,
-    description: `Monthly plans for ${smallest.clips} to ${largest.clips} clips. ${smallest.clips} clips cost ${rupees(monthlyTotal(smallest, 0))} within ${smallest.days[0]} days, or ${rupees(monthlyTotal(smallest, 1))} within ${smallest.days[1]}. The more you order, the less each one costs.`,
+    description: `Monthly plans for ${smallest.clips} to ${largest.clips} clips. ${smallest.clips} clips cost ${rupees(monthlyTotal(smallest, 0))} within ${smallest.days[0]} days, or ${rupees(monthlyTotal(smallest, 1))} within ${smallest.days[1]}. Try ${pricing.trial.clips} clips for ${rupees(pricing.trial.price)} first.`,
   },
   "/get-in-touch": {
     title: `Contact ${site.name} on WhatsApp or by Phone`,

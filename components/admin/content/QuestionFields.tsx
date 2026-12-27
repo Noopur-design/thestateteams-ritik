@@ -12,6 +12,7 @@ const sources: { value: Source; label: string }[] = [
   { value: "speeds", label: "From the prices: how the two speeds differ" },
   { value: "monthly", label: "From the prices: how a monthly price is worked out" },
   { value: "cost", label: "From the prices: what the smallest plan costs" },
+  { value: "trial", label: "From the prices: what the trial costs" },
   { value: "extras", label: "From the prices: what may cost extra" },
 ];
 

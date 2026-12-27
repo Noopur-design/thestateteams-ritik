@@ -1,8 +1,8 @@
 import { newId, today } from "@/components/admin/ui";
 import { isGstin, money, stateOf, totalsOf } from "@/lib/admin/money";
 import type { Business, Client, Lead, Office, Paper, PaperItem } from "@/lib/admin/types";
-import type { Speed } from "@/lib/cms/pricing";
-import type { Plan, Pricing } from "@/lib/cms/types";
+import { clipsOf, isTrialChoice, type Speed } from "@/lib/cms/pricing";
+import type { Plan, Pricing, Trial } from "@/lib/cms/types";
 
 export type Kind = Paper["kind"];
 export const kinds = {
@@ -123,8 +123,18 @@ export const planItem = ({ clips, days, prices }: Plan, speed: Speed, { speeds, 
   rate: prices[speed],
 });
 
-/** The plan that somebody chose in the form, which sends "100 clips" and "10 days, Standard" */
+/** The trial as an item. It has one price for all its clips. */
+export const trialItem = ({ clips, price, days, facts }: Trial): PaperItem => ({
+  id: newId(),
+  description: `Trial with ${clipsOf(clips)}, delivered within ${days} days`,
+  detail: facts.join(". "),
+  quantity: 1,
+  rate: price,
+});
+
+/** The plan or the trial that somebody chose in the form, which sends "100 clips" and "10 days, Standard" */
 export function planOfLead({ clips, delivery }: Lead, pricing: Pricing) {
+  if (isTrialChoice(clips)) return trialItem(pricing.trial);
   const plan = pricing.plans.find((entry) => clips.trim() === `${entry.clips} clips` || clips.trim() === String(entry.clips));
   const speed: Speed = delivery.trim().toLowerCase().includes(pricing.speeds[1].toLowerCase()) ? 1 : 0;
   return plan && planItem(plan, speed, pricing);

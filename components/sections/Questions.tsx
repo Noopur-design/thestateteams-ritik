@@ -18,7 +18,9 @@ export function Questions({ title, items }: Props) {
   const { getStarted } = useLinks();
   const { pricing } = useSite();
   const text = useText();
-  if (!items.length) return null;
+  // The question about the trial goes together with the trial
+  const asked = items.filter(({ auto }) => auto !== "trial" || pricing.trial.isOn);
+  if (!asked.length) return null;
   return (
     <section className="container-sm my-section">
       <div className="grid items-start gap-x-fluid-lg gap-y-fluid-lg md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -28,7 +30,7 @@ export function Questions({ title, items }: Props) {
             {text("button.question")}
           </Button>
         </div>
-        <Accordion items={items.map((item) => ({ question: item.question, answer: answerTo(item, pricing) }))} />
+        <Accordion items={asked.map((item) => ({ question: item.question, answer: answerTo(item, pricing) }))} />
       </div>
     </section>
   );

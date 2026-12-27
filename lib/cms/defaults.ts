@@ -60,6 +60,12 @@ export const defaults: SiteDoc = {
 /** The first version with everything that was changed since. Changes are kept per top-level key. */
 export const withChanges = (...changes: (Partial<SiteDoc> | null | undefined)[]): SiteDoc => {
   const doc = Object.assign({}, defaults, ...changes) as SiteDoc;
-  // Texts and pages that were added to the code later still need their first version
-  return { ...doc, text: { ...defaults.text, ...doc.text }, seo: { ...defaults.seo, ...doc.seo }, switches: { ...defaults.switches, ...doc.switches } };
+  // The trial, and texts and pages that were added to the code later still need their first version
+  return {
+    ...doc,
+    pricing: { ...defaults.pricing, ...doc.pricing },
+    text: { ...defaults.text, ...doc.text },
+    seo: { ...defaults.seo, ...doc.seo },
+    switches: { ...defaults.switches, ...doc.switches },
+  };
 };

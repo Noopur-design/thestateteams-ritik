@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, BtnLink, moment, Select, Sheet, Tabs, TextArea, TextInput, today } from "@/components/admin/ui";
 import type { Lead } from "@/lib/admin/types";
+import { trialChoice } from "@/lib/cms/pricing";
 import { callLink, chatLink, clientOfLead, fullNumber } from "./contact";
 import { clientFromLead, emptyLead, firstMessage, followUpText, isFollowUpDue, leadStates, sources } from "./leads";
 import { Notice } from "./parts";
@@ -49,6 +50,7 @@ function LeadFields({ value, onChange, error }: { value: Lead; onChange: (part: 
         ))}
       </datalist>
       <datalist id={`${id}-clips`}>
+        {pricing.trial.isOn && <option value={trialChoice(pricing.trial)} />}
         {pricing.plans.map(({ clips }) => (
           <option key={clips} value={`${clips} clips`} />
         ))}

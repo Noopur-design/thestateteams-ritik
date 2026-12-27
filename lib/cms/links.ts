@@ -1,4 +1,5 @@
 import type { LinkData } from "@/lib/page-content";
+import { clipsOf, rupees } from "./pricing";
 import type { SiteDoc } from "./types";
 
 const digits = (number: string) => number.replace(/\D/g, "");
@@ -26,6 +27,9 @@ export function linksOf({ name, contact, text, pricing }: Pick<SiteDoc, "name" |
         `/get-in-touch?plan=${clips}&delivery=${speed}`
       );
     },
+    trialLink:
+      whatsappLink(`Hi ${name}, I would like to try you with ${clipsOf(pricing.trial.clips)} for ${rupees(pricing.trial.price)}.`) ||
+      "/get-in-touch?plan=trial",
     customPlanLink: whatsappLink(`Hi ${name}, I need more than ${pricing.plans.at(-1)?.clips} clips a month.`) || "/get-in-touch?plan=custom",
   };
 }
