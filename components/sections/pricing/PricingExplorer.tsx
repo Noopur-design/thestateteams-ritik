@@ -7,7 +7,7 @@ import { useLinks, useSite } from "@/components/cms/SiteProvider";
 import { ActionPanel } from "@/components/ui/ActionPanel";
 import { Button } from "@/components/ui/Button";
 import { SegmentedControls } from "@/components/ui/SegmentedControls";
-import { clipsOf, monthlyTotal, rupees, type Speed } from "@/lib/cms/pricing";
+import { clipsOf, daysOf, monthlyTotal, rupees, type Speed } from "@/lib/cms/pricing";
 import type { Plan, Trial } from "@/lib/cms/types";
 import { prefersReducedMotion } from "@/lib/device";
 import { gsap } from "@/lib/gsap";
@@ -108,7 +108,7 @@ function PlanCard({ plan, hasDetails }: { plan: Plan; hasDetails?: boolean }) {
         variant={isFeatured ? "accent" : "ink"}
         fullWidth
         className="mt-auto px-3!"
-        aria-label={`Discuss ${clips} clips a month, delivered within ${days[mode]} days`}
+        aria-label={`Discuss ${clips} clips a month, delivered within ${daysOf(days[mode])}`}
       >
         Discuss {clips} clips
       </Button>
@@ -135,7 +135,7 @@ function TrialCard({ trial, hasDetails }: { trial: Trial; hasDetails?: boolean }
       <div>
         <p className={deliveryTitle}>Delivered within</p>
         <p className="flex flex-col items-center gap-1 rounded-full bg-white px-4 py-3 text-center leading-none">
-          <span className="text-md-medium leading-none font-semibold">{days} days</span>
+          <span className="text-md-medium leading-none font-semibold">{daysOf(days)}</span>
           <span className="text-sm leading-none font-normal opacity-75">{note}</span>
         </p>
       </div>
@@ -161,7 +161,7 @@ const DeliveryTime = ({ plan: { clips, days, isRecommended: isFeatured }, mode, 
         onSelect={(index) => onSelect(index as Speed)}
         tabs={speeds.map((name, i) => (
           <span key={i} className="flex flex-col items-center gap-1 leading-none">
-            <span className="text-md-medium leading-none font-semibold">{days[i]} days</span>
+            <span className="text-md-medium leading-none font-semibold">{daysOf(days[i])}</span>
             <span className="text-sm leading-none font-normal opacity-75">{name}</span>
           </span>
         ))}
@@ -195,8 +195,8 @@ const Volume = ({ plan }: { plan: Plan }) => {
   const most = Math.max(...useSite().pricing.plans.map(({ clips }) => clips));
   const filled = Math.max(0.25, (plan.clips / most) * BARS);
   return (
-    // The narrowest phones have no room for it next to the price
-    <div className="flex shrink-0 gap-1.5 max-[374px]:hidden" aria-hidden="true">
+    // Narrow phones, and phones with large text, have no room for it next to the price
+    <div className="flex shrink-0 gap-1.5 max-sm:@max-[18.25rem]:hidden" aria-hidden="true">
       {Array.from({ length: BARS }, (_, i) => (
         <span key={i} className="aspect-9/16 h-9 overflow-hidden rounded-[5px] bg-current/12">
           <span className="block h-full bg-accent" style={{ width: `${Math.min(1, Math.max(0, filled - i)) * 100}%` }} />

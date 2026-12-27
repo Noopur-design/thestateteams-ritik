@@ -32,8 +32,11 @@ export type OldNumber = { place: string; text: string; words: string[]; href: st
 /** Texts written by hand that name a price, a number of clips or a speed that neither a plan nor the trial has any more. They do not follow the prices by themselves. */
 export function textsWithOldNumbers({ pricing, seo, questions, services, text }: SiteDoc): OldNumber[] {
   const { plans, speeds, trial } = pricing;
-  const amounts = new Set([trial.price, ...plans.flatMap((plan) => speedsOf.flatMap((speed) => [plan.prices[speed], monthlyTotal(plan, speed)]))]);
-  const volumes = new Set([trial.clips, ...plans.map(({ clips }) => clips)]);
+  const amounts = new Set([
+    ...(trial.isOn ? [trial.price] : []),
+    ...plans.flatMap((plan) => speedsOf.flatMap((speed) => [plan.prices[speed], monthlyTotal(plan, speed)])),
+  ]);
+  const volumes = new Set([...(trial.isOn ? [trial.clips] : []), ...plans.map(({ clips }) => clips)]);
   const oldSpeeds = defaults.pricing.speeds.filter((name) => !speeds.includes(name));
   const number = (digits: string) => Number(digits.replaceAll(",", ""));
   const oldIn = (value: string) => [

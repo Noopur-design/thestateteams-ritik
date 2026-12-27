@@ -1,5 +1,5 @@
 import type { LinkData } from "@/lib/page-content";
-import { clipsOf, rupees } from "./pricing";
+import { clipsOf, daysOf, rupees } from "./pricing";
 import type { SiteDoc } from "./types";
 
 const digits = (number: string) => number.replace(/\D/g, "");
@@ -23,7 +23,7 @@ export function linksOf({ name, contact, text, pricing }: Pick<SiteDoc, "name" |
     planLink: (clips: number, speed: 0 | 1) => {
       const days = pricing.plans.find((plan) => plan.clips === clips)?.days[speed];
       return (
-        whatsappLink(`Hi ${name}, I am interested in ${clips} clips a month, delivered within ${days} days (${pricing.speeds[speed]}).`) ||
+        whatsappLink(`Hi ${name}, I am interested in ${clips} clips a month, delivered within ${daysOf(days ?? 0)} (${pricing.speeds[speed]}).`) ||
         `/get-in-touch?plan=${clips}&delivery=${speed}`
       );
     },

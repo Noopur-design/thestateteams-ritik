@@ -1,7 +1,7 @@
 import { newId, today } from "@/components/admin/ui";
 import { isGstin, money, stateOf, totalsOf } from "@/lib/admin/money";
 import type { Business, Client, Lead, Office, Paper, PaperItem } from "@/lib/admin/types";
-import { clipsOf, isTrialChoice, type Speed } from "@/lib/cms/pricing";
+import { clipsOf, daysOf, isTrialChoice, trialAskedFor, type Speed } from "@/lib/cms/pricing";
 import type { Plan, Pricing, Trial } from "@/lib/cms/types";
 
 export type Kind = Paper["kind"];
@@ -117,7 +117,7 @@ export const isEmptyItem = ({ description, detail, rate }: PaperItem) => !descri
 /** A plan from the pricing page as an item: quantity and rate give the price of a month */
 export const planItem = ({ clips, days, prices }: Plan, speed: Speed, { speeds, facts }: Pricing): PaperItem => ({
   id: newId(),
-  description: `${clips} clips a month, delivered within ${days[speed]} days`,
+  description: `${clips} clips a month, delivered within ${daysOf(days[speed])}`,
   detail: [`${speeds[speed]} delivery`, ...facts].join(". "),
   quantity: clips,
   rate: prices[speed],
@@ -126,15 +126,15 @@ export const planItem = ({ clips, days, prices }: Plan, speed: Speed, { speeds, 
 /** The trial as an item. It has one price for all its clips. */
 export const trialItem = ({ clips, price, days, facts }: Trial): PaperItem => ({
   id: newId(),
-  description: `Trial with ${clipsOf(clips)}, delivered within ${days} days`,
-  detail: facts.join(". "),
+  description: `Trial with ${clipsOf(clips)}, delivered within ${daysOf(days)}`,
+  detail: ["Paid once", ...facts].join(". "),
   quantity: 1,
   rate: price,
 });
 
 /** The plan or the trial that somebody chose in the form, which sends "100 clips" and "10 days, Standard" */
 export function planOfLead({ clips, delivery }: Lead, pricing: Pricing) {
-  if (isTrialChoice(clips)) return trialItem(pricing.trial);
+  if (isTrialChoice(clips)) return trialItem(trialAskedFor(clips, delivery.trim(), pricing.trial));
   const plan = pricing.plans.find((entry) => clips.trim() === `${entry.clips} clips` || clips.trim() === String(entry.clips));
   const speed: Speed = delivery.trim().toLowerCase().includes(pricing.speeds[1].toLowerCase()) ? 1 : 0;
   return plan && planItem(plan, speed, pricing);
@@ -156,7 +156,8 @@ export function newPaper(kind: Kind, office: Office): Paper {
     taxRate: business.gstin ? business.taxRate : 0,
     status: "draft",
     payments: [],
-    notes: isInvoice ? business.invoiceNotes : business.quoteNotes,
+    // The first note of older demos was wrong for the trial, which is paid once
+    notes: isInvoice ? business.invoiceNotes : business.quoteNotes.replace(/^Prices are per month and in Indian rupees\.$/, "Prices are in Indian rupees."),
     terms: business.terms,
     createdAt: new Date().toISOString(),
   };

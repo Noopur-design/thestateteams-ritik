@@ -144,6 +144,7 @@ const noteOn = ({ isOfService, items }: QuestionList) =>
 
 function Items({ list, isFound }: { list: QuestionList; isFound?: (item: Question) => boolean }) {
   const { pricing } = useAdmin().site;
+  const isGone = ({ auto }: Question) => auto === "trial" && !pricing.trial.isOn;
   return (
     <ItemList<Question>
       items={list.items}
@@ -153,7 +154,8 @@ function Items({ list, isFound }: { list: QuestionList; isFound?: (item: Questio
       text={(item) => answerTo(item, pricing)}
       tags={(item) => (
         <>
-          {item.auto && <Tag tone="good">From your prices</Tag>}
+          {item.auto && !isGone(item) && <Tag tone="good">From your prices</Tag>}
+          {isGone(item) && <Tag tone="warn">Not on the website</Tag>}
           {!item.auto && !item.answer.trim() && <Tag tone="bad">No answer</Tag>}
         </>
       )}

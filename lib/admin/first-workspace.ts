@@ -103,7 +103,7 @@ export const firstOffice = (): Office => ({
     dueDays: 7,
     quoteDays: 15,
     invoiceNotes: "Thank you for working with us.",
-    quoteNotes: "Prices are per month and in Indian rupees.",
+    quoteNotes: "Prices are in Indian rupees.",
     terms: "One revision round is included for each batch. Extra work is agreed in writing before it starts.",
   },
   clients: [studio, school],

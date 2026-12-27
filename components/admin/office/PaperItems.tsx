@@ -8,7 +8,7 @@ import { canOpen } from "@/components/admin/navigation";
 import { Btn, Empty, IconBtn, MoveButtons, moved, NumberInput, Panel, Sheet, Tabs, TextArea, TextInput } from "@/components/admin/ui";
 import { lineTotal, money, toPaise } from "@/lib/admin/money";
 import type { PaperItem } from "@/lib/admin/types";
-import { clipsOf, type Speed } from "@/lib/cms/pricing";
+import { clipsOf, daysOf, type Speed } from "@/lib/cms/pricing";
 import { emptyItem, isEmptyItem, planItem, trialItem } from "./papers";
 
 /** The lines of a quotation or invoice */
@@ -118,7 +118,7 @@ function PlanSheet({ onChoose, onClose }: { onChoose: (item: PaperItem) => void;
             {pricing.trial.isOn && (
               <PlanRow
                 name={`Trial with ${clipsOf(pricing.trial.clips)}`}
-                text={`Within ${pricing.trial.days} days, paid once`}
+                text={`Within ${daysOf(pricing.trial.days)}, paid once`}
                 item={trialItem(pricing.trial)}
                 onChoose={onChoose}
               />
@@ -127,7 +127,7 @@ function PlanSheet({ onChoose, onClose }: { onChoose: (item: PaperItem) => void;
               <PlanRow
                 key={plan.clips}
                 name={`${plan.clips} clips a month`}
-                text={`Within ${plan.days[mode]} days, ${money(toPaise(plan.prices[mode]))} per clip`}
+                text={`Within ${daysOf(plan.days[mode])}, ${money(toPaise(plan.prices[mode]))} per clip`}
                 item={planItem(plan, mode, pricing)}
                 onChoose={onChoose}
               />

@@ -5,7 +5,7 @@ import { Suspense, useState, type FormEvent } from "react";
 import { Form, type FormValues } from "@/components/ui/form/Form";
 import { SelectField, TextArea, TextField } from "@/components/ui/form/fields";
 import { mayBeDemo, useLinks, useSite } from "@/components/cms/SiteProvider";
-import { isTrialChoice, trialChoice } from "@/lib/cms/pricing";
+import { daysOf, isTrialChoice, trialChoice, trialDelivery } from "@/lib/cms/pricing";
 import type { Pricing } from "@/lib/cms/types";
 
 const NOT_SURE = "Not sure yet";
@@ -13,9 +13,9 @@ const TRIAL = "trial";
 
 /** Every plan has its own two delivery times, and the trial has one. Without a plan, only the names of the speeds are left to choose from. */
 const speedsFor = ({ trial, plans, speeds }: Pricing, plan?: string | null) => {
-  if (plan === TRIAL && trial.isOn) return [{ id: "0", label: `${trial.days} days` }];
+  if (plan === TRIAL && trial.isOn) return [{ id: "0", label: trialDelivery(trial) }];
   const days = plans.find(({ clips }) => String(clips) === plan)?.days;
-  return speeds.map((name, i) => ({ id: String(i), label: days ? `${days[i]} days, ${name}` : i ? `${name}, ready sooner` : name }));
+  return speeds.map((name, i) => ({ id: String(i), label: days ? `${daysOf(days[i])}, ${name}` : i ? `${name}, ready sooner` : name }));
 };
 
 /** In the browser of the demo account, a sent form also appears in the enquiries of the admin panel. Nobody else downloads this. */
@@ -53,7 +53,8 @@ export function ContactForm() {
           ? { toChat, submitLabel: "Continue on WhatsApp", successMessage: "Your message is ready in WhatsApp. Press send there, and we reply in the chat." }
           : { successMessage: "Thanks. We received your message and will get back to you." })}
       >
-        <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2">
+        {/* From 1000 to 1400 px the form is a narrow column, too narrow for two answers side by side */}
+        <div className="grid grid-cols-1 gap-fluid-sm sm:grid-cols-2 md:max-xl:grid-cols-1">
           <TextField label="Name" name="name" autoComplete="name" placeholder="Jane Smith" required />
           {/* In a chat we already have a way to reply */}
           {!hasChat && (

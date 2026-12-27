@@ -33,9 +33,11 @@ export function QuestionFields({ item, set, canFollowPrices }: { item: Question;
             <p className="mt-1.5 text-[0.9375rem] leading-normal text-pretty">{answerTo(item, pricing)}</p>
           </div>
           <p className="text-[0.8125rem] leading-snug text-pretty text-ink-300">
-            {auto === "extras"
-              ? "This is the note about extra costs from Prices. Change it there, and it changes here too."
-              : "This answer is worked out from your prices, so it is right by itself when you change them. An answer of your own is not."}
+            {auto === "trial" && !pricing.trial.isOn
+              ? "The trial is switched off on Prices, so visitors do not see this question."
+              : auto === "extras"
+                ? "This is the note about extra costs from Prices. Change it there, and it changes here too."
+                : "This answer is worked out from your prices, so it is right by itself when you change them. An answer of your own is not."}
           </p>
           <div className="flex flex-wrap gap-2">
             <Btn size="sm" tone="outline" icon={PencilLine} className="min-h-10" onClick={() => choose("own")}>

@@ -109,7 +109,9 @@ export const terms: LegalText = {
     h2("Your recordings"),
     p("You confirm that you own the recordings you send us, or have permission to use them. That includes the music, the images and the people in them."),
     h2("Prices"),
-    p("Prices are per month and in Indian rupees, as shown on the pricing page."),
+    p(
+      "The prices of the plans are per month and in Indian rupees, as shown on the pricing page. If we offer a trial, it is for new clients, is paid once and has one delivery time.",
+    ),
     h2("Delivery and revisions"),
     p(
       "Clips are delivered in scheduled batches, within the delivery time you choose for your plan. The pricing page shows both times. One revision round is included for each batch.",

@@ -1,13 +1,14 @@
 "use client";
 
-import { NumberInput, Panel, TextInput, Toggle } from "@/components/admin/ui";
+import { Plus } from "lucide-react";
+import { Btn, NumberInput, Panel, TextInput, Toggle } from "@/components/admin/ui";
 import type { Trial } from "@/lib/cms/types";
 import { LineList } from "./ItemList";
 
-type Props = { trial: Trial; set: (next: (now: Trial) => Partial<Trial>, note?: string) => void };
+type Props = { trial: Trial; hasQuestion: boolean; onAddQuestion: () => void; set: (next: (now: Trial) => Partial<Trial>, note?: string) => void };
 
 /** The few clips for a small price. The trial is no plan: it is paid once and has one delivery time. */
-export function TrialPanel({ trial, set }: Props) {
+export function TrialPanel({ trial, hasQuestion, onAddQuestion, set }: Props) {
   const number = (key: "clips" | "price" | "days", label: string, problem: string, hint?: string) => (
     <NumberInput
       label={label}
@@ -30,6 +31,14 @@ export function TrialPanel({ trial, set }: Props) {
           checked={trial.isOn}
           onChange={(isOn) => set(() => ({ isOn }), isOn ? "Offered the trial" : "Stopped offering the trial")}
         />
+        {trial.isOn && !hasQuestion && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-neutral-300 p-3 pl-4">
+            <p className="text-[0.9375rem] leading-snug">No question on the website explains the trial.</p>
+            <Btn size="sm" tone="outline" icon={Plus} className="min-h-10" onClick={onAddQuestion}>
+              Add the question
+            </Btn>
+          </div>
+        )}
         <div className="grid gap-4 xs:grid-cols-3">
           {number("clips", "Clips", "How many clips are in it?")}
           {number("price", "Rupees for all clips", "The trial has no price.")}

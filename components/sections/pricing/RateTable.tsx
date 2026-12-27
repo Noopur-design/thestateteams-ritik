@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { useSite, useText } from "@/components/cms/SiteProvider";
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { monthlySaving, monthlyTotal, rupees, type Speed } from "@/lib/cms/pricing";
+import { daysOf, monthlySaving, monthlyTotal, rupees, type Speed } from "@/lib/cms/pricing";
 
 const number = "text-[clamp(0.9375rem,0.55rem+1.5vw,1.875rem)] leading-tight font-semibold tracking-[-0.03em] tabular-nums";
 const amount = `block ${number}`;
@@ -49,7 +49,7 @@ export function RateTable() {
                 <td key={speed} className={cell}>
                   <span className={amount}>{rupees(monthlyTotal(plan, speed as Speed))}</span>
                   <span className={small}>{rupees(plan.prices[speed])} each</span>
-                  <span className="text-sm mt-0.5 block font-normal text-ink-300">in {plan.days[speed]} days</span>
+                  <span className="text-sm mt-0.5 block font-normal text-ink-300">in {daysOf(plan.days[speed])}</span>
                 </td>
               ))}
               <td className={clsx(cell, "pr-0")}>
@@ -70,7 +70,7 @@ export function RateTable() {
         </tbody>
       </table>
       <p className="text-md border-t border-ink-500/15 pt-fluid-sm leading-[1.4] text-pretty text-ink-300">
-        All prices are per month and in Indian rupees. {extrasNote}
+        The prices of the plans are per month and in Indian rupees. {extrasNote}
       </p>
     </section>
   );

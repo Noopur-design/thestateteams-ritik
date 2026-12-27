@@ -30,7 +30,11 @@ function firstPaper(kind: Kind, params: URLSearchParams, office: Office, pricing
   const lead = office.leads.find(({ id }) => id === params.get("lead"));
   if (lead) {
     const item = planOfLead(lead, pricing);
-    return { ...first, client: clientOfLead(lead, office.clients) ?? clientFromLead(lead), ...(item && { items: [item] }) };
+    return {
+      ...first,
+      client: clientOfLead(lead, office.clients) ?? clientFromLead(lead),
+      ...(item && { items: [item] }),
+    };
   }
   return { ...first, client: office.clients.find(({ id }) => id === params.get("client")) ?? first.client };
 }

@@ -4,7 +4,7 @@ import { Percent, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, BtnLink, Page, Panel, Tag, TextArea, TextInput } from "@/components/admin/ui";
-import { monthlyTotal, rupees } from "@/lib/cms/pricing";
+import { daysOf, monthlyTotal, rupees } from "@/lib/cms/pricing";
 import type { Plan, Pricing } from "@/lib/cms/types";
 import { ChangePrices } from "./ChangePrices";
 import { ItemList, LineList } from "./ItemList";
@@ -23,7 +23,10 @@ export function PricesPage() {
   const [isChanging, setChanging] = useState(false);
   const set = (part: Partial<Pricing>, note: string) => change("pricing", (now) => ({ ...now, ...part }), note);
   const changePlans = (next: (plans: Plan[]) => Plan[], note: string) => change("pricing", (now) => ({ ...now, plans: next(now.plans) }), note);
-  const wrong = plans.filter((plan) => mistakesIn(plan, pricing).length > 0);
+  const wrong = [
+    ...(trial.isOn && !(trial.clips && trial.price && trial.days) ? ["the trial"] : []),
+    ...plans.filter((plan) => mistakesIn(plan, pricing).length > 0).map(nameOf),
+  ];
 
   return (
     <Page
@@ -40,7 +43,8 @@ export function PricesPage() {
           <div role="alert" className="flex gap-3 rounded-[20px] bg-[#fdecea] p-4 text-[#b42318] sm:px-6">
             <TriangleAlert className="mt-0.5 size-5 shrink-0" strokeWidth={2} aria-hidden="true" />
             <p className="text-[0.9375rem] leading-normal text-pretty">
-              <strong className="font-semibold">Please check before you publish:</strong> {wrong.map(nameOf).join(", ")}. Open the plan to see what is wrong.
+              <strong className="font-semibold">Please check before you publish:</strong> {wrong.join(", ")}. Open the plan, or look at the trial, to see what
+              is wrong.
             </p>
           </div>
         )}
@@ -50,7 +54,7 @@ export function PricesPage() {
             onChange={changePlans}
             noun="plan"
             title={nameOf}
-            text={(plan) => `${rupees(monthlyTotal(plan, 0))} in ${plan.days[0]} days, ${rupees(monthlyTotal(plan, 1))} in ${plan.days[1]} days`}
+            text={(plan) => `${rupees(monthlyTotal(plan, 0))} in ${daysOf(plan.days[0])}, ${rupees(monthlyTotal(plan, 1))} in ${daysOf(plan.days[1])}`}
             tags={(plan) => (
               <>
                 {plan.isRecommended && <Tag tone="good">Recommended</Tag>}
@@ -81,6 +85,16 @@ export function PricesPage() {
 
         <TrialPanel
           trial={trial}
+          hasQuestion={Object.values(site.questions)
+            .flat()
+            .some(({ auto }) => auto === "trial")}
+          onAddQuestion={() =>
+            change(
+              "questions",
+              (now) => ({ ...now, pricing: [{ question: "Can I try you before I choose a plan?", answer: "", auto: "trial" }, ...now.pricing] }),
+              "Added a question about the trial",
+            )
+          }
           set={(next, note = "Changed the trial") => change("pricing", (now) => ({ ...now, trial: { ...now.trial, ...next(now.trial) } }), note)}
         />
 
@@ -124,7 +138,7 @@ export function PricesPage() {
             label="Note about extra costs"
             value={extrasNote}
             onChange={(next) => set({ extrasNote: next }, "Changed the note about extra costs")}
-            onFocus={() => showInPreview(`All prices are per month and in Indian rupees. ${extrasNote}`)}
+            onFocus={() => showInPreview(`The prices of the plans are per month and in Indian rupees. ${extrasNote}`)}
           />
         </Panel>
 

@@ -1,7 +1,7 @@
 import { pricing } from "@/content/pricing";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { clipsOf, monthlyTotal, type Speed } from "./cms/pricing";
+import { clipsOf, daysOf, monthlyTotal, type Speed } from "./cms/pricing";
 import type { Service } from "./page-content";
 
 /**
@@ -58,7 +58,7 @@ export const plans = () => ({
     ...pricing.speeds.flatMap((name, i) =>
       pricing.plans.map((plan) => ({
         "@type": "Offer",
-        name: `${plan.clips} clips a month, ${name} delivery within ${plan.days[i]} days`,
+        name: `${plan.clips} clips a month, ${name} delivery within ${daysOf(plan.days[i])}`,
         priceSpecification: { "@type": "UnitPriceSpecification", price: monthlyTotal(plan, i as Speed), priceCurrency: "INR", unitText: "month" },
       })),
     ),
