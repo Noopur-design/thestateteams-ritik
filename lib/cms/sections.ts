@@ -5,6 +5,7 @@ export type Section = { id: string; page: PageId; name: string };
 /** Sections that can be switched off. Those on the home page can also change places. */
 export const sections: Section[] = [
   { id: "home.reel", page: "home", name: "Moving row of clips at the top" },
+  { id: "home.why", page: "home", name: "Why clipping matters" },
   { id: "home.services", page: "home", name: "What we clip" },
   { id: "home.process", page: "home", name: "The four steps" },
   { id: "home.styles", page: "home", name: "Editing styles" },
@@ -29,4 +30,22 @@ export const sections: Section[] = [
 ];
 
 /** The sections of the home page under the top, in their first order */
-export const homeOrder = ["home.services", "home.process", "home.styles", "home.pricing", "home.included", "home.reviews", "home.row", "home.questions"];
+export const homeOrder = [
+  "home.why",
+  "home.services",
+  "home.process",
+  "home.styles",
+  "home.pricing",
+  "home.included",
+  "home.reviews",
+  "home.row",
+  "home.questions",
+];
+
+/** An order that was saved before a section was added to the code. The new one stands before the section that follows it in the first order. */
+export const withNewSections = (order: string[]) =>
+  homeOrder.reduceRight((all, id, i) => {
+    if (all.includes(id)) return all;
+    const next = homeOrder[i + 1];
+    return next ? all.toSpliced(all.indexOf(next), 0, id) : [...all, id];
+  }, order);

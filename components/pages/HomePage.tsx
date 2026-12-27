@@ -7,6 +7,7 @@ import { EditingStyles } from "@/components/sections/EditingStyles";
 import { Hero } from "@/components/sections/home/Hero";
 import { Process } from "@/components/sections/home/Process";
 import { ServiceTiles } from "@/components/sections/home/ServiceTiles";
+import { WhyClipping } from "@/components/sections/home/WhyClipping";
 import { Included } from "@/components/sections/pricing/Included";
 import { PricingExplorer } from "@/components/sections/pricing/PricingExplorer";
 import { Questions } from "@/components/sections/Questions";
@@ -15,6 +16,7 @@ import { withCaption } from "@/components/ui/withCaption";
 
 /** The sections of the home page under the top, by their id in lib/cms/sections.ts */
 const parts: Record<string, () => ReactNode> = {
+  "home.why": () => <WhyClipping />,
   "home.services": () => <ServiceTiles />,
   "home.process": () => <Process />,
   "home.styles": () => <EditingStyles />,

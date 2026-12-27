@@ -8,7 +8,7 @@ import { services } from "@/content/services";
 import { seo } from "@/content/seo";
 import { site } from "@/content/site";
 import { firstPlaces } from "./places";
-import { homeOrder } from "./sections";
+import { homeOrder, withNewSections } from "./sections";
 import { textFields } from "./texts";
 import type { SiteDoc } from "./types";
 
@@ -60,9 +60,10 @@ export const defaults: SiteDoc = {
 /** The first version with everything that was changed since. Changes are kept per top-level key. */
 export const withChanges = (...changes: (Partial<SiteDoc> | null | undefined)[]): SiteDoc => {
   const doc = Object.assign({}, defaults, ...changes) as SiteDoc;
-  // The trial, and texts and pages that were added to the code later still need their first version
+  // The trial, and sections, texts and pages that were added to the code later still need their first version
   return {
     ...doc,
+    homeOrder: withNewSections(doc.homeOrder),
     pricing: { ...defaults.pricing, ...doc.pricing },
     text: { ...defaults.text, ...doc.text },
     seo: { ...defaults.seo, ...doc.seo },

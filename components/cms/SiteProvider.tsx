@@ -91,7 +91,7 @@ export function SiteProvider({ saved, children }: Props) {
 
   const site = useMemo(() => withChanges(saved, demo?.changes), [saved, demo]);
 
-  // Ends the pause again only if it came from here, and not from the pause button of the visitor
+  // Ends the pause again only if it came from here, and not from an open clip of the portfolio
   const { hasMotion } = site.switches;
   useEffect(() => {
     if (hasMotion || motionPaused.get()) return;

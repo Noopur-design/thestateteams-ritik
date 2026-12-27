@@ -4,7 +4,6 @@ import { useIsShown, useLinks, useSite, useText } from "@/components/cms/SitePro
 import { Button } from "@/components/ui/Button";
 import { ChangingCaption } from "@/components/ui/ChangingCaption";
 import { ClipReel } from "./ClipReel";
-import { PauseButton } from "./PauseButton";
 
 /** The top of the home page: what we do in one sentence, and the clips themselves */
 export function Hero() {
@@ -30,15 +29,9 @@ export function Hero() {
         </div>
       </div>
       {hasReel && (
-        <>
-          <div className="mt-fluid-lg">
-            <ClipReel />
-          </div>
-          {/* In the hollow under the middle of the arc */}
-          <div className="relative z-10 -mt-12 max-sm:-mt-6">
-            <PauseButton />
-          </div>
-        </>
+        <div className="mt-fluid-lg">
+          <ClipReel />
+        </div>
       )}
     </section>
   );

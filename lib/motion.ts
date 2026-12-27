@@ -1,4 +1,4 @@
 import { createStore } from "./store";
 
-/** Whether the visitor has stopped the moving clips with the pause button. It holds for all pages until the tab is closed. */
+/** Stops everything that moves by itself: while a clip of the portfolio is open, and when "Moving videos" is off in the admin panel */
 export const motionPaused = createStore(false);
