@@ -68,8 +68,8 @@ export function ReviewsPage() {
 }
 
 const Photo = ({ photo }: { photo?: string }) => (
-  <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-500">
-    {photo ? <Poster src={photo} className="size-full object-cover" /> : <UserRound className="size-5 text-ink-300" strokeWidth={1.75} aria-hidden="true" />}
+  <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-500">
+    {photo ? <Poster src={photo} /> : <UserRound className="size-5 text-ink-300" strokeWidth={1.75} aria-hidden="true" />}
   </span>
 );
 

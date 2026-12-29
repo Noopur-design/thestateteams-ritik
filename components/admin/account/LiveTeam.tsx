@@ -99,6 +99,7 @@ export function LiveTeam() {
       team={team}
       ownId={me.id}
       note={<Note>{problem}</Note>}
+      onRetry={problem ? () => void send(read) : undefined}
       onAdd={add}
       onEdit={(member) => canChange() && setEdited(member)}
       onRemove={(member) => void remove(member)}

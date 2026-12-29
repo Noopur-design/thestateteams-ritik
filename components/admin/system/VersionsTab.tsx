@@ -3,6 +3,7 @@
 import { Layers, Undo2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { ListSkeleton } from "@/components/admin/skeletons";
 import { Btn, Empty, moment, Panel, Tag } from "@/components/admin/ui";
 import { withChanges } from "@/lib/cms/defaults";
 import type { MediaItem, SiteDoc } from "@/lib/cms/types";
@@ -54,9 +55,11 @@ export function VersionsTab() {
 
   return (
     <Panel title="Published versions" text="The last 30 are kept. An older one goes into your draft first, so you can check it before visitors see it.">
-      {state !== "ready" ? (
+      {state === "loading" ? (
+        <ListSkeleton rows={4} />
+      ) : state === "failed" ? (
         <p role="status" className="text-[0.9375rem] text-ink-300">
-          {state === "loading" ? "Opening the versions …" : "The versions could not be loaded. Please open this page again."}
+          The versions could not be loaded. Please open this page again.
         </p>
       ) : list.length ? (
         <ol className="grid list-none divide-y divide-ink-500/10 p-0">

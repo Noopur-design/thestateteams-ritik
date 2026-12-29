@@ -107,3 +107,83 @@ test("without a database the API gives nothing away", async ({ request }) => {
   for (const path of ["auth/me", "papers", "users"]) expect((await request.get(`/api/v1/${path}`)).status(), path).toBe(503);
   expect((await request.get("/api/ready")).status()).toBe(200);
 });
+
+/** Holds back the answers to some requests until it is called again */
+const holdBack = async (page: Page, which: Parameters<Page["route"]>[0]) => {
+  let release = () => {};
+  const released = new Promise<void>((resolve) => (release = resolve));
+  await page.route(which, async (route) => {
+    await released;
+    await route.continue().catch(() => {});
+  });
+  return release;
+};
+
+test("a grey shape stands where a picture is still loading, and goes when it is there or cannot be loaded", async ({ page }) => {
+  const release = await holdBack(page, /\.jpg/);
+  await page.route(/clips\/podcast\.jpg/, (route) => route.abort());
+  await page.goto("/portfolio", { waitUntil: "domcontentloaded" });
+  const shapes = page.locator("main li .c-skeleton");
+  await expect(shapes.first()).toBeVisible();
+  release();
+  const first = page.locator("main li").first();
+  await expect(first.locator("img")).toBeVisible();
+  await expect(first.locator(".c-skeleton")).toHaveCount(0);
+});
+
+test("a page that takes long shows its shape first, and nothing of it is left afterwards", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("intro-played", "1"));
+  const release = await holdBack(page, (url) => url.searchParams.has("_rsc"));
+  await page.goto("/terms");
+  await page.locator("header a[href='/pricing']").first().click();
+  await expect(page.locator(".c-page-skeleton")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Loading the page" })).toHaveCount(1);
+  release();
+  await expect(page).toHaveURL(/\/pricing$/);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator(".c-page-skeleton")).toHaveCount(0);
+  await expect(page.locator("[data-router-container]")).toHaveCSS("opacity", "1");
+});
+
+test("the panel does the same, and keeps the screen before it", async ({ page }) => {
+  await openDemo(page);
+  await page.goto("/admin/invoices");
+  const release = await holdBack(page, (url) => url.searchParams.has("_rsc"));
+  await page.getByRole("link", { name: "New invoice" }).click();
+  await expect(page.locator("main .c-skeleton").first()).toBeVisible();
+  release();
+  await expect(page.getByRole("heading", { name: "New invoice" })).toBeVisible();
+  await expect(page.locator("main .c-skeleton")).toHaveCount(0);
+});
+
+test("Back brings the page back that was about to be left, also if only its ?query changes", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("intro-played", "1"));
+  await page.goto("/portfolio?category=podcasts");
+  await page.locator("header a[href='/portfolio']").first().click();
+  await expect(page).toHaveURL(/\/portfolio$/);
+  await holdBack(page, (url) => url.searchParams.has("_rsc") && url.pathname === "/pricing");
+  await page.reload();
+  await page.locator("header a[href='/pricing']").first().click();
+  await expect(page.locator(".c-page-skeleton")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/category=podcasts/);
+  await expect(page.locator(".c-page-skeleton")).toHaveCount(0);
+  await expect(page.locator("[data-router-container]")).toHaveCSS("opacity", "1");
+});
+
+test("the panel finds its way back as well", async ({ page }) => {
+  await openDemo(page);
+  await page.goto("/admin/services");
+  await page
+    .getByRole("button", { name: /^Podcast/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/service=/);
+  await holdBack(page, (url) => url.searchParams.has("_rsc") && url.pathname === "/admin/invoices");
+  await page.reload();
+  await page.getByRole("link", { name: "Invoices" }).click();
+  await expect(page.locator("main .c-skeleton").first()).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator("main > .sticky")).toHaveCount(0);
+});

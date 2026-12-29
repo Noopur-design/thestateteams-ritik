@@ -2,6 +2,7 @@
 
 import { Smartphone } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { Skeleton, SkeletonLines } from "@/components/ui/Skeleton";
 import { Btn, BtnLink } from "@/components/admin/ui";
 import { api } from "@/lib/admin/api";
 import { CodeInput } from "./CodeStep";
@@ -33,7 +34,14 @@ export function SecondStepSetup({ email, onDone }: { email: string; onDone: () =
         <Btn onClick={() => void load()}>Try again</Btn>
       </>
     ) : (
-      <p className="text-[0.9375rem] text-ink-300">One moment …</p>
+      <div className="grid gap-5">
+        <SkeletonLines widths={["80%", "95%", "60%"]} className="text-[0.9375rem]" />
+        <Skeleton className="size-52 justify-self-center rounded-[12px]" />
+        <Skeleton className="h-11 rounded-[12px]" />
+        <p className="sr-only" role="status">
+          Loading
+        </p>
+      </div>
     );
 
   const submit = (event: FormEvent) => {

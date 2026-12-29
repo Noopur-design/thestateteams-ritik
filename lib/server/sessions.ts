@@ -8,7 +8,7 @@ const IDLE = 7;
 const LONGEST = 30;
 /** Minutes to type the code of the second step */
 const PENDING = 10;
-const COOKIE = "__Host-clipbomber";
+export const COOKIE = "__Host-clipbomber";
 
 export type User = {
   id: string;

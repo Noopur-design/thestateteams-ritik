@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Btn, Panel, Sheet, Tag } from "@/components/admin/ui";
 import { api } from "@/lib/admin/api";
 import { CodeInput } from "./CodeStep";
@@ -30,6 +31,7 @@ export function SecondStepPanel() {
           {me.role === "owner" && " Owners always need it."}
         </p>
         <Note>{problem}</Note>
+        {!state && !problem && <Skeleton className="c-skeleton-late h-11 w-44 rounded-full" />}
         {state?.isOn && (
           <p className="text-[0.9375rem] leading-normal text-pretty">
             {state.codesLeft} of your 10 recovery codes {state.codesLeft === 1 ? "is" : "are"} left.

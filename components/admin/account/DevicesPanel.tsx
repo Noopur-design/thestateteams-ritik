@@ -3,6 +3,7 @@
 import { LogOut } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { ListSkeleton } from "@/components/admin/skeletons";
 import { Btn, moment, Panel, Tag } from "@/components/admin/ui";
 import { api } from "@/lib/admin/api";
 import { Note } from "./fields";
@@ -37,6 +38,7 @@ export function DevicesPanel() {
       }
     >
       <Note>{problem}</Note>
+      {!devices && !problem && <ListSkeleton rows={2} />}
       <ul className="grid list-none divide-y divide-ink-500/10 p-0">
         {devices?.map(({ id, device, createdAt, lastSeenAt, isCurrent }) => (
           <li key={id} className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0">

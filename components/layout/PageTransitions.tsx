@@ -1,19 +1,22 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useLayoutEffect, useRef, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { armSheet, canSlide, freezeParallax, markSafari, pinPage } from "@/lib/adjacent-transition";
 import { prefersReducedMotion } from "@/lib/device";
 import { nextFrame, wait } from "@/lib/maths";
 import { inPlaceChange, pageChange } from "@/lib/page-change";
 import { playEntrance, resetEntrance } from "@/lib/page-entrance";
 import { smoothScroll } from "@/lib/smooth-scroll";
+import { PageSkeleton } from "./PageSkeleton";
 
 /** `adjacent` is the previous/next tab that was clicked, if the new page should slide out of it */
 type Navigate = (href: string, adjacent?: HTMLElement | null) => void;
 
 const FADE_MS = 200;
 const MENU_CLOSE_MS = 400;
+/** A page that takes longer than this shows its shape in grey first. Most pages are there at once, because their links load them ahead. */
+const PATIENCE_MS = 150;
 
 const NavigateContext = createContext<Navigate>((href) => window.location.assign(href));
 
@@ -27,14 +30,53 @@ export function PageTransitions({ header, children }: { header: ReactNode; child
   const container = useRef<HTMLDivElement>(null);
   const isFirstPage = useRef(true);
   const isLeaving = useRef(false);
+  /** The address of the page that is on its way, or "" */
+  const target = useRef("");
+  /** The same, once it takes long enough for a placeholder */
+  const [waitingFor, setWaitingFor] = useState("");
+  const hasSkeleton = useRef(false);
   /** Set while a previous/next slide is waiting for the new page */
   const slide = useRef<{ onPage: () => void; finished: Promise<unknown> } | null>(null);
 
+  /** Shows the page again that was about to be left, when nothing comes in its place */
+  const stay = useCallback(() => {
+    if (!isLeaving.current && !target.current) return;
+    hasSkeleton.current = isLeaving.current = false;
+    target.current = "";
+    setWaitingFor("");
+    pageChange.set(null);
+    container.current?.classList.remove("is-leaving");
+    void smoothScroll.init();
+  }, []);
+
+  const push = useCallback(
+    (href: string, pathname: string) => {
+      target.current = pathname;
+      window.setTimeout(() => {
+        if (target.current !== pathname) return;
+        container.current?.classList.add("is-leaving");
+        hasSkeleton.current = true;
+        setWaitingFor(pathname);
+      }, PATIENCE_MS);
+      router.push(href);
+    },
+    [router],
+  );
+
   const navigate = useCallback<Navigate>(
     async (href, adjacent) => {
-      if (isLeaving.current) return;
+      // Not twice, but whoever sees only the placeholder may change their mind
+      if (isLeaving.current && !hasSkeleton.current) return;
       const url = new URL(href, window.location.href);
-      if (url.pathname === window.location.pathname || prefersReducedMotion()) return router.push(href);
+      if (url.pathname === window.location.pathname) {
+        stay();
+        return router.push(href);
+      }
+      if (prefersReducedMotion()) {
+        // Closes the menu and brings the header to the top
+        pageChange.set({ to: url, isAdjacent: false });
+        return push(href, url.pathname);
+      }
 
       isLeaving.current = true;
       const isAdjacent = !!adjacent && canSlide();
@@ -54,14 +96,16 @@ export function PageTransitions({ header, children }: { header: ReactNode; child
         return;
       }
 
+      // Only shapes are on the screen, so there is nothing to fade
+      if (hasSkeleton.current) return push(href, url.pathname);
       router.prefetch(href);
       if (document.documentElement.classList.contains("has-menu-open")) await wait(MENU_CLOSE_MS - FADE_MS);
       smoothScroll.stop();
       container.current?.classList.add("is-leaving");
       await wait(FADE_MS);
-      router.push(href);
+      push(href, url.pathname);
     },
-    [router],
+    [router, push, stay],
   );
 
   // Runs once per page, right after its content is in place and before it is painted
@@ -81,6 +125,7 @@ export function PageTransitions({ header, children }: { header: ReactNode; child
     }
 
     isLeaving.current = false;
+    target.current = "";
     const sliding = slide.current;
     slide.current = null;
     resetEntrance();
@@ -102,6 +147,14 @@ export function PageTransitions({ header, children }: { header: ReactNode; child
     root.classList.remove("is-adjacent-enter", "is-adjacent-navigating");
     window.scrollTo({ top: 0, behavior: "instant" });
     pageChange.set(null);
+    if (hasSkeleton.current) {
+      hasSkeleton.current = false;
+      // The shapes are there already, so the page takes their place at once
+      setWaitingFor("");
+      void smoothScroll.init();
+      void playEntrance({ isInstant: true });
+      return;
+    }
     if (!prefersReducedMotion()) page?.classList.add("is-entering");
     void (async () => {
       await nextFrame();
@@ -112,9 +165,26 @@ export function PageTransitions({ header, children }: { header: ReactNode; child
     void playEntrance();
   }, [pathname]);
 
+  // The page change may come to nothing. After a lost connection, the browser brings the page back as it was left.
+  useEffect(() => {
+    const onShow = (event: PageTransitionEvent) => event.persisted && stay();
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, [stay]);
+  // Or the visitor goes back to the same page with another ?query
+  useEffect(() => {
+    const onBack = () => window.location.pathname === pathname && stay();
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
+  }, [pathname, stay]);
+
   return (
     <NavigateContext value={navigate}>
       {header}
+      {waitingFor && <PageSkeleton pathname={waitingFor} />}
+      <p className="sr-only" role="status">
+        {waitingFor && "Loading the page"}
+      </p>
       <div ref={container} data-router-container="" className="flex w-full flex-col">
         {children}
       </div>

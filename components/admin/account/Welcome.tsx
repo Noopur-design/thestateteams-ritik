@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LoginSkeleton } from "@/components/admin/skeletons";
 import { Btn, BtnLink, TextInput } from "@/components/admin/ui";
 import { api, ApiFailure } from "@/lib/admin/api";
 import { Note, PasswordInput } from "./fields";
@@ -49,7 +50,7 @@ export function Welcome({ isLive }: { isLive: boolean }) {
         </BtnLink>
       </LoginFrame>
     );
-  if (!guest) return <LoginFrame title="One moment …">{null}</LoginFrame>;
+  if (!guest) return <LoginSkeleton />;
 
   const isInvite = guest.purpose === "invite";
   const submit = () =>

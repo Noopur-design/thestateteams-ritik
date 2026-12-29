@@ -15,9 +15,9 @@ type Props = {
 
 /** One clip in its own shape, 9:16. The card is never wider than the clip, so nothing is cropped and nothing has to fill it up. */
 export const ClipCard = ({ video, className, children }: Props) => (
-  <div className={clsx("relative aspect-9/16 overflow-hidden rounded-[20px] bg-ink-500 md:rounded-[28px]", className)}>
+  <div className={clsx("relative aspect-9/16 overflow-hidden rounded-[20px] md:rounded-[28px]", video ? "bg-neutral-500" : "bg-ink-500", className)}>
     {video ? (
-      // A pixel larger than the card, because browsers round the size of a video and would leave a dark line at the edge
+      // A pixel larger than the card, because browsers round the size of a video and would leave a line at the edge
       <div className="absolute -inset-px">
         <InlineVideo
           video={video}

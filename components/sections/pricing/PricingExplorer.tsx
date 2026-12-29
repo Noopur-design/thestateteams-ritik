@@ -21,6 +21,8 @@ const columns: Record<number, string> = {
   4: "sm:grid-cols-2 lg:grid-cols-4",
   6: "sm:grid-cols-2 md:grid-cols-3",
 };
+/** The columns of so many plans, the trial included */
+export const planColumns = (count: number) => columns[count] ?? "sm:grid-cols-2 lg:grid-cols-3";
 const card = "@container relative flex flex-col gap-fluid-sm rounded-lg p-[clamp(1.25rem,1.9vw,2.25rem)]";
 /** On phones the volume goes to the right of the price, which makes the card lower */
 const cardTop = "flex flex-col gap-fluid-sm max-sm:flex-row-reverse max-sm:items-center max-sm:justify-between";
@@ -40,12 +42,7 @@ export function PricingExplorer({ children, hasDetails }: Props) {
   return (
     <>
       <header className="mb-fluid-lg">{children}</header>
-      <ul
-        className={clsx(
-          "grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3",
-          columns[plans.length + (trial.isOn ? 1 : 0)] ?? "sm:grid-cols-2 lg:grid-cols-3",
-        )}
-      >
+      <ul className={clsx("grid list-none grid-cols-1 gap-gutter p-0 max-sm:gap-3", planColumns(plans.length + (trial.isOn ? 1 : 0)))}>
         {trial.isOn && <TrialCard trial={trial} hasDetails={hasDetails} />}
         {plans.map((plan, i) => (
           <PlanCard key={i} plan={plan} hasDetails={hasDetails} />

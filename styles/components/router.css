@@ -7,6 +7,16 @@
   opacity: 0;
 }
 
+/* Over the page that is leaving and under the header, see components/layout/PageSkeleton.tsx */
+.c-page-skeleton {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-above);
+  overflow: hidden;
+  background: var(--color-neutral-300);
+  animation: skeleton-appear 0.15s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-router-container] {
     transition: none;

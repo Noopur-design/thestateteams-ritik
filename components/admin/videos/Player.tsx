@@ -1,6 +1,7 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useFileUrl } from "@/hooks/useFileUrl";
 import type { MediaItem } from "@/lib/cms/types";
 import { pictureOf } from "./media";
@@ -14,28 +15,33 @@ export function Player({ item, maxHeight, isStarted }: { item: MediaItem; maxHei
   const poster = useFileUrl(pictureOf(item));
   const ratio = item.width / item.height;
   const style: CSSProperties = { aspectRatio: ratio, width: `min(100%, calc(${maxHeight} * ${ratio}))` };
-  const className = "mx-auto block rounded-[14px] border-0 bg-ink-500 object-contain";
-  if (item.kind === "youtube")
-    return (
-      <iframe src={youtubeFrame(item.src)} title={item.title} allow="encrypted-media; fullscreen; picture-in-picture" className={className} style={style} />
-    );
-  if (item.kind === "image") {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={item.alt ?? item.title} className={className} style={style} />;
-  }
+  const [settled, setSettled] = useState<string>();
+  const settle = () => setSettled(item.src);
+  const inside = "absolute inset-0 size-full border-0 object-contain";
   return (
-    <video
-      key={src}
-      src={src}
-      poster={poster}
-      controls
-      playsInline
-      loop
-      autoPlay={isStarted}
-      muted={isStarted}
-      preload="metadata"
-      className={className}
-      style={style}
-    />
+    <span className="relative mx-auto block overflow-hidden rounded-[14px] bg-ink-500" style={style}>
+      {settled !== item.src && <Skeleton isDark className="absolute! inset-0" />}
+      {item.kind === "youtube" ? (
+        <iframe src={youtubeFrame(item.src)} title={item.title} allow="encrypted-media; fullscreen; picture-in-picture" onLoad={settle} className={inside} />
+      ) : item.kind === "image" ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt={item.alt ?? item.title} onLoad={settle} onError={settle} className={inside} />
+      ) : (
+        <video
+          key={src}
+          src={src}
+          poster={poster}
+          controls
+          playsInline
+          loop
+          autoPlay={isStarted}
+          muted={isStarted}
+          preload="metadata"
+          onLoadedMetadata={settle}
+          onError={settle}
+          className={inside}
+        />
+      )}
+    </span>
   );
 }

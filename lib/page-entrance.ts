@@ -79,9 +79,15 @@ export function resetEntrance() {
   requestAnimationFrame(() => root().classList.remove(INSTANT));
 }
 
-/** Plays the page entrance. `after` lets a page transition finish first. */
-export async function playEntrance({ after, showHeaderAtOnce = true }: { after?: Promise<unknown>; showHeaderAtOnce?: boolean } = {}) {
+type Entrance = { after?: Promise<unknown>; showHeaderAtOnce?: boolean; isInstant?: boolean };
+/** Plays the page entrance. `after` lets a page transition finish first, `isInstant` leaves the movements out. */
+export async function playEntrance({ after, showHeaderAtOnce = true, isInstant }: Entrance = {}) {
   const current = ++run;
+  if (isInstant) {
+    showHeader();
+    markReady(true);
+    return;
+  }
   const isStale = () => current !== run;
 
   const revealedAt = await preloaderReveal();

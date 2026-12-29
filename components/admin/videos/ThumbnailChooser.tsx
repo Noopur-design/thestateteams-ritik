@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { Check, ImagePlus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
+import { LoadingImage } from "@/components/ui/LoadingImage";
 import { readFile } from "@/lib/cms/workspace";
 import { readPicture, reasonOf, toThumbnail } from "./read-file";
 import { CardThumb } from "./Thumb";
@@ -78,8 +79,7 @@ export function ThumbnailChooser({ options, value, onChange, ratio }: Props) {
                 style={style}
               >
                 {typeof option === "string" ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={option} alt="" className="absolute inset-0 size-full object-cover" />
+                  <LoadingImage src={option} alt="" />
                 ) : (
                   <BlobImage blob={option} className="absolute inset-0 size-full object-cover" />
                 )}

@@ -306,7 +306,7 @@ function ImageStack({ links, shown }: { links: MenuLink[]; shown: number | null 
 
   return links.map((link, i) => (
     <div key={link.href} ref={(element) => void (layers.current[i] = element)} className="c-menu-desktop_dropdown-image-layer">
-      <Poster src={link.image} className="size-full object-cover" />
+      <Poster src={link.image} />
     </div>
   ));
 }

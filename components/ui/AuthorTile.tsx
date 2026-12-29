@@ -25,8 +25,8 @@ export function AuthorTile({
         aria-hidden="true"
       />
       {photo && (
-        <div className="shrink-0 overflow-hidden rounded-full size-13 max-md:size-10">
-          <Poster src={photo} className="size-full object-cover" />
+        <div className="relative shrink-0 overflow-hidden rounded-full size-13 max-md:size-10">
+          <Poster src={photo} />
         </div>
       )}
       <div className="flex min-w-0 flex-col gap-0.5">

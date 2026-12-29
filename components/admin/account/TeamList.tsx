@@ -2,6 +2,7 @@
 
 import { Pencil, Trash2, UserPlus, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { ListSkeleton } from "@/components/admin/skeletons";
 import { roles } from "@/components/admin/system/roles";
 import { Btn, Empty, IconBtn, Page, Panel, SearchInput, Tag } from "@/components/admin/ui";
 import type { TeamMember } from "@/lib/admin/types";
@@ -14,6 +15,8 @@ type Props = {
   team: Member[] | null;
   ownId: string;
   note?: ReactNode;
+  /** Only after it could not be read */
+  onRetry?: () => void;
   onAdd: () => void;
   onEdit: (member: Member) => void;
   onRemove: (member: Member) => void;
@@ -21,7 +24,7 @@ type Props = {
 };
 
 /** The team screen, the same with and without a database */
-export function TeamList({ text, team, ownId, note, onAdd, onEdit, onRemove, children }: Props) {
+export function TeamList({ text, team, ownId, note, onRetry, onAdd, onEdit, onRemove, children }: Props) {
   const [search, setSearch] = useState("");
   const words = search.trim().toLowerCase();
   const found = team?.filter(({ name, email, role }) => `${name} ${email} ${role}`.toLowerCase().includes(words));
@@ -43,7 +46,11 @@ export function TeamList({ text, team, ownId, note, onAdd, onEdit, onRemove, chi
           </div>
         )}
         {!found ? (
-          <p className="text-[0.9375rem] text-ink-300">One moment …</p>
+          onRetry ? (
+            <Btn onClick={onRetry}>Try again</Btn>
+          ) : (
+            <ListSkeleton />
+          )
         ) : found.length ? (
           <ul className="grid list-none divide-y divide-ink-500/10 p-0">
             {found.map((member) => (

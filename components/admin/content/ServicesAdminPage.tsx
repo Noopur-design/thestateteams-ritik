@@ -82,8 +82,8 @@ function Picture({ slug }: { slug: string }) {
   const { site } = useAdmin();
   const item = site.media.find(({ id }) => id === videoAt(site.places, `service.${slug}`));
   return (
-    <span className="flex aspect-9/16 h-14 shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-neutral-500">
-      {item ? <Poster src={toVideo(item).poster} className="size-full object-cover" /> : <Film className="size-4 text-ink-300" aria-hidden="true" />}
+    <span className="relative flex aspect-9/16 h-14 shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-neutral-500">
+      {item ? <Poster src={toVideo(item).poster} /> : <Film className="size-4 text-ink-300" aria-hidden="true" />}
     </span>
   );
 }

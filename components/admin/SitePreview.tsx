@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { Eye, Maximize2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Btn, IconBtn, Sheet, Tabs } from "@/components/admin/ui";
+import { Skeleton, SkeletonLines } from "@/components/ui/Skeleton";
 import { createStore } from "@/lib/store";
 
 /** The words that the preview scrolls to. A field sets them when the cursor goes into it. */
@@ -43,11 +44,23 @@ function scrollTo(frame: HTMLIFrameElement | null, words: string) {
   if (found) view.scrollTo({ top: Math.max(0, found.getBoundingClientRect().top + view.scrollY - 140), behavior: "instant" });
 }
 
+const PreviewSkeleton = () => (
+  <div className="absolute inset-0 grid content-start gap-4 bg-neutral-300 p-6 pt-14">
+    <Skeleton className="h-8 w-4/5 rounded-[8px]" />
+    <Skeleton className="h-8 w-3/5 rounded-[8px]" />
+    <SkeletonLines widths={["95%", "70%"]} className="text-[0.875rem]" />
+    <Skeleton className="h-10 w-2/5 rounded-full" />
+    <Skeleton className="mt-3 aspect-9/16 w-3/5 max-w-56 justify-self-center rounded-[20px]" />
+  </div>
+);
+
 /** The page of the site with all changes that are not published yet, scaled to the space there is */
 function Frame({ path, device, className }: { path: string; device: Device; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
+  /** The page that is there. Another one needs another placeholder. */
+  const [loaded, setLoaded] = useState("");
   useEffect(() => {
     const element = box.current;
     if (!element) return;
@@ -58,16 +71,18 @@ function Frame({ path, device, className }: { path: string; device: Device; clas
   useEffect(() => spot.listen(({ words }) => scrollTo(frame.current, words)), []);
   // The preview needs neither the intro nor the question about cookies
   const onLoad = useCallback(() => {
+    setLoaded(path);
     const page = frame.current?.contentDocument;
     if (!page) return;
     const style = page.createElement("style");
     style.textContent = "#cc-main{display:none!important}html{scrollbar-width:none!important;scrollbar-gutter:auto!important}";
     page.head.append(style);
     window.setTimeout(() => scrollTo(frame.current, spot.get().words), 600);
-  }, []);
+  }, [path]);
   const scale = size.width / widths[device];
   return (
-    <div ref={box} className={clsx("overflow-hidden rounded-[20px] bg-white ring-1 ring-ink-500/12", className)}>
+    <div ref={box} className={clsx("relative overflow-hidden rounded-[20px] bg-white ring-1 ring-ink-500/12", className)}>
+      {loaded !== path && <PreviewSkeleton />}
       {scale > 0 && (
         <iframe
           key={path}

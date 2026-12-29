@@ -15,11 +15,7 @@ export const CardThumb = ({ item, className }: { item: MediaItem | undefined; cl
       className,
     )}
   >
-    {item ? (
-      <Poster key={pictureOf(item)} src={pictureOf(item)} className="absolute inset-0 size-full object-cover" />
-    ) : (
-      <VideoOff className="size-5 text-ink-300" strokeWidth={1.75} aria-hidden="true" />
-    )}
+    {item ? <Poster key={pictureOf(item)} src={pictureOf(item)} /> : <VideoOff className="size-5 text-ink-300" strokeWidth={1.75} aria-hidden="true" />}
   </span>
 );
 
@@ -32,7 +28,7 @@ export const OwnThumb = ({ item, className }: { item: MediaItem; className?: str
         className={clsx("relative block overflow-hidden rounded-[8px] bg-ink-500", isWide ? "w-full" : "h-full")}
         style={{ aspectRatio: `${item.width} / ${item.height}` }}
       >
-        <Poster key={pictureOf(item)} src={pictureOf(item)} className="absolute inset-0 size-full object-cover" />
+        <Poster key={pictureOf(item)} src={pictureOf(item)} />
       </span>
       {item.kind === "image" ? (
         <span className="absolute right-3.5 bottom-3.5 flex size-7 items-center justify-center rounded-full bg-ink-500/85 text-white">

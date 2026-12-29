@@ -7,6 +7,7 @@ import { prefersReducedMotion } from "@/lib/device";
 import { observeInView } from "@/lib/in-view";
 import { motionPaused } from "@/lib/motion";
 import type { VideoData } from "@/lib/types";
+import { LoadingImage } from "./LoadingImage";
 
 /** The address of YouTube's player. Without sound and controls it runs in a loop, like our own clips. */
 export const youtubePlayer = (id: string, { isSilent }: { isSilent: boolean }) =>
@@ -79,14 +80,12 @@ export function YouTubeLoop({ video, className }: { video: VideoData; className?
         />
       )}
       {poster && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <LoadingImage
           src={poster}
           alt={video.alt ?? ""}
           aria-hidden={video.alt ? undefined : true}
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-100 transition-opacity duration-300 group-[.is-video-ready]:opacity-0"
+          className="pointer-events-none opacity-100 transition-opacity duration-300 group-[.is-video-ready]:opacity-0"
+          skeletonClassName="group-[.is-video-ready]:hidden"
         />
       )}
     </div>

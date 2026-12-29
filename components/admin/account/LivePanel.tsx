@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AdminProvider } from "@/components/admin/AdminProvider";
 import { canOpen, linkFor, startOf } from "@/components/admin/navigation";
+import { LoginSkeleton, Opening } from "@/components/admin/skeletons";
 import { Btn } from "@/components/admin/ui";
 import { api, ApiFailure } from "@/lib/admin/api";
 import type { Role } from "@/lib/admin/types";
@@ -78,7 +79,7 @@ export function LivePanel({ panel, children }: { panel: Extract<PanelState, { mo
         </Btn>
       </LoginFrame>
     );
-  if (me === undefined || isLost) return null;
+  if (me === undefined || isLost) return panel.hasSession || isLost ? <Opening /> : <LoginSkeleton />;
   if (!me) return hasAccounts ? <LiveLogin notice={notice} hasEmail={panel.hasEmail} onDone={load} /> : <FirstSetup onDone={load} />;
   return (
     <SessionContext value={end}>

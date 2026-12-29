@@ -1,0 +1,57 @@
+@layer components {
+  /* The shape of something that is still on its way, with a light that passes over it. See components/ui/Skeleton.tsx */
+  .c-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--color-neutral-500);
+    pointer-events: none;
+    /* The light rests while the shape is off the screen */
+    content-visibility: auto;
+  }
+
+  .c-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.65) 50%, transparent 75%);
+    transform: translateX(-100%);
+    animation: skeleton-pass 1.5s ease-in-out infinite;
+  }
+
+  /* Pictures in a closed menu are not loaded yet */
+  .c-menu-desktop_dropdown:not(.is-in) .c-skeleton::after {
+    animation: none;
+  }
+
+  .c-skeleton.is-dark {
+    background: rgb(255 255 255 / 0.09);
+  }
+
+  .c-skeleton.is-dark::after {
+    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.12) 50%, transparent 75%);
+  }
+
+  /* Whatever is there sooner than this never shows a placeholder */
+  .c-skeleton-late {
+    animation: skeleton-appear 0.15s 0.2s both;
+  }
+
+  @keyframes skeleton-pass {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes skeleton-appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-skeleton::after {
+      content: none;
+    }
+  }
+}

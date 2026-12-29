@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { useFileUrl } from "@/hooks/useFileUrl";
 import { InlineVideoController } from "@/lib/inline-video";
 import type { VideoData } from "@/lib/types";
+import { LoadingImage } from "./LoadingImage";
 import { YouTubeLoop } from "./YouTubeLoop";
 
 type InlineVideoProps = { video: VideoData; className?: string };
@@ -44,18 +45,16 @@ function Player({ video, className }: InlineVideoProps) {
           className="relative block size-full object-cover opacity-0 transition-opacity duration-0 group-[.is-video-ready]:opacity-100"
         />
       )}
+      {/* Replaced by the video a moment later */}
       {video.poster && (
-        // Already the right size, and replaced by the video a moment later
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <LoadingImage
           src={video.poster}
           width={video.width}
           height={video.height}
           alt={video.alt ?? ""}
           aria-hidden={video.alt ? undefined : true}
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 z-0 size-full object-cover opacity-100 transition-opacity duration-300 group-[.is-video-ready]:opacity-0"
+          className="pointer-events-none z-0 opacity-100 transition-opacity duration-300 group-[.is-video-ready]:opacity-0"
+          skeletonClassName="group-[.is-video-ready]:hidden"
         />
       )}
     </div>

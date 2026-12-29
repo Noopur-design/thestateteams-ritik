@@ -6,6 +6,7 @@ import { draftOperations, officeOperations, unpublishedIn, withEntry, type Opera
 import type { Account, LogEntry, Office, Role, TeamMember, Workspace } from "@/lib/admin/types";
 import { withChanges } from "@/lib/cms/defaults";
 import type { SiteDoc } from "@/lib/cms/types";
+import { Opening } from "./skeletons";
 import { Btn, Sheet, TextInput } from "./ui";
 import { useDemoStore } from "./useDemoStore";
 import { useLiveStore } from "./useLiveStore";
@@ -129,7 +130,6 @@ function LiveAdmin({ account, onLogout, children }: Props) {
   );
 }
 
-const Opening = () => <p className="p-10 text-center text-[0.9375rem] text-ink-300">Opening the panel …</p>;
 const Problem = ({ children }: { children: ReactNode }) => (
   <div className="mx-auto grid max-w-md justify-items-center gap-5 px-6 py-24 text-center">
     <p className="text-[0.9375rem] leading-normal text-pretty text-ink-500">{children}</p>

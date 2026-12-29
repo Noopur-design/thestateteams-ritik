@@ -13,6 +13,7 @@ import { LivePanel } from "./account/LivePanel";
 import { AdminProvider, useAdmin } from "./AdminProvider";
 import { DEMO, Login } from "./Login";
 import { SaveState } from "./SaveState";
+import { LoginSkeleton, Opening, ScreenSkeleton } from "./skeletons";
 import { canOpen, groups, linkFor, startOf } from "./navigation";
 import { Btn, Empty, IconBtn, Tag } from "./ui";
 
@@ -36,8 +37,10 @@ function DemoPanel({ children }: { children: ReactNode }) {
   /** Undefined until the browser has been asked */
   const [role, setRole] = useState<Role | null>();
   const router = useRouter();
+  const isStart = usePathname() === "/admin";
   useEffect(() => setRole(localStorage.getItem(SESSION) as Role | null), []);
-  if (role === undefined) return null;
+  // Most of those who open the start page have not chosen a role yet
+  if (role === undefined) return isStart ? <LoginSkeleton /> : <Opening />;
   if (!role)
     return (
       <Login
@@ -62,6 +65,37 @@ function DemoPanel({ children }: { children: ReactNode }) {
   );
 }
 
+const PATIENCE_MS = 200;
+/** Whether the screen behind a link takes long to come. Most are there at once, because the menu loads them ahead. */
+function useIsScreenSlow(pathname: string) {
+  /** The screen that was left behind, or "" */
+  const [slowFrom, setSlowFrom] = useState("");
+  useEffect(() => {
+    let timer = 0;
+    const stop = () => {
+      window.clearTimeout(timer);
+      setSlowFrom("");
+    };
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href^='/admin']");
+      // An open window stays until the new screen is there
+      if (!link || link.closest("dialog") || link.target || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      window.clearTimeout(timer);
+      if (new URL(link.href).pathname === pathname) stop();
+      else timer = window.setTimeout(() => setSlowFrom(pathname), PATIENCE_MS);
+    };
+    document.addEventListener("click", onClick);
+    // Back to the same screen with another ?query cancels what was on its way
+    window.addEventListener("popstate", stop);
+    return () => {
+      stop();
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("popstate", stop);
+    };
+  }, [pathname]);
+  return slowFrom === pathname;
+}
+
 function Frame({ children }: { children: ReactNode }) {
   const { me, isLive, site, unpublished, publish, discard, confirm, logout, saving } = useAdmin();
   const pathname = usePathname();
@@ -71,6 +105,7 @@ function Frame({ children }: { children: ReactNode }) {
     setOpenedOn(pathname);
     setOpen(false);
   }
+  const isSlow = useIsScreenSlow(pathname);
   const current = linkFor(pathname);
   // On low screens the menu scrolls, and the current screen may be further down
   const menu = useRef<HTMLElement>(null);
@@ -116,6 +151,8 @@ function Frame({ children }: { children: ReactNode }) {
                     <li key={href}>
                       <NextLink
                         href={href}
+                        // With its content, which is small, so that a click shows the screen at once
+                        prefetch
                         aria-current={current?.href === href ? "page" : undefined}
                         className="flex min-h-10 items-center gap-3 rounded-[12px] md:min-h-9 px-3 text-[0.9375rem] leading-none font-medium text-white/85 transition-colors hover:bg-white/8 aria-[current]:bg-accent aria-[current]:text-ink-500"
                       >
@@ -212,14 +249,22 @@ function Frame({ children }: { children: ReactNode }) {
             </>
           )}
         </div>
-        <main>
-          {isAllowed ? (
-            children
-          ) : (
-            <div className="p-6">
-              <Empty icon={LogOut} title="Your account cannot open this" text="Ask the owner for access, or go back to a part of the panel that is yours." />
+        {/* The old screen keeps its place while the next one is slow: nothing in it is lost, and Back finds the list where it was */}
+        <main className="grid grid-cols-[minmax(0,1fr)]">
+          {isSlow && (
+            <div className="sticky top-16 col-start-1 row-start-1 h-[calc(100dvh-4rem)] self-start overflow-hidden">
+              <ScreenSkeleton />
             </div>
           )}
+          <div className={clsx("col-start-1 row-start-1", isSlow && "invisible")}>
+            {isAllowed ? (
+              children
+            ) : (
+              <div className="p-6">
+                <Empty icon={LogOut} title="Your account cannot open this" text="Ask the owner for access, or go back to a part of the panel that is yours." />
+              </div>
+            )}
+          </div>
         </main>
       </div>
     </div>
