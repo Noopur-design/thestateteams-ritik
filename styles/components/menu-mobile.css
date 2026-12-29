@@ -408,6 +408,21 @@
     transform: translate(0);
   }
 
+  .c-menu-mobile_more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 calc(var(--spacing, 0.25rem) * 6);
+    margin: 0;
+    padding: 0 var(--inset-container-sm);
+    list-style: none;
+  }
+
+  .c-menu-mobile_more a {
+    display: block;
+    padding-block: calc(var(--spacing, 0.25rem) * 3);
+    color: var(--color-ink-300);
+  }
+
   .c-menu-mobile_cta {
     padding: 0 var(--inset-container-sm);
   }

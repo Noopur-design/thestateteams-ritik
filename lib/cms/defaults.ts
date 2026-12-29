@@ -1,3 +1,4 @@
+import { posts } from "@/content/blog";
 import { reviews } from "@/content/clients";
 import { faq, pricingQuestions, sendingQuestions } from "@/content/faq";
 import { media } from "@/content/media";
@@ -38,6 +39,7 @@ export const defaults: SiteDoc = {
   pricing,
   questions: { home: faq, sending: sendingQuestions, pricing: pricingQuestions },
   reviews,
+  posts,
   text: Object.fromEntries(textFields.map(({ key, value }) => [key, value])),
   hidden: [],
   homeOrder,
@@ -60,11 +62,17 @@ export const defaults: SiteDoc = {
 /** The first version with everything that was changed since. Changes are kept per top-level key. */
 export const withChanges = (...changes: (Partial<SiteDoc> | null | undefined)[]): SiteDoc => {
   const doc = Object.assign({}, defaults, ...changes) as SiteDoc;
-  // The trial, and sections, texts and pages that were added to the code later still need their first version
+  // Without opening hours it is from before the first email address and office. Empty meant then that there was none yet.
+  const { email, address, ...ways } = doc.contact;
+  const own = "hours" in doc.contact ? { email, address } : { email: email || defaults.contact.email, address: address || defaults.contact.address };
+  // The trial, the opening hours, and sections, texts and pages that were added to the code later still need their first version
   return {
     ...doc,
     homeOrder: withNewSections(doc.homeOrder),
     pricing: { ...defaults.pricing, ...doc.pricing },
+    contact: { ...defaults.contact, ...ways, ...own },
+    // A place without a video is null, so one that is missing is new
+    places: { ...defaults.places, ...doc.places },
     text: { ...defaults.text, ...doc.text },
     seo: { ...defaults.seo, ...doc.seo },
     switches: { ...defaults.switches, ...doc.switches },

@@ -96,7 +96,8 @@ export function ClientPanel({ paper: { client, kind }, onChange, error, isNew }:
               void changeOffice(
                 "clients",
                 (now) => (isKnown ? now.map((entry) => (entry.id === next.id ? next : entry)) : [...now, next]),
-                `${isKnown ? "Changed" : "Added"} the client ${titleOf(next)}`,
+                // Without the name: the history can never be changed, also not when a client asks to be deleted
+                isKnown ? "Changed a client" : "Added a client",
               );
             onChange({ client: next });
             setForm(null);

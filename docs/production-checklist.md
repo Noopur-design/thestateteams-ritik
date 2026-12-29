@@ -328,7 +328,7 @@ The tables describe the website on Vercel. **On a server of your own** ([hosting
 
 | Point                         | State | Where, or why                                                                                            |
 | ----------------------------- | ----- | -------------------------------------------------------------------------------------------------------- |
-| Privacy policy and terms      | Owner | They describe what the site does. A lawyer should read them                                              |
+| Privacy, terms and refunds    | Owner | They describe what the site does and how we work. A lawyer should read them                              |
 | Law identified                | Owner | India's DPDP Act. The duties are named in `docs/runbooks.md`                                             |
 | Export and delete data        | Done  | In the panel, on request                                                                                 |
 | PCI DSS                       | No    | No card payments                                                                                         |

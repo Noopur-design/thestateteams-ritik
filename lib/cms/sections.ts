@@ -25,6 +25,8 @@ export const sections: Section[] = [
   { id: "pricing.included", page: "pricing", name: "In every plan" },
   { id: "pricing.table", page: "pricing", name: "Table with both speeds" },
   { id: "pricing.questions", page: "pricing", name: "Questions" },
+  { id: "about.why", page: "about", name: "Why we do this" },
+  { id: "about.how", page: "about", name: "How we work" },
   { id: "contact.next", page: "contact", name: "What happens next" },
   { id: "all.call", page: "all", name: "Call to action above the footer" },
 ];

@@ -25,6 +25,7 @@ export const parts: Record<keyof SiteDoc, { name: string; href: string }> = {
   pricing: { name: "Prices", href: "/admin/prices" },
   questions: { name: "Questions", href: "/admin/questions" },
   reviews: { name: "Reviews", href: "/admin/reviews" },
+  posts: { name: "Blog", href: "/admin/blog" },
   text: { name: "Titles and text", href: "/admin/pages" },
   hidden: { name: "Sections switched on or off", href: "/admin/pages" },
   homeOrder: { name: "Order of the home page", href: "/admin/pages" },
@@ -65,7 +66,13 @@ const switchNames: Record<keyof SiteDoc["switches"], string> = {
   hasMotion: "Moving videos",
   banner: "Announcement",
 };
-const contactNames: Record<keyof SiteDoc["contact"], string> = { phone: "Phone", whatsapp: "WhatsApp", email: "Email", address: "Address" };
+const contactNames: Record<keyof SiteDoc["contact"], string> = {
+  phone: "Phone",
+  whatsapp: "WhatsApp",
+  email: "Email",
+  address: "Address",
+  hours: "Opening hours",
+};
 const socialNames: Record<keyof SiteDoc["social"], string> = { instagram: "Instagram", youtube: "YouTube", linkedin: "LinkedIn" };
 const byId = ({ id }: { id: string }) => id;
 
@@ -106,6 +113,8 @@ function detailsOf(key: keyof SiteDoc, before: SiteDoc, after: SiteDoc): string 
       return listChange(before.reel, after.reel, byId);
     case "reviews":
       return listChange(before.reviews, after.reviews, byId);
+    case "posts":
+      return listChange(before.posts, after.posts, byId);
     case "services":
       return listChange(before.services, after.services, ({ slug }) => slug);
     case "isSearchable":

@@ -29,7 +29,7 @@ export type SaveStatus = {
   /** The same for the switches, such as the kill switch */
   isSwitching: boolean;
 };
-type Item = { operation: Operation; settle: ((isSaved: boolean) => void)[] };
+type Item = { operation: Operation; settle: ((isSaved: boolean) => void)[]; /** What was typed, if the tab was closed since */ typed?: string };
 type Refused = Item & { reason: string };
 type Account = { id: string; name: string; role: Role };
 type Listeners = {
@@ -129,9 +129,15 @@ function onTopOf(operation: Operation, before: Workspace, fresh: Workspace): Ope
 }
 /** The text that somebody has written and that is now given up */
 function typedIn(operation: Operation, before: Workspace | undefined) {
-  if (operation.type !== "site.set" || operation.key !== "text" || !before) return undefined;
-  const old = withChanges(before.draft).text;
-  return Object.entries(operation.value as SiteDoc["text"]).find(([key, value]) => value !== old[key])?.[1];
+  if (operation.type !== "site.set" || !before) return undefined;
+  const old = withChanges(before.draft);
+  if (operation.key === "text") return Object.entries(operation.value as SiteDoc["text"]).find(([key, value]) => value !== old.text[key])?.[1];
+  if (operation.key !== "posts") return undefined;
+  const words = (operation.value as SiteDoc["posts"]).flatMap((post) => {
+    const first = old.posts.find(({ id }) => id === post.id);
+    return (["title", "description", "body"] as const).flatMap((key) => (post[key].trim() && post[key] !== first?.[key] ? post[key] : []));
+  });
+  return words.join("\n\n") || undefined;
 }
 /** Which operations the server does not take, or none if it says nothing about that */
 function refusedIn({ fields, details }: ApiFailure) {
@@ -144,7 +150,15 @@ const reasonFor = ({ fields, message }: ApiFailure, i: number) => Object.entries
 type Request = { key: string; body: { operations: Operation[]; versions: Versions } };
 /** What was not on the server when the tab closed. It stays in this browser until the panel is opened again, or for a day. */
 const UNSENT = "clipbomber-unsent";
-type Unsent = { account: string; at: number; request?: Request; operations: Operation[]; versions: Versions };
+type Unsent = {
+  account: string;
+  at: number;
+  request?: Request;
+  /** The text in each operation of the request. Later nobody knows any more what stood there before. */
+  sent: (string | null)[];
+  waiting: { operation: Operation; typed: string | null }[];
+  versions: Versions;
+};
 /** Some browsers refuse their storage, or have no room. Then only the last moment before closing is not kept. */
 function inStorage<T>(work: () => T): T | undefined {
   try {
@@ -153,7 +167,8 @@ function inStorage<T>(work: () => T): T | undefined {
     return undefined;
   }
 }
-const forgetUnsent = () => inStorage(() => localStorage.removeItem(UNSENT));
+const forgetUnsent = () => void inStorage(() => localStorage.removeItem(UNSENT));
+const isKept = () => !!inStorage(() => localStorage.getItem(UNSENT));
 function takeUnsent(account: string) {
   const found = inStorage(() => JSON.parse(localStorage.getItem(UNSENT) ?? "null") as Unsent | null);
   forgetUnsent();
@@ -264,7 +279,7 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
     loadedAt = Date.now();
     settle(lost, false);
     const why = reason ?? "Somebody else changed the same thing in the meantime. You see their version now.";
-    if (lost.length) onLost(lost.map(({ operation }) => ({ ...unsaved(operation, why), typed: typedIn(operation, before) })));
+    if (lost.length) onLost(lost.map(({ operation, typed }) => ({ ...unsaved(operation, why), typed: typed ?? typedIn(operation, before) })));
     show();
   }
   async function reload(hit?: Item[], reason?: string) {
@@ -323,27 +338,37 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
     isOffline = false;
     request = undefined;
     if (isOver) return;
-    if (!waiting.length) forgetUnsent();
+    // The tab may be hidden by now, and then nobody says again that it is closing
+    if (isKept()) keepUnsent();
     report();
     if (waiting.length) plan(0);
   }
   /** The tab may be closing while something is on its way or has to wait for it */
   function keepUnsent() {
-    if (!sending.length || isOver) return;
-    const unsent: Unsent = { account, at: Date.now(), request, operations: waiting.map(({ operation }) => operation), versions };
+    if (isOver) return;
+    if (!(sending.length + refused.length + waiting.length)) return forgetUnsent();
+    const textOf = ({ operation, typed }: Item) => typed ?? typedIn(operation, server) ?? null;
+    const unsent: Unsent = {
+      account,
+      at: Date.now(),
+      request,
+      sent: sending.map(textOf),
+      waiting: [...refused, ...waiting].map((item) => ({ operation: item.operation, typed: textOf(item) })),
+      versions,
+    };
     inStorage(() => localStorage.setItem(UNSENT, JSON.stringify(unsent)));
   }
   /** What was kept when the tab closed. The request goes out again with its old key, so it acts once. */
-  async function bringBack({ request: old, operations, versions: known }: Unsent) {
+  async function bringBack({ request: old, sent = [], waiting: kept = [], versions: known }: Unsent) {
     versions = known;
-    waiting = operations.map((operation) => ({ operation, settle: [] }));
+    waiting = kept.map(({ operation, typed }) => ({ operation, settle: [], typed: typed ?? undefined }));
     if (!old) return;
     try {
       const answer = await reach(() => api<{ versions: Versions }>("changes", { method: "POST", ...old }), 3);
       versions = { ...versions, ...answer?.data.versions };
     } catch (error) {
       if (!(error instanceof ApiFailure) || error.status === 401) return;
-      onLost(old.body.operations.map((operation) => unsaved(operation, error.message)));
+      onLost(old.body.operations.map((operation, i) => ({ ...unsaved(operation, error.message), typed: sent[i] ?? undefined })));
     }
   }
 
@@ -465,6 +490,7 @@ export function openLiveStore({ id: account, name, role }: Account, { onChange, 
     dropRefused: () => {
       settle(refused, false);
       refused = [];
+      if (isKept()) keepUnsent();
       show();
       report();
     },

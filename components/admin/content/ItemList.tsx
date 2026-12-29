@@ -7,6 +7,9 @@ import { useAdmin } from "@/components/admin/AdminProvider";
 import { Btn, Empty, IconBtn, moved, MoveButtons, newId, Tag, TextInput } from "@/components/admin/ui";
 import { showInPreview } from "@/components/admin/SitePreview";
 
+/** "a step", "an article" */
+const oneOf = (noun: string) => `${/^[aeiou]/.test(noun) ? "an" : "a"} ${noun}`;
+
 /** Hands the next list over as a function, so that two quick changes do not overwrite each other */
 export type ChangeList<T> = (next: (items: T[]) => T[], note: string) => void;
 
@@ -40,28 +43,32 @@ type Props<T> = {
   isFound?: (item: T) => boolean;
   /** Stands there while the list is empty */
   emptyText?: string;
+  /** Entries with an id are followed by it, also if somebody else adds one in the meantime */
+  idOf?: (item: T) => string;
   /** The fields of an entry that is open */
   children: (item: T, set: (item: T) => void) => ReactNode;
 };
 
 /** A list whose entries fold open to be edited. They can be added, moved and removed. */
-export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, create, least = 0, order, isFound, emptyText, children }: Props<T>) {
+export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, create, least = 0, order, isFound, emptyText, idOf, children }: Props<T>) {
   const { confirm } = useAdmin();
-  const [keys, setKeys] = useKeys(items.length);
+  const [places, setKeys] = useKeys(items.length);
+  const keys = idOf ? items.map(idOf) : places;
   const [open, setOpen] = useState<string[]>([]);
   const [newest, setNewest] = useState("");
 
   const toggle = (key: string) => setOpen(open.includes(key) ? open.filter((other) => other !== key) : [...open, key]);
   const add = () => {
-    const key = newId();
+    const item = create();
+    const key = idOf ? idOf(item) : newId();
     setKeys([...keys, key]);
     setOpen([...open, key]);
     setNewest(key);
-    onChange((list) => [...list, create()], `Added a ${noun}`);
+    onChange((list) => [...list, item], `Added ${oneOf(noun)}`);
   };
   const move = (from: number, to: number) => {
     setKeys(moved(keys, from, to));
-    onChange((list) => moved(list, from, to), `Moved a ${noun}`);
+    onChange((list) => moved(list, from, to), `Moved ${oneOf(noun)}`);
   };
   const remove = async (index: number) => {
     const name = title(items[index]).trim();
@@ -73,7 +80,7 @@ export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, cr
     });
     if (!isSure) return;
     setKeys(without(keys, index));
-    onChange((list) => without(list, index), `Removed a ${noun}${name ? `: ${name}` : ""}`);
+    onChange((list) => (idOf ? list.filter((item) => idOf(item) !== keys[index]) : without(list, index)), `Removed ${oneOf(noun)}${name ? `: ${name}` : ""}`);
   };
   /** Sorts once the cursor has left a field, and not while a number is still being typed */
   const sort = () => {
@@ -81,7 +88,7 @@ export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, cr
     const next = items.map((_, i) => i).sort((a, b) => order(items[a], items[b]));
     if (next.every((from, to) => from === to)) return;
     setKeys(next.map((i) => keys[i]));
-    onChange((list) => next.map((i) => list[i]), `Sorted the list by itself after a change to a ${noun}`);
+    onChange((list) => next.map((i) => list[i]), `Sorted the list by itself after a change to ${oneOf(noun)}`);
   };
 
   return (
@@ -115,7 +122,9 @@ export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, cr
                   />
                   {lead?.(item)}
                   <span className="min-w-0 grow">
-                    <span className="line-clamp-2 text-[0.9375rem] leading-snug font-medium">{name.trim() || `A ${noun} without a name`}</span>
+                    <span className="line-clamp-2 text-[0.9375rem] leading-snug font-medium">
+                      {name.trim() || `${oneOf(noun).replace("a", "A")} without a name`}
+                    </span>
                     {text && !isOpen && <span className="line-clamp-1 text-[0.8125rem] leading-snug text-ink-300">{text(item)}</span>}
                     <span className="flex flex-wrap gap-1.5 not-empty:mt-1.5">
                       {!name.trim() && <Tag tone="bad">Still empty</Tag>}
@@ -128,7 +137,9 @@ export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, cr
               </div>
               {isOpen && (
                 <Fields isNew={key === newest} onFocus={() => showInPreview(name)}>
-                  {children(item, (next) => onChange((list) => list.map((old, j) => (j === i ? next : old)), `Changed a ${noun}`))}
+                  {children(item, (next) =>
+                    onChange((list) => list.map((old, j) => ((idOf ? idOf(old) === key : j === i) ? next : old)), `Changed ${oneOf(noun)}`),
+                  )}
                   {/* A phone has no room for them next to the title */}
                   <div className="flex justify-end gap-1.5 sm:hidden">{controls}</div>
                 </Fields>
@@ -139,7 +150,7 @@ export function ItemList<T>({ items, onChange, noun, title, text, lead, tags, cr
       </ul>
       {!isFound && (
         <Btn icon={Plus} className="justify-self-start" onClick={add}>
-          Add a {noun}
+          Add {oneOf(noun)}
         </Btn>
       )}
     </div>
@@ -184,7 +195,7 @@ export function LineList({ items, onChange, noun, least = 0, isLong }: LineProps
     });
     if (!isSure) return;
     setKeys(without(keys, index));
-    onChange((list) => without(list, index), `Removed a ${noun}: ${items[index]}`);
+    onChange((list) => without(list, index), `Removed ${oneOf(noun)}: ${items[index]}`);
   };
   return (
     <div className="grid gap-3">
@@ -198,7 +209,7 @@ export function LineList({ items, onChange, noun, least = 0, isLong }: LineProps
                 <TextInput
                   label={`${noun[0].toUpperCase()}${noun.slice(1)} ${i + 1}`}
                   value={item}
-                  onChange={(next) => onChange((list) => list.map((old, j) => (j === i ? next : old)), `Changed a ${noun}`)}
+                  onChange={(next) => onChange((list) => list.map((old, j) => (j === i ? next : old)), `Changed ${oneOf(noun)}`)}
                   error={!item.trim() ? "Write something here, or remove the line." : isTwice ? "This is in the list twice." : undefined}
                 />
               </Line>
@@ -209,7 +220,7 @@ export function LineList({ items, onChange, noun, least = 0, isLong }: LineProps
                   name={item || noun}
                   onMove={(to) => {
                     setKeys(moved(keys, i, to));
-                    onChange((list) => moved(list, i, to), `Moved a ${noun}`);
+                    onChange((list) => moved(list, i, to), `Moved ${oneOf(noun)}`);
                   }}
                 />
                 <IconBtn icon={Trash2} label={`Remove ${item || noun}`} disabled={items.length <= least} onClick={() => void remove(i)} />
@@ -225,10 +236,10 @@ export function LineList({ items, onChange, noun, least = 0, isLong }: LineProps
           const key = newId();
           setKeys([...keys, key]);
           setNewest(key);
-          onChange((list) => [...list, `New ${noun}`], `Added a ${noun}`);
+          onChange((list) => [...list, `New ${noun}`], `Added ${oneOf(noun)}`);
         }}
       >
-        Add a {noun}
+        Add {oneOf(noun)}
       </Btn>
     </div>
   );

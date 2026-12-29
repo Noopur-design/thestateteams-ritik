@@ -32,6 +32,7 @@ export function useLibrary() {
     change("reel", next.reel, note);
     change("rows", next.rows, note);
     change("portfolio", next.portfolio, note);
+    change("posts", next.posts, note);
   };
 
   return {

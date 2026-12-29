@@ -27,7 +27,7 @@ const config: CookieConsentConfig = {
         consentModal: {
           title: "Cookie Settings",
           description:
-            'We use cookies to keep this site working and to understand how it is used. You decide which ones. Read our <a href="/privacy">privacy policy</a>.',
+            'One cookie remembers your choice here. Cookies that count visits or measure ads stay off unless you allow them. Read our <a href="/privacy">privacy policy</a>.',
           acceptAllBtn: "Accept all",
           acceptNecessaryBtn: "Reject all",
           showPreferencesBtn: "Manage preferences",
@@ -41,8 +41,8 @@ const config: CookieConsentConfig = {
           sections: [
             { description: `Choose which cookies ${site.name} can use on this browser.` },
             { title: "Necessary", description: "Required for the site to work. These cookies are always on.", linkedCategory: "necessary" },
-            { title: "Analytics", description: "Helps us understand how the site is used.", linkedCategory: "analytics" },
-            { title: "Marketing & Advertising", description: "Used to measure ads. Ad pixels belong in this category.", linkedCategory: "marketing" },
+            { title: "Analytics", description: "Would help us understand how the site is used. There are none at the moment.", linkedCategory: "analytics" },
+            { title: "Marketing & Advertising", description: "Would measure how ads perform. There are none at the moment.", linkedCategory: "marketing" },
           ],
         },
       },

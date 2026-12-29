@@ -1,4 +1,4 @@
-import { privacy, terms } from "@/content/legal";
+import { isConfirmed, privacy, refunds, terms } from "@/content/legal";
 import type { Workspace } from "@/lib/admin/types";
 import type { SiteDoc } from "@/lib/cms/types";
 import type { Area } from "@/components/admin/navigation";
@@ -30,7 +30,7 @@ export function checklistOf(site: SiteDoc, { office, team }: Workspace, isLive: 
     },
     {
       title: "Add the address of your office",
-      text: "The footer and the contact page show an example address.",
+      text: "The footer shows an example address.",
       action: "Add it",
       href: "/admin/settings",
       area: "system",
@@ -69,12 +69,12 @@ export function checklistOf(site: SiteDoc, { office, team }: Workspace, isLive: 
       isDone: !examples,
     },
     {
-      title: "Finish the privacy policy and the terms",
-      text: "Both pages are drafts. Let a lawyer check them; your developer then puts in the final text.",
+      title: "Read the terms, the refund policy and the privacy policy",
+      text: "The rules in them are a proposal, for example what a client gets back after cancelling. Say what should be different, and let a lawyer check them.",
       action: "Read them",
-      href: "/privacy",
+      href: "/refund-policy",
       area: "site",
-      isDone: !privacy.isDraft && !terms.isDraft,
+      isDone: isConfirmed && !privacy.isDraft && !terms.isDraft && !refunds.isDraft,
     },
     {
       title: "Let search engines in",

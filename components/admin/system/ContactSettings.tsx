@@ -49,10 +49,16 @@ export function ContactSettings() {
           />
           <TextArea
             label="Address of the office"
-            hint={contact.address ? undefined : "While it is empty, the website shows the example address below."}
+            hint={contact.address ? "It stands in the footer." : "While it is empty, the footer shows the example address below."}
             rows={2}
             value={contact.address}
             onChange={(address) => edit({ address })}
+          />
+          <TextInput
+            label="Opening hours"
+            hint="For example 10 am to 7 pm (IST). In the footer and on the contact page."
+            value={contact.hours}
+            onChange={(hours) => edit({ hours })}
           />
         </div>
       </Panel>

@@ -8,7 +8,7 @@ import { site as company } from "@/content/site";
 import { defaults } from "@/lib/cms/defaults";
 import type { SiteDoc } from "@/lib/cms/types";
 import { pageMetadata } from "@/lib/metadata";
-import { getPublished, getSite, refreshSite } from "@/lib/server/site/published";
+import { forEveryPage, getPublished, getSite, refreshSite } from "@/lib/server/site/published";
 import { organization } from "@/lib/structured-data";
 import { closeDb, db, sql } from "../helpers";
 import { revalidateTag } from "./next";
@@ -57,9 +57,14 @@ test("pages do not carry what they do not show", async () => {
     media: [...defaults.media, video],
     portfolio: [first, { ...second, isHidden: true }],
     reviews: [{ id: "1", quote: "Hidden words", name: "", role: "", isHidden: true }],
+    posts: [defaults.posts[0], { ...defaults.posts[1], body: "Hidden words", isHidden: true }],
     services: defaults.services.map((service, i) => (i ? service : { ...service, text: "Hidden words", isHidden: true })),
   });
   const parts = (await getPublished())!;
+  expect(parts.posts!.map(({ id }) => id)).toEqual([defaults.posts[0].id]);
+  // The text of an article goes only to its own page
+  expect(parts.posts![0].body).toContain("clip");
+  expect(forEveryPage(parts)!.posts![0].body).toBe("");
   expect(parts.portfolio).toEqual([first]);
   expect(parts.reviews).toEqual([]);
   expect(parts.media!.map(({ id }) => id)).toContain(first.mediaId);
@@ -86,7 +91,7 @@ test("search engines follow the switch in the panel, and never hear of hidden se
   const pages = (await sitemap()).map(({ url }) => new URL(url).pathname);
   expect(pages).toContain(`/services/${shown.slug}`);
   expect(pages).not.toContain(`/services/${hidden.slug}`);
-  expect(pages).not.toContain("/privacy");
+  expect(pages).toEqual(expect.arrayContaining(["/about", "/blog", `/blog/${defaults.posts[0].slug}`, "/faq", "/privacy", "/terms", "/refund-policy"]));
   expect((await robots()).sitemap).toBe("https://clipbomber.example/sitemap.xml");
 });
 
@@ -110,7 +115,7 @@ test("the offline page answers with 503 and shows texts as texts", async () => {
   const evil = `"><img src=x onerror=alert(1)>`;
   await publish({
     name: evil,
-    contact: { phone: evil, whatsapp: evil, email: "", address: "" },
+    contact: { phone: evil, whatsapp: evil, email: "", address: "", hours: "" },
     switches: { ...defaults.switches, isOffline: true, offlineTitle: `Back *${evil}*`, offlineText: evil },
   });
   const response = await offline();
@@ -134,5 +139,5 @@ test("the privacy page says what happens to an enquiry", () => {
   expect(text(true, true)).toContain("gets a copy");
   expect(text(true)).not.toContain("180 days");
   expect(text(true, false, defaults.contact, true)).toMatch(/your IP address. Our server keeps this for 180 days/);
-  expect(text(false, true, { phone: "", whatsapp: "", email: "", address: "" })).toMatch(/your email address and phone number.*gets a copy/);
+  expect(text(false, true, { phone: "", whatsapp: "", email: "", address: "", hours: "" })).toMatch(/your email address and phone number.*gets a copy/);
 });

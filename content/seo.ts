@@ -30,8 +30,20 @@ export const seo: Record<string, { title: string; description: string }> = {
     title: `Video Clipping Prices: ${rupees(largest.prices[0])} to ${rupees(smallest.prices[1])} per Clip`,
     description: `Monthly plans for ${smallest.clips} to ${largest.clips} clips. ${smallest.clips} clips cost ${rupees(monthlyTotal(smallest, 0))} within ${smallest.days[0]} days, or ${rupees(monthlyTotal(smallest, 1))} within ${smallest.days[1]}. Try ${pricing.trial.clips} clips for ${rupees(pricing.trial.price)} first.`,
   },
+  "/about": {
+    title: `About ${site.name}, a Clipping Agency in India`,
+    description: "Who we are and how we work: people pick the moments, you pay per clip, and your channel, your voice and your files stay yours.",
+  },
+  "/blog": {
+    title: "Video Clipping Blog: Tips for Short Videos",
+    description: "Which moments work as clips, how to record and send your footage, how captions stay readable, and how many clips you need in a month.",
+  },
+  "/faq": {
+    title: "Video Clipping Questions and Answers",
+    description: "Answers about how we start, what to send us, who picks the moments, delivery times, revisions, and the prices of our video clipping plans.",
+  },
   "/get-in-touch": {
-    title: `Contact ${site.name} on WhatsApp or by Phone`,
-    description: `Message ${site.name} on WhatsApp or call ${site.contact.phone}. Tell us what you record and how many clips you need, and we reply with the plan that fits.`,
+    title: `Contact ${site.name}: WhatsApp, Phone, Email`,
+    description: `Message ${site.name} on WhatsApp, call us or write an email. Tell us what you record, and we reply with the plan that fits.`,
   },
 };

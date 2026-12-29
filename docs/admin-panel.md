@@ -4,12 +4,12 @@ The panel at `/admin` changes everything on the site, and keeps the enquiries, c
 
 ## What is in it
 
-| Group    | Screens                                                              | Who may open it         |
-| -------- | -------------------------------------------------------------------- | ----------------------- |
-| Videos   | Website videos, Uploads, Portfolio                                   | Owner, Editor, Viewer   |
-| Website  | Pages and text, Services, Prices, Questions, Reviews, Search results | Owner, Editor, Viewer   |
-| Business | Enquiries, Clients, Quotations, Invoices                             | Owner, Accounts, Viewer |
-| System   | Kill switch, Settings, Team, History and backup                      | Owner, Viewer           |
+| Group    | Screens                                                                    | Who may open it         |
+| -------- | -------------------------------------------------------------------------- | ----------------------- |
+| Videos   | Website videos, Uploads, Portfolio                                         | Owner, Editor, Viewer   |
+| Website  | Pages and text, Services, Prices, Questions, Blog, Reviews, Search results | Owner, Editor, Viewer   |
+| Business | Enquiries, Clients, Quotations, Invoices                                   | Owner, Accounts, Viewer |
+| System   | Kill switch, Settings, Team, History and backup                            | Owner, Viewer           |
 
 A viewer sees everything and changes nothing. The rules are in `lib/admin/policy.ts`, the words in `components/admin/system/roles.ts`.
 

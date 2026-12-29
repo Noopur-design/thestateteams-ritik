@@ -29,6 +29,13 @@ const pictureOf = ({ media, places }: SiteDoc, place: string) => {
   return item && toVideo(item).poster;
 };
 
+/** Smaller links under the menu on phones. On a computer they are in the footer. */
+export const moreLinks = [
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/faq", label: "Questions" },
+];
+
 /** Everything in the top menu */
 export const navigationOf = (site: SiteDoc): MenuItem[] => {
   const { allServices } = linksOf(site);

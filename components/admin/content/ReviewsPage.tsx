@@ -46,6 +46,7 @@ export function ReviewsPage() {
             items={reviews}
             onChange={(next, note) => change("reviews", next, note)}
             noun="review"
+            idOf={({ id }) => id}
             title={({ quote }) => quote}
             text={({ name, role }) => [name, role].filter(Boolean).join(", ")}
             lead={({ photo }) => <Photo photo={photo} />}

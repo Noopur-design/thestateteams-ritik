@@ -28,6 +28,7 @@ export const placesOf = ({ services, styles }: Pick<SiteDoc, "services" | "style
   { id: "how.top", page: "how", section: "Top", label: "Next to the title" },
   { id: "services.top", page: "services", section: "Top", label: "Next to the title" },
   { id: "portfolio.top", page: "portfolio", section: "Top", label: "Next to the title" },
+  { id: "about.top", page: "about", section: "Top", label: "Next to the title" },
   { id: "contact.side", page: "contact", section: "Under the contact details", label: "In place of the chat picture" },
   ...services.flatMap(servicePlaces),
 ];
@@ -43,6 +44,7 @@ export const firstPlaces: Record<string, VideoRef> = {
   "service.livestream-clipping": "clip-event",
   "home.process": "clip-walkthrough",
   "how.top": "clip-recording-to-clips",
+  "about.top": "business-obsession",
   "style.clean": "clip-style-clean",
   "style.dynamic": "clip-style-dynamic",
   "style.story": "clip-style-story",

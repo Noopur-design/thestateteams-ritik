@@ -84,6 +84,9 @@ const textNotes: Record<string, Block["note"]> = {
   "how/Top": topVideo("how", "how.top"),
   "services/Top": topVideo("services", "services.top"),
   "portfolio/Top": topVideo("portfolio", "portfolio.top"),
+  "about/Top": topVideo("about", "about.top"),
+  "blog/Top": () => ({ text: "The articles have a screen of their own.", href: "/admin/blog", label: "Go to Blog" }),
+  "faq/Parts": () => ({ ...questions, text: "The questions and answers are the same as on Home, How It Works and Pricing." }),
   "contact/Chat picture": ({ places }) =>
     places["contact.side"]
       ? videos("A video stands in place of this picture, so these texts are not on the page at the moment.", "contact", "contact.side")

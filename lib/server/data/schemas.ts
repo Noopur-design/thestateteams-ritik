@@ -3,6 +3,7 @@ import { z } from "zod";
 import { toPaise } from "@/lib/admin/money";
 import type { Operation, SiteKey, Versions } from "@/lib/admin/site-state";
 import type { Business, Client, Lead, Paper } from "@/lib/admin/types";
+import { postLimits } from "@/lib/cms/posts";
 import { sections } from "@/lib/cms/sections";
 import type { SiteDoc } from "@/lib/cms/types";
 import { icons, type IconName } from "@/lib/icons";
@@ -133,7 +134,21 @@ export const siteSchemas: { [K in SiteKey]: z.ZodType<SiteDoc[K]> } = {
   text: z.record(text(80), long),
   hidden: sectionIds,
   homeOrder: sectionIds,
-  contact: z.strictObject({ phone: text(40), whatsapp: text(40), email: text(254), address: text(500) }),
+  posts: list(
+    z.strictObject({
+      id,
+      slug,
+      title: text(postLimits.title),
+      description: text(postLimits.description),
+      date: day,
+      mediaId: id.nullable(),
+      body: text(postLimits.body),
+      isHidden: z.boolean().optional(),
+      isAddressFixed: z.boolean().optional(),
+    }),
+    500,
+  ).refine((all) => new Set(all.map((post) => post.slug)).size === all.length, "Two articles have the same address."),
+  contact: z.strictObject({ phone: text(40), whatsapp: text(40), email: text(254), address: text(500), hours: text(120) }),
   examples: z.strictObject({ email: text(254), address: text(500) }),
   social: z.strictObject({ instagram: profile, youtube: profile, linkedin: profile }),
   seo: z.record(z.string().regex(/^\/[\w/-]{0,200}$/), z.strictObject({ title: line, description: text(1000) })),

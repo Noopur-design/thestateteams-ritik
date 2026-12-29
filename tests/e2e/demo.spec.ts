@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const pages = ["/", "/services", "/services/podcast-clipping", "/how-it-works", "/pricing", "/portfolio", "/get-in-touch", "/privacy", "/terms"];
+const pages = [
+  ...["/", "/services", "/services/podcast-clipping", "/how-it-works", "/pricing", "/portfolio", "/get-in-touch"],
+  ...["/about", "/blog", "/blog/what-is-video-clipping", "/faq", "/privacy", "/terms", "/refund-policy"],
+];
 
 /** What went wrong in the browser while a page was open */
 const watch = (page: Page) => {
@@ -30,11 +33,47 @@ for (const path of pages)
     expect(problems).toEqual([]);
   });
 
-test("the links of the home page lead somewhere", async ({ page, request }) => {
-  await page.goto("/");
-  const links = await page.locator("a[href^='/']").evaluateAll((all) => [...new Set(all.map((link) => link.getAttribute("href")!.split("#")[0]))]);
-  expect(links.length).toBeGreaterThan(5);
-  for (const link of links) expect((await request.get(link)).status(), link).toBeLessThan(400);
+test("every link, picture and video of the whole site is there", async ({ request }) => {
+  const seen = new Set<string>(["/"]);
+  const files = new Set<string>();
+  const others = new Set<string>();
+  for (const path of seen) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+    const html = (await response.text()).replaceAll("&amp;", "&");
+    for (const [, address] of html.matchAll(/<a [^>]*?href="([^"]*)"/g)) {
+      expect(address, `an empty link on ${path}`).toBeTruthy();
+      if (address.startsWith("/")) seen.add(address.split(/[?#]/)[0]);
+      else if (address.startsWith("#")) expect(html, `${address} on ${path}`).toContain(`id="${address.slice(1)}"`);
+      else others.add(address);
+    }
+    for (const [, file] of html.matchAll(/ (?:src|poster)="(\/[^"]+)"/g)) files.add(file);
+  }
+  for (const page of pages) expect([...seen]).toContain(page);
+  for (const file of files) expect((await request.head(file)).status(), file).toBe(200);
+  // Everything that leads out of the site is a way to reach us
+  for (const other of others) expect(other).toMatch(/^(https:\/\/wa\.me\/918368119569\?text=\S+|tel:\+918368119569|mailto:clipbomber@gmail\.com)$/);
+  expect(others.size).toBeGreaterThan(3);
+});
+
+test("how to reach us stands on the contact page and in the footer, the address only in the footer", async ({ page }) => {
+  await page.goto("/get-in-touch");
+  for (const place of [page.locator("main"), page.locator("footer")])
+    for (const words of ["+91 83681 19569", "clipbomber@gmail.com", "10 am to 7 pm"]) await expect(place).toContainText(words);
+  await expect(page.locator("footer")).toContainText("D-124, Sector 41");
+  await expect(page.locator("main")).not.toContainText("Sector 41");
+});
+
+test("addresses that people guess lead to the right page", async ({ page }) => {
+  for (const [from, to] of [
+    ["/about-us", "/about"],
+    ["/privacy-policy", "/privacy"],
+    ["/terms-and-conditions", "/terms"],
+    ["/faqs", "/faq"],
+  ]) {
+    await page.goto(from);
+    await expect(page).toHaveURL(new RegExp(`${to}$`));
+  }
 });
 
 test("a page that does not exist says so", async ({ page }) => {
@@ -186,4 +225,71 @@ test("the panel finds its way back as well", async ({ page }) => {
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("main > .sticky")).toHaveCount(0);
+});
+
+test("an article is written in the panel and shows on the blog", async ({ page }) => {
+  await openDemo(page);
+  await page.goto("/admin/blog");
+  await page.getByRole("button", { name: "Add an article" }).click();
+  const title = page.getByLabel("Title", { exact: true });
+  await title.fill("Writen by a test");
+  await expect(page.getByText("Address: /blog/writen-by-a-test")).toBeVisible();
+  await page.getByLabel("In one or two sentences").fill("One sentence about it.");
+  await page.getByLabel("Text", { exact: true }).fill("## A heading\n\nA paragraph with [prices](/pricing).");
+  await page.getByText("Show on the website").click();
+  // Nobody has seen it yet, so the address still follows the title
+  await title.fill("Written by a test");
+  await expect(page.getByText("Address: /blog/written-by-a-test")).toBeVisible();
+  await page.getByRole("button", { name: /^Publish/ }).click();
+  await expect(page.getByRole("button", { name: "All published" })).toBeVisible();
+  await page.goto("/blog");
+  await page.getByRole("link", { name: /Written by a test/ }).click();
+  await expect(page.locator("h1")).toHaveText("Written by a test");
+  await expect(page.locator("article h2")).toHaveText("A heading");
+  await expect(page.locator("article").getByRole("link", { name: "prices" })).toHaveAttribute("href", "/pricing");
+  await expect(page).toHaveTitle(/^Written by a test/);
+
+  // Its address stays, also if the title changes while it is hidden
+  await page.goto("/admin/blog");
+  await page.getByRole("button", { name: "Written by a test", expanded: false }).click();
+  await page.getByText("Show on the website").click();
+  await title.fill("Another title");
+  await expect(page.getByText("Address: /blog/written-by-a-test")).toBeVisible();
+  // A link that leads nowhere is named
+  await page.getByLabel("Text", { exact: true }).fill("See [this](/prices) and [that](example.com).");
+  await expect(page.getByText("This link leads nowhere: /prices")).toBeVisible();
+});
+
+test("the Tab key stays in the open menu of a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/faq");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.locator("#header-nav-mobile");
+  await expect(menu.getByRole("link", { name: "Blog" })).toBeVisible();
+  await menu.getByRole("link", { name: "Discuss Your Project" }).focus();
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("main, footer"))).toBe(false);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-router-container]")).not.toHaveAttribute("inert");
+  // The page can be used again after a link of the menu was followed
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await menu.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  const isUsable = () => expect(page.locator("[data-router-container]")).not.toHaveAttribute("inert");
+  const isOpen = () => expect(page.locator("html")).toHaveClass(/has-menu-open/);
+  await isUsable();
+  // With a link to the page that is open already, with Back, and when a tablet is turned
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await isOpen();
+  await menu.getByRole("link", { name: "About" }).click();
+  await isUsable();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await isOpen();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/faq$/);
+  await isUsable();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await isOpen();
+  await page.setViewportSize({ width: 1366, height: 1024 });
+  await isUsable();
 });

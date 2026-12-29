@@ -49,7 +49,10 @@ export function VersionsTab() {
     });
     if (!yes) return;
     const media = await mergeMedia(withChanges(changes).media, site.media);
-    replaceDraft({ ...changes, media, switches: site.switches, isSearchable: site.isSearchable }, `Put ${name} back into the draft`);
+    // What was added to the site since then is not in an old version, and the server only takes what is complete
+    const whole = withChanges(changes);
+    const complete = Object.fromEntries(Object.keys(changes).map((key) => [key, whole[key as keyof SiteDoc]])) as Partial<SiteDoc>;
+    replaceDraft({ ...complete, media, switches: site.switches, isSearchable: site.isSearchable }, `Put ${name} back into the draft`);
     toast("The older version is in your draft. Look at it, then publish it.");
   };
 

@@ -62,7 +62,7 @@ export const pricingQuestions: Question[] = [
   {
     question: "Which plan should I choose?",
     answer:
-      "Count the posts you want in a month. 50 clips cover 1 or 2 posts a day, 100 cover about 3, and 300 cover 10. If you run several channels, add up the clips for all of them.",
+      "Count the posts you want in a month. 50 clips cover more than 1 post a day, 100 cover about 3, and 300 cover 10. If you run several channels, add up the clips for all of them.",
   },
   { question: "Can I try you before I choose a plan?", answer: "", auto: "trial" },
   { question: "What is the difference between Standard and Priority?", answer: "", auto: "speeds" },

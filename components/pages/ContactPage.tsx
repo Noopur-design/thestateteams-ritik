@@ -1,8 +1,8 @@
 "use client";
 
 import clsx from "clsx";
-import { Mail, Phone } from "lucide-react";
-import type { CSSProperties } from "react";
+import { Clock, Mail, Phone } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import { useIsShown, useLinks, useSite, useText, useVideoAt } from "@/components/cms/SiteProvider";
 import { WhatsAppIcon } from "@/components/icons/social";
 import { ClipRow } from "@/components/sections/ClipRow";
@@ -11,8 +11,20 @@ import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { NextSteps } from "@/components/sections/contact/NextSteps";
 import { ClipCard } from "@/components/ui/ClipCard";
 import { Link } from "@/components/ui/Link";
-import { OfficeDetails } from "@/components/ui/OfficeDetails";
 import { withCaption } from "@/components/ui/withCaption";
+
+const way = "flex items-center gap-4 rounded-md p-4";
+const wayLink = "motion-safe:transition-[scale] motion-safe:duration-(--transition-duration-fast) md:[@media(hover:hover)]:hover:scale-101";
+/** An icon, and next to it a small label over what matters */
+const Way = ({ label, value, icon, isDark }: { label: string; value: string; icon: ReactNode; isDark?: boolean }) => (
+  <>
+    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink-500">{icon}</span>
+    <span className="min-w-0">
+      <span className={clsx("text-md block", isDark ? "text-ink-200" : "text-ink-300")}>{label}</span>
+      <span className="heading-sm block leading-tight font-semibold wrap-anywhere">{value}</span>
+    </span>
+  </>
+);
 
 export function ContactPage() {
   const site = useSite();
@@ -35,30 +47,22 @@ export function ContactPage() {
               <h1 className="heading-display text-balance">{withCaption(text("contact.top.title"))}</h1>
               <p className="heading-xs max-w-[36ch] text-pretty text-ink-300">{text("contact.top.text")}</p>
             </div>
-            {contacts.length > 0 && (
+            {(contacts.length > 0 || site.contact.hours) && (
               <ul id="contact-details" className="grid list-none gap-3 p-0">
                 {contacts.map(({ label, value, href, Icon }, i) => (
                   <li key={label}>
-                    <Link
-                      href={href}
-                      className={clsx(
-                        "flex items-center gap-4 rounded-md p-4 motion-safe:transition-[scale] motion-safe:duration-(--transition-duration-fast) md:[@media(hover:hover)]:hover:scale-101",
-                        i === 0 ? "bg-ink-500 text-white" : "bg-white",
-                      )}
-                    >
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink-500">
-                        <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className={clsx("text-md block", i === 0 ? "text-ink-200" : "text-ink-300")}>{label}</span>
-                        <span className="heading-sm block truncate leading-tight font-semibold">{value}</span>
-                      </span>
+                    <Link href={href} className={clsx(way, wayLink, i === 0 ? "bg-ink-500 text-white" : "bg-white")}>
+                      <Way label={label} value={value} icon={<Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />} isDark={i === 0} />
                     </Link>
                   </li>
                 ))}
+                {site.contact.hours && (
+                  <li className={clsx(way, "bg-white")}>
+                    <Way label="Open" value={site.contact.hours} icon={<Clock className="size-6" strokeWidth={1.75} aria-hidden="true" />} />
+                  </li>
+                )}
               </ul>
             )}
-            <OfficeDetails className="text-lg font-normal text-ink-300" />
             {video ? (
               <ClipCard video={video} className="w-full max-w-72 max-md:hidden" />
             ) : (

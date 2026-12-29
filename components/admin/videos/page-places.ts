@@ -24,6 +24,7 @@ export const placeNotes: Record<string, string> = {
   "contact.side": "Only computers show it. Without a video, a picture of a chat stands there.",
   "services.top": "Without a video, the title takes the whole width.",
   "portfolio.top": "Without a video, the title takes the whole width.",
+  "about.top": "Without a video, the title takes the whole width.",
 };
 
 const rowText: Partial<Record<PageId, string>> = {
@@ -33,6 +34,7 @@ const rowText: Partial<Record<PageId, string>> = {
   portfolio: "It stands at the end of the page.",
   how: "It stands under the steps.",
   pricing: "It stands above the table with both speeds.",
+  about: "It stands between the two parts of the page.",
   contact: "It stands under the form.",
 };
 
@@ -137,6 +139,11 @@ export function blocksOf(site: SiteDoc, page: PageId, slug: string): Block[] {
       return [top("portfolio.top", "portfolio.top.title"), row];
     case "how":
       return [top("how.top", "how.top.title"), row];
+    case "about":
+      return [top("about.top", "about.top.title"), row];
+    case "blog":
+    case "faq":
+      return [];
     case "contact":
       return [{ id: "side", title: "Under the contact details", kind: "places", places: pick("contact.side"), words: text["contact.top.title"] }, row];
     case "pricing":

@@ -22,6 +22,7 @@
 			request>headers>Accept-Encoding delete
 			request>headers>Accept-Language delete
 			request>headers>Cookie delete
+			request>headers>Referer delete
 		}
 	}
 	@files path /_next/* /assets/* /images/* /rive/*

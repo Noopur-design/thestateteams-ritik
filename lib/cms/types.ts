@@ -88,7 +88,25 @@ export type Pricing = {
 
 export type Review = { id: string; quote: string; name: string; role: string; photo?: string; isHidden?: boolean };
 
-export type Contact = { phone: string; whatsapp: string; email: string; address: string };
+/** An article of the blog. The text is typed with a few signs for headings, lists and links, see lib/cms/posts.ts. */
+export type Post = {
+  id: string;
+  /** The last part of the address: /blog/<slug> */
+  slug: string;
+  title: string;
+  /** One or two sentences, for the list and for search results */
+  description: string;
+  /** The day it was published, e.g. "2026-12-29" */
+  date: string;
+  /** The clip next to it */
+  mediaId: VideoRef;
+  body: string;
+  isHidden?: boolean;
+  /** It has been on the website, so its address stays even if the title changes */
+  isAddressFixed?: boolean;
+};
+
+export type Contact = { phone: string; whatsapp: string; email: string; address: string; /** When somebody answers, e.g. "10 am to 7 pm" */ hours: string };
 
 export type Switches = {
   /** The kill switch: visitors see one page with a message, and nothing else */
@@ -123,6 +141,7 @@ export type SiteDoc = {
   pricing: Pricing;
   questions: { home: Question[]; sending: Question[]; pricing: Question[] };
   reviews: Review[];
+  posts: Post[];
   /** Titles, paragraphs and buttons, see lib/cms/texts.ts */
   text: Record<string, string>;
   /** Sections that are switched off, see lib/cms/sections.ts */

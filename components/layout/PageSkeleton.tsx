@@ -177,10 +177,60 @@ function Services() {
   );
 }
 
+/** The title of a page without buttons and without a clip */
+const Plain = ({ children }: { children: ReactNode }) => (
+  <div className="container-sm pt-safe-header">
+    <div className="mb-fluid-lg flex flex-col gap-fluid-xs">
+      <Title widths={["8em"]} />
+      <Text widths={["30em"]} />
+    </div>
+    {children}
+  </div>
+);
+
+/** See PostList.tsx */
+const Blog = () => (
+  <Plain>
+    {[0, 1, 2, 3].map((i) => (
+      <div key={i} className="flex items-center gap-fluid-md border-t border-ink-500/15 py-fluid-sm max-sm:gap-4">
+        <Skeleton className="aspect-9/16 w-20 shrink-0 rounded-[12px] md:w-28 md:rounded-[16px]" />
+        <SkeletonLines widths={["18em", "24em"]} className="heading-xs min-w-0 grow" />
+      </div>
+    ))}
+  </Plain>
+);
+
+/** See PostPage.tsx */
+const Article = () => (
+  <div className="container-sm grid gap-fluid-md pt-safe-header">
+    <Skeleton className="h-5 w-32 rounded-[4px]" />
+    <div className="heading-title">
+      <SkeletonLines widths={["11em", "8em"]} />
+    </div>
+    <SkeletonLines widths={["100%", "96%", "98%", "60%"]} className="text-lg max-w-[68ch]" />
+    <SkeletonLines widths={["97%", "100%", "45%"]} className="text-lg max-w-[68ch]" />
+  </div>
+);
+
+/** See FaqPage.tsx */
+const Faq = () => (
+  <Plain>
+    <div className="grid gap-x-fluid-lg gap-y-fluid-sm md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <Skeleton className="h-8 w-48 rounded-[8px]" />
+      <div className="grid gap-2">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <Skeleton key={i} className="h-16 rounded-md" />
+        ))}
+      </div>
+    </div>
+  </Plain>
+);
+
 function Other({ pathname }: { pathname: string }) {
   const videoAt = useVideoAt();
+  if (pathname.startsWith("/blog/")) return <Article />;
   const slug = pathname.split("/")[2];
-  return <Top hasVideo={!!videoAt(slug ? `service.top.${slug}` : "how.top")} />;
+  return <Top hasVideo={!!videoAt(slug ? `service.top.${slug}` : pathname === "/about" ? "about.top" : "how.top")} />;
 }
 
 const pages: Record<string, () => ReactNode> = {
@@ -189,8 +239,11 @@ const pages: Record<string, () => ReactNode> = {
   "/portfolio": () => <Portfolio />,
   "/pricing": () => <Pricing />,
   "/get-in-touch": () => <Contact />,
+  "/blog": () => <Blog />,
+  "/faq": () => <Faq />,
   "/privacy": () => <Legal />,
   "/terms": () => <Legal />,
+  "/refund-policy": () => <Legal />,
 };
 
 /** What stands on the screen while a page is on its way, and the connection is slow */

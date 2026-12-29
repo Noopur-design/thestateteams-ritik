@@ -1,6 +1,6 @@
 import { site as company } from "@/content/site";
 import { clipsOf, daysOf, monthlyTotal, type Speed } from "./cms/pricing";
-import type { SiteDoc } from "./cms/types";
+import type { Post, SiteDoc } from "./cms/types";
 import type { Service } from "./page-content";
 
 /**
@@ -40,6 +40,17 @@ export const serviceFacts = ({ slug, title, text }: Service) => ({
 export const breadcrumbs = (...pages: [name: string, path: string][]) => ({
   "@type": "BreadcrumbList",
   itemListElement: pages.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(path) })),
+});
+
+export const article = ({ name }: SiteDoc, { slug, title, description, date }: Post) => ({
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: date,
+  url: absolute(`/blog/${slug}`),
+  inLanguage: "en-IN",
+  author: { "@type": "Organization", name, url: absolute("/") },
+  publisher: provider(),
 });
 
 /** The trial, and every plan with its price a month */

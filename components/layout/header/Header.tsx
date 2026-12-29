@@ -42,16 +42,35 @@ export function Header() {
   const isCompact = mode === "compact";
   const hasDropdown = active !== null && !!items[active].dropdown;
 
-  // Close everything when the header changes shape or another page is opened
-  const [closedFor, setClosedFor] = useState({ mode, change });
-  if (closedFor.mode !== mode || closedFor.change !== change) {
-    setClosedFor({ mode, change });
-    setActive(null);
-    if (change) setMenuOpen(false);
+  // Close everything when the header changes shape or another page is opened, also with the Back button
+  const [closedFor, setClosedFor] = useState({ mode, change, pathname });
+  if (closedFor.mode !== mode || closedFor.change !== change || closedFor.pathname !== pathname) {
+    setClosedFor({ mode, change, pathname });
+    if (closedFor.mode !== mode || closedFor.change !== change) setActive(null);
+    if (change || closedFor.pathname !== pathname) setMenuOpen(false);
   }
 
   useEffect(() => {
     document.documentElement.classList.toggle("has-menu-open", isMenuOpen);
+    if (!isMenuOpen) return;
+    // The page lies behind the menu, so the Tab key must not lead into it
+    const behind = document.querySelectorAll<HTMLElement>("[data-router-container], [data-behind-menu]");
+    behind.forEach((element) => (element.inert = true));
+
+    const open = new AbortController();
+    const close = () => setMenuOpen(false);
+    // A tablet that is turned may get the wide header, which has no such menu
+    window.matchMedia("(width >= 1200px)").addEventListener("change", close, { signal: open.signal });
+    // A link to the page that is open already changes nothing else
+    const onClick = ({ target }: Event) => {
+      const link = (target as Element).closest<HTMLAnchorElement>("#header-nav-mobile a[href]");
+      if (link?.origin === window.location.origin && link.pathname === window.location.pathname) close();
+    };
+    document.addEventListener("click", onClick, { signal: open.signal });
+    return () => {
+      open.abort();
+      behind.forEach((element) => (element.inert = false));
+    };
   }, [isMenuOpen]);
 
   useEffect(() => {

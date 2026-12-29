@@ -9,8 +9,8 @@ import { FooterCall } from "./FooterCall";
 
 const hover = "transition-colors duration-(--transition-duration-fast) md:[@media(hover:hover)]:hover:text-white";
 
-/** Where the columns stand: on phones the contact links go under the pages, next to the longer list of services */
-const places = ["", "max-sm:row-span-2 md:min-w-0", "max-sm:col-start-1 max-sm:row-start-2"];
+/** Where the columns stand: on phones the contact links get a row of their own, so that an email address fits */
+const places = ["", "md:min-w-0", "max-sm:col-span-2"];
 
 /** The end of every page: a last call to action, all links and our name in large letters */
 /** "ClipBomber" fills the line. A longer name gets smaller, and capitals take more room. */
@@ -29,6 +29,9 @@ export function Footer() {
         ["Portfolio", "/portfolio"],
         ["How It Works", "/how-it-works"],
         ["Pricing", "/pricing"],
+        ["About", "/about"],
+        ["Blog", "/blog"],
+        ["Questions", "/faq"],
         ["Contact", "/get-in-touch"],
       ],
     },
@@ -66,7 +69,7 @@ export function Footer() {
                   .filter(([, href]) => href)
                   .map(([label, href]) => (
                     <li key={label} className="break-inside-avoid">
-                      <Link href={href} className={`text-md block py-2 text-ink-200 max-md:py-2.5 ${hover}`}>
+                      <Link href={href} className={`text-md block py-2 wrap-anywhere text-ink-200 max-md:py-2.5 ${hover}`}>
                         {label}
                       </Link>
                     </li>
@@ -87,7 +90,7 @@ export function Footer() {
         </div>
         {/* Below 1000 px the WhatsApp button floats over the right end of this row, so everything stays on the left */}
         <div className="text-sm mt-fluid-md flex flex-wrap items-center gap-x-6 border-t border-white/15 py-2 pr-14 font-normal text-ink-200 max-xs:gap-x-3.5 md:pr-0">
-          <p className="py-2.5 md:mr-auto">
+          <p className="py-2.5 max-sm:-mb-3 max-sm:basis-full md:mr-auto">
             © {new Date().getFullYear()} {site.name}
           </p>
           <Link href="/privacy" className={`py-3 ${hover}`}>
@@ -95,6 +98,9 @@ export function Footer() {
           </Link>
           <Link href="/terms" className={`py-3 ${hover}`}>
             Terms
+          </Link>
+          <Link href="/refund-policy" className={`py-3 ${hover}`}>
+            Refunds
           </Link>
           <button type="button" data-consent-preferences="" className={`cursor-pointer py-3 ${hover}`}>
             Cookies

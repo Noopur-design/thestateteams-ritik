@@ -2,6 +2,7 @@ import "server-only";
 import { revalidateTag, unstable_cache } from "next/cache";
 import { cache } from "react";
 import { withChanges } from "@/lib/cms/defaults";
+import { withoutBodies } from "@/lib/cms/posts";
 import type { SiteDoc } from "@/lib/cms/types";
 import { usesByVideo } from "@/lib/cms/uses";
 import { db, sql } from "@/lib/server/db";
@@ -26,12 +27,13 @@ const noWords = {
   sources: [],
   questions: [],
 };
-/** Pages carry their data with them, so what visitors do not see stays out of it: videos that show nowhere, hidden clips and reviews, and the words of hidden services */
-export function forVisitors({ media, portfolio, reviews, services, ...parts }: Parts): Parts {
+/** Pages carry their data with them, so what visitors do not see stays out of it: videos that show nowhere, hidden clips, reviews and articles, and the words of hidden services */
+export function forVisitors({ media, portfolio, reviews, services, posts, ...parts }: Parts): Parts {
   const shown: Parts = {
     ...parts,
     ...(portfolio && { portfolio: portfolio.filter(({ isHidden }) => !isHidden) }),
     ...(reviews && { reviews: reviews.filter(({ isHidden }) => !isHidden) }),
+    ...(posts && { posts: posts.filter(({ isHidden }) => !isHidden) }),
     // Their addresses stay, because links to them have to be left out
     ...(services && { services: services.map((service) => (service.isHidden ? { ...service, ...noWords } : service)) }),
   };
@@ -39,6 +41,9 @@ export function forVisitors({ media, portfolio, reviews, services, ...parts }: P
   const uses = usesByVideo(withChanges(shown));
   return { ...shown, media: media.filter(({ id }) => uses.has(id)) };
 }
+
+/** What goes along with every page */
+export const forEveryPage = (parts: Parts | null) => parts && withoutBodies(parts);
 
 /** What was published, without a cache */
 export async function readPublished(): Promise<Parts> {

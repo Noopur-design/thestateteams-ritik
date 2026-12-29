@@ -9,7 +9,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { Link } from "@/components/ui/Link";
 import { useAnimatedDetails } from "@/hooks/useAnimatedDetails";
 import { useTwoFrames } from "@/hooks/useTwoFrames";
-import type { MenuItem, MenuLink, MenuTile } from "./navigation";
+import { moreLinks, type MenuItem, type MenuLink, type MenuTile } from "./navigation";
 
 const stagger = (index: number) => ({ "--stagger-index": index }) as CSSProperties;
 const linkProps = (href: string) => (href.startsWith("/") ? { href } : { href, target: "_blank", rel: "noopener" });
@@ -39,6 +39,13 @@ export function MenuMobile({ items, isOpen, onClose }: { items: MenuItem[]; isOp
                       <span>{item.label}</span>
                     </Link>
                   )}
+                </li>
+              ))}
+            </ul>
+            <ul className="c-menu-mobile_more">
+              {moreLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
                 </li>
               ))}
             </ul>

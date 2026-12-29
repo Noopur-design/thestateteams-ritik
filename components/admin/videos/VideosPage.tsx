@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPinOff, Replace, X } from "lucide-react";
+import { MapPinOff, Newspaper, Replace, X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
@@ -68,6 +68,7 @@ function Places() {
   }, [place, page]);
 
   const isServicePage = page === "service";
+  const blocks = blocksOf(site, page, slug);
   const path = isServicePage ? `/services/${slug}` : pages.find(({ id }) => id === page)!.path;
   return (
     <>
@@ -109,9 +110,22 @@ function Places() {
         <Found query={query} put={waiting?.id} />
       ) : (
         <WithPreview key={path} path={path}>
-          {blocksOf(site, page, slug).map((block) => (
-            <BlockPanel key={block.id} block={block} page={page} put={waiting?.id} marked={place === `service.${slug}` ? "" : place} />
-          ))}
+          {blocks.length ? (
+            blocks.map((block) => <BlockPanel key={block.id} block={block} page={page} put={waiting?.id} marked={place === `service.${slug}` ? "" : place} />)
+          ) : page === "blog" ? (
+            <Empty
+              icon={Newspaper}
+              title="Every article has its own clip"
+              text="You choose it where you write the article."
+              action={
+                <BtnLink href="/admin/blog" tone="outline">
+                  Go to Blog
+                </BtnLink>
+              }
+            />
+          ) : (
+            <Empty icon={MapPinOff} title="There are no videos on this page" />
+          )}
         </WithPreview>
       )}
     </>
@@ -187,7 +201,7 @@ function Found({ query, put }: { query: string; put?: string }) {
   const others = media.flatMap((item) =>
     usesOf(item.id)
       .filter((use) => !ids.has(use.id) && isMatch(query, nameOf(use.page), use.section, use.label, item.title, ...item.tags))
-      .map((use) => ({ ...use, id: `${use.id}-${item.id}`, label: `${item.title}, ${use.label[0].toLowerCase()}${use.label.slice(1)}` })),
+      .map((use) => ({ ...use, id: `${use.id}-${item.id}`, label: `${item.title}, ${use.label.charAt(0).toLowerCase()}${use.label.slice(1)}` })),
   );
   if (!places.length && !others.length)
     return (

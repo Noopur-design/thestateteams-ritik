@@ -6,6 +6,13 @@ import { securityHeaders } from "./lib/security-headers";
 const moved: [string, string][] = [
   ["/contact", "/get-in-touch"],
   ["/work", "/portfolio"],
+  ["/about-us", "/about"],
+  ["/blogs/:path*", "/blog"],
+  ["/faqs", "/faq"],
+  ["/privacy-policy", "/privacy"],
+  ["/terms-and-conditions", "/terms"],
+  ["/refund", "/refund-policy"],
+  ["/cancellation-policy", "/refund-policy"],
   ["/products/:path*", "/services"],
   ["/solutions/:path*", "/services"],
 ];

@@ -302,7 +302,7 @@ export const UnsavedList = ({ items }: { items: Unsaved[] }) => (
       <li key={i} className="rounded-[16px] bg-neutral-300 px-4 py-3 text-[0.9375rem] leading-snug">
         <span className="block font-medium wrap-anywhere">{text}</span>
         <span className="mt-1 block text-pretty text-ink-300">{reason}</span>
-        {typed && <span className="mt-2 block rounded-[10px] bg-white px-3 py-2 wrap-anywhere select-text">{typed}</span>}
+        {typed && <span className="mt-2 block rounded-[10px] bg-white px-3 py-2 wrap-anywhere whitespace-pre-line select-text">{typed}</span>}
       </li>
     ))}
   </ul>

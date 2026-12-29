@@ -141,9 +141,13 @@ export function Field({
 }
 
 type InputProps = FieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> & { value: string; onChange: (value: string) => void };
+/** Text from a PDF or a presentation can bring characters along that nobody sees and that cannot be saved. Some of them stand for a new line. */
+const clean = (text: string, line: string) => text.replace(/[\u000B\u000C\u2028\u2029]/g, line).replace(/[\u0000-\u0008\u000E-\u001F\u007F]/g, "");
 export const TextInput = ({ label, hint, error, className, value, onChange, ...props }: InputProps) => (
   <Field {...{ label, hint, error, className }}>
-    {(field) => <input type="text" {...field} {...props} value={value} onChange={(event) => onChange(event.target.value)} className={clsx(box, "min-h-11")} />}
+    {(field) => (
+      <input type="text" {...field} {...props} value={value} onChange={(event) => onChange(clean(event.target.value, " "))} className={clsx(box, "min-h-11")} />
+    )}
   </Field>
 );
 /** For amounts and counts. An empty field is 0. */
@@ -189,7 +193,7 @@ export const TextArea = ({
         {...props}
         rows={rows}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => onChange(clean(event.target.value, "\n"))}
         className={clsx(box, "py-2.5 leading-normal")}
       />
     )}

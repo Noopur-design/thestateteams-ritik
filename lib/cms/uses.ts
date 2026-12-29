@@ -37,11 +37,13 @@ export function usesByVideo(site: SiteDoc): Map<string, Use[]> {
     const name = site.categories.find((entry) => entry.id === category)?.name ?? "";
     add(mediaId, { id, page: "portfolio", section: "Portfolio", label: `Category ${name}`, href: `/admin/portfolio?category=${category}` });
   }
+  for (const { id, mediaId, title } of site.posts)
+    add(mediaId, { id, page: "blog", section: "Articles", label: title.trim() || "Article without a title", href: "/admin/blog" });
   return uses;
 }
 
 /** The parts of the site that show videos, with another video, or none, wherever one of these was. Nothing keeps a reference to them. */
-export function withOther(site: SiteDoc, ids: string[], other: VideoRef): Pick<SiteDoc, "places" | "reel" | "rows" | "portfolio"> {
+export function withOther(site: SiteDoc, ids: string[], other: VideoRef): Pick<SiteDoc, "places" | "reel" | "rows" | "portfolio" | "posts"> {
   const isOld = (id: VideoRef) => !!id && ids.includes(id);
   /** Swaps, or drops where there is no other video. Without the same video twice in one list. */
   const swap = (list: string[]) => [...new Set(list.flatMap((id) => (isOld(id) ? (other ?? []) : id)))];
@@ -50,6 +52,7 @@ export function withOther(site: SiteDoc, ids: string[], other: VideoRef): Pick<S
     places: Object.fromEntries(Object.entries(site.places).map(([place, id]) => [place, isOld(id) ? other : id])),
     reel: site.reel.flatMap((item) => (!isOld(item.mediaId) ? item : other ? { ...item, mediaId: other } : [])),
     rows: Object.fromEntries(Object.entries(site.rows).map(([page, row]) => [page, { ...row, mediaIds: swap(row.mediaIds) }])),
+    posts: site.posts.map((post) => (isOld(post.mediaId) ? { ...post, mediaId: other } : post)),
     portfolio: site.portfolio.flatMap((item) => {
       if (!isOld(item.mediaId)) return item;
       const key = `${item.category}/${other}`;

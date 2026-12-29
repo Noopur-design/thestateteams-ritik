@@ -293,3 +293,95 @@ test("what was typed while a save was on its way is there again after the tab wa
   expect(again.seen.lost).toEqual([]);
   expect((await onServer()).draft).toEqual({ heroWords: ["first"], name: "Typed at the end" });
 });
+
+/** The first article with another text */
+const article = (body: string): Operation => ({
+  type: "site.set",
+  key: "posts",
+  value: defaults.posts.map((post, i) => (i ? post : { ...post, body })),
+  note: "Changed an article",
+});
+
+test("the text of an article that somebody else has changed as well can still be copied", async () => {
+  const slow = await open("owner");
+  const fast = await open("editor");
+  expect(await fast.run(article("Theirs."))).toBe(true);
+  cookie = slow.seen.cookie;
+  expect(await slow.run(article("A long text of ours."))).toBe(false);
+  expect(slow.seen.lost).toEqual([{ text: "Changed an article", reason: expect.stringContaining("Somebody else"), typed: "A long text of ours." }]);
+  expect(withChanges((await onServer()).draft).posts[0].body).toBe("Theirs.");
+});
+
+test("an article that never arrived before the tab was closed can be copied, if it was changed meanwhile", async () => {
+  const { store, run, user } = await open("owner");
+  trouble.push(() => new Promise<Response>(() => {}));
+  void run(article("Typed on the way."));
+  store.flush();
+  await vi.waitFor(() => expect(sent).toHaveLength(1));
+  store.flush(true);
+
+  // The other one works in a browser of their own
+  const kept = localStorage.getItem("clipbomber-unsent")!;
+  const other = await open("editor");
+  expect(await other.run(article("Theirs."))).toBe(true);
+  localStorage.setItem("clipbomber-unsent", kept);
+  const again = await open("owner", user);
+  expect(again.seen.lost).toEqual([expect.objectContaining({ text: "Changed an article", typed: "Typed on the way." })]);
+  expect(withChanges(again.now().draft).posts[0].body).toBe("Theirs.");
+});
+
+test("what the server does not take is still there after the tab was closed", async () => {
+  const { store, run, user, seen } = await open("owner");
+  const long = "word ".repeat(9000);
+  void run(article(long));
+  await vi.waitFor(() => expect(seen.status?.state).toBe("refused"), { timeout: 5000 });
+  store.flush(true);
+
+  const again = await open("owner", user);
+  await vi.waitFor(() => expect(again.seen.status?.state).toBe("refused"), { timeout: 5000 });
+  expect(withChanges(again.now().draft).posts[0].body).toBe(long);
+  expect(await again.run(article("Short now."))).toBe(true);
+  expect(withChanges((await onServer()).draft).posts[0].body).toBe("Short now.");
+  expect(localStorage.getItem("clipbomber-unsent")).toBeNull();
+});
+
+test("a refusal that arrives while the tab is hidden is kept, until somebody gives the change up", async () => {
+  const { store, run, user, seen } = await open("owner");
+  const long = "word ".repeat(9000);
+  void run(article(long));
+  store.flush(true);
+  await vi.waitFor(() => expect(seen.status?.state).toBe("refused"), { timeout: 5000 });
+  // Something else is saved meanwhile
+  expect(await run(words(["fine"]))).toBe(true);
+
+  const again = await open("owner", user);
+  await vi.waitFor(() => expect(again.seen.status?.state).toBe("refused"), { timeout: 5000 });
+  expect(withChanges(again.now().draft).posts[0].body).toBe(long);
+  again.store.flush(true);
+  again.store.dropRefused();
+  expect(localStorage.getItem("clipbomber-unsent")).toBeNull();
+  const last = await open("owner", user);
+  expect(withChanges(last.now().draft).posts[0].body).toBe(defaults.posts[0].body);
+  expect(last.seen.lost).toEqual([]);
+});
+
+test("the words to copy are one's own, also if others have changed something else in the same part", async () => {
+  const { store, run, user, now } = await open("owner");
+  const texts = (part: Record<string, string>, from: Workspace): Operation => ({
+    type: "site.set",
+    key: "text",
+    value: { ...withChanges(from.draft).text, ...part },
+    note: "Changed a text",
+  });
+  trouble.push(() => new Promise<Response>(() => {}));
+  void run(texts({ "about.top.text": "Ours." }, now()));
+  store.flush();
+  await vi.waitFor(() => expect(sent).toHaveLength(1));
+  store.flush(true);
+  const kept = localStorage.getItem("clipbomber-unsent")!;
+  const other = await open("editor");
+  expect(await other.run(texts({ "home.hero.text": "Theirs." }, other.now()))).toBe(true);
+  localStorage.setItem("clipbomber-unsent", kept);
+  const again = await open("owner", user);
+  expect(again.seen.lost).toEqual([expect.objectContaining({ typed: "Ours." })]);
+});

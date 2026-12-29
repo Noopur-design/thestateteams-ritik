@@ -5,7 +5,7 @@ import NextLink from "next/link";
 import { Suspense, useState } from "react";
 import { useAdmin } from "@/components/admin/AdminProvider";
 import { Empty, Page, Panel, SearchInput, Tabs, TextArea, TextInput, Toggle } from "@/components/admin/ui";
-import { privacy, terms } from "@/content/legal";
+import { isConfirmed, privacy, refunds, terms } from "@/content/legal";
 import { site as company } from "@/content/site";
 import { pathName } from "./names";
 import { problemsOf, SearchEntry } from "./SearchEntry";
@@ -121,9 +121,10 @@ function LetIn() {
     { label: "Email address", isDone: !!contact.email.trim(), hint: "The website still shows an example.", href: "/admin/settings" },
     { label: "A domain of your own", isDone: !!company.url, hint: "Your developer connects it and enters it in the code." },
     {
-      label: "Privacy policy and terms",
-      isDone: !privacy.isDraft && !terms.isDraft,
-      hint: "Both are outlines. A lawyer should check them, and your developer enters the result.",
+      label: "Privacy policy, terms and refund policy",
+      isDone: isConfirmed && !privacy.isDraft && !terms.isDraft && !refunds.isDraft,
+      hint: "The rules in them are a proposal. Read them, and let a lawyer check them. Your developer enters what should be different.",
+      href: "/refund-policy",
     },
     {
       label: "Titles and descriptions",

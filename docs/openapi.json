@@ -3773,7 +3773,7 @@
                                   "const": "hidden"
                                 },
                                 "value": {
-                                  "maxItems": 23,
+                                  "maxItems": 25,
                                   "type": "array",
                                   "items": {
                                     "type": "string",
@@ -3799,6 +3799,8 @@
                                       "pricing.included",
                                       "pricing.table",
                                       "pricing.questions",
+                                      "about.why",
+                                      "about.how",
                                       "contact.next",
                                       "all.call"
                                     ]
@@ -3829,7 +3831,7 @@
                                   "const": "homeOrder"
                                 },
                                 "value": {
-                                  "maxItems": 23,
+                                  "maxItems": 25,
                                   "type": "array",
                                   "items": {
                                     "type": "string",
@@ -3855,9 +3857,96 @@
                                       "pricing.included",
                                       "pricing.table",
                                       "pricing.questions",
+                                      "about.why",
+                                      "about.how",
                                       "contact.next",
                                       "all.call"
                                     ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "note",
+                                "key",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "site.set"
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "maxLength": 300
+                                },
+                                "key": {
+                                  "type": "string",
+                                  "const": "posts"
+                                },
+                                "value": {
+                                  "maxItems": 500,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "pattern": "^[\\w.-]{1,64}$"
+                                      },
+                                      "slug": {
+                                        "type": "string",
+                                        "pattern": "^[a-z0-9-]{1,80}$"
+                                      },
+                                      "title": {
+                                        "type": "string",
+                                        "maxLength": 300
+                                      },
+                                      "description": {
+                                        "type": "string",
+                                        "maxLength": 1000
+                                      },
+                                      "date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                      },
+                                      "mediaId": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string",
+                                            "pattern": "^[\\w.-]{1,64}$"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "body": {
+                                        "type": "string",
+                                        "maxLength": 40000
+                                      },
+                                      "isHidden": {
+                                        "type": "boolean"
+                                      },
+                                      "isAddressFixed": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "slug",
+                                      "title",
+                                      "description",
+                                      "date",
+                                      "mediaId",
+                                      "body"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 }
                               },
@@ -3902,13 +3991,18 @@
                                     "address": {
                                       "type": "string",
                                       "maxLength": 500
+                                    },
+                                    "hours": {
+                                      "type": "string",
+                                      "maxLength": 120
                                     }
                                   },
                                   "required": [
                                     "phone",
                                     "whatsapp",
                                     "email",
-                                    "address"
+                                    "address",
+                                    "hours"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -4209,6 +4303,7 @@
                                 "text",
                                 "hidden",
                                 "homeOrder",
+                                "posts",
                                 "contact",
                                 "examples",
                                 "social",
@@ -4238,7 +4333,7 @@
                             },
                             "parts": {
                               "minItems": 1,
-                              "maxItems": 27,
+                              "maxItems": 28,
                               "type": "array",
                               "items": {
                                 "type": "string",
@@ -4264,6 +4359,7 @@
                                   "text",
                                   "hidden",
                                   "homeOrder",
+                                  "posts",
                                   "contact",
                                   "examples",
                                   "social",

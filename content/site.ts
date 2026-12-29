@@ -28,8 +28,8 @@ export const site = {
   sharePicture: { url: "/assets/brand/share-picture.jpg", width: 1200, height: 630, alt: "ClipBomber, a video clipping agency in India" },
 
   contact: {
-    /** TODO: the email address for enquiries */
-    email: "",
+    /** The email address for enquiries */
+    email: "clipbomber@gmail.com",
     /** The phone number, written the way visitors should see it */
     phone: "+91 83681 19569",
     /**
@@ -37,12 +37,14 @@ export const site = {
      * and a WhatsApp button floats on every page. Leave it empty to send visitors to the contact form instead.
      */
     whatsapp: "+91 83681 19569",
-    /** TODO: the address of the office, on one line */
-    address: "",
+    /** The address of the office, on one line. TODO: the city and the PIN code. It stands in the footer and nowhere else. */
+    address: "D-124, Sector 41",
+    /** When somebody answers, for the footer and the contact page. TODO: the days of the week. */
+    hours: "10 am to 7 pm (IST)",
   },
 
   /**
-   * Stand-ins for the email address and the office above, shown in the footer and on the contact page while those are empty.
+   * Stand-ins for the email address and the office above, shown in the footer while those are empty.
    * They are plain text without a link, and search engines never get them.
    */
   examples: {
